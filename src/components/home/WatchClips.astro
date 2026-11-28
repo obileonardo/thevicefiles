@@ -170,10 +170,11 @@ const kicker = (k: number) => (k === 0 ? 'Watching' : k === 1 ? 'Up next' : '');
     padding-inline-end: 0.05em;
   }
   .wc__row:focus-visible { outline-offset: 4px; }
-  /* Clips past the first five wait behind "All N clips" only when the script runs (hidden start states live under
-     html.js, Base.astro); without JavaScript every clip shows and the pill, which needs the script, does not. */
-  :global(html.js) .wc:not([data-wc-all]) [data-wc-extra] { display: none; }
-  :global(html:not(.js)) .wc__more { display: none; }
+  /* Clips past the first five wait behind "All N clips" only once this chapter's script has run (watch-clips.ts sets
+     data-wc-ready, LR87). Without JavaScript, or when the script fails to load, every clip shows and the pill, which
+     needs the script, does not. */
+  .wc[data-wc-ready]:not([data-wc-all]) [data-wc-extra] { display: none; }
+  .wc:not([data-wc-ready]) .wc__more { display: none; }
 
   @media (hover: hover) and (pointer: fine) {
     .wc__row:hover .wc__thumb { outline-color: var(--text-3); }

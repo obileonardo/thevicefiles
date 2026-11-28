@@ -8,10 +8,11 @@
 //   <ContentsRail items={[{ id: 'colour', label: 'Colour' }]} />
 // items: the sections, in page order; each id is the id of the section's heading or element.
 import Icon from '../ui/Icon.astro';
+import { pageId } from '../../lib/ids';
 interface Item { id: string; label: string }
 interface Props { items: Item[]; title?: string; class?: string }
 const { items, title = 'On this page', class: className } = Astro.props;
-const titleId = `toc-title-${Math.random().toString(36).slice(2, 8)}`;
+const titleId = pageId(Astro.locals, 'toc-title');
 ---
 <nav class:list={['toc', className]} aria-labelledby={titleId} data-rail-root>
   <details class="toc__box" data-toc>

@@ -27,7 +27,7 @@ const STYLE = `
   /* Form controls keep exactly the browser's own cursor (text in fields, default on checkboxes and ranges); editable
      text and a disclosure's summary (the spoiler "Reveal") keep auto, as without the setting. */
   :root[data-cursor] :where(input, textarea, select) { cursor: revert; }
-  :root[data-cursor] :where([contenteditable]:not([contenteditable='false']), summary) { cursor: auto; }
+  :root[data-cursor] :where([contenteditable]:not([contenteditable='false']), [role='textbox'], [role='searchbox'], summary) { cursor: auto; }
 }
 .vf-trail { position: fixed; inset: 0; z-index: calc(var(--z-overlay) + 2); pointer-events: none; overflow: hidden; contain: strict; }
 .vf-trail > i { position: absolute; left: 0; top: 0; opacity: 0; }
@@ -35,7 +35,8 @@ const STYLE = `
 .vf-trail--smoke > i { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--text-3); }
 `;
 
-const TEXT_ENTRY = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+// ARIA text fields count too (#96 review N2): a custom field gets the system cursor and no trail, like a real one.
+const TEXT_ENTRY = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="searchbox"]';
 
 let current: CursorName | null = null;
 let style: HTMLStyleElement | null = null;

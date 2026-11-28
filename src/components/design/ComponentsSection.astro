@@ -177,7 +177,7 @@ const pinnedFind = finds.find((f) => f.pin && f.clip?.platform === 'youtube' && 
   </Specimen>
 
   <Specimen id="c-tabs" name="Tabs" file="src/components/ui/Tabs.astro" props={/interface Props \{/}>
-    <Tabs id="ds-tabs" label="Specimen tabs" tabs={[{ id: 'details', label: 'Details' }, { id: 'sources', label: 'Sources (6)' }, { id: 'related', label: 'Related' }]}>
+    <Tabs id="ds-tabs" label="Specimen tabs" heading="h4" tabs={[{ id: 'details', label: 'Details' }, { id: 'sources', label: 'Sources (6)' }, { id: 'related', label: 'Related' }]}>
       <p slot="details" class="body-s muted">The underline moves to the chosen tab; the content swaps without sliding. Arrow keys, Home and End move between tabs without animating.</p>
       <p slot="sources" class="body-s muted">Six sources would list here.</p>
       <p slot="related" class="body-s muted">Related finds would list here.</p>

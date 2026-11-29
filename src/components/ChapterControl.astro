@@ -5,11 +5,12 @@
 // option means "that chapter or later" because no find is gated beyond it.
 import { finds } from '../lib/content';
 import { parseChapter } from '../lib/chapter';
+import { pageId } from '../lib/ids';
 interface Props { compact?: boolean; class?: string }
 const { compact = false, class: className } = Astro.props;
 const highest = Math.max(5, ...finds.map((f) => parseChapter(f.chapter_gate) ?? 0));
 const chapters = Array.from({ length: highest }, (_, i) => i + 1);
-const id = `chapter-${Math.random().toString(36).slice(2, 8)}`;
+const id = pageId(Astro.locals, 'chapter');
 ---
 <div class:list={['chapter', { 'chapter--compact': compact }, className]}>
   <label class="chapter__label" for={id}>I'm on</label>

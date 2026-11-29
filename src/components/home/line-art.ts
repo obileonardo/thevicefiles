@@ -624,6 +624,17 @@ export function createLineArt(canvas: HTMLCanvasElement, coast?: { aspect: numbe
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
+  // A window moved to a screen of another density changes no CSS size, so the ResizeObserver stays quiet (the same
+  // gap #94's review found in chapter 014): a resolution query for the density now fires once it changes, and the
+  // canvas is resized sharp.
+  let dense: MediaQueryList | null = null;
+  const onDense = () => { resize(); watchDense(); };
+  const watchDense = () => {
+    dense?.removeEventListener('change', onDense);
+    dense = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    dense.addEventListener('change', onDense);
+  };
+  watchDense();
 
   // Three depth bands per style; nearer lines are brighter.
   const paths: Path2D[] = [];
@@ -778,6 +789,7 @@ export function createLineArt(canvas: HTMLCanvasElement, coast?: { aspect: numbe
       running = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      dense?.removeEventListener('change', onDense);
     },
   };
 }

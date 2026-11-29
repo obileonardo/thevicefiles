@@ -138,6 +138,13 @@ export function initCardTilt(els: Iterable<HTMLElement>) {
   const sync = () => { if (!on()) restAll(); };
   fine.addEventListener('change', sync);
   still.addEventListener('change', sync);
+  // The limit, the reach and the clipping list are read on entry. A window resized under a resting pointer changes all
+  // three (#94 review N2), so that hover ends: the card settles flat and the next move enters afresh with the new values.
+  window.addEventListener('resize', () => {
+    let any = false;
+    for (const c of cards) if (c.inside) { c.inside = false; c.held = false; c.fit = false; c.rx.to(0); c.ry.to(0); any = true; }
+    if (any) run();
+  });
 
   for (const c of cards) {
     c.el.addEventListener('pointermove', (e) => {

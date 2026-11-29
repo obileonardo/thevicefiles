@@ -142,4 +142,7 @@ export function initWatchClips(root: HTMLElement) {
     frame.setAttribute('data-playing', '');
     f.focus(); // the Play button is gone: focus moves into the player, never to the page
   });
+
+  // Last, once every control works: the CSS now folds the clips past five behind "All N clips" and shows the pill.
+  root.setAttribute('data-wc-ready', '');
 }

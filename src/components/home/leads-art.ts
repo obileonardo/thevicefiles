@@ -196,6 +196,16 @@ export function createLeadArt(canvas: HTMLCanvasElement, lead: Lead) {
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
+  // A window moved to a screen of another density changes no CSS size, so the ResizeObserver stays quiet (#94 review
+  // P1): a resolution query for the density now fires once it changes, and the canvas is resized sharp.
+  let dense: MediaQueryList | null = null;
+  const onDense = () => { resize(); watchDense(); };
+  const watchDense = () => {
+    dense?.removeEventListener('change', onDense);
+    dense = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    dense.addEventListener('change', onDense);
+  };
+  watchDense();
   // Theme changes recolour the lines.
   const mo = new MutationObserver(() => { readColours(); if (!running) draw(still ? Infinity : time()); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -306,6 +316,6 @@ export function createLeadArt(canvas: HTMLCanvasElement, lead: Lead) {
     },
     /** The finished drawing at once (reduced motion, back navigation, no JS timing). */
     finish() { still = true; running = false; cancelAnimationFrame(raf); draw(Infinity); },
-    destroy() { running = false; cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); },
+    destroy() { running = false; cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); dense?.removeEventListener('change', onDense); },
   };
 }

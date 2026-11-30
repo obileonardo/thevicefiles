@@ -1,0 +1,1 @@
+Self-merge test: merged into staging without a code-owner review on 30 Nov 2026.

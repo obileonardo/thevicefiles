@@ -1,16 +1,14 @@
 # Now
 
-Status as of 2026-11-28. Update this file whenever something moves between states.
+Status as of 2026-11-30. Update this file whenever something moves between states.
 
 ## Waiting on owner
-- **Review stop: landing refresh phases 0 to 3** (Chime's plan, before phases 4 and 5). Live on thevicefiles.com since 26 Nov 2026. The sections with Rockstar pictures (hero art and trailer, Spotlight stills, By type stills, Regions stills, Watch the clips) can only be checked by the owner; grey-block before and after screenshots of the rest are on the owner's private review board (images stay out of the repository: the CI asset guard blocks them).
 - **Merge the content pull requests** #69, then #73, then #64 once Chime has checked and approved each (plan on each PR, 26 Nov 2026). Each is refreshed from `staging`, reviewed, and merged by the owner with `gh pr merge <n> --squash --admin --match-head-commit <sha>`.
-- **Release `staging` to `main`** after #81's pull request merges (RC3, merge commit). `main` is behind by #67, #71, #77, #80, #75 and #76.
-- **Phases 8 and 9** need decisions first: a cursor exception for Jason and Lucia (like L5), and whether to override the no-cursor-effects rule for game cursors.
 - **Find titles have no length limit.** An 86-character title still fits the Spotlight on five lines; set a soft limit in the validator, or leave it?
 - **Launch.** Flipping `site.indexable` to `true` in `src/lib/site.ts` (search engines in, sitemap and robots open) waits for Chime's first pins. Today every page is `noindex`.
 - **Mailboxes.** Send a test message to takedown@thevicefiles.com and conduct@thevicefiles.com and record that both arrive. Not done yet; `docs/LEGAL.md`, `SECURITY.md` and the Code of Conduct send people there.
-- Confirm or change the open slice decisions in [DECISIONS.md](DECISIONS.md), newest first: RG2 to RG5, LR1 to LR17, P8, SR1 and SR2, CM1 and CM2, RC2 and RC3.
+- **Issue #83 follow-up.** The remaining steps are on the owner's own account.
+- Confirm or change the decisions marked "open to owner review" in [DECISIONS.md](DECISIONS.md), newest first (LR100 and LR101 are the newest).
 - Answer the open questions below.
 
 ## Chime's first queue (research conflicts)
@@ -52,7 +50,6 @@ Chime owns content and pins. Each item needs a first-hand check in game or a bet
 - "Missables before Tourist Trap" spoiler-gated checklist guide.
 - Daily update pipeline from research/gta6-sources.md section 9.
 - Follow-up on leads from public community posts (X, GTAForums, YouTube).
-- **Landing refresh phases 4 to 9** ([LANDING-REFRESH.md](LANDING-REFRESH.md)): the GTAverse dashed path, map and regions behaviour, search on the home page (after #76), five Mobbin redesigns (Chime picks a reference for each), Jason and Lucia, game cursors.
 - **Chime's six open items** from the handoff (LANDING-REFRESH.md, "Open items found on the way"), each the owner's call: Spotlight buttons overlap at 1024 to 1100px, the sound toggle overlaps the island at 768, hero text over a white frame, the hero intro width at 1024 and 1280, the phone map teaser's coast, `--text-3` on `--surface-1`.
 - The map's "Sort: Newest" label stays while a search orders by match (`MapApp.tsx`, from Chime's handoff).
 - Non-blocking findings carried from the reviews of #77 and #80 (listed in their review comments).
@@ -61,22 +58,21 @@ Chime owns content and pins. Each item needs a first-hand check in game or a bet
 - Nothing.
 
 ## Pushed, not live
-- Issue #117: a mature find's clip and first finder links stay on its own page (the map's mature gate opens the find page; `/finders`, the map data and `/data/finds.json` keep the names without links), no "Reveal spoiler clip" gate on a spoiler find with no clip, the map's chip reads "N sources on the find page", and the build's mature check covers clip and finder links, mature finds that share a source, titles split by block tags, and titles shared with other content (LR85). Pull request into `staging`, in review.
 - #64: fact-check of the 14 bookmark candidates and the 5 draft explainers (issue #63): 4 new draft finds, explainer corrections and 12 conflicts. Waiting on Chime (4 clips to watch, 2 images to view).
 - #69: clips for 35 published finds (issue #68). Waiting on Chime's check.
 - #73: 4 draft finds from the X bookmarks, round 2 (issue #72). Waiting on Chime's check.
-- #74 (two find summaries corrected and reworded): Chime's third version, 7004cc9, is in review after two fails (copied wording, then a wrong fact).
-- Issue #81: the review-stop gaps for phases 0 to 3 (this file's update is part of it).
 
 ## Live
-- Mature finds (#112, #114, #116; LR78, LR83, LR84): outside its own page a mature find shows "Mature find: <type>", the gate line and no sources, and the build checks it. Live since 28 Nov 2026 (Worker version fb5ee67c) and released to `main` the same day (#118, 9f825f2).
+- Home page fixes (#123, LR86 and LR87; #124, LR100 and LR101): no sideways scroll at 768, collectible layer counts never cut, Watch the clips and Selected finds stay complete if their script fails, ids that stay the same on every build, and without JavaScript every region page and every tab panel is reachable. Live since 30 Nov 2026 (Worker version dc8061e1) and released to `main` the same day (#127).
+- Mature finds (#112, #114, #116, #119; LR78, LR83, LR84, LR85): outside its own page a mature find shows "Mature find: <type>", the gate line, no sources and no clip or first finder links, and the build checks it. #119 and the credit avatar fix (#121: the first letter of an @handle, not "@") went live on 28 Nov 2026 (Worker version 339a269f) and to `main` the same day (#122).
+- Landing refresh phases 4 to 9 and their review follow-ups: the GTAverse dashed route (#88), map and regions behaviour (#87), asking the map from the home page (#89), Jason and Lucia (#94), optional game cursors, off by default (#96), and ten review fixes (#95). Phase 7, the five redesigns from the owner's picks: Selected finds (#103), New this week (#107), Watch the clips (#104), Regions (#105), How it is made and Most credited (#106). All live since 27 Nov 2026.
 - thevicefiles.com serves `staging` through the `thevicefiles` Worker (Cloudflare static assets): home, map, finds, explainers, the GTAverse, hubs, `/design` and the PRD at `/prd`. Every page is `noindex` until launch.
 - The Case File logo by Chime (#60) is in the header, the Open Graph cards and the favicons.
 - Map tiles, the hero trailer loop and key art, game logos and cover art are built at deploy from Rockstar's official files and never committed.
 - 892 collectible locations in 12 layers, transcribed from the Game Checklists maps and credited to them (decisions C1 to C7).
 - X and Reddit clip stills and tap-to-play players (#71).
 - Landing refresh phases 0 to 3 (#77 by Chime, #80): no cut text, the hero fade, the Spotlight readout mask, the manifesto highlighter, smoother stats and clean swaps. #80 also fixed scripted motion that was instant in production (LR17). Deployed 26 Nov 2026 from `staging` ae5eb59.
-- Find pages open on Details, then Clips, Related, Nearby (#75, decision P8), and search reads plain questions (#76, SR1 and SR2). Both merged after that deploy; live at the next deploy.
+- Find pages open on Details, then Clips, Related, Nearby (#75, decision P8), and search reads plain questions (#76, SR1 and SR2). Two find summaries corrected (#74).
 
 ## Resolved
 - Stage B (#20): licences, contributor files, CI and Dependabot are merged; the repository settings in [release/STAGE-B-SETTINGS.md](release/STAGE-B-SETTINGS.md) are applied and read back as matching on 24 Nov 2026.
@@ -84,7 +80,9 @@ Chime owns content and pins. Each item needs a first-hand check in game or a bet
 - The old `vicefiles-prd` Worker was deleted on 24 Nov 2026; the PRD is served by the main site at https://thevicefiles.com/prd.
 - Owner decisions on 24 Nov 2026: `prd/public/_headers` removed (RC1); the 11 old merged or closed branches deleted from GitHub; the rockstarworld.elvisobi.com redirect kept; fork pull request approval stays at first-time contributors.
 - Stage C passed (GO, #62) and `staging` was released to `main` on 25 Nov 2026. Releases from `staging` to `main` are merge commits from now on (decision RC3); `staging` stays squash-only.
-- 26 old agent worktrees were deleted on 24 Nov 2026.
+- 26 old agent worktrees were deleted on 24 Nov 2026, and 18 more on 30 Nov 2026.
+- Phases 8 and 9 decisions (26 Nov 2026): the figures in chapter 014 may follow the pointer (a second exception like L5); game cursors are built, off by default and opt-in.
+- The review stop for landing refresh phases 0 to 3 is done (#82, issue #81).
 - Chime's workspace branch (with a private preview link and an instructions file) was deleted from the public repository on 26 Nov 2026 on the owner's go; Chime re-created it the same morning, and it was deleted again on the owner's go, with issue #83 telling Chime why. Both versions are kept as local backup refs.
 - Map labels and pins: Chime places them by hand (owner's choice; see "Asked, not built").
 - Pick a logo: done. Case File by Chime, implemented from Chime's SVGs (decisions LG5, LG6; [LOGO.md](LOGO.md)). Chime may polish it later.

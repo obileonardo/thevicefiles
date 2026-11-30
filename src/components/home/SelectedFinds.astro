@@ -290,8 +290,8 @@ const blip = (f: Find) => blipSvg(categoryGlyphs[f.category as keyof typeof cate
     .sf__index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); margin-top: var(--space-3); padding: var(--space-3); }
     .sf[data-view='list'] .sf__index { grid-template-columns: minmax(0, 1fr); }
     .sf[data-view='list'] .sf__kind { max-width: 104px; }
-    /* Until the script has run, the phone already shows only the first twelve (no flash of the whole index). */
-    :global(html.js) .sf:not([data-ready]) [data-capped] { display: none; }
+    /* The first twelve cap is the script's own (selected-finds.ts hides the rest and shows "Show all"), never CSS's:
+       a script that fails to load leaves every find on show rather than twelve with no way to the rest (LR87). */
     .sf__more { flex-direction: column; align-items: center; margin-top: var(--space-6); }
     .sf__more :global(.btn) { --h: var(--ctrl-size); }
   }

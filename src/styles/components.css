@@ -189,9 +189,26 @@
   .tabs__indicator.is-instant { transition: none; }
   .tabs__panel { padding-top: var(--space-8); }
   .tabs__panel:focus-visible { outline-offset: 4px; }
+  /* Without JavaScript (LR101; Base.astro: hidden start states exist only under html.js) the tab row is hidden and
+     every panel shows, each under its label drawn as the chosen tab. With JavaScript the labels never show. */
+  html.js .tabs__panel[data-tab-off], html.js .tabs__heading { display: none; }
+  html:not(.js) [data-tabs] > .tabs__list { display: none; }
+  .tabs__heading {
+    display: flex;
+    margin-bottom: var(--space-8);
+    padding-top: var(--space-3);
+    border-bottom: var(--border-w) solid var(--border-1);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-1);
+  }
+  .tabs__heading > span { position: relative; padding-bottom: var(--space-4); }
+  .tabs__heading > span::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--tab-underline); border-radius: var(--radius-full); background: var(--accent-ink); }
   @media (max-width: 767px) {
     .tabs__list { gap: var(--space-6); }
-    .tabs__tab { font-size: 15px; letter-spacing: 0.12em; }
+    .tabs__tab, .tabs__heading { font-size: 15px; letter-spacing: 0.12em; }
   }
   @media (prefers-reduced-motion: reduce) {
     .tabs__indicator { transition: none; }

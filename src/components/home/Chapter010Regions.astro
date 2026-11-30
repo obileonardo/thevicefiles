@@ -9,6 +9,9 @@
 // Areas: Leonida's counties and regions (the regions whose parent is the state) that hold at least one find that is
 // safe to show, most finds first. Finds of an area are its own and its sub-areas'. Spoiler and mature finds are never
 // named here; the count is every published find, the number the region page shows.
+// Without JavaScript (LR100): the names, which need the script to choose, are hidden and every area's card shows,
+// stacked under its name as a heading, so every area's finds and region page are reachable. The cards not chosen are
+// hidden only under html.js (Base.astro sets it before first paint); the script turns that start state into `hidden`.
 import ChapterHead from './ChapterHead.astro';
 import { regions, categories, type Find } from '../../lib/content';
 import { findsInRegion, hasRegionHub, subtree } from '../../lib/hubs';
@@ -51,7 +54,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
 <section class="ch10" aria-labelledby="ch10-title" data-ch10>
   <div class="container"><ChapterHead index={index} label="Regions" id="ch10-title" /></div>
   <div class="ch10__stage container">
-    <p class="ch10__intro">The areas of {state?.name ?? 'Leonida'} and what fans have found in each. Choose one to see its finds.</p>
+    <p class="ch10__intro">The areas of {state?.name ?? 'Leonida'} and what fans have found in each.<span class="ch10__choose"> Choose one to see its finds.</span></p>
     <p class="ch10__group" aria-hidden="true">{state?.name ?? 'Leonida'}</p>
     <ul class="ch10__list" role="list" aria-label={`Areas of ${state?.name ?? 'Leonida'}`}>
       {areas.map((a, i) => (
@@ -70,7 +73,8 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
     </ul>
     <div class="ch10__card" id="ch10-card">
       {areas.map((a, i) => (
-        <div class="ch10__panel" role="group" aria-label={a.name} data-ch10-panel={i} hidden={i !== 0}>
+        <div class="ch10__panel" role="group" aria-label={a.name} data-ch10-panel={i} data-ch10-off={i !== 0 ? '' : undefined}>
+          <h3 class="ch10__ph">{a.name}</h3>
           <ul class="ch10__finds" role="list">
             {a.top.map((f) => <li><a class="ch10__find" href={`/finds/${f.slug}`}>{f.title}</a></li>)}
           </ul>
@@ -158,7 +162,11 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
     border-radius: var(--radius-l);
   }
   .ch10__panel { grid-area: 1 / 1; min-width: 0; }
-  .ch10__panel[hidden] { display: block; visibility: hidden; }
+  /* A card not chosen: hidden by the script, or before it runs by the start state, which exists only under html.js. */
+  .ch10__panel[hidden], :global(html.js) .ch10__panel[data-ch10-off] { display: block; visibility: hidden; }
+  /* The area's name over its card, for the stacked cards without JavaScript; with it, the chosen name says it. */
+  :global(html.js) .ch10__ph { display: none; }
+  .ch10__ph { margin-bottom: var(--space-2); font-size: var(--text-title-l); font-weight: 600; line-height: 1.3; color: var(--text-1); }
   .ch10__finds li { min-width: 0; }
   .ch10__find {
     display: block;
@@ -226,6 +234,12 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
     .ch10__all { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; }
   }
 
+  /* Without JavaScript (LR100): no names to choose from; every area's card shows in a grid of framed cards. */
+  :global(html:not(.js)) :is(.ch10__list, .ch10__group, .ch10__choose) { display: none; }
+  :global(html:not(.js)) .ch10__card { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: var(--space-4); width: 100%; margin-top: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+  :global(html:not(.js)) .ch10__panel { grid-area: auto; padding: var(--space-4); background: var(--surface-1); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-l); }
+  @media (max-width: 767px) { :global(html:not(.js)) .ch10__card { margin-top: var(--space-6); } }
+
   /* A keyboard choice changes the names at once (keyboard actions never animate). */
   .ch10.is-instant .ch10__up, .ch10.is-instant .ch10__it, .ch10.is-instant .ch10__mark { transition: none; }
 
@@ -253,6 +267,8 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
     const tagsOf = (i: number) => root.querySelector<HTMLElement>(`[data-ch10-tags="${i}"]`);
     const status = root.querySelector<HTMLElement>('[data-ch10-status]')!;
     let area = 0;
+    // The start state (the cards not chosen, hidden by CSS under html.js only) becomes `hidden`, which the swap uses.
+    panels.forEach((p) => { p.hidden = p.hasAttribute('data-ch10-off'); p.removeAttribute('data-ch10-off'); });
 
     onFirstView([root], (el) => { el.dataset.fvIn = 'in'; }, (el) => { el.dataset.fvIn = 'skip'; });
 

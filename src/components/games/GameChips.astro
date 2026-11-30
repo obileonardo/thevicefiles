@@ -5,10 +5,11 @@
 import GamePlate from './GamePlate.astro';
 import Chip from '../ui/Chip.astro';
 import type { Game } from '../../lib/games';
+import { pageId } from '../../lib/ids';
 interface Props { games: Game[]; label?: string; level?: 'h2' | 'h3' | 'h4' | 'h5' | 'p'; class?: string }
 const { games, label = 'Also in', level = 'p', class: className } = Astro.props;
 const Heading = level;
-const id = `also-${Math.random().toString(36).slice(2, 8)}`;
+const id = pageId(Astro.locals, 'also');
 ---
 {games.length > 0 && (
   <section class:list={['also', className]} aria-labelledby={id}>

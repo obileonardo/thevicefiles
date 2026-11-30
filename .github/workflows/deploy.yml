@@ -1,0 +1,89 @@
+# Deploys thevicefiles.com on every push to staging (decision AD1): merging into staging is the go.
+# Runs the same chain as `pnpm run deploy`, split in two so only the wrangler step sees the Cloudflare secrets.
+# Rockstar's media (map, trailer, key art, logos, cover art) is fetched and built here and stays build-only:
+# never committed, never uploaded as an artifact, never viewed or processed by AI (OS7, docs/HERO.md).
+# Actions are pinned to full commit SHAs.
+name: Deploy
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a running deploy is never cancelled half way through an upload.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    # The first run has no cache: it downloads Rockstar's zips and the Launch Trailer and runs the AV1 encode.
+    timeout-minutes: 60
+    environment:
+      name: production
+      url: https://thevicefiles.com
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Downloads (.cache/) and built media (public/media/). Every script checks what it finds (sizes, sha256,
+      # the encode's recorded inputs) and redoes only what changed, so an older entry is a safe starting point.
+      - name: Restore media cache
+        id: media-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/
+            public/media/
+          key: media-${{ runner.os }}-${{ hashFiles('content/hero-media.json', 'content/games.json', 'content/map.json', 'scripts/media/**', 'scripts/map/**') }}
+          restore-keys: |
+            media-${{ runner.os }}-
+
+      # map:fetch, map:tiles, media:fetch, media:build, logos:fetch, clips:resolve, then build (which validates).
+      # No secrets here.
+      - name: Build site
+        run: pnpm run deploy:build
+
+      # Saved right after a successful build, so a failed upload does not throw away the encode.
+      - name: Save media cache
+        if: steps.media-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/
+            public/media/
+          key: ${{ steps.media-cache.outputs.cache-primary-key }}
+
+      - name: Deploy to Cloudflare
+        run: pnpm run deploy:upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Check the live site
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 https://thevicefiles.com/)
+          echo "https://thevicefiles.com/ answered $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::https://thevicefiles.com/ answered $code, expected 200"
+            exit 1
+          fi

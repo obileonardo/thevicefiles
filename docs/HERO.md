@@ -31,7 +31,7 @@ Hovering a line of the A24 stack shows that find's clip thumbnail (the YouTube t
 
 ## Building the media
 
-The media is Rockstar's copyright: it is never committed. `public/media/` and `.cache/` are git-ignored, and CI's asset guard blocks media files and `public/media/`. Like the map tiles, a deploy must build it first; `pnpm run deploy` does, in this order:
+The media is Rockstar's copyright: it is never committed. `public/media/` and `.cache/` are git-ignored, and CI's asset guard blocks media files and `public/media/`. Like the map tiles, a deploy must build it first; `pnpm run deploy` does, in this order (the Deploy workflow runs the same steps on every push to `staging`, keeping `.cache/` and `public/media/` in the GitHub Actions cache, never as an artifact; decision AD1):
 
 ```
 pnpm install

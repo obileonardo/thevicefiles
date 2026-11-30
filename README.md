@@ -37,6 +37,10 @@ Other commands:
 
 The map steps are optional. Without them the site still builds, but the map screen has no base map. The map and its tiles are Rockstar's and are never committed: `.cache/` and `public/map/` are git-ignored. Fonts are fetched from Google Fonts at build time, so the build needs network access.
 
+## Deploying
+
+Every push to `staging` deploys thevicefiles.com: the Deploy workflow (`.github/workflows/deploy.yml`) fetches and builds the map and Rockstar's media, builds the site and uploads it to the `thevicefiles` Cloudflare Worker, then checks that the home page answers. Merging a pull request into `staging` is the go (decision AD1 in [docs/DECISIONS.md](docs/DECISIONS.md)). Maintainers can also run it from the Actions tab (Run workflow), or deploy by hand with `pnpm run deploy` (`pnpm run deploy:build`, then `pnpm run deploy:upload`, which needs Cloudflare access).
+
 ## How the content works
 
 The site is an [Astro](https://astro.build) static site with no server code. All content is plain JSON and Markdown in the repository, so a pull request is the review queue.

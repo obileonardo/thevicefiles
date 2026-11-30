@@ -8,9 +8,15 @@
 //     <div slot="details">...</div>
 //   </Tabs>
 // Keyboard: Left and Right move between tabs, Home and End jump to the ends (WAI-ARIA tabs pattern).
+// Without JavaScript (LR101): the tab row, whose buttons need the script, is hidden and every panel shows, stacked,
+// each under its tab's label drawn as the chosen tab. The panels not chosen are hidden only under html.js (Base.astro
+// sets it before first paint); the script turns that start state into `hidden`. With JavaScript the labels are hidden.
+//   heading  the label's tag: 'h3' (default), 'h2' or 'h4' to fit the page's outline, or 'label' when each panel
+//            already opens on its own heading (the label then shows but is not announced)
 interface Tab { id: string; label: string }
-interface Props { id: string; tabs: Tab[]; selected?: string; label?: string }
-const { id, tabs, selected = tabs[0]?.id, label = 'Sections' } = Astro.props;
+interface Props { id: string; tabs: Tab[]; selected?: string; label?: string; heading?: 'h2' | 'h3' | 'h4' | 'label' }
+const { id, tabs, selected = tabs[0]?.id, label = 'Sections', heading = 'h3' } = Astro.props;
+const Heading = heading === 'label' ? 'p' : heading;
 const slots = await Promise.all(tabs.map((t) => (Astro.slots.has(t.id) ? Astro.slots.render(t.id) : Promise.resolve(''))));
 ---
 <div class="tabs" data-tabs>
@@ -29,7 +35,10 @@ const slots = await Promise.all(tabs.map((t) => (Astro.slots.has(t.id) ? Astro.s
     <span class="tabs__indicator" aria-hidden="true"></span>
   </div>
   {tabs.map((t, i) => (
-    <div class="tabs__panel" role="tabpanel" id={`${id}-panel-${t.id}`} aria-labelledby={`${id}-tab-${t.id}`} hidden={t.id !== selected} tabindex="0" set:html={slots[i]} />
+    <div class="tabs__panel" role="tabpanel" id={`${id}-panel-${t.id}`} aria-labelledby={`${id}-tab-${t.id}`} data-tab-off={t.id !== selected ? '' : undefined} tabindex="0">
+      <Heading class="tabs__heading" aria-hidden={heading === 'label' ? 'true' : undefined}><span>{t.label}</span></Heading>
+      <Fragment set:html={slots[i]} />
+    </div>
   ))}
 </div>
 
@@ -38,6 +47,11 @@ const slots = await Promise.all(tabs.map((t) => (Astro.slots.has(t.id) ? Astro.s
     const list = root.querySelector<HTMLElement>('[role="tablist"]')!;
     const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const bar = list.querySelector<HTMLElement>('.tabs__indicator')!;
+    // The start state (the panels not chosen, hidden by CSS under html.js only) becomes `hidden`, which select uses.
+    for (const t of tabs) {
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (panel) { panel.hidden = panel.hasAttribute('data-tab-off'); panel.removeAttribute('data-tab-off'); }
+    }
     const place = (tab: HTMLElement) => {
       bar.style.transform = `translateX(${tab.offsetLeft}px) scaleX(${tab.offsetWidth})`;
     };

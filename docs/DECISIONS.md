@@ -566,3 +566,12 @@ Issue #110.
 |---|---|---|
 | LR86 | **Collectible layers' counts row wraps instead of running past the card.** "Locations / 234" and "Of / 261" are two pairs that never break inside and never shrink; where a card is too narrow for both on one line, "Of / 261" goes under "Locations". | At 768 to 896 wide the row ran past the card's frame and pushed the home page about 10px sideways (#94 review P4). No count is ever cut. |
 | LR87 | **A chapter's hidden extra content depends on that chapter's own script.** Watch the clips folds rows past five behind "All N clips" only after `watch-clips.ts` has run (`data-wc-ready`); the phone's Selected finds cap of twelve is applied by `selected-finds.ts`, never by CSS. | With `html.js` set but a chapter script failing to load, the old CSS left clips and finds hidden behind a control that did nothing. Now a failed script leaves everything visible. |
+
+## 2026-11-28: without JavaScript every area is reachable from the home page (LR100, LR101)
+
+Issue #111. Owner, 27 Nov 2026: "without JavaScript, every area must be reachable from the home page". Open to owner review.
+
+| ID | Decision | Why |
+|---|---|---|
+| LR100 | **Regions (home 010) without JavaScript: every area's card shows.** The area names, which need the script to choose, are hidden with "Choose one to see its finds"; each area's card shows in a grid of framed cards with the area's name as a heading, so all of its finds and its region page link are reachable. The cards not chosen are hidden only under `html.js` (set in the head before first paint), and the chapter's script turns that into `hidden`. With JavaScript nothing changes. | Without JavaScript only the first area's card was reachable (1 of 7 region pages), behind seven buttons that did nothing. |
+| LR101 | **`Tabs.astro` without JavaScript: every panel shows, stacked.** The tab row is hidden and each panel opens on its tab's label, drawn like the chosen tab (`h3` by default; `heading` picks `h2`, `h4`, or `label` where each panel already opens on its own heading, as on find pages). The panels not chosen are hidden only under `html.js`; the script turns that into `hidden`. Applies to Most credited (home 012), every find page and `/design`. With JavaScript nothing changes. | Without JavaScript only the first panel was readable and the tab buttons did nothing. The map's React tabs (`src/components/map/ui.tsx`) are out of scope: the whole map is a JavaScript island. |

@@ -607,3 +607,13 @@ Chime (co-owner), 1 Dec 2026: "we should be recreating a dynamic map … I want 
 | ID | Decision | Why |
 |---|---|---|
 | MS2 | **The map's default basemap is our own vector map, traced by script from the official poster's pixels** (docs/MAP.md, "Our own map"), drawn by the browser with our own palette; the poster stays selectable. The trace is code only (colour rules, morphology, contours), as the grid measurement and the collectible registration were: nothing is viewed by AI (OS7). The owners check it by eye. County borders, place names and parks are added by hand to the same SVG layers. Supersedes IM1's in-game screenshots as the next step; IM1 stays possible later. | A printed poster reads as a picture with pins on it however the controls work. Vector shapes stay sharp at every zoom, roads widen as you zoom, and counties can light up on hover. |
+
+## 2026-12-01: review round 2 decisions (FT1, OS8, MP1)
+
+Chime (co-owner), 1 Dec 2026, answering the three open questions from the review plan.
+
+| ID | Decision | Why |
+|---|---|---|
+| FT1 | **Fits are copied from GTA 6 Fits (gtafits.com)**: every outfit, its photos (loaded from their CDN), its tagged pieces and the stores that sell them, each outfit credited to the player who posted it and to GTA 6 Fits with a link to the original post (`scripts/fits/import-gtafits.mjs`, `content/fits.json`). Fits from players' own Instagram, X and YouTube posts, credited, are added on top. Chime's words: "copy them anyway". Takedowns: an outfit or the whole set comes off on request (takedown@thevicefiles.com). | The owners chose speed and coverage over asking first. |
+| OS8 | **Creators' GTA VI videos may be watched and processed to check finds** (stills, in-game names, places, the game's stat panels), overriding OS7's "never viewed by AI" for this work. Stills taken from a video credit its creator and time. | Chime: the facts on vehicle and weapon pages must be confirmed from the videos themselves. Watching them already corrected four places (Infernus, Gauntlet, Golden AK, Conspiracist bunker). |
+| MP1 | **Map pins for vehicles, weapons and fit stores are area pins until a clip confirms the exact spot**: each is matched to the in-game map in its creator's video (or, for stores, moved from GTA 6 Fits' map by a fitted transform) and carries `pin_accuracy: "area"` and its basis. | Pins that are honest about their precision, now rather than never. |

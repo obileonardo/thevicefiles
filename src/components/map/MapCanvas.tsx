@@ -69,6 +69,9 @@ export function sharpTiles(meta: MapMeta, dpr = typeof devicePixelRatio === 'num
   };
 }
 
+/** The poster's sea, the median of its pixels just inside the frame on three sides (docs/MAP.md, "Full bleed"). */
+export const SEA = '#05adc8';
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAG_ROOM = 220; // a tag is at most 180 wide plus the plate: closer than this to a covered edge, it flips left
@@ -210,9 +213,11 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
         crs: lib.CRS.Simple,
         zoomControl: false,
         attributionControl: false,
-        zoomSnap: 0.25,
+        // Continuous zoom, as on GTA Base: the wheel and a pinch zoom by any amount, not in quarter-level steps.
+        zoomSnap: 0,
         zoomDelta: 0.5,
-        wheelPxPerZoomLevel: 120,
+        wheelPxPerZoomLevel: 90,
+        wheelDebounceTime: 10,
         minZoom: 0,
         maxZoom: sharp.maxZoom,
         maxBoundsViscosity: 0.8,
@@ -231,6 +236,16 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       }
       lib.tileLayer(meta.tileUrl, { tileSize: sharp.tileSize, zoomOffset: sharp.zoomOffset, noWrap: true, bounds: image, minNativeZoom: 0, maxNativeZoom: sharp.maxNativeZoom, maxZoom: sharp.maxZoom, keepBuffer: 3, className: 'map-tiles' }).addTo(m);
       const frame = lib.latLngBounds(m.unproject([meta.frame.x0, meta.frame.y1], meta.maxZoom), m.unproject([meta.frame.x1, meta.frame.y0], meta.maxZoom));
+      // Full bleed (GTA Base): the sea runs past the printed frame to the screen's edges. Everything outside the frame
+      // (the white margin, its grid labels and the frame line) is covered in the poster's own sea colour, measured
+      // from its pixels by script (docs/MAP.md, "Full bleed"), in a pane above the tiles and under every pin.
+      const sea = m.createPane('vf-sea');
+      sea.style.zIndex = '250';
+      sea.style.pointerEvents = 'none';
+      const inset = 10; // past the printed frame line
+      const far = 40000;
+      const ring = (x0: number, y0: number, x1: number, y1: number) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => toLatLng(x, y));
+      lib.polygon([ring(-far, -far, meta.width + far, meta.height + far), ring(meta.frame.x0 + inset, meta.frame.y0 + inset, meta.frame.x1 - inset, meta.frame.y1 - inset)], { pane: 'vf-sea', stroke: false, fillColor: SEA, fillOpacity: 1, interactive: false, className: 'map-sea' }).addTo(m);
       const p = live.current.fitPadding;
       m.fitBounds(frame, { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], animate: false });
       m.setMinZoom(Math.max(0, m.getZoom() - 0.5));
@@ -242,7 +257,19 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       const cpane = m.createPane('vf-cpane');
       cpane.style.zIndex = '590';
       cpane.style.pointerEvents = 'none';
-      ccanvas.current = createBlipCanvas(lib, { maxZoom: meta.maxZoom, numbersFrom: meta.maxZoom - 1.5, onPick: (id) => { if (box.current) live.current.onCollectible(id, box.current); } });
+      // GTA Base: a pin's name shows beside it on hover. One tooltip, moved in place (no React render per hover).
+      const tip = document.createElement('div');
+      tip.className = 'gb-tip';
+      tip.setAttribute('aria-hidden', 'true');
+      m.getContainer().append(tip);
+      const onHover = (id: string | null, at: { x: number; y: number } | null) => {
+        const item = id ? live.current.collectibles.find((c) => c.id === id) : null;
+        if (!item || !at) { tip.classList.remove('is-on'); return; }
+        tip.textContent = item.label;
+        tip.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`;
+        tip.classList.add('is-on');
+      };
+      ccanvas.current = createBlipCanvas(lib, { maxZoom: meta.maxZoom, numbersFrom: meta.maxZoom - 1.5, onHover, onPick: (id) => { tip.classList.remove('is-on'); if (box.current) live.current.onCollectible(id, box.current); } });
       ccanvas.current.layer.addTo(m);
       (box.current as HTMLDivElement & { __vfc?: unknown }).__vfc = ccanvas.current; // read by the verification scripts
       pins.current = lib.layerGroup().addTo(m);
@@ -309,7 +336,8 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
     const zoom = m.getZoom();
     const radius = zoom >= m.getMaxZoom() - 0.5 ? 0 : 64;
     // Grouped once per zoom level and cached until the pins or the selection change (useEffect below clears it).
-    const cacheKey = `${zoom}|${selected ?? ''}`;
+    if (clusters.current.size > 48) clusters.current.clear(); // zoom is continuous now: keep the cache small
+    const cacheKey = `${Math.round(zoom * 4) / 4}|${selected ?? ''}`;
     let groups = clusters.current.get(cacheKey);
     if (!groups) {
       const pts = finds.filter((f) => f.pin).map((f) => ({ f, p: m.project(toLatLng(f.pin!.x, f.pin!.y), zoom) }));

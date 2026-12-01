@@ -6018,5 +6018,60 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "cockroach-xtreme-556-tequesta",
+    "slug": "cockroach-xtreme-556-tequesta",
+    "title": "Cockroach Xtreme 556 behind the paper towels in a Tequesta storeroom",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Tequesta, Vice City (a storeroom behind a building)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "Behind a building in Tequesta (Caspahz's minimap reads Sunrise Motel), lift the roller door of a storeroom full of protein bars and toilet paper. Knock over the wall of paper towels at the back: the rifle sits on crates beside a grenade launcher (not a unique one) and a safe.",
+    "pin": {
+      "x": 3924,
+      "y": 4642
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Tequesta, from Open GTA 6 Map's place label; Caspahz's in-game map marks the storeroom in Tequesta",
+    "summary": "A unique 556 carbine with a suppressor and a 40-round magazine, the stealthy pick of the assault rifles.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+      "creator": "Caspahz",
+      "source_id": "yt-caspahz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

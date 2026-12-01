@@ -1,0 +1,44 @@
+---
+// "Where to find it" as a picture of the map with the spot pinned (gtafits' outfit page, Chime's reference,
+// 1 Dec 2026): a window onto the map around the pin, the pin in the middle, the place underneath and a link that opens
+// the full map on it. The window is the map's own preview image (public/map/preview.jpg, built with the tiles),
+// zoomed and positioned in CSS, so nothing extra is built. With no pin it shows the place in words only.
+// Map pixels are the official poster's (docs/MAP.md); the preview is 1600 px wide.
+import mapJson from '../../../content/map.json';
+interface Props { x?: number | null; y?: number | null; place: string; href: string; accuracy?: string | null }
+const { x = null, y = null, place, href, accuracy = null } = Astro.props;
+const W = mapJson.image?.width ?? 5775, H = mapJson.image?.height ?? 7900;
+const ZOOM = 4; // the window shows a quarter of the map's width
+const pinned = x !== null && y !== null;
+// The background is ZOOM times the window's width; place the pin at the window's centre.
+const style = pinned ? `--mx:${((x! / W) * 100).toFixed(3)};--my:${((y! / H) * 100).toFixed(3)};--zoom:${ZOOM};--ratio:${(H / W).toFixed(4)}` : '';
+const how = accuracy === 'exact' ? 'Exact spot' : accuracy === 'landmark' ? 'At this landmark' : 'In this area';
+---
+<div class:list={['lm', { 'lm--empty': !pinned }]}>
+  {pinned ? (
+    <a class="lm__window" href={href} style={style} aria-label={`Open the map on ${place}`}>
+      <span class="lm__img" aria-hidden="true"></span>
+      <span class="lm__pin" aria-hidden="true"><svg width="34" height="42" viewBox="0 0 34 42"><path d="M17 41C17 41 32 25.5 32 16A15 15 0 0 0 2 16C2 25.5 17 41 17 41Z" fill="var(--accent)" stroke="#0d0c1a" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#0d0c1a"/></svg></span>
+      {accuracy !== 'exact' && <span class="lm__ring" aria-hidden="true"></span>}
+      <span class="lm__credit">Map © Rockstar Games</span>
+    </a>
+  ) : <p class="lm__none">Not pinned yet. The spot goes on the map once a clip confirms it.</p>}
+  <div class="lm__foot">
+    <p class="lm__place"><span class="lm__how">{pinned ? how : 'Place'}</span>{place}</p>
+    <a class="lm__open" href={href}>Open the full map <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
+<style>
+  .lm { display: grid; gap: var(--space-3); }
+  .lm__window { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-m); border: var(--border-w) solid var(--border-1); background: #05adc8; }
+  .lm__img { position: absolute; left: 50%; top: 50%; width: calc(var(--zoom) * 100%); aspect-ratio: 1 / var(--ratio); background: url('/map/preview.jpg') center / 100% 100% no-repeat; translate: calc(var(--mx) * -1%) calc(var(--my) * -1%); transform-origin: 0 0; }
+  .lm__pin { position: absolute; left: 50%; top: 50%; translate: -50% -100%; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4)); }
+  .lm__ring { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; translate: -50% -50%; border-radius: 50%; border: 2px dashed rgb(13 12 26 / 0.55); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .lm__credit { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: rgb(0 0 0 / 0.65); }
+  .lm__none { padding: var(--space-6); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) dashed var(--border-2); color: var(--text-2); }
+  .lm__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .lm__place { display: grid; gap: 2px; font-weight: 600; color: var(--text-1); }
+  .lm__how { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .lm__open { font-weight: 600; font-size: var(--text-body-s); color: var(--accent-text); }
+</style>

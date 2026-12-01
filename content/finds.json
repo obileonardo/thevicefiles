@@ -1014,15 +1014,18 @@
     "spoiler": false,
     "mature": false,
     "chapter_gate": null,
-    "area": "Disputed: Bobcat Key (Leonida Keys) or Watson Bay (Grassrivers)",
+    "area": "Bobcat Key, Mariana County coast (a gang compound)",
     "region_ids": [
       "bobcat-key",
-      "watson-bay"
+      "mariana-county"
     ],
-    "location_description": "Palmer Fishing Warehouse. Open the safe (reported code 1886); the gold rifle sits in a case on a table on the right side of the room. Obtainable early.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "A gang compound on the coast of Mariana County, shown on the in-game map in Mon Facts' video; clear it (a free FF-SR sniper nearby helps), open the safe with code 1886 and the gold rifle sits in a case. Obtainable right at the start. Earlier reports named the Palmer Fishing Warehouse on Bobcat Key, which is on that coast; Watson Bay was the other guess.",
+    "pin": {
+      "x": 1893,
+      "y": 5063
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Bobcat Key on the Mariana County coast, matched to the in-game map in https://www.youtube.com/watch?v=1aWcdkSqv4s at 0:12",
     "summary": "A gold-finished unique AK-pattern rifle that stays in your inventory permanently, plus several thousand dollars of loot in the same warehouse.",
     "crossover_games": [],
     "related_connections": [],
@@ -1073,7 +1076,7 @@
     ],
     "notes": "Location conflicts between videos (Bobcat Key vs Watson Bay). A separate gold rifle with a different code is reported at a Hamlet junkyard.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "crabshack-vf5-giant-crab",
@@ -1091,9 +1094,12 @@
       "gullet-marsh"
     ],
     "location_description": "Abandoned crab research outpost in the Pelican Valley swamp, Gullet Marsh. Restore power at the electrical box, read the floorboards, log into the PC (password CLEAVES), safe 0072, garage/door 0212.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3144,
+      "y": 5756
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Pelican Valley swamps, matched to the in-game map in https://www.youtube.com/watch?v=gcEeJaT-ibU at 0:10",
     "summary": "A puzzle outpost guarded by a mutant giant crab that ambushes you in a cutscene; push her off with the on-screen prompt. Rewards are the unique Crabshack VF5 SMG and roughly $9,000 to $10,000 in cash; one guide also lists a unique Seashark jet ski.",
     "crossover_games": [],
     "related_connections": [],
@@ -1171,7 +1177,7 @@
     ],
     "notes": "Kotaku is credited with first reporting the crab. Available in the first hours of Chapter 1.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "hellspawn-satan-boss",
@@ -4278,9 +4284,12 @@
       "mariana-county"
     ],
     "location_description": "An ultralight/paraglider wreck stuck in a tree at Bobcat Bight, off North Mariana County. Shoot it loose and search it on the ground.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1681,
+      "y": 4748
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Bobcat Bight, from the find's place in Robbin Rams' video https://www.youtube.com/watch?v=7IfhWb6SZfc",
     "summary": "The wreck drops the unique Turnt Nipper .38 revolver.",
     "crossover_games": [],
     "related_connections": [],
@@ -4322,7 +4331,7 @@
     ],
     "notes": "Robbin Rams' video title calls the reward a sniper; OutputLag and the wiki say the Turnt Nipper .38.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "conspiracist-trailer-bunker",
@@ -4334,19 +4343,27 @@
     "spoiler": false,
     "mature": false,
     "chapter_gate": "Chapter 1",
-    "area": "Mariana County",
+    "area": "Balsero, west Vice City (a junkyard trailer)",
     "region_ids": [
-      "mariana-county"
+      "vice-dale-county"
     ],
-    "location_description": "A lot in Mariana County near 'Leonida' lettering; trapdoor at the back of an antenna-covered RV. Another guide places it south-west of the Griffin firing range and says Chapter 1 mission 'Building a Life' is required.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "In Balsero, on the west side of Vice City in Vice-Dale County: a junkyard inside the oval loop road off SR-120, near the overpass. Climb the gate, find the trailer with the satellite dishes and drop through its trapdoor into the bunker; the Conspiracist Type 9 machine pistol is in the armory. Shown in GTA6Info's video. Earlier text guides placed it in Mariana County.",
+    "pin": {
+      "x": 3561,
+      "y": 4171
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Balsero, west Vice City, matched to the in-game map in https://www.youtube.com/watch?v=ogr1OCK8jDM at 0:08",
     "summary": "Holds the Conspiracist Type 9 SMG; one guide adds an H-AT rocket launcher with four rockets, grenades and adrenaline.",
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=ogr1OCK8jDM",
+      "creator": "GTA6Info",
+      "source_id": "yt-gta6info"
+    },
     "sources": [
       {
         "source_id": "outputlag",
@@ -4374,16 +4391,25 @@
         "published": null,
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-gta6info",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=ogr1OCK8jDM",
+        "creator": "GTA6Info",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
       }
     ],
     "notes": "Directions and contents conflict between guides. chapter_gate comes from one guide saying the Chapter 1 mission 'Building a Life' is required.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "pelican-valley-cabin-guns",
     "slug": "pelican-valley-cabin-guns",
-    "title": "Swamp Bait revolver and Cruel Huntsman's SM-69 in a wrecked cabin",
+    "title": "Swamp Bait Akulus and Cruel Huntsman's SM-69 in a wrecked cabin",
     "status": "published",
     "category": "weapon",
     "verification": "single-source",
@@ -4394,15 +4420,23 @@
     "region_ids": [
       "pelican-valley"
     ],
-    "location_description": "Floor and far side of a wrecked cabin in the Pelican Valley swamp.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "A wrecked cabin in the Pelican Valley swamp, Mariana County: one weapon on the floor, the other on the far side. Shown in Mic Fury's video, which names them the Cruel Huntsman's SM-69 and the Swamp Bait Akulus.",
+    "pin": {
+      "x": 3208,
+      "y": 5672
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Pelican Valley swamp, matched to the in-game map in https://www.youtube.com/watch?v=lGagVLXlZfM at 0:15",
     "summary": "Two unique guns lying in one cabin with no fight required.",
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=lGagVLXlZfM",
+      "creator": "Mic Fury",
+      "source_id": "yt-mic-fury"
+    },
     "sources": [
       {
         "source_id": "outputlag",
@@ -4412,11 +4446,20 @@
         "published": "2026-11-22",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=lGagVLXlZfM",
+        "creator": "Mic Fury",
+        "published": "2026-11-26",
+        "embeddable": true,
+        "fetched": true
       }
     ],
     "notes": null,
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "kingfishers-shack-w22",
@@ -4428,19 +4471,27 @@
     "spoiler": false,
     "mature": false,
     "chapter_gate": null,
-    "area": "Grassrivers (Kingfishers' island fishing shack)",
+    "area": "Wetman Bay, Grassrivers (the Kingfishers' hideout)",
     "region_ids": [
       "grassrivers"
     ],
-    "location_description": "Reach the Kingfishers gang's island fishing shack by boat and fight the armed crew.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "The Kingfishers gang's stilt-house hideout around Wetman Bay in Grassrivers, reached by boat. Clear the crew; the Kingfishers W-22 small game rifle is inside. Shown in OOO_Gaming's video.",
+    "pin": {
+      "x": 2599,
+      "y": 5230
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Grassrivers, from the hideout's place in https://www.youtube.com/watch?v=GDuwXjod1PM",
     "summary": "Weapon case with the unique Kingfishers W-22, with scope and suppressor.",
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=GDuwXjod1PM",
+      "creator": "OOO_Gaming",
+      "source_id": "yt-ooo-gaming"
+    },
     "sources": [
       {
         "source_id": "outputlag",
@@ -4450,11 +4501,20 @@
         "published": "2026-11-22",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-ooo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=GDuwXjod1PM",
+        "creator": "OOO_Gaming",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
       }
     ],
     "notes": null,
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "mount-kalaga-tower-shed",

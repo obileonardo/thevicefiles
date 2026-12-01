@@ -47,7 +47,8 @@
     "research_ref": "research/gta6-world.md section 3",
     "notes": "One of the five counties shown on the in-game and official map. GTA6Info gives no region-to-county mapping.",
     "evidence_finds": [
-      "tallest-tower-easter-egg"
+      "tallest-tower-easter-egg",
+      "conspiracist-trailer-bunker"
     ],
     "updated_at": "2026-11-23"
   },
@@ -78,7 +79,7 @@
     "evidence_finds": [
       "presidents-bunkers",
       "crashed-glider-turnt-nipper",
-      "conspiracist-trailer-bunker"
+      "golden-ak-palmer-fishing"
     ],
     "updated_at": "2026-11-23"
   },
@@ -841,9 +842,7 @@
     ],
     "research_ref": "research/gta6-world.md section 3",
     "notes": "Paradise Garage.",
-    "evidence_finds": [
-      "golden-ak-palmer-fishing"
-    ],
+    "evidence_finds": [],
     "updated_at": "2026-11-23"
   },
   {

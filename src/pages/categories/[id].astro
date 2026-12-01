@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/site/PageHead.astro';
 import FindGrid from '../../components/FindGrid.astro';
 import Card from '../../components/ui/Card.astro';
-import Chip from '../../components/ui/Chip.astro';
+import TypeSwitch from '../../components/TypeSwitch.astro';
 import Icon from '../../components/ui/Icon.astro';
 import type { Category } from '../../lib/content';
 import { categoryHubs, findsInCategory, connectionsFor } from '../../lib/hubs';
@@ -29,11 +29,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Finds', href: '/finds' }, 
     <p>{category.description}{spoilers > 0 && ` ${spoilers === 1 ? 'One is a spoiler' : `${spoilers} are spoilers`}: its art stays hidden until you open it.`}</p>
   </PageHead>
 
-  <nav class="cats" aria-label="Categories">
-    {categoryHubs.map((c) => (
-      <Chip href={`/categories/${c.id}`} touch icon={categoryIcon(c.id)} selected={c.id === category.id} count={findsInCategory(c.id).length}>{c.label}</Chip>
-    ))}
-  </nav>
+  <TypeSwitch current={category.id} />
 
   <section class="hub" aria-labelledby="finds-title">
     <h2 id="finds-title" class="sr-only">{category.label}</h2>
@@ -53,7 +49,6 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Finds', href: '/finds' }, 
 </Base>
 
 <style>
-  .cats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-8); }
   .hub { margin-top: var(--space-10); display: flex; flex-direction: column; gap: var(--space-4); }
   .hub + .hub { margin-top: var(--space-16); }
   .hub__title a { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; }
@@ -66,15 +61,6 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Finds', href: '/finds' }, 
     .hub__lore { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .cats {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      overscroll-behavior-x: contain;
-      margin-inline: calc(var(--page-pad) * -1);
-      padding-inline: var(--page-pad);
-    }
-    .cats > :global(*) { flex: none; }
     .hub + .hub { margin-top: var(--space-12); }
     .hub__lore { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
   }

@@ -19,6 +19,7 @@ import { Blip } from './blip';
 import { RollNumber, listFlip, usePresence } from './motion';
 import { activeFilterCount, defaultFilters, findUrl, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
 import { onChapterChange, readChapter, type ChapterSetting } from '../../lib/chapter';
+import { groupLayers, layerColour, useFoundCollectibles } from './groups';
 import './map.css';
 
 // The 3D view (docs/MAP-3D.md) and Three.js load only when the visitor opens 3D: a separate chunk.
@@ -31,7 +32,7 @@ const defaultView: View = { basemap: 'official', grid: true, layers: [] };
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view';
+const VIEW_STORE = 'vf-map-view-2'; // -2: every collectible layer on by default (GTA Base reference, 1 Dec 2026)
 const HINT_STORE = 'vf-map-hint';
 const NONE_SHOWN = '__none'; // the Legend's "None": a type list no find matches
 const readJson = <T,>(key: string, fallback: T): T => { try { const v = localStorage.getItem(key); return v ? { ...fallback, ...JSON.parse(v) } : fallback; } catch { return fallback; } };
@@ -41,6 +42,14 @@ const headerBottom = () => (typeof document !== 'undefined' ? document.querySele
 // The floating panels' widths (tokens --map-panel-w and --map-detail-w), for fitting and centring the map between them.
 const panelW = () => Math.min(400, Math.max(320, innerWidth * 0.185));
 const detailW = () => Math.min(400, Math.max(320, innerWidth * 0.21));
+
+/** GTA Base's show/hide eye, drawn here (24 box, the icon set's stroke). */
+const Eye = ({ off = false }: { off?: boolean }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2.75 12S6.25 5.75 12 5.75 21.25 12 21.25 12 17.75 18.25 12 18.25 2.75 12 2.75 12z" />
+    {off ? <path d="M4 4l16 16" /> : <circle cx="12" cy="12" r="3" />}
+  </svg>
+);
 
 function Media({ find, chapter }: { find: MapFind; chapter: ChapterSetting }) {
   return (
@@ -81,13 +90,16 @@ const Row = memo(function Row({ find, selected, lit, found, chapter, onOpen, onH
 });
 
 /** A collectible's card: our label, its number against the source's total, any reading note, and the credit. */
-function CollectibleCard({ item, layer, onClose }: { item: MapCollectible; layer: MapLayer | undefined; onClose: () => void }) {
+function CollectibleCard({ item, layer, onClose, found, onFound }: { item: MapCollectible; layer: MapLayer | undefined; onClose: () => void; found: boolean; onFound: () => void }) {
   return (
     <div className="ccard" role="dialog" aria-labelledby={`cc-${item.id}`}>
-      <span className="ccard__kicker"><Blip category={item.layer} size={20} />{layer?.label ?? item.layer}</span>
+      <span className="ccard__kicker"><Blip category={item.layer} size={20} colour={layerColour(item.layer)} />{layer?.label ?? item.layer}</span>
       <h2 className="ccard__title" id={`cc-${item.id}`}>{item.label}</h2>
       <span className="ccard__line tabular">{item.number !== null && layer ? `Number ${item.number} of ${layer.total} in their checklist` : 'Checklist number not readable'}</span>
       {item.note && <span className="ccard__note">{item.note}</span>}
+      <button type="button" className={`ccard__found${found ? ' is-on' : ''}`} aria-pressed={found} onClick={onFound}>
+        <Icon name="check" size={16} />{found ? 'Found' : 'Mark as found'}
+      </button>
       <a className="ccard__credit" href={item.url} target="_blank" rel="noopener noreferrer">
         Location: Game Checklists<Icon name="arrow-up-right" size={16} />
       </a>
@@ -107,7 +119,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const [hovered, setHovered] = useState<string | null>(null); // a list row under the pointer: its pin rises
   const [pinHover, setPinHover] = useState<string | null>(null); // a pin under the pointer: its row lights up
   const pinnedTotal = useMemo(() => finds.filter((f) => f.pin).length, [finds]);
-  const [tab, setTab] = useState(pinnedTotal ? 'legend' : 'list'); // List first while nothing is pinned (MP1)
+  const [tab, setTab] = useState('legend'); // the GTA Base-style legend first: every layer is on the map from the start
   const [menu, setMenu] = useState<'filters' | 'basemap' | 'sort' | null>(null);
   const [menuPos, setMenuPos] = useState<MenuAt | null>(null);
   const menuOpener = useRef<HTMLElement | null>(null);
@@ -127,6 +139,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const [onlyInView, setOnlyInView] = useState(false);
   const [inView, setInView] = useState<Set<string> | null>(null);
   const { found, toggle: toggleFound, merge: mergeFound } = useFound();
+  const { found: cFound, toggle: toggleCFound } = useFoundCollectibles();
+  const groups = useMemo(() => groupLayers(layers), [layers]);
+  const [closedGroups, setClosedGroups] = useState<Set<string>>(() => new Set());
 
   const api = useRef<MapApi>(null);
   const api3 = useRef<Map3DApi>(null);
@@ -151,7 +166,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     const url = readUrl({ categories: new Set(categories.map((c) => c.id)), regions: new Set(regions.map((r) => r.id)), finds: new Set(finds.map((f) => f.slug)), layers: known });
     if (url.hasFilters) { setFiltersState({ ...defaultFilters, categories: url.categories, region: url.region }); setSearch(url.q); }
     else setFiltersState(loadFilters());
-    const v = readJson(VIEW_STORE, defaultView);
+    const v = readJson(VIEW_STORE, { ...defaultView, layers: layers.map((l) => l.id) });
     const saved = Array.isArray(v.layers) ? v.layers.filter((id) => known.has(id)) : [];
     setView({ ...v, layers: url.hasLayers ? url.layers : saved });
     if (url.find) { setSelected(url.find); setFindSnap('full'); }
@@ -191,7 +206,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       .then((items) => { collectiblesState.current = 'ready'; setCollectibles(items); })
       .catch(() => { collectiblesState.current = 'idle'; showToast({ id: Date.now(), icon: 'hand', text: 'Collectibles did not load. Turn the layer off and on to try again.' }, 5000); });
   }, [view.layers.length]);
-  const shownCollectibles = useMemo(() => collectibles.filter((c) => view.layers.includes(c.layer)), [collectibles, view.layers]);
+  const shownCollectibles = useMemo(() => collectibles.filter((c) => view.layers.includes(c.layer) && !(filters.hideFound && cFound.has(c.id))), [collectibles, view.layers, filters.hideFound, cFound]);
+  // Found per layer, for the legend's "found x of y" (GTA Base).
+  const layerFound = useMemo(() => { const m = new Map<string, number>(); for (const c of collectibles) if (cFound.has(c.id)) m.set(c.layer, (m.get(c.layer) ?? 0) + 1); return m; }, [collectibles, cFound]);
   const pickedItem = picked ? collectibles.find((c) => c.id === picked) ?? null : null;
   const closePicked = () => { setPicked(null); const back = opener.current; if (back?.isConnected) back.focus({ preventScroll: true }); };
   const resetFilters = () => { setFilters(defaultFilters); setSearch(''); };
@@ -245,7 +262,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     if (seen) return;
     const t = window.setTimeout(() => showToast(pinnedTotal
       ? { id: 1, icon: 'hand', text: 'Tap a pin to open a find, or pick one from the list.', persist: true }
-      : { id: 1, icon: 'hand', text: 'Pins are placed by hand from each clip. Every find opens from the list for now.', persist: true, action: layers.length ? { label: 'Show collectibles', run: () => setLayersOnRef.current([layers[0].id]) } : undefined }), 900);
+      : { id: 1, icon: 'hand', text: 'Collectibles, activities, jobs and shops are on the map. Our finds get their pins by hand from each clip; until then they open from the List.', persist: true }), 900);
     return () => clearTimeout(t);
   }, []);
   const setLayersOnRef = useRef(setLayersOn);
@@ -530,60 +547,105 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     </>
   );
 
+  // The legend, after GTA Base's map (Chime's hard reference, 1 Dec 2026): an icon rail that jumps to each group,
+  // Show all and Hide all, then one section per group, each with an eye for the whole group, a chevron to fold it,
+  // and one row per type or layer with its count ("found 0 of 21" for collectibles). Every row toggles its pins.
+  const allLayerIds = layers.map((l) => l.id);
+  const findsShown = !filters.categories.includes(NONE_SHOWN);
+  const showAll = () => { setFilters({ ...filters, categories: [] }); setLayersOn(allLayerIds); };
+  const hideAll = () => { setFilters({ ...filters, categories: [NONE_SHOWN] }); setLayersOn([]); };
+  const fold = (id: string) => setClosedGroups((old) => { const n = new Set(old); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const jump = (id: string) => {
+    setClosedGroups((old) => { const n = new Set(old); n.delete(id); return n; });
+    // Scroll the panel only (scrollIntoView would scroll the page under the map too).
+    requestAnimationFrame(() => {
+      const sec = document.getElementById(`lg-sec-${id}`);
+      const box = sec?.closest('.mpanel__scroll');
+      if (!sec || !box) return;
+      box.scrollTo({ top: box.scrollTop + sec.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: reduce() || keyboard.current ? 'auto' : 'smooth' });
+    });
+  };
+  const groupHead = (id: string, label: string, on: boolean, some: boolean, onEye: () => void, note?: string) => (
+    <div className="lgb__head">
+      <button type="button" className="lgb__fold" aria-expanded={!closedGroups.has(id)} aria-controls={`lg-rows-${id}`} onClick={() => fold(id)}>
+        <h3 className="lgb__h" id={`lg-${id}`}>{label}</h3>
+        {note && <span className="lgb__note">{note}</span>}
+        <Icon name="chevron-down" size={16} className="lgb__chev" />
+      </button>
+      <button type="button" className={`lgb__eye${some ? '' : ' is-off'}`} aria-pressed={on} aria-label={`${on ? 'Hide' : 'Show'} ${label.toLowerCase()} on the map`} onClick={onEye}><Eye off={!some} /></button>
+    </div>
+  );
   const legendTab = (
-    <div className="legend">
-      <section className="lgroup" aria-labelledby="lg-finds">
-        <h3 className="lgroup__h" id="lg-finds"><Icon name="finds" size={20} />Finds
-          <span className="lgroup__acts">
-            <button type="button" onClick={() => setFilters({ ...filters, categories: [] })}>All</button>
-            <button type="button" onClick={() => setFilters({ ...filters, categories: [NONE_SHOWN] })}>None</button>
-          </span>
-        </h3>
-        <p className="lgroup__about">Placed by hand from each clip. {pinnedTotal} of {finds.length} pinned so far.</p>
-        <ul className="lrows" role="list">
-          {categories.map((c) => {
-            const on = shownTypes.has(c.id);
-            return (
-              <li key={c.id}>
-                <button type="button" className="lrow" aria-pressed={on} onClick={() => legendToggle(c.id)}>
-                  <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
-                  <span className="lrow__label">{c.label}</span>
-                  <span className="lrow__count tabular">{c.count}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      {layers.length > 0 && (
-        <section className="lgroup lgroup--layers" aria-labelledby="lg-layers">
-          <h3 className="lgroup__h" id="lg-layers">Collectible layers</h3>
-          <p className="lgroup__about">Off until you turn one on. Numbers are their checklist numbers.</p>
-          <ul className="lrows" role="list">
-            {layers.map((l) => {
-              const on = view.layers.includes(l.id);
-              return (
-                <li key={l.id}>
-                  <label className="lrow mswitch">
-                    <Blip category={l.id} size={24} />
-                    <span className="lrow__label">{l.label}</span>
-                    <span className="lrow__count tabular" title={`${l.count} on the map, ${l.total} in their checklist`}>{l.count}/{l.total}</span>
-                    <input type="checkbox" role="switch" checked={on} onChange={() => setLayersOn(on ? view.layers.filter((x) => x !== l.id) : [...view.layers, l.id])} aria-label={`${l.label}: ${l.count} on the map of ${l.total}`} />
-                    <span className="mswitch__track" aria-hidden="true" />
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="lgroup__credit">Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists<Icon name="arrow-up-right" size={16} /></a></p>
+    <div className="legend lgb">
+      <nav className="lgb__rail" aria-label="Jump to a group">
+        <button type="button" className="lgb__rbtn" title="Finds" aria-label="Finds" onClick={() => jump('finds')}><Icon name="finds" size={20} /></button>
+        {groups.map((g) => (
+          <button key={g.id} type="button" className="lgb__rbtn" title={g.label} aria-label={g.label} onClick={() => jump(g.id)}><Blip category={g.icon} size={24} colour={g.colour} /></button>
+        ))}
+      </nav>
+      <div className="lgb__body">
+        <div className="lgb__acts">
+          <button type="button" className="lgb__act" onClick={showAll}><Eye />Show all</button>
+          <button type="button" className="lgb__act" onClick={hideAll}><Eye off />Hide all</button>
+        </div>
+
+        <section className="lgb__group" id="lg-sec-finds" aria-labelledby="lg-finds">
+          {groupHead('finds', 'Finds', findsShown && !filters.categories.length, findsShown, () => setFilters({ ...filters, categories: findsShown ? [NONE_SHOWN] : [] }), `${pinnedTotal} of ${finds.length} pinned`)}
+          {!closedGroups.has('finds') && (
+            <ul className="lrows" role="list" id="lg-rows-finds">
+              {categories.map((c) => {
+                const on = shownTypes.has(c.id);
+                return (
+                  <li key={c.id}>
+                    <button type="button" className="lrow" aria-pressed={on} onClick={() => legendToggle(c.id)}>
+                      <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
+                      <span className="lrow__label">{c.label}</span>
+                      <span className="lrow__count tabular">{c.count}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
-      )}
-      <section className="lgroup lgroup--last" aria-label="Verification">
-        <p className="lgroup__dotrow"><span className="ldot" aria-hidden="true" />Verification</p>
-        <p className="lgroup__badges">
-          <Verification level="multi-source" /><Verification level="single-source" /><Verification level="rumor" /><Verification level="debunked" />
-        </p>
-      </section>
+
+        {groups.map((g) => {
+          const onIds = g.items.filter((l) => view.layers.includes(l.id)).map((l) => l.id);
+          const allOn = onIds.length === g.items.length;
+          const total = g.items.reduce((n, l) => n + l.count, 0);
+          const got = g.items.reduce((n, l) => n + (layerFound.get(l.id) ?? 0), 0);
+          return (
+            <section key={g.id} className="lgb__group" id={`lg-sec-${g.id}`} aria-labelledby={`lg-${g.id}`}>
+              {groupHead(g.id, g.label, allOn, onIds.length > 0, () => setLayersOn(allOn ? view.layers.filter((x) => !g.layers.includes(x)) : [...new Set([...view.layers, ...g.items.map((l) => l.id)])]), `${got}/${total}`)}
+              {!closedGroups.has(g.id) && (
+                <ul className="lrows" role="list" id={`lg-rows-${g.id}`}>
+                  {g.items.map((l) => {
+                    const on = view.layers.includes(l.id);
+                    const n = layerFound.get(l.id) ?? 0;
+                    return (
+                      <li key={l.id}>
+                        <button type="button" className="lrow" aria-pressed={on} aria-label={`${l.label}: found ${n} of ${l.count}. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => setLayersOn(on ? view.layers.filter((x) => x !== l.id) : [...view.layers, l.id])}>
+                          <Blip category={l.id} size={24} colour={g.colour} state={on ? 'default' : 'dim'} />
+                          <span className="lrow__label">{l.label}</span>
+                          <span className="lrow__count tabular">{n}/{l.count}</span>
+                          <span className="lgb__progress" aria-hidden="true"><span style={{ width: `${l.count ? (100 * n) / l.count : 0}%`, background: g.colour }} /></span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+        {layers.length > 0 && <p className="lgroup__credit">Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists<Icon name="arrow-up-right" size={16} /></a>. Counts are what we have transcribed so far.</p>}
+        <section className="lgroup lgroup--last" aria-label="Verification">
+          <p className="lgroup__dotrow"><span className="ldot" aria-hidden="true" />Verification</p>
+          <p className="lgroup__badges">
+            <Verification level="multi-source" /><Verification level="single-source" /><Verification level="rumor" /><Verification level="debunked" />
+          </p>
+        </section>
+      </div>
     </div>
   );
 
@@ -686,7 +748,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       {/* Desktop: a collectible's card in the same slot */}
       {cdrawerP.item && (
         <div className="drawer drawer--c" data-state={cdrawerP.closing ? 'closing' : undefined} inert={cdrawerP.closing}>
-          <CollectibleCard item={cdrawerP.item} layer={layers.find((l) => l.id === cdrawerP.item!.layer)} onClose={closePicked} />
+          <CollectibleCard item={cdrawerP.item} layer={layers.find((l) => l.id === cdrawerP.item!.layer)} onClose={closePicked} found={cFound.has(cdrawerP.item.id)} onFound={() => toggleCFound(cdrawerP.item!.id)} />
         </div>
       )}
 
@@ -743,7 +805,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       {/* Phone: the collectible's card in the carousel's place */}
       {ccardP.item && (
         <div className="pcard pcard--c" data-state={ccardP.closing ? 'closing' : undefined} inert={ccardP.closing}>
-          <CollectibleCard item={ccardP.item} layer={layers.find((l) => l.id === ccardP.item!.layer)} onClose={closePicked} />
+          <CollectibleCard item={ccardP.item} layer={layers.find((l) => l.id === ccardP.item!.layer)} onClose={closePicked} found={cFound.has(ccardP.item.id)} onFound={() => toggleCFound(ccardP.item!.id)} />
         </div>
       )}
 

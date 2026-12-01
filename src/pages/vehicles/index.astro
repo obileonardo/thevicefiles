@@ -1,130 +1,50 @@
 ---
-// Rare vehicles (Chime's reference for vehicles is gtaviper.com, 1 Dec 2026): only how it shows each vehicle and how
-// the section is structured, not its home page. A plain page head, then the database: search, class / maker / tracker
-// filters, sort, a live count and a grid of cards. Each card: the picture with a class pill and a seat count, then
-// the maker over the name in capitals.
-// Every vehicle is one of our vehicle finds (src/lib/vehicles.ts); facts no source states show as a dash.
-// Spoilers: the card is listed with its art covered until the visitor's chapter setting reaches it (as on /explore).
+// Rare vehicles (gtaviper's database page, Chime's reference, 1 Dec 2026). The filter bar was reworked after Chime's
+// review ("this is AI slop … why is the dropdown arrow very close to the edge"), after Mobbin's catalog pages (Urban
+// Outfitters, Shop, Klarna): one row with the search, a dropdown chip per filter that opens a short list with counts,
+// and the sort on the right; the filters in use show under it as chips that remove themselves, with Clear all.
+// Cards: RideCard (the picture, a still from a creator's video, then the maker in script over the name). A car's
+// picture is not a spoiler, so every card shows one; where it waits stays behind the spoiler block on its page.
 import Base from '../../layouts/Base.astro';
-import ChapterControl from '../../components/ChapterControl.astro';
 import PageHead from '../../components/site/PageHead.astro';
+import RideCard from '../../components/rides/RideCard.astro';
+import FilterBar from '../../components/rides/FilterBar.astro';
 import { vehicles, classOf, vehicleClasses, vehicleMakers } from '../../lib/vehicles';
-import { findStill } from '../../lib/media';
 import { cardImage } from '../../lib/finds';
-import { iconSvg } from '../../icons/render';
 
 const classes = vehicleClasses();
-const makers = vehicleMakers();
-const art = (v: (typeof vehicles)[number]) => ({ still: cardImage(v.f), late: !cardImage(v.f) && v.f.spoiler ? findStill(v.f) : null });
+const makers = vehicleMakers().map((m) => [m, vehicles.filter((v) => v.manufacturer === m).length] as [string, number]);
+const trackerCount = (k: string) => vehicles.filter((v) => (v.tracker === null ? 'unknown' : v.tracker ? 'yes' : 'no') === k).length;
+const filters = [
+  { key: 'class', label: 'Class', options: classes.map(([c, n]) => ({ value: c, label: c, count: n })) },
+  { key: 'maker', label: 'Maker', options: makers.map(([m, n]) => ({ value: m, label: m, count: n })) },
+  { key: 'tracker', label: 'Tracker', options: [{ value: 'yes', label: 'Has a tracker' }, { value: 'no', label: 'No tracker' }, { value: 'unknown', label: 'Not known yet' }].map((o) => ({ ...o, count: trackerCount(o.value) })).filter((o) => o.count > 0) },
+];
+const sorts = [{ value: 'name', label: 'Name, A to Z' }, { value: 'maker', label: 'Maker' }, { value: 'new', label: 'Newest in the guide' }];
+const pic = (v: (typeof vehicles)[number]) => v.still ?? (cardImage(v.f) ? { src: cardImage(v.f)!.src, thumb: cardImage(v.f)!.thumb } : null);
 ---
 <Base title="Rare vehicles" description={`Rare, beautiful rides in Leonida worth hunting for: ${vehicles.length} vehicles, where to find them and what it takes to drive away.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Rare vehicles', href: '/vehicles' }]}>
   <PageHead title="Rare vehicles" count={vehicles.length}>
     <p>Rare, beautiful rides in Leonida worth hunting for: the maker, the class, the real car behind it and exactly where it waits.</p>
   </PageHead>
 
-  <section class="vh-db" id="garage" aria-labelledby="vh-db-h" data-vh>
-    <div class="vh-db__head">
-      <h2 class="vh-db__lede" id="vh-db-h">Filter every rare ride by class, maker and how it is secured.</h2>
-      <ChapterControl />
-    </div>
-    <div class="vh-filters">
-      <label class="vh-field vh-field--search"><span class="sr-only">Search vehicles</span><span set:html={iconSvg('search' as never, { size: 18 })} /><input type="search" placeholder="Search vehicles and makers" data-f="q" autocomplete="off" /></label>
-      <label class="vh-field"><span class="vh-field__label">Class</span><select data-f="class"><option value="">All classes</option>{classes.map(([c]) => <option value={c}>{c}</option>)}</select></label>
-      <label class="vh-field"><span class="vh-field__label">Manufacturer</span><select data-f="maker"><option value="">All manufacturers</option>{makers.map((m) => <option value={m}>{m}</option>)}</select></label>
-      <label class="vh-field"><span class="vh-field__label">Tracker</span><select data-f="tracker"><option value="">Any</option><option value="yes">Has a tracker</option><option value="no">No tracker</option><option value="unknown">Not known yet</option></select></label>
-      <label class="vh-field"><span class="vh-field__label">Sort by</span><select data-f="sort"><option value="name">Name (A to Z)</option><option value="new">Newest in the guide</option><option value="maker">Manufacturer</option></select></label>
-    </div>
-    <p class="vh-count" aria-live="polite"><span data-count>{vehicles.length}</span> vehicles</p>
+  <section class="vh" aria-label="All rare vehicles" data-rides>
+    <FilterBar search="Search vehicles and makers" filters={filters} sorts={sorts} noun="vehicles" total={vehicles.length} />
     <ul class="vh-grid" role="list" data-grid>
-      {vehicles.map((v) => {
-        const a = art(v);
-        return (
-          <li class="vh-item" data-name={`${v.name} ${v.f.title}`.toLowerCase()} data-class={classOf(v)} data-maker={v.manufacturer ?? ''} data-tracker={v.tracker === null ? 'unknown' : v.tracker ? 'yes' : 'no'} data-added={v.f.added_at ?? ''} data-model={v.model}>
-            <a class="vh-card" href={`/vehicles/${v.slug}`}>
-              <span class="vh-card__img">
-                {a.still ? <img src={a.still.thumb} srcset={`${a.still.thumb} 320w, ${a.still.src} 1280w`} sizes="(max-width: 767px) 92vw, 360px" alt="" loading="lazy" decoding="async" /> : <span class="vh-blank"><span class="vh-blank__maker">{v.manufacturer ?? ''}</span>{v.f.spoiler && <span class="vh-blank__note">Spoiler{v.f.chapter_gate ? ` · ${v.f.chapter_gate}` : ''}</span>}</span>}
-                {a.late && <img class="vh-late" data-chapter-src={a.late.thumb} data-chapter-gate={v.f.chapter_gate ?? ''} alt="" loading="lazy" decoding="async" hidden />}
-                {v.edition && <span class="vh-pill vh-pill--tl">{v.edition}</span>}
-                <span class="vh-pills">
-                  <span class="vh-pill"><span set:html={iconSvg('car' as never, { size: 14 })} />{classOf(v)}</span>
-                  {v.seats !== null && <span class="vh-pill" title="Seats"><span set:html={iconSvg('person' as never, { size: 14 })} />{v.seats}</span>}
-                </span>
-              </span>
-              <span class="vh-card__body">
-                <span class="vh-card__maker">{v.manufacturer ?? 'Maker not known'}</span>
-                <span class="vh-card__model">{v.year ? `${v.model} ${v.year}` : v.model}</span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
+      {vehicles.map((v) => (
+        <li class="vh-item" data-item data-name={`${v.name} ${v.in_game_name ?? ''} ${v.f.title}`.toLowerCase()} data-class={classOf(v)} data-maker={v.manufacturer ?? ''} data-tracker={v.tracker === null ? 'unknown' : v.tracker ? 'yes' : 'no'} data-added={v.f.added_at ?? ''} data-sortname={v.model}>
+          <RideCard href={`/vehicles/${v.slug}`} name={v.year ? `${v.model} ${v.year}` : v.model} maker={v.manufacturer} img={pic(v)} pill={classOf(v)} corner={v.edition} />
+        </li>
+      ))}
     </ul>
-    <p class="vh-none" data-none hidden>No vehicle matches. Try fewer filters.</p>
+    <p class="vh-none" data-none hidden>No vehicle matches. <button type="button" class="vh-none__btn" data-clear>Clear the filters</button></p>
   </section>
 </Base>
 
-<script>
-  const root = document.querySelector<HTMLElement>('[data-vh]');
-  if (root) {
-    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
-    const items = [...grid.querySelectorAll<HTMLElement>('.vh-item')];
-    const f = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-f="${k}"]`)!;
-    const apply = () => {
-      const q = f('q').value.trim().toLowerCase();
-      const cls = f('class').value, maker = f('maker').value, tracker = f('tracker').value, sort = f('sort').value;
-      let n = 0;
-      for (const it of items) {
-        const ok = (!q || it.dataset.name!.includes(q)) && (!cls || it.dataset.class === cls) && (!maker || it.dataset.maker === maker) && (!tracker || it.dataset.tracker === tracker);
-        it.hidden = !ok;
-        if (ok) n++;
-      }
-      const key = (it: HTMLElement) => (sort === 'maker' ? `${it.dataset.maker || '~'} ${it.dataset.model}` : it.dataset.model!);
-      const sorted = [...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b))));
-      grid.append(...sorted);
-      root.querySelector('[data-count]')!.textContent = String(n);
-      root.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
-    };
-    root.querySelectorAll('[data-f]').forEach((el) => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply));
-  }
-</script>
-
 <style>
-
-  /* The database. */
-  .vh-db { margin-top: var(--space-8); scroll-margin-top: 96px; }
-  .vh-db__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-  .vh-db__lede { font-size: var(--text-body); font-weight: 400; color: var(--text-2); }
-  .vh-filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: var(--space-3); margin-top: var(--space-6); padding: var(--space-4); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); }
-  .vh-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .vh-field__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
-  .vh-field select, .vh-field input { height: 44px; padding: 0 12px; border-radius: var(--radius-s); background: var(--bg); border: var(--border-w) solid var(--border-2); color: var(--text-1); font: inherit; font-size: 15px; min-width: 0; }
-  .vh-field--search { position: relative; justify-content: flex-end; }
-  .vh-field--search > span:not(.sr-only) { position: absolute; left: 12px; bottom: 13px; display: grid; color: var(--text-2); pointer-events: none; }
-  .vh-field--search input { padding-left: 40px; }
-  .vh-count { margin-top: var(--space-6); font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
-  .vh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .vh { margin-top: var(--space-8); }
+  .vh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
   .vh-item[hidden] { display: none; }
-  .vh-card { display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); border: var(--border-w) solid var(--border-1); color: inherit; text-decoration: none; transition: border-color var(--dur-colour) var(--ease-colour), transform var(--dur-press) var(--ease-out); }
-  .vh-card__img { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; }
-  .vh-card__img img { width: 100%; height: 100%; object-fit: cover; }
-  .vh-late:not([hidden]) { position: absolute; inset: 0; }
-  /* gtaviper's card: class and seat pills on the picture, the maker in script over the name in capitals. */
-  .vh-pills { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
-  .vh-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .vh-pill span { display: grid; }
-  .vh-pill--tl { position: absolute; left: 10px; top: 10px; background: var(--accent); color: var(--on-accent); }
-  .vh-blank { position: relative; display: block; width: 100%; height: 100%; background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%), var(--surface-2); }
-  .vh-blank__maker { position: absolute; left: 14px; top: 12px; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-1); }
-  .vh-blank__note { position: absolute; left: 14px; bottom: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
-  .vh-card__body { display: flex; flex-direction: column; gap: 0; padding: 12px 16px 16px; }
-  .vh-card__maker { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 17px; line-height: 1.1; color: var(--accent-text); }
-  .vh-card__model { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; }
-  @media (hover: hover) and (pointer: fine) { .vh-card:hover { border-color: var(--accent); } }
-  .vh-card:active { transform: scale(0.99); }
   .vh-none { margin-top: var(--space-6); color: var(--text-2); }
-
-  @media (max-width: 1023px) {
-    .vh-filters { grid-template-columns: 1fr 1fr; }
-    .vh-field--search { grid-column: 1 / -1; }
-  }
+  .vh-none__btn { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>

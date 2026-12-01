@@ -218,6 +218,12 @@
   --spring-trail: 0.34;      /* the edge that lags: this makes the stretch */
   /* Springs as "stiffness damping" (src/lib/springs.ts; Design Bookmark's motion studies, 1 Dec 2026) */
   --spring-map-zoom: 260 24; /* the home map zooming onto a region's pins and back: a large, soft move */
+  /* Swipe deck on a fit page (src/components/fits/swipe-deck.ts): Design Bookmark's values, "stiffness damping" */
+  --spring-deck-drag: 900 50;   /* the top card following the pointer: no overshoot, no lag */
+  --spring-deck-return: 280 16; /* snapping back when not thrown far enough */
+  --spring-deck-depth: 260 22;  /* the cards behind rising a level */
+  --spring-deck-throw: 70 17;   /* a thrown card flying off: damped enough that it keeps going */
+  --deck-threshold: 110;        /* px of drag that counts as a throw */
 
   /* ---------- Z layers ---------- */
   --z-header: 50;

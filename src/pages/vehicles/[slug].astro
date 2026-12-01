@@ -10,7 +10,7 @@ import Clip from '../../components/Clip.astro';
 import Spoiler from '../../components/Spoiler.astro';
 import Verification from '../../components/Verification.astro';
 import RideCard from '../../components/rides/RideCard.astro';
-import LocationMap from '../../components/rides/LocationMap.astro';
+import RideLocationMap from '../../components/rides/RideLocationMap';
 import { vehicles, classOf, yesNo, type Vehicle } from '../../lib/vehicles';
 import { cardImage, verificationNote } from '../../lib/finds';
 
@@ -104,12 +104,12 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
     <div class="vd-loc">
       {f.spoiler ? (
         <Spoiler chapter={f.chapter_gate}>
-          <LocationMap x={f.pin?.x} y={f.pin?.y} place={f.area ?? 'Leonida'} href={mapHref} accuracy={f.pin_accuracy} />
+          <RideLocationMap client:visible name={v.name} kind="Vehicle" place={f.area ?? 'Leonida'} x={f.pin?.x ?? null} y={f.pin?.y ?? null} accuracy={f.pin_accuracy} img={pic?.thumb ?? pic?.src ?? null} openMapUrl="/open-map.json" fullMapHref={mapHref} />
           {f.location_description && <p class="vd-directions">{f.location_description}</p>}
         </Spoiler>
       ) : (
         <>
-          <LocationMap x={f.pin?.x} y={f.pin?.y} place={f.area ?? 'Leonida'} href={mapHref} accuracy={f.pin_accuracy} />
+          <RideLocationMap client:visible name={v.name} kind="Vehicle" place={f.area ?? 'Leonida'} x={f.pin?.x ?? null} y={f.pin?.y ?? null} accuracy={f.pin_accuracy} img={pic?.thumb ?? pic?.src ?? null} openMapUrl="/open-map.json" fullMapHref={mapHref} />
           {f.location_description && <p class="vd-directions">{f.location_description}</p>}
         </>
       )}

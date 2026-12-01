@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { queryWords, matchesSearch, searchRank, setSearchCorpus, describeSearch } from '../../src/components/map/search.ts';
+import { queryWords, matchesSearch, searchRank, setSearchCorpus, describeSearch, moneyAmount } from '../../src/components/map/search.ts';
 import type { MapFind } from '../../src/components/map/types.ts';
 
 type Raw = { slug: string; title: string; status: string; category: string; summary: string; location_description: string | null; area: string | null; region_ids: string[]; first_finder: { handle: string } | null; clip: { creator: string | null } | null; sources: { creator: string | null }[] };
@@ -32,6 +32,15 @@ test('"where can I get 200k" lists finds that pay money', () => {
   const out = search('Where can I get 200k in the game?');
   assert.ok(out.length >= 3, `only ${out.length} results`);
   assert.equal(out[0], 'hyde-island-hunt', 'the biggest payout, $20,000, comes first');
+});
+
+test('a cost, fee or sale price is not a payout; a reward is', () => {
+  const pay = (summary: string) => moneyAmount({ summary, where: null } as unknown as MapFind);
+  assert.equal(pay('A one-off car, but registering it costs $70,000.'), 0);
+  assert.equal(pay('dkdynamite says it costs about $9,000 to register, sells for about $22,000.'), 0);
+  assert.equal(pay('AlibiGator gives the fee as $29,900.'), 0);
+  assert.equal(pay('A boat holds your gear and $20,000.'), 20000);
+  assert.equal(pay('Deliver him for $15,000, though the car costs $70,000.'), 15000);
 });
 
 test('"where can I get guns" lists every weapon find, before anything else', () => {

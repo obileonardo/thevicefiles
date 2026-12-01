@@ -4,7 +4,8 @@
 // one of our own words for its type, region or topic (content/search-terms.json). How a query is read:
 // 1. Filler and question words ("where", "can", "i", "get", "the", "gta") are dropped, so "where is the ufo" searches
 //    for "ufo". A leading @ is ignored, so "@handle" lists that person's finds.
-// 2. A money amount ("200k", "$20,000") becomes the word "money"; a find whose text names a dollar amount matches it.
+// 2. A money amount ("200k", "$20,000") becomes the word "money"; a find whose text names a dollar amount it pays
+//    matches it. A cost, fee or sale price ("registering it costs $70,000", "sells for $22,000") is not a payout.
 // 3. Each word also matches its singular ("guns" finds "gun") and every word in its topic group ("cash" finds "loot").
 // 4. Words match at the start of a word, so "snipe" finds "sniper" but "fast" does not find "breakfast".
 // 5. Once the map has given its finds (setSearchCorpus): a word that matches no find is left out, and if no find
@@ -27,7 +28,6 @@ export const normalise = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u0
 
 // "$20,000", "$5", "200k", "1.5m": a money amount, read as the word "money". A bare number ("1886") stays a number.
 const AMOUNT = /\$\s?\d[\d,.]*\s?[km]?\b|\b\d+(?:\.\d+)?\s?[km]\b/gi;
-const HAS_AMOUNT = /\$\s?\d/;
 
 export const queryWords = (q: string) => normalise(q.replace(AMOUNT, ' money ')).split(/\s+/).map((w) => w.replace(/^@+/, '').replace(/'/g, '')).filter((w) => w && !STOP.has(w));
 
@@ -58,7 +58,7 @@ function haystack(f: MapFind) {
     f.title, f.categoryLabel, f.category.replace(/-/g, ' '), f.regionLabel, f.summary, f.where ?? '', f.area ?? '',
     f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? ''),
     ...(catTerms[f.category] ?? []), ...f.regionIds.flatMap((id) => [id.replace(/-/g, ' '), ...(regTerms[id] ?? [])]),
-    HAS_AMOUNT.test(`${f.summary} ${f.where ?? ''}`) ? 'money' : '',
+    moneyAmount(f) > 0 ? 'money' : '',
   ];
   h = ` ${normalise(parts.join(' ')).replace(/'/g, '').replace(/@/g, '')} `;
   cache.set(f, h);
@@ -71,10 +71,16 @@ const hits = (text: string, alts: string[]) => alts.some((a) => text.includes(` 
 // Our own words (type, place, topic): a query word that is one of these is never left out by step 5.
 const known = new Set<string>([...topicOf.keys(), ...Object.values(catTerms).flat(), ...Object.values(regTerms).flat()].map((w) => normalise(w).trim()));
 
-/** The largest dollar amount a find's text names, for ordering money questions. 0 when there is none. */
+// Words just before an amount that make it a cost, not a payout: "costs about $9,000", "the fee as $29,900",
+// "registering it for $14,000", "sells for about $22,000".
+const PRICE_BEFORE = /\b(?:costs?|costing|fees?|price[ds]?|regist\w*|sells?\s+for|selling\s+for)\b[^$.;]{0,20}$/i;
+
+/** The largest dollar amount a find's text says it pays, for money questions. Costs, fees and sale prices do not count. 0 when there is none. */
 export function moneyAmount(f: MapFind) {
   let best = 0;
-  for (const m of `${f.summary} ${f.where ?? ''}`.matchAll(/\$\s?(\d[\d,]*)(?:\.\d+)?\s?([km])?\b/gi)) {
+  const text = `${f.summary} ${f.where ?? ''}`;
+  for (const m of text.matchAll(/\$\s?(\d[\d,]*)(?:\.\d+)?\s?([km])?\b/gi)) {
+    if (PRICE_BEFORE.test(text.slice(Math.max(0, m.index - 40), m.index))) continue;
     const n = Number(m[1].replace(/,/g, '')) * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1);
     if (n > best) best = n;
   }

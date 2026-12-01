@@ -51,9 +51,13 @@ test('the committed favicon files match the logo code', async () => {
   for (const [name, buf] of Object.entries(files)) assert.ok(await matches(name, buf), `public/${name} is out of date: run pnpm brand:icons`);
 });
 
-test('the CI asset guard allows exactly the favicon images, by exact path', () => {
+// The 8 car stills on /vehicles were added with a maintainer's approval (Chime, 1 Dec 2026).
+const carStills = ['gauntlet-hellfire-hamlet', 'grotti-cheetah-95', 'paul-walker-eclipse', 'pegassi-infernus-96']
+  .flatMap((n) => [`public/vehicles/${n}.jpg`, `public/vehicles/${n}-640.jpg`]);
+
+test('the CI asset guard allows exactly the favicon images and the approved car stills, by exact path', () => {
   const block = ci.match(/ALLOWLIST='([^']*)'/)![1];
   const allowed = block.split('\n').map((l) => l.trim()).filter(Boolean).sort();
-  assert.deepEqual(allowed, ['public/apple-touch-icon.png', 'public/favicon-32.png', 'public/favicon.svg', 'public/icon-512.png']);
+  assert.deepEqual(allowed, ['public/apple-touch-icon.png', 'public/favicon-32.png', 'public/favicon.svg', 'public/icon-512.png', ...carStills].sort());
   for (const p of allowed) assert.doesNotMatch(p, /[*?[\]]/, `${p} must not be a pattern`);
 });

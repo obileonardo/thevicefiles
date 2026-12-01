@@ -30,11 +30,12 @@ const Map3D = lazy(() => import('./three/Map3D'));
 type Props = { finds: MapFind[]; categories: MapCategory[]; regions: MapRegion[]; meta: MapMeta; layers: MapLayer[]; collectiblesUrl: string; ownMapUrl?: string };
 type View = { basemap: 'own' | 'official' | 'muted'; grid: boolean; layers: string[] };
 type Sort = 'newest' | 'az';
-const defaultView: View = { basemap: 'official', grid: false, layers: [] }; // GTA Base: no grid over the map
+// The Leonida basemap first (Chime, 1 Dec 2026: the open map in our style; the poster stays in the basemap menu).
+const defaultView: View = { basemap: 'own', grid: false, layers: [] }; // GTA Base: no grid over the map
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view-5'; // -5: back to the poster by default (Chime: the traced map is not good enough), every layer on, no grid
+const VIEW_STORE = 'vf-map-view-6'; // -6: the Leonida map (Open GTA 6 Map data) by default; -5 was the poster, after the traced map
 // Words for the sidebar search: lower case, no accents.
 const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")
@@ -547,8 +548,10 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const shown = lastFind.current;
   const countText = <><RollNumber value={listed.length} instant={keyboard.current} /> {listed.length === 1 ? 'find' : 'finds'}</>;
   const layersOn = view.layers.length;
-  // Our own map is traced by script from Rockstar's official map (docs/MAP.md, "Our own map"): say so.
-  const credit = view.basemap === 'own' && ownMapUrl ? `Map: The Vice Files, traced from Rockstar Games' official map.` : `${meta.attribution}.`;
+  // The Leonida basemap is Open GTA 6 Map's data (CC BY 4.0), restyled: credit it with links to it and its licence.
+  const credit = view.basemap === 'own' && ownMapUrl
+    ? <>Map data: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, restyled by The Vice Files.</>
+    : <>{meta.attribution}.</>;
 
   const empty = (
     <div className="map-empty">

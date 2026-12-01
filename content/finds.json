@@ -776,9 +776,12 @@
       "vespucci-island"
     ],
     "location_description": "A villa garage on Vespucci Island, east of mainland Vice City. Break into the garage; no mission required. Reported to be stealable from Chapter 1 but may despawn after missions.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4428,
+      "y": 3850
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vespucci Island, matched to the in-game map in https://www.youtube.com/watch?v=9pzx9OtMDiI at 0:00",
     "summary": "A decal-covered green tuner that copies Brian O'Conner's 1995 Mitsubishi Eclipse from The Fast and the Furious (2001), widely read as a tribute to the late Paul Walker. Video guides name the in-game model a Maibatsu '97 Penumbra.",
     "crossover_games": [],
     "related_connections": [
@@ -858,7 +861,7 @@
     ],
     "notes": "HotCars credits early finders BattleFieldBosh (Instagram, no URL) and Jokemen FC (https://www.youtube.com/@jokemenfc6356). Rockstar has not confirmed it as a tribute. Model name 'Penumbra' comes from video descriptions only.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "snake-in-the-boot",
@@ -4613,15 +4616,17 @@
     "spoiler": true,
     "mature": false,
     "chapter_gate": "Chapter 3",
-    "area": "Disputed: Crosstown Police Station car park (Vice City) or an open garage in Ambrosia",
+    "area": "Capri (a mansion garage)",
     "region_ids": [
-      "crosstown",
-      "ambrosia"
+      "capri"
     ],
-    "location_description": "HotCars: open garage in Ambrosia, needs the Key Cloner from Randy's Wish List, has a tracker. Search snippets from other outlets: Level 7 of the Crosstown Police Station car park on NW 9th St, follow an officer through the gate unseen.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "A mansion garage on the north-west spit of Capri, shown on the in-game map and on foot in HarryNinetyFour's video. It sometimes spawns another car in its place: save and reload. Earlier reports named the Crosstown Police Station car park or an Ambrosia garage instead.",
+    "pin": {
+      "x": 1713,
+      "y": 4171
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, matched to the in-game map in https://www.youtube.com/watch?v=2bjZ_2WLWhw at 0:05",
     "summary": "One of the rarest supercars, from Randy's car-theft wish list (Chapter 3 onward).",
     "crossover_games": [],
     "related_connections": [
@@ -4667,15 +4672,18 @@
     "verification": "single-source",
     "spoiler": true,
     "mature": false,
-    "chapter_gate": null,
-    "area": "Vice City (Pegassi Residences underground garage)",
+    "chapter_gate": "Chapter 5",
+    "area": "Vice City (Pegassi Residences, parking level B1)",
     "region_ids": [
       "vice-city"
     ],
-    "location_description": "Underground garage at Pegassi Residences; available from Chapter 5.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "An Ultimate Edition bonus. It cannot be claimed until you regain free roam in Chapter 5; then a notification sends you to parking level B1 of the Pegassi Residences, Jason and Lucia's final safehouse. Shown in PerfectParadox's video, where the garage labels it the Grotti Preziosa Cheetah.",
+    "pin": {
+      "x": 4107,
+      "y": 4671
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Tequesta Retreat (Pegassi Residences), matched to the in-game map in https://www.youtube.com/watch?v=yN5qV3vfOUA at 0:12",
     "summary": "Ultimate Edition exclusive, potentially around 60 hours into the story.",
     "crossover_games": [],
     "related_connections": [
@@ -4715,21 +4723,24 @@
   {
     "id": "gauntlet-hellfire-hamlet",
     "slug": "gauntlet-hellfire-hamlet",
-    "title": "Bravado Gauntlet Hellfire in the M7 junkyard",
+    "title": "Bravado Gauntlet (Devil's Rope) in an Ambrosia biker garage",
     "status": "published",
     "category": "vehicle",
     "verification": "single-source",
     "spoiler": true,
     "mature": false,
     "chapter_gate": "Chapter 3",
-    "area": "Hamlet",
+    "area": "Ambrosia (a biker gang's garage)",
     "region_ids": [
-      "hamlet"
+      "ambrosia"
     ],
-    "location_description": "Inside an M7-controlled junkyard off Galerina Street, east of Boone Speedway in Hamlet. Needs the Key Cloner.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "location_description": "A guaranteed spawn inside a biker gang's garage in Ambrosia (the 'Live and ride another day' clubhouse): climb to the roof, drop in through the hatch and fight your way to the car. Shown in HarryNinetyFour's video, where the game labels it the Bravado Devil's Rope Gauntlet. HotCars placed a Gauntlet Hellfire in an M7 junkyard in Hamlet instead.",
+    "pin": {
+      "x": 3208,
+      "y": 2823
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ambrosia, matched to the in-game map in https://www.youtube.com/watch?v=1h_-MtbLE2o at 0:03",
     "summary": "A rare muscle car on Randy's wish list, guarded by the M7 gang.",
     "crossover_games": [],
     "related_connections": [],

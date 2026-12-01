@@ -351,7 +351,7 @@
     "research_ref": "research/gta6-world.md sections 3 and 5",
     "notes": "Conflict: GTABase (fetched 2026-11-23) gives Final Chapter MC territory as \"Ambrosia County, Leonida\" and one fan site lists Ambrosia as a county, but Wikipedia, GTA6Info and the official map show only five counties without Ambrosia. A Lake Okeechobee sugar-country analogue is a research inference, not sourced, so real_world_analogue is null.",
     "evidence_finds": [
-      "pegassi-infernus-96"
+      "gauntlet-hellfire-hamlet"
     ],
     "updated_at": "2026-11-23"
   },
@@ -552,8 +552,7 @@
     "research_ref": "research/gta6-world.md section 4",
     "notes": null,
     "evidence_finds": [
-      "marbelle-hotel-silent-hill",
-      "pegassi-infernus-96"
+      "marbelle-hotel-silent-hill"
     ],
     "updated_at": "2026-11-23"
   },
@@ -936,7 +935,6 @@
     "evidence_finds": [
       "alien-rescue-south-point-airfield",
       "deep-roots-memorial-wall",
-      "gauntlet-hellfire-hamlet",
       "hamlet-impound-assman-plate",
       "skeeters-bar-south-park"
     ],
@@ -1056,7 +1054,8 @@
     "research_ref": "research/gta6-world.md section 3",
     "notes": null,
     "evidence_finds": [
-      "capri-pentagram-ritual"
+      "capri-pentagram-ritual",
+      "pegassi-infernus-96"
     ],
     "updated_at": "2026-11-23"
   },

@@ -14,12 +14,15 @@ import { Font } from 'astro:assets';
 import '../styles/base.css';
 import Header, { type SubBar } from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
+import FloatSearch from '../components/site/FloatSearch.astro';
 import { site, absolute } from '../lib/site';
 import { normalizePath, routeFor, ogPath } from '../lib/routes';
 import { breadcrumbList, type Crumb } from '../lib/seo';
 interface Props { title: string; description?: string; layout?: 'page' | 'bare'; sub?: SubBar; jsonLd?: object | object[]; breadcrumbs?: Crumb[]; ogType?: 'website' | 'article'; noindex?: boolean }
 const { title, description = 'A fan-made field guide to GTA VI and the Rockstar universe.', layout = 'page', sub, jsonLd, breadcrumbs, ogType = 'website', noindex = false } = Astro.props;
 const path = normalizePath(Astro.url.pathname);
+// The floating search sits on every page but the map, which has its own search box.
+const floatSearch = path !== '/map' && path !== '/map/';
 const canonical = absolute(path);
 const known = Boolean(routeFor(path));
 const ogImage = absolute(ogPath(known ? path : '/'));
@@ -116,13 +119,14 @@ const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <Font cssVariable="--font-mono-src" />
     <Font cssVariable="--font-serif-src" />
   </head>
-  <body>
+  <body class:list={{ 'has-fs': floatSearch }}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header sub={sub} />
     <main id="main">
       {layout === 'page' ? <div class="container page"><slot /></div> : <slot />}
     </main>
     <Footer />
+    {floatSearch && <FloatSearch />}
     <script>
       import { initSiteMotion } from '../scripts/site-motion';
       initSiteMotion();

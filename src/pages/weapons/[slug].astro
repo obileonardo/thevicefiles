@@ -1,0 +1,139 @@
+---
+// One unique weapon, built like a vehicle page (Chime's review, 1 Dec 2026): a hero over the creator's picture with
+// the kind, the name and the game's own pickup label; then the description, where to get it pinned on a window of the
+// map (behind the spoiler block for spoilers), and the creator's video with their credit. Nothing here is a stat the
+// game has not shown.
+import Base from '../../layouts/Base.astro';
+import Clip from '../../components/Clip.astro';
+import Spoiler from '../../components/Spoiler.astro';
+import Verification from '../../components/Verification.astro';
+import RideCard from '../../components/rides/RideCard.astro';
+import LocationMap from '../../components/rides/LocationMap.astro';
+import { weapons, kindOf, type Weapon } from '../../lib/weapons';
+import { cardImage, verificationNote } from '../../lib/finds';
+
+export function getStaticPaths() {
+  return weapons.map((w) => ({ params: { slug: w.slug }, props: { w } }));
+}
+const { w } = Astro.props as { w: Weapon };
+const f = w.f;
+const s = cardImage(f);
+const pic = s ? { src: s.src, thumb: s.thumb } : null;
+const more = weapons.filter((x) => x.slug !== w.slug);
+const mapHref = `/map?find=${encodeURIComponent(w.slug)}`;
+const credits = [...new Set([f.clip?.creator, ...f.sources.map((x) => x.creator)].filter(Boolean))] as string[];
+const facts: [string, string][] = [
+  ['Kind', kindOf(w)],
+  ['In game', w.in_game_name ?? '—'],
+  ['Comes with', w.also ?? '—'],
+  ['Available from', f.chapter_gate ?? 'The start'],
+];
+---
+<Base title={w.name} description={`${w.name}: ${f.summary}`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Unique weapons', href: '/weapons' }, { name: w.name, href: `/weapons/${w.slug}` }]} ogType="article">
+  <header class="wd-hero">
+    {pic && <img class="wd-hero__bg" src={pic.src} alt="" width="1280" height="720" decoding="async" />}
+    <div class="wd-hero__shade" aria-hidden="true"></div>
+    <div class="wd-hero__in">
+      <nav class="wd-crumbs" aria-label="Breadcrumb"><a href="/weapons">Unique weapons</a><span aria-hidden="true">/</span><span>{w.name}</span></nav>
+      <p class="wd-badges"><span class="wd-badge">{kindOf(w)}</span>{f.spoiler && <span class="wd-badge wd-badge--line">Spoiler{f.chapter_gate ? ` · ${f.chapter_gate}` : ''}</span>}</p>
+      <h1 class="wd-name">{w.name}</h1>
+      {w.also && <p class="wd-also">Comes with the <strong>{w.also}</strong></p>}
+      {w.in_game_name && <p class="wd-also">In game: <strong>{w.in_game_name}</strong></p>}
+      <p class="wd-where">{f.area ?? 'Leonida'}</p>
+      <div class="wd-actions">
+        {f.clip && <a class="wd-btn wd-btn--fill" href="#video">Watch the video</a>}
+        <a class="wd-btn" href="#location">Where to get it</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wd-sec" aria-labelledby="about-h">
+    <h2 class="wd-script" id="about-h">About it</h2>
+    <div class="wd-about">
+      <p class="wd-prose">{f.summary}</p>
+      <dl class="wd-facts">{facts.map(([k, v]) => <div class:list={{ 'is-empty': v === '—' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wd-sec" id="location" aria-labelledby="loc-h">
+    <h2 class="wd-script" id="loc-h">Where to get it</h2>
+    <div class="wd-loc">
+      {f.spoiler ? (
+        <Spoiler chapter={f.chapter_gate}>
+          <LocationMap x={f.pin?.x} y={f.pin?.y} place={f.area ?? 'Leonida'} href={mapHref} accuracy={f.pin_accuracy} />
+          {f.location_description && <p class="wd-directions">{f.location_description}</p>}
+        </Spoiler>
+      ) : (
+        <>
+          <LocationMap x={f.pin?.x} y={f.pin?.y} place={f.area ?? 'Leonida'} href={mapHref} accuracy={f.pin_accuracy} />
+          {f.location_description && <p class="wd-directions">{f.location_description}</p>}
+        </>
+      )}
+    </div>
+  </section>
+
+  {f.clip && (
+    <section class="wd-sec" id="video" aria-labelledby="vid-h">
+      <h2 class="wd-script" id="vid-h">Watch it</h2>
+      <div class="wd-video">
+        <Clip clip={f.clip} title={f.title} spoiler={f.spoiler} mature={f.mature} chapterGate={f.chapter_gate} caption={false} />
+        <p class="wd-credit">Video by <a href={f.clip.url} target="_blank" rel="noopener">{f.clip.creator ?? 'the creator'}</a>. Played from their own channel.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="wd-sec" aria-labelledby="src-h">
+    <h2 class="wd-script" id="src-h">Sources</h2>
+    <div class="wd-creditbox">
+      <p><Verification level={f.verification} /> <span class="wd-small">{verificationNote[f.verification] ?? ''}</span></p>
+      {credits.length > 0 && <p>From {credits.join(', ')}. All {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${w.slug}`}>find page</a>.</p>}
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="wd-sec" aria-labelledby="more-h">
+      <h2 class="wd-h2" id="more-h">More unique weapons</h2>
+      <ul class="wd-more" role="list">
+        {more.map((m) => { const ms = cardImage(m.f); return <li><RideCard href={`/weapons/${m.slug}`} name={m.name} note={m.f.area} img={ms ? { src: ms.src, thumb: ms.thumb } : null} pill={kindOf(m)} /></li>; })}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .wd-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--space-6)); padding: var(--space-16, 64px) 0 var(--space-10); min-height: 460px; display: flex; align-items: flex-end; border-radius: var(--radius-l, 20px); overflow: hidden; background: var(--surface-1); }
+  .wd-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .wd-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 12 26 / 0.96) 0%, rgb(13 12 26 / 0.72) 45%, rgb(13 12 26 / 0.25) 100%), linear-gradient(to right, rgb(13 12 26 / 0.7), transparent 70%); }
+  .wd-hero__in { padding: 0 var(--space-10); max-width: 760px; color: #fff; }
+  .wd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+  .wd-crumbs a { color: var(--accent-text); }
+  .wd-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-6); }
+  .wd-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-full); background: rgb(255 255 255 / 0.14); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .wd-badge--line { background: none; border: var(--border-w) solid rgb(255 255 255 / 0.35); }
+  .wd-name { margin-top: var(--space-4); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(44px, 6vw, 84px); line-height: 0.92; text-transform: uppercase; }
+  .wd-also { margin-top: var(--space-3); font-size: 14px; color: rgb(255 255 255 / 0.72); }
+  .wd-also strong { color: #fff; }
+  .wd-where { margin-top: var(--space-3); padding-left: 12px; border-left: 3px solid var(--accent); font-weight: 600; }
+  .wd-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .wd-btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid rgb(255 255 255 / 0.85); font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-decoration: none; }
+  .wd-btn--fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .wd-sec { margin-top: var(--space-12); scroll-margin-top: 120px; }
+  .wd-script { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-weight: 400; font-size: 34px; color: var(--accent-text); }
+  .wd-h2 { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 32px; text-transform: uppercase; }
+  .wd-about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-10); margin-top: var(--space-4); align-items: start; }
+  .wd-prose { font-size: var(--text-body-l); line-height: var(--leading-body); color: var(--text-2); }
+  .wd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: var(--radius-m); overflow: hidden; background: var(--border-1); border: var(--border-w) solid var(--border-1); }
+  .wd-facts div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--surface-1); }
+  .wd-facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .wd-facts dd { font-weight: 700; color: var(--text-1); }
+  .wd-facts .is-empty dd { color: var(--text-3); }
+  .wd-loc, .wd-video { max-width: 900px; margin-top: var(--space-4); display: grid; gap: var(--space-4); }
+  .wd-directions { margin-top: var(--space-4); line-height: var(--leading-body); color: var(--text-2); }
+  .wd-credit { font-size: 14px; color: var(--text-2); }
+  .wd-credit a, .wd-creditbox a { color: var(--accent-text); }
+  .wd-small { font-size: 13px; color: var(--text-3); }
+  .wd-creditbox { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); color: var(--text-2); }
+  .wd-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); margin-top: var(--space-5, 20px); }
+  @media (max-width: 1023px) { .wd-about { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) { .wd-hero { border-radius: var(--radius-m); } .wd-hero__in { padding: 0 var(--space-5, 20px); } }
+</style>

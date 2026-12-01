@@ -1,13 +1,14 @@
 ---
+import { glowLogoOf } from '../../lib/glow-logo';
 // Every find. The Disney+ related grid as the whole page: 16:9 cards, five columns on desktop, two on the phone
 // (Disney+ iOS), under the site's filter chips. Filtering is instant (used often, no motion).
 // ?game=<id> narrows the grid to finds that touch one game (the game lens). Spoiler finds gated to a chapter show
 // their art once the visitor's "I'm on Chapter N" setting has reached that chapter.
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/ui/Card.astro';
-import Chip from '../../components/ui/Chip.astro';
-import { finds, categories } from '../../lib/content';
-import { categoryLabel, regionLabel, publicTitle } from '../../lib/media';
+import FilterBar from '../../components/rides/FilterBar.astro';
+import { finds, categories, regions, regionById, type Find } from '../../lib/content';
+import { categoryLabel, regionLabel, publicTitle, glowText } from '../../lib/media';
 import { cardImage, verificationLabel } from '../../lib/finds';
 import { findStill } from '../../lib/media';
 import { gameIdsOfFind } from '../../lib/games';
@@ -21,9 +22,22 @@ const count = (id: string) => finds.filter((f) => f.category === id).length;
 const spoilers = finds.filter((f) => f.spoiler).length;
 const description = `${finds.length} secrets found in GTA VI, each shown in the clip of the fan who found it.`;
 // Places to browse: counties and headline regions first (the top of the tree), then the rest, most finds first.
+// Chime's review (1 Dec 2026: "too many pills … simplify it and make it cleaner"): the type chips, "Browse by kind"
+// and the wall of place chips become one filter bar (type, area, how sure) and a short list of the big areas.
+const state = regions.find((r) => r.parent === null);
+const tops = regions.filter((r) => r.parent === state?.id && (r.type === 'county' || r.type === 'region'));
+const topOf = (f: Find) => { for (const id of f.region_ids) { let r = regionById(id); while (r && r.parent && r.parent !== state?.id) r = regionById(r.parent); if (r && r.parent === state?.id) return r.name; } return 'Leonida'; };
 const places = regionHubs
-  .map((r) => ({ r, n: findsInRegion(r.id).length, top: r.type === 'county' || r.type === 'region' }))
-  .sort((a, b) => Number(b.top) - Number(a.top) || b.n - a.n || a.r.name.localeCompare(b.r.name));
+  .filter((r) => tops.some((t) => t.id === r.id))
+  .map((r) => ({ r, n: findsInRegion(r.id).length }))
+  .sort((a, b) => b.n - a.n || a.r.name.localeCompare(b.r.name));
+const areaNames = [...new Set(finds.map(topOf))].sort();
+const filters = [
+  { key: 'type', label: 'Type', options: used.map((c) => ({ value: c.id, label: c.label, count: count(c.id) })) },
+  { key: 'area', label: 'Area', options: areaNames.map((a) => ({ value: a, label: a, count: finds.filter((f) => topOf(f) === a).length })) },
+  { key: 'sure', label: 'How sure', options: ['multi-source', 'single-source', 'rumor'].map((v) => ({ value: v, label: verificationLabel[v] ?? v, count: finds.filter((f) => f.verification === v).length })).filter((o) => o.count > 0) },
+];
+const sorts = [{ value: 'new', label: 'Newest in the guide' }, { value: 'name', label: 'Name, A to Z' }];
 ---
 <Base title="All finds" description={description} jsonLd={collectionPage('/finds', 'All finds', description, finds.map((f) => ({ name: publicTitle(f), href: `/finds/${f.slug}` })))} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Finds', href: '/finds' }]}>
   <header class="head">
@@ -33,18 +47,15 @@ const places = regionHubs
     <GameLens noun="finds" />
   </header>
 
-  <div class="filters" role="toolbar" aria-label="Filter by category" data-filters>
-    <Chip touch selected count={finds.length} data-filter="all">All</Chip>
-    {used.map((c) => <Chip touch count={count(c.id)} data-filter={c.id}>{c.label}</Chip>)}
-  </div>
-  <p class="sr-only" aria-live="polite" data-filter-status></p>
+  <div class="filters" data-rides>
+  <FilterBar search="Search finds, places and creators" filters={filters} sorts={sorts} noun="finds" total={finds.length} />
 
   <ul class="grid" data-grid>
     {finds.map((f, i) => {
       const img = cardImage(f);
       const late = !img && f.spoiler && !f.mature && f.chapter_gate ? findStill(f) : null;
       return (
-        <li data-category={f.category} data-lens-games={gameIdsOfFind(f).join(' ')}>
+        <li data-item data-category={f.category} data-type={f.category} data-area={topOf(f)} data-sure={f.verification} data-name={`${f.title} ${f.area ?? ''} ${f.clip?.creator ?? ''} ${f.first_finder?.handle ?? ''}`.toLowerCase()} data-sortname={f.title} data-added={f.added_at ?? ''} data-lens-games={gameIdsOfFind(f).join(' ')}>
           <Card
             href={`/finds/${f.slug}`}
             image={img?.src}
@@ -52,6 +63,8 @@ const places = regionHubs
             sizes="(max-width: 767px) 50vw, 20vw"
             loading={i < 10 ? 'eager' : 'lazy'}
             kicker={categoryLabel(f)}
+          glow={glowText(f)}
+          glowLogo={img ? null : glowLogoOf(f)}
             title={publicTitle(f)}
             meta={`${regionLabel(f)} · ${verificationLabel[f.verification] ?? f.verification}${f.spoiler ? ' · Spoiler' : ''}${f.mature ? ' · Mature' : ''}`}
           >
@@ -62,16 +75,13 @@ const places = regionHubs
     })}
   </ul>
 
-  <section class="browse" aria-labelledby="browse-cat">
-    <h2 id="browse-cat" class="browse__title h2">Browse by kind</h2>
-    <ul class="browse__list" role="list">
-      {categoryHubs.map((c) => <li><Chip href={`/categories/${c.id}`} touch count={findsInCategory(c.id).length}>{c.label}</Chip></li>)}
-    </ul>
-  </section>
+  <p class="none" data-none hidden>No find matches. <button type="button" class="none__btn" data-clear>Clear the filters</button></p>
+  </div>
+
   <section class="browse" aria-labelledby="browse-place">
-    <h2 id="browse-place" class="browse__title h2">Browse by place</h2>
+    <h2 id="browse-place" class="browse__title">Browse by area</h2>
     <ul class="browse__list" role="list">
-      {places.map(({ r, n }) => <li><Chip href={`/regions/${r.id}`} touch count={n}>{r.name}</Chip></li>)}
+      {places.map(({ r, n }) => <li><a class="browse__link" href={`/regions/${r.id}`}><span>{r.name}</span><span class="browse__n tabular">{n}</span></a></li>)}
     </ul>
   </section>
 </Base>
@@ -79,25 +89,6 @@ const places = regionHubs
 <script>
   import { initChapter } from '../../lib/chapter';
   initChapter();
-  const bar = document.querySelector<HTMLElement>('[data-filters]');
-  const items = [...document.querySelectorAll<HTMLElement>('[data-grid] > li')];
-  const status = document.querySelector<HTMLElement>('[data-filter-status]');
-  bar?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
-    if (!btn) return;
-    const id = btn.dataset.filter!;
-    bar.querySelectorAll('[data-filter]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b === btn));
-      b.classList.toggle('is-selected', b === btn);
-    });
-    let shown = 0;
-    for (const li of items) {
-      const on = id === 'all' || li.dataset.category === id;
-      li.hidden = !on;
-      if (on && !li.hasAttribute('data-lens-off')) shown++;
-    }
-    if (status) status.textContent = `${shown} finds shown`;
-  });
 </script>
 
 <style>
@@ -115,28 +106,26 @@ const places = regionHubs
   .head__lede { max-width: var(--measure-short); color: var(--text-2); }
   .grid :global(.card-late) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  .filters {
-    display: flex;
-    gap: var(--space-2);
-    margin-top: var(--space-10);
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .filters > :global(*) { flex: none; }
+  .filters { margin-top: var(--space-10); }
+  .none { margin-top: var(--space-6); color: var(--text-2); }
+  .none__btn { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
   .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px var(--space-5); margin-top: var(--space-8); }
   .grid > li[hidden] { display: none; }
 
   .browse { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-16); }
   .browse + .browse { margin-top: var(--space-10); }
-  .browse__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .browse__title { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 28px; text-transform: uppercase; }
+  .browse__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 var(--space-8); }
+  .browse__link { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: var(--border-w) solid var(--border-1); color: var(--text-1); font-weight: 600; text-decoration: none; }
+  .browse__n { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--text-3); }
+  @media (hover: hover) and (pointer: fine) { .browse__link:hover { color: var(--accent-text); } }
 
   @media (min-width: 768px) and (max-width: 1199px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .filters { margin-top: var(--space-8); margin-inline: calc(var(--page-pad) * -1); padding-inline: var(--page-pad); }
+    .filters { margin-top: var(--space-8); }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); margin-top: var(--space-6); }
   }
 </style>

@@ -8,6 +8,7 @@ import 'leaflet/dist/leaflet.css';
 import { blipSvg, glyphOf } from './blip';
 import { createBlipCanvas } from './blipCanvas';
 import { createOpenMap, type OpenMapData } from './openMap';
+import { enableWheelZoom } from './wheelZoom';
 import type { MapCollectible, MapFind, MapMeta } from './types';
 
 type Padding = { top: number; right: number; bottom: number; left: number };
@@ -220,10 +221,10 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
         zoomControl: false,
         attributionControl: false,
         // Continuous zoom, as on GTA Base: the wheel and a pinch zoom by any amount, not in quarter-level steps.
+        // The wheel and trackpad pinch are ours (wheelZoom.ts): Leaflet's dropped the small steps a pinch sends.
         zoomSnap: 0,
         zoomDelta: 0.5,
-        wheelPxPerZoomLevel: 90,
-        wheelDebounceTime: 10,
+        scrollWheelZoom: false,
         minZoom: 0,
         maxZoom: sharp.maxZoom,
         maxBoundsViscosity: 0.5,
@@ -232,6 +233,7 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
         bounceAtZoomLimits: false,
       });
       map.current = m;
+      enableWheelZoom(lib, m);
       (box.current as HTMLDivElement & { __vfmap?: Leaflet.Map }).__vfmap = m; // read by the verification scripts
       const image = lib.latLngBounds(m.unproject([0, meta.height], meta.maxZoom), m.unproject([meta.width, 0], meta.maxZoom));
       // The blurred base: one small picture of the whole map in a pane under the tiles, which fade in over it.

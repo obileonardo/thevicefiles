@@ -27,6 +27,8 @@ export type MapApi = {
   fit: (pad: Padding) => void;
   /** The current zoom, for the HUD's zoom level readout. */
   zoom: () => number | null;
+  /** Fit these map-pixel points in view (a fit's stores, /map?fit=). */
+  fitPoints?: (pts: { x: number; y: number }[], pad: Padding) => void;
   /** Fly to a point in map pixels (a collectible), zooming in to at least `minZoom` levels under full detail. */
   flyToPoint?: (x: number, y: number, opts?: { offsetX?: number; offsetY?: number; instant?: boolean; zoomIn?: boolean; closer?: boolean }) => void;
 };
@@ -192,6 +194,12 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       m.flyToBounds(b, { paddingTopLeft: [pad.left, pad.top], paddingBottomRight: [pad.right, pad.bottom], maxZoom: meta.maxZoom - 1, duration: reduced() ? 0 : 0.6, animate: !reduced() });
     },
     zoom: () => map.current?.getZoom() ?? null,
+    fitPoints: (pts, pad) => {
+      const lib = L.current, m = map.current;
+      if (!lib || !m || !pts.length) return;
+      const b = lib.latLngBounds(pts.map((p) => toLatLng(p.x, p.y)));
+      m.flyToBounds(b, { paddingTopLeft: [pad.left + 40, pad.top + 40], paddingBottomRight: [pad.right + 40, pad.bottom + 40], maxZoom: props.meta.maxZoom - 1, duration: reduced() ? 0 : 0.8, animate: !reduced() });
+    },
     flyToPoint: (x, y, opts = {}) => {
       const m = map.current;
       if (!m) return;

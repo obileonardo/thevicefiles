@@ -1,5 +1,5 @@
 {
- "note": "Unique weapons (Chime's review, 1 Dec 2026): one entry per weapon find in finds.json, keyed by its slug, built like the vehicles. Names and kinds as the game's pickup labels show them in the creators' videos, which were watched for this; null where no video shows one. Pictures are the clip creator's own YouTube thumbnail, credited.",
+ "note": "Unique weapons (Chime's review, 1 Dec 2026): one entry per weapon find in finds.json, keyed by its slug, built like the vehicles. Names and kinds as the game's pickup labels show them in the creators' videos, which were watched for this; null where no video shows one. Pictures are the clip creator's own YouTube thumbnail, credited, or a still: a frame of the weapon from a creator's video, credited with the video and time (Chime, 1 Dec 2026).",
  "weapons": [
   {
    "find": "golden-ak-palmer-fishing",
@@ -43,6 +43,20 @@
    "kind": "Small game rifle",
    "in_game_name": "Kingfishers W-22 Small Game Rifle",
    "maker": null
+  },
+  {
+   "find": "assassin-nipper-spy-boat",
+   "name": "Assassin Nipper .38",
+   "kind": "Compact pistol",
+   "in_game_name": "Assassin Nipper .38",
+   "maker": null,
+   "still": {
+    "src": "/weapons/assassin-nipper-spy-boat.jpg",
+    "thumb": "/weapons/assassin-nipper-spy-boat-640.jpg",
+    "creator": "Legacy Gaming",
+    "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+    "at": "1:50"
+   }
   }
  ]
 }

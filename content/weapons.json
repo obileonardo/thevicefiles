@@ -57,6 +57,20 @@
     "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
     "at": "1:50"
    }
+  },
+  {
+   "find": "smuggler-gorse-wrecked-boat",
+   "name": "Smuggler Gorse 425",
+   "kind": "Stubby shotgun",
+   "in_game_name": "Smuggler Gorse 425",
+   "maker": null,
+   "still": {
+    "src": "/weapons/smuggler-gorse-wrecked-boat.jpg",
+    "thumb": "/weapons/smuggler-gorse-wrecked-boat-640.jpg",
+    "creator": "Legacy Gaming",
+    "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+    "at": "0:47"
+   }
   }
  ]
 }

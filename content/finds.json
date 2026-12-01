@@ -5770,5 +5770,66 @@
     "notes": "Not pinned: our map has no Southwind label yet.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "smuggler-gorse-wrecked-boat",
+    "slug": "smuggler-gorse-wrecked-boat",
+    "title": "Smuggler Gorse 425 beside a crashed smuggler boat",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "A small island off Southwind, southern Leonida",
+    "region_ids": [
+      "southwind"
+    ],
+    "location_description": "On a small island with a crashed smuggler's boat, reached by boat; the shotgun lies on the ground beside the wreck. Legacy Gaming's map shows the island east of Southwind, and Caspahz finds it not far from the Assassin Nipper boat.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A unique Gorse 425 stubby pump shotgun: five shells, strong up close and easy to swing, but almost no range.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+      "creator": "Legacy Gaming",
+      "source_id": "yt-legacy-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-legacy-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+        "creator": "Legacy Gaming",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

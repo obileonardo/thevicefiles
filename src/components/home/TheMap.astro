@@ -104,33 +104,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     </div>
   </div>
 
-  <div class="container">
-    <a class="pv" href="/map">
-      <div class="pv__head">
-        <span class="btn btn--primary btn--xl pv__btn">Open the map<Icon name="arrow-right" size={24} /></span>
-        <p class="pv__lede">Filter by type, turn on {layers.length} collectible layers, mark what you found.</p>
-      </div>
-      <div class="pv__band" data-scheme="dark">
-        {z3 ? (
-          <div class="pv__map" style={`--cy:${cy.toFixed(4)}`} aria-hidden="true">
-            {tiles.map((t) => <img src={`/map/tiles/3/${t.x}/${t.y}.webp`} alt="" width="256" height="256" loading="lazy" decoding="async" style={`left:${(t.x * tw).toFixed(3)}%;top:${(t.y * th).toFixed(3)}%;width:${tw.toFixed(3)}%;height:${th.toFixed(3)}%`} />)}
-            {pins.map((p) => <span class="pv__pin" style={`left:${((p.pin.x / mapInfo.image.width) * 100).toFixed(2)}%;top:${((p.pin.y / mapInfo.image.height) * 100).toFixed(2)}%`} set:html={blipSvg(categoryGlyphs[p.id as keyof typeof categoryGlyphs], { form: 'pin', size: 32 })} />)}
-          </div>
-        ) : (
-          <div class="pv__fallback" aria-hidden="true">
-            <svg viewBox={`0 0 ${VB} ${Math.round(VB * aspect)}`} preserveAspectRatio="xMidYMid slice"><g class="mp__coast" data-mp-coast></g><path class="mp__dots" d={dots} /></svg>
-          </div>
-        )}
-        <div class="pv__panel" aria-hidden="true">
-          <p class="pv__tabs"><span class="is-on">Legend</span><span>List</span></p>
-          <ul role="list">
-            {layers.slice(0, 4).map((l) => <li><span set:html={blipSvg(categoryGlyphs[l.id as keyof typeof categoryGlyphs], { size: 20 })} />{l.label}</li>)}
-          </ul>
-        </div>
-        {z3 && <p class="pv__credit">{mapInfo.source.attribution.split('.')[0]}.</p>}
-      </div>
-    </a>
-  </div>
+  {/* The "Open the map" preview card (PamPam) came off on 1 Dec 2026 (Chime's review): the chapter's own button
+      already opens the map. Its .pv styles below are now unused. */}
 </section>
 
 <script>

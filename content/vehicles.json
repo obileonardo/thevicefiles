@@ -1,57 +1,121 @@
 {
-  "note": "Rare vehicles (Chime's plan, 30 Nov 2026; layout after gtaviper.com, 1 Dec 2026). One entry per vehicle find in finds.json, keyed by its slug. Only facts our find's own sources state; null where none does, shown as a dash. Never copied from another site's database (decisions C1, OS7). class is our own grouping, from the find's own words (\"supercar\", \"muscle car\", \"tuner\").",
-  "vehicles": [
-    {
-      "find": "paul-walker-eclipse",
-      "manufacturer": "Maibatsu",
-      "model": "Penumbra",
-      "year": "'97",
-      "class": "Tuner",
-      "real_life": "1995 Mitsubishi Eclipse (Brian O'Conner's car in The Fast and the Furious)",
-      "seats": null,
-      "key_cloner": null,
-      "tracker": null,
-      "edition": null,
-      "naming_note": "Model name from video descriptions only."
-    },
-    {
-      "find": "pegassi-infernus-96",
-      "manufacturer": "Pegassi",
-      "model": "Infernus",
-      "year": "'96",
-      "class": "Super",
-      "real_life": null,
-      "seats": null,
-      "key_cloner": true,
-      "tracker": true,
-      "edition": null,
-      "naming_note": null
-    },
-    {
-      "find": "grotti-cheetah-95",
-      "manufacturer": "Grotti",
-      "model": "Cheetah",
-      "year": "'95",
-      "class": null,
-      "real_life": null,
-      "seats": null,
-      "key_cloner": null,
-      "tracker": null,
-      "edition": "Ultimate Edition",
-      "naming_note": null
-    },
-    {
-      "find": "gauntlet-hellfire-hamlet",
-      "manufacturer": "Bravado",
-      "model": "Gauntlet Hellfire",
-      "year": null,
-      "class": "Muscle",
-      "real_life": null,
-      "seats": null,
-      "key_cloner": true,
-      "tracker": null,
-      "edition": null,
-      "naming_note": null
+ "note": "Rare vehicles (Chime's plan, 30 Nov 2026; layout after gtaviper.com, 1 Dec 2026). One entry per vehicle find in finds.json, keyed by its slug. Only facts our find's own sources state; null where none does, shown as a dash. Never copied from another site's database (decisions C1, OS7). class is our own grouping, from the find's own words (\"supercar\", \"muscle car\", \"tuner\"). Stills, in-game names, places and stats checked by watching the creators' videos (Chime, 1 Dec 2026); each still credits its video and time. Stats are the game's own 0 to 10 bars where a video shows them, else null.",
+ "vehicles": [
+  {
+   "find": "paul-walker-eclipse",
+   "manufacturer": "Maibatsu",
+   "model": "Penumbra",
+   "year": "'97",
+   "class": "Tuner",
+   "real_life": "1995 Mitsubishi Eclipse (Brian O'Conner's car in The Fast and the Furious)",
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Model name from video descriptions only.",
+   "in_game_name": "Maibatsu Jason's '97 Penumbra FF",
+   "still": {
+    "src": "/vehicles/paul-walker-eclipse.jpg",
+    "thumb": "/vehicles/paul-walker-eclipse-640.jpg",
+    "creator": "Hollow",
+    "video": "https://www.youtube.com/watch?v=evWlZieBkV8",
+    "at": "21:56"
+   },
+   "stats": {
+    "speed": 7.2,
+    "acceleration": 7.6,
+    "handling": 5.8,
+    "offroad": 1.9,
+    "strength": 3.0,
+    "source": {
+     "creator": "Hollow",
+     "video": "https://www.youtube.com/watch?v=evWlZieBkV8",
+     "at": "15:40",
+     "what": "the game's Pay 'n' Spray stat panel, after registering the car"
     }
-  ]
+   },
+   "video": {
+    "creator": "EKW the gamer",
+    "url": "https://www.youtube.com/watch?v=tWl5WqKLIEs"
+   }
+  },
+  {
+   "find": "pegassi-infernus-96",
+   "manufacturer": "Pegassi",
+   "model": "Infernus",
+   "year": "'96",
+   "class": "Super",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pegassi '96 Infernus",
+   "still": {
+    "src": "/vehicles/pegassi-infernus-96.jpg",
+    "thumb": "/vehicles/pegassi-infernus-96-640.jpg",
+    "creator": "HarryNinetyFour",
+    "video": "https://www.youtube.com/watch?v=2bjZ_2WLWhw",
+    "at": "1:03"
+   },
+   "stats": null,
+   "video": {
+    "creator": "HarryNinetyFour",
+    "url": "https://www.youtube.com/watch?v=2bjZ_2WLWhw"
+   }
+  },
+  {
+   "find": "grotti-cheetah-95",
+   "manufacturer": "Grotti",
+   "model": "Cheetah",
+   "year": "'95",
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": "Ultimate Edition",
+   "naming_note": "The game's notification says '95 Grotti Cheetah; the garage label reads Preziosa Cheetah.",
+   "in_game_name": "Grotti Preziosa Cheetah",
+   "still": {
+    "src": "/vehicles/grotti-cheetah-95.jpg",
+    "thumb": "/vehicles/grotti-cheetah-95-640.jpg",
+    "creator": "PerfectParadox",
+    "video": "https://www.youtube.com/watch?v=yN5qV3vfOUA",
+    "at": "1:54"
+   },
+   "stats": null,
+   "video": {
+    "creator": "PerfectParadox",
+    "url": "https://www.youtube.com/watch?v=yN5qV3vfOUA"
+   }
+  },
+  {
+   "find": "gauntlet-hellfire-hamlet",
+   "manufacturer": "Bravado",
+   "model": "Gauntlet Hellfire",
+   "year": null,
+   "class": "Muscle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Guides call it the Gauntlet Hellfire; the game's own label in HarryNinetyFour's video reads Devil's Rope Gauntlet.",
+   "in_game_name": "Bravado Devil's Rope Gauntlet",
+   "still": {
+    "src": "/vehicles/gauntlet-hellfire-hamlet.jpg",
+    "thumb": "/vehicles/gauntlet-hellfire-hamlet-640.jpg",
+    "creator": "HarryNinetyFour",
+    "video": "https://www.youtube.com/watch?v=1h_-MtbLE2o",
+    "at": "0:56"
+   },
+   "stats": null,
+   "video": {
+    "creator": "HarryNinetyFour",
+    "url": "https://www.youtube.com/watch?v=1h_-MtbLE2o"
+   }
+  }
+ ]
 }

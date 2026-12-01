@@ -1,0 +1,271 @@
+---
+// A fit's photos, full screen (Chime, 1 Dec 2026: "click the picture to zoom in on them … a button where you can
+// easily download the picture and share"). Every photo on the fit page opens here. Inside: zoom (double-click or
+// double-tap, the wheel, a pinch, the + and - buttons), drag to move around when zoomed, the arrows or a swipe for the
+// next photo, Download, Share and Copy link. The link holds the photo (?photo=2), so a shared link opens on it.
+// Photos stay on GTA 6 Fits' server, which only answers requests without a referrer and doesn't allow other sites to
+// read the file. So Download saves the file when the browser can read it, and otherwise opens the full-size photo in
+// a new tab to save from there.
+import Icon from '../ui/Icon.astro';
+
+interface Props { photos: string[]; name: string; player: string }
+const { photos, name, player } = Astro.props;
+---
+<dialog class="pv" data-pv aria-label={`Photos of ${name}`} data-name={name} data-player={player}>
+  <div class="pv__top">
+    <span class="pv__count tabular" data-pv-count aria-live="polite">1 / {photos.length}</span>
+    <div class="pv__acts">
+      <button type="button" class="pv__btn" data-pv-zoom="out" aria-label="Zoom out"><Icon name="minus" /></button>
+      <button type="button" class="pv__btn" data-pv-zoom="in" aria-label="Zoom in"><Icon name="plus" /></button>
+      <span class="pv__sep" aria-hidden="true"></span>
+      <a class="pv__btn pv__btn--text" data-pv-download href={photos[0]} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><Icon name="download" /><span>Download</span></a>
+      <button type="button" class="pv__btn pv__btn--text" data-pv-share><Icon name="share" /><span>Share</span></button>
+      <button type="button" class="pv__btn" data-pv-copy aria-label="Copy a link to this photo"><Icon name="link" /></button>
+      <button type="button" class="pv__btn" data-pv-close aria-label="Close"><Icon name="close" /></button>
+    </div>
+  </div>
+  <div class="pv__stage" data-pv-stage>
+    <img class="pv__img" data-pv-img src={photos[0]} alt="" referrerpolicy="no-referrer" draggable="false" data-nofade />
+  </div>
+  {photos.length > 1 && (
+    <>
+      <button type="button" class="pv__nav pv__nav--prev" data-pv-step="-1" aria-label="Previous photo"><Icon name="chevron-left" size="l" /></button>
+      <button type="button" class="pv__nav pv__nav--next" data-pv-step="1" aria-label="Next photo"><Icon name="chevron-right" size="l" /></button>
+    </>
+  )}
+  <p class="pv__toast" data-pv-toast role="status" aria-live="polite"></p>
+  <script type="application/json" data-pv-photos set:html={JSON.stringify(photos)} />
+</dialog>
+
+<style>
+  .pv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 7 16 / 0.96); color: #fff; overflow: hidden; }
+  :global(html:has(.pv[open])) { overflow: hidden; }
+  .pv::backdrop { background: rgb(8 7 16 / 0.6); }
+  .pv[open] { animation: pv-in 220ms var(--ease-out, ease-out); }
+  @keyframes pv-in { from { opacity: 0; } }
+  .pv__top { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: linear-gradient(rgb(8 7 16 / 0.8), transparent); }
+  .pv__count { font-size: 14px; font-weight: 600; opacity: 0.8; }
+  .pv__acts { display: flex; align-items: center; gap: 4px; }
+  .pv__sep { width: 1px; height: 24px; margin: 0 6px; background: rgb(255 255 255 / 0.2); }
+  .pv__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: var(--radius-full, 999px); color: #fff; background: rgb(255 255 255 / 0.08); font-size: 14px; font-weight: 600; text-decoration: none; transition: background 160ms; }
+  .pv__btn:hover { background: rgb(255 255 255 / 0.18); }
+  .pv__btn:focus-visible, .pv__nav:focus-visible { outline: 2px solid var(--accent, #ff4f9a); outline-offset: 2px; }
+  .pv__btn--text { padding: 0 14px 0 12px; }
+  .pv__stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
+  .pv__stage.is-zoomed { cursor: grab; }
+  .pv__stage.is-dragging { cursor: grabbing; }
+  .pv__img { max-width: min(100vw, 1600px); max-height: calc(100dvh - 128px); object-fit: contain; user-select: none; -webkit-user-select: none; transform-origin: 0 0; will-change: transform; animation: none !important; /* the site's image fade-in (base.css) holds transform */ }
+  .pv__img.is-easing { transition: transform 240ms var(--ease-out, ease-out); }
+  .pv__nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; color: #fff; background: rgb(255 255 255 / 0.1); }
+  .pv__nav:hover { background: rgb(255 255 255 / 0.2); }
+  .pv__nav--prev { left: 16px; }
+  .pv__nav--next { right: 16px; }
+  .pv__toast { position: absolute; left: 50%; bottom: 24px; z-index: 3; translate: -50% 12px; padding: 10px 16px; border-radius: var(--radius-full, 999px); background: #fff; color: #0d0c1a; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 200ms, translate 200ms; }
+  .pv__toast.is-on { opacity: 1; translate: -50% 0; }
+  @media (max-width: 640px) {
+    .pv__btn--text span, .pv__sep, [data-pv-zoom] { display: none; }
+    .pv__btn--text { padding: 0; }
+    .pv__nav { display: none; }
+    .pv__img { max-height: calc(100dvh - 96px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pv[open] { animation: none; } .pv__img.is-easing { transition: none; } }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-pv]');
+  if (dlg) {
+    const photos: string[] = JSON.parse(dlg.querySelector('[data-pv-photos]')!.textContent || '[]');
+    const name = dlg.dataset.name ?? '';
+    const player = dlg.dataset.player ?? '';
+    const stage = dlg.querySelector<HTMLElement>('[data-pv-stage]')!;
+    const img = dlg.querySelector<HTMLImageElement>('[data-pv-img]')!;
+    const count = dlg.querySelector<HTMLElement>('[data-pv-count]')!;
+    const dl = dlg.querySelector<HTMLAnchorElement>('[data-pv-download]')!;
+    const toastEl = dlg.querySelector<HTMLElement>('[data-pv-toast]')!;
+    const MAX = 4;
+    let i = 0;
+    let s = 1, tx = 0, ty = 0; // scale and offset, in stage pixels, of the image's top-left corner from its resting place
+    let opener: HTMLElement | null = null;
+
+    let toastTimer = 0;
+    const toast = (text: string) => {
+      toastEl.textContent = text;
+      toastEl.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toastEl.classList.remove('is-on'), 2400);
+    };
+    const linkTo = (n: number) => { const u = new URL(location.href); u.searchParams.set('photo', String(n + 1)); u.hash = ''; return u.href; };
+    const setUrl = (n: number | null) => {
+      const u = new URL(location.href);
+      if (n === null) u.searchParams.delete('photo'); else u.searchParams.set('photo', String(n + 1));
+      history.replaceState(history.state, '', u);
+    };
+
+    const apply = (ease = false) => {
+      img.classList.toggle('is-easing', ease);
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      stage.classList.toggle('is-zoomed', s > 1.01);
+    };
+    // Keep the zoomed image covering the stage where it can, and centred where it is smaller than the stage.
+    const clamp = () => {
+      const w = img.offsetWidth * s, h = img.offsetHeight * s;
+      const sw = stage.clientWidth, sh = stage.clientHeight;
+      const ox = img.offsetLeft, oy = img.offsetTop; // the image's resting top-left in the stage
+      const minX = w > sw ? sw - w - ox : (sw - w) / 2 - ox, maxX = w > sw ? -ox : (sw - w) / 2 - ox;
+      const minY = h > sh ? sh - h - oy : (sh - h) / 2 - oy, maxY = h > sh ? -oy : (sh - h) / 2 - oy;
+      tx = Math.min(maxX, Math.max(minX, tx));
+      ty = Math.min(maxY, Math.max(minY, ty));
+    };
+    // Zoom to `next` keeping the stage point (px, py) still under the pointer.
+    const zoomAt = (next: number, px: number, py: number, ease = false) => {
+      next = Math.min(MAX, Math.max(1, next));
+      const ox = img.offsetLeft, oy = img.offsetTop;
+      const ix = (px - ox - tx) / s, iy = (py - oy - ty) / s; // the image point under the pointer
+      s = next;
+      tx = px - ox - ix * s;
+      ty = py - oy - iy * s;
+      if (s === 1) { tx = 0; ty = 0; } else clamp();
+      apply(ease);
+    };
+    const reset = () => { s = 1; tx = 0; ty = 0; apply(); };
+    const centre = () => ({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 });
+    const local = (e: { clientX: number; clientY: number }) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+    const show = (n: number) => {
+      i = (n + photos.length) % photos.length;
+      reset();
+      img.src = photos[i];
+      img.alt = `${name} by ${player}, photo ${i + 1} of ${photos.length}`;
+      count.textContent = `${i + 1} / ${photos.length}`;
+      dl.href = photos[i];
+      if (dlg.open) setUrl(i);
+    };
+    const open = (n: number, from?: HTMLElement | null) => {
+      opener = from ?? null;
+      show(n);
+      if (!dlg.open) dlg.showModal();
+      shown = true;
+      setUrl(i);
+    };
+    // Tidy up once per closing, whichever way it closed: the close button, a click outside the photo, or Escape (the
+    // dialog's own close event, which some browsers deliver late).
+    let shown = false;
+    const closed = () => {
+      if (!shown) return;
+      shown = false;
+      reset();
+      setUrl(null);
+      opener?.focus({ preventScroll: true });
+    };
+    const shut = () => { if (dlg.open) dlg.close(); closed(); };
+    dlg.addEventListener('close', closed);
+    dlg.addEventListener('cancel', () => queueMicrotask(closed));
+
+    document.querySelectorAll<HTMLElement>('[data-pv-open]').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.pvOpen) || 0, b)));
+    dlg.querySelector('[data-pv-close]')!.addEventListener('click', shut);
+    dlg.querySelectorAll<HTMLElement>('[data-pv-step]').forEach((b) => b.addEventListener('click', () => show(i + Number(b.dataset.pvStep))));
+    dlg.querySelectorAll<HTMLElement>('[data-pv-zoom]').forEach((b) => b.addEventListener('click', () => { const c = centre(); zoomAt(b.dataset.pvZoom === 'in' ? s * 1.6 : s / 1.6, c.x, c.y, true); }));
+
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && photos.length > 1) { e.preventDefault(); show(i + 1); }
+      else if (e.key === 'ArrowLeft' && photos.length > 1) { e.preventDefault(); show(i - 1); }
+      else if (e.key === '+' || e.key === '=') { const c = centre(); zoomAt(s * 1.6, c.x, c.y, true); }
+      else if (e.key === '-') { const c = centre(); zoomAt(s / 1.6, c.x, c.y, true); }
+    });
+
+    // Download: the file itself when the browser may read it; otherwise the link opens the full-size photo in a new tab.
+    dl.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const src = photos[i];
+      const file = `${(name || 'fit').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'fit'}-${i + 1}.${(src.split('?')[0].split('.').pop() || 'jpg').slice(0, 4)}`;
+      try {
+        const r = await fetch(src, { mode: 'cors', referrerPolicy: 'no-referrer' });
+        if (!r.ok) throw new Error(String(r.status));
+        const url = URL.createObjectURL(await r.blob());
+        const a = Object.assign(document.createElement('a'), { href: url, download: file });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast('Photo downloaded.');
+      } catch {
+        window.open(src, '_blank', 'noopener,noreferrer');
+        toast('Opened full size in a new tab. Save it from there.');
+      }
+    });
+
+    const copy = async (quiet = false) => {
+      try { await navigator.clipboard.writeText(linkTo(i)); if (!quiet) toast('Link to this photo copied.'); return true; }
+      catch { if (!quiet) toast('Copy the address bar to share this photo.'); return false; }
+    };
+    dlg.querySelector('[data-pv-copy]')!.addEventListener('click', () => copy());
+    dlg.querySelector('[data-pv-share]')!.addEventListener('click', async () => {
+      const data = { title: `${name} by ${player}`, text: `${name}, a GTA VI fit by ${player}, on The Vice Files`, url: linkTo(i) };
+      if (navigator.share) { try { await navigator.share(data); } catch { /* closed the share sheet */ } return; }
+      copy();
+    });
+
+    // Pointer: drag to pan when zoomed, pinch with two fingers, swipe for the next photo when not zoomed,
+    // double-click or double-tap to zoom in on that spot (and back out).
+    const pts = new Map<number, { x: number; y: number }>();
+    let start: { x: number; y: number; tx: number; ty: number; s: number; d: number; mx: number; my: number; t: number } | null = null;
+    let moved = false;
+    let lastTap = 0;
+    let downOnBackdrop = false; // pointer capture makes every click's target the stage, so remember where it began
+    const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; };
+    stage.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('button, a')) return;
+      downOnBackdrop = e.target === stage && pts.size === 0;
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, local(e));
+      const p = pts.size === 2 ? two() : { d: 0, mx: local(e).x, my: local(e).y };
+      start = { x: local(e).x, y: local(e).y, tx, ty, s, d: p.d, mx: p.mx, my: p.my, t: performance.now() };
+      moved = false;
+      if (s > 1) stage.classList.add('is-dragging');
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId) || !start) return;
+      pts.set(e.pointerId, local(e));
+      if (pts.size === 2) {
+        const p = two();
+        if (!start.d) { start = { ...start, d: p.d, mx: p.mx, my: p.my, s, tx, ty }; return; }
+        s = start.s; tx = start.tx; ty = start.ty;
+        zoomAt(start.s * (p.d / start.d), start.mx, start.my);
+        tx += p.mx - start.mx; ty += p.my - start.my;
+        if (s > 1) clamp();
+        apply();
+        moved = true;
+        return;
+      }
+      const c = local(e), dx = c.x - start.x, dy = c.y - start.y;
+      if (Math.hypot(dx, dy) > 6) moved = true;
+      if (s > 1) { tx = start.tx + dx; ty = start.ty + dy; clamp(); apply(); }
+      else if (photos.length > 1) { img.style.transform = `translate(${dx}px, 0)`; }
+    });
+    const end = (e: PointerEvent) => {
+      if (!pts.has(e.pointerId)) return;
+      const c = local(e);
+      pts.delete(e.pointerId);
+      stage.classList.remove('is-dragging');
+      if (!start) return;
+      if (pts.size === 1) { const [p] = [...pts.values()]; start = { x: p.x, y: p.y, tx, ty, s, d: 0, mx: p.x, my: p.y, t: performance.now() }; return; }
+      const dx = c.x - start.x;
+      if (s <= 1.01 && start.s <= 1.01 && photos.length > 1 && Math.abs(dx) > 60 && performance.now() - start.t < 600) { show(i + (dx < 0 ? 1 : -1)); start = null; return; }
+      if (s <= 1.01) { s = 1; tx = 0; ty = 0; apply(true); }
+      if (!moved && e.type === 'pointerup' && e.pointerType !== 'mouse') { // a mouse uses dblclick, below
+        const now = performance.now();
+        if (now - lastTap < 300) { zoomAt(s > 1.01 ? 1 : 2.5, c.x, c.y, true); lastTap = 0; }
+        else lastTap = now;
+      }
+      start = null;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('dblclick', (e) => { if (downOnBackdrop) return; const c = local(e); zoomAt(s > 1.01 ? 1 : 2.5, c.x, c.y, true); });
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); const c = local(e); zoomAt(s * Math.exp(-e.deltaY * 0.0025), c.x, c.y); }, { passive: false });
+    // A click on the dark area around the photo, not on the photo, closes the viewer (when not zoomed).
+    stage.addEventListener('click', () => { if (downOnBackdrop && s <= 1.01 && !moved) shut(); });
+
+    // A shared link (?photo=2) opens on that photo.
+    const asked = Number(new URL(location.href).searchParams.get('photo'));
+    if (asked >= 1 && asked <= photos.length) open(asked - 1);
+  }
+</script>

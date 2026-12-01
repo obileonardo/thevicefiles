@@ -4,6 +4,8 @@
 // window of our map). Credited to the player and to GTA 6 Fits, with a link to the original post.
 import Base from '../../layouts/Base.astro';
 import StoresMap from '../../components/rides/StoresMap.astro';
+import PhotoViewer from '../../components/fits/PhotoViewer.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { fits, fitsSource, fitStores, storesOfFit, type Fit } from '../../lib/fits';
 
 export function getStaticPaths() {
@@ -18,8 +20,9 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
   <div class="fd">
     <div class="fd__photos">
-      {fit.photos.map((p, i) => <img src={p} alt={i === 0 ? `${fit.name} by ${fit.player}` : ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />)}
+      {fit.photos.map((p, i) => <button type="button" class="fd__photo" data-pv-open={i} aria-label={`Open photo ${i + 1} of ${fit.photos.length} full screen`}><img src={p} alt={i === 0 ? `${fit.name} by ${fit.player}` : ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" /><span class="fd__zoom" aria-hidden="true"><Icon name="plus" size="s" />Zoom</span></button>)}
     </div>
+    <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
       <h1 class="fd__name">{fit.name}</h1>
       <p class="fd__by">by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a> on <a href={fit.url} target="_blank" rel="noopener">GTA 6 Fits</a>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
@@ -67,7 +70,11 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   .fd-crumbs a { color: var(--accent-text); }
   .fd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-10); margin-top: var(--space-6); align-items: start; }
   .fd__photos { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
-  .fd__photos img { width: 100%; border-radius: var(--radius-m); background: var(--surface-2); }
+  .fd__photo { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
+  .fd__photo img { display: block; width: 100%; transition: scale 600ms var(--ease-out); }
+  .fd__photo:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .fd__zoom { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.72); color: #fff; font-size: 12px; font-weight: 600; opacity: 0.9; transition: opacity 160ms; }
+  @media (hover: hover) and (pointer: fine) { .fd__photo:hover img { scale: 1.02; } .fd__zoom { opacity: 0; } .fd__photo:hover .fd__zoom, .fd__photo:focus-visible .fd__zoom { opacity: 1; } }
   .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
   .fd__by { margin-top: var(--space-3); color: var(--text-2); }
   .fd__by a, .fd__credit a, .fd__none a { color: var(--accent-text); }

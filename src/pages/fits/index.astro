@@ -1,0 +1,49 @@
+---
+// Fits: every outfit from GTA 6 Fits (copied by the owners' decision, docs/DECISIONS.md FT1), each credited to the
+// player who posted it and linked to its page there. The same filter bar as vehicles and weapons; portrait cards.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/site/PageHead.astro';
+import FilterBar from '../../components/rides/FilterBar.astro';
+import { fits, fitsSource } from '../../lib/fits';
+
+const withShops = (f: (typeof fits)[number]) => (f.items.some((i) => i.stores.length) ? 'yes' : 'no');
+const filters = [
+  { key: 'shops', label: 'Where to buy', options: [{ value: 'yes', label: 'Has stores on the map', count: fits.filter((f) => withShops(f) === 'yes').length }, { value: 'no', label: 'No stores yet', count: fits.filter((f) => withShops(f) === 'no').length }] },
+];
+const sorts = [{ value: 'new', label: 'Newest' }, { value: 'name', label: 'Name, A to Z' }];
+---
+<Base title="Fits" description={`${fits.length} GTA VI outfits from GTA 6 Fits, each credited to the player who posted it, with every piece and where to buy it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Fits', href: '/fits' }]}>
+  <PageHead title="Fits" count={fits.length}>
+    <p>Outfits players put together in GTA VI, every piece tagged and every store on the map. From <a href={fitsSource.url} target="_blank" rel="noopener">GTA 6 Fits</a>, each credited to the player who posted it.</p>
+  </PageHead>
+  <section class="ft" aria-label="All fits" data-rides>
+    <FilterBar search="Search fits and players" filters={filters} sorts={sorts} noun="fits" total={fits.length} />
+    <ul class="ft-grid" role="list" data-grid>
+      {fits.map((f) => (
+        <li data-item data-name={`${f.name} ${f.player}`.toLowerCase()} data-shops={withShops(f)} data-added={f.posted ?? ''} data-sortname={f.name}>
+          <a class="ft-card" href={`/fits/${f.id}`}>
+            <span class="ft-card__img"><img src={f.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />{f.photos.length > 1 && <span class="ft-card__n">{f.photos.length} photos</span>}</span>
+            <span class="ft-card__name">{f.name}</span>
+            <span class="ft-card__by">by {f.player}{f.items.length > 0 && ` · ${f.items.length} ${f.items.length === 1 ? 'piece' : 'pieces'}`}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="ft-none" data-none hidden>No fit matches. <button type="button" class="ft-none__btn" data-clear>Clear the filters</button></p>
+  </section>
+</Base>
+
+<style>
+  .ft { margin-top: var(--space-8); }
+  .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-6) var(--space-4); margin-top: var(--space-6); }
+  .ft-grid > li[hidden] { display: none; }
+  .ft-card { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+  .ft-card__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-m); background: var(--surface-2); margin-bottom: 6px; }
+  .ft-card__img img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
+  .ft-card__n { position: absolute; right: 8px; top: 8px; padding: 2px 8px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.7); color: #fff; font-size: 11px; font-weight: 600; }
+  .ft-card__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 18px; line-height: 1.05; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ft-card__by { font-size: 13px; color: var(--text-3); }
+  @media (hover: hover) and (pointer: fine) { .ft-card:hover .ft-card__img img { scale: 1.04; } }
+  .ft-none { margin-top: var(--space-6); color: var(--text-2); }
+  .ft-none__btn { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+</style>

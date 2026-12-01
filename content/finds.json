@@ -5538,5 +5538,60 @@
     "notes": "One video so far. Written guides name the motel, but none we could check confirms the car there.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "bourbon-windsor-stockyard-studio",
+    "slug": "bourbon-windsor-stockyard-studio",
+    "title": "Gold Bourbon Windsor at a recording studio in Stockyard",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Stockyard, Vice City (Sound for Sound Studio)",
+    "region_ids": [
+      "stockyard"
+    ],
+    "location_description": "Inside Sound for Sound Studio in Stockyard, a recording studio and criminal-activity location full of armed guards, parked on the set where a music video is being shot. Arekkz Gaming slipped through the front gate while a car was leaving; dkdynamite went round the back and knocked out two guards.",
+    "pin": {
+      "x": 4095,
+      "y": 3526
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Stockyard, from Open GTA 6 Map's place label",
+    "summary": "A gold and orange Buckingham Windsor convertible, the game's Rolls-Royce, used as the prop in a music video shoot. dkdynamite says it costs about $9,000 to register, sells for about $22,000, and is one of the cars on Randy's wish list.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dkdynamite",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+        "creator": "dkdynamite",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

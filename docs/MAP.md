@@ -281,3 +281,22 @@ Before and after, three rounds of each run alternating between the two builds (t
 | Zoom flight (two levels in and back) | 16.7 / 16.8 / 99.9 (1) | 16.7 / 16.7 / 16.8 (0) | 16.7 / 16.8 / 83.3 (4) | 16.7 / 16.8 / 66.7 (1) |
 
 What is left at 4x: opening a find is the panel's own render and its first style and layout pass (about 20 ms each at 4x), three frames at most; a zoom flight's end is Leaflet's tile and marker update. Fewer composited layers (the 96 grid ticks are Leaflet markers) would be the next step, but drawing them in SVG or on the canvas would make them scale during a zoom, so they stay.
+
+## The Leonida basemap (Open GTA 6 Map)
+
+Since 1 Dec 2026 the map opens on the Leonida basemap: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6)'s
+data (coastline, shallow water, land use, 2,634 buildings, 9,075 roads in four classes, rails, 10 district outlines,
+neighbourhood and landmark names, route shields), licensed CC BY 4.0, drawn by the browser in our colours. It replaces
+the script-traced map, which the owners found not good enough. The poster stays in the basemap menu.
+
+- **Data:** `scripts/map/open-map.mjs` downloads their `data/*.json`, moves it onto the poster's pixels, simplifies
+  it (0.4 to 0.6 px) and writes `content/open-map.json`, served as `/open-map.json`. Re-run it to pick up their updates.
+- **Fit:** an affine transform from their map units to poster px, fitted on 233 collectibles both sets list (fishing
+  spots, meteorites, cards, drone trials), matched mutual-nearest by type. Median error 2.8 px, 90% within 26 px. A fit
+  on the coastlines was about 90 px off: the poster's coast is drawn, not surveyed.
+- **Drawing:** `src/components/map/openMap.ts`, one canvas like the collectible layer: Path2D shapes built once, a
+  redraw at the end of each move or zoom (13 to 24 ms a frame on a laptop), a CSS transform while a zoom animates.
+  Road widths grow with the zoom, minor roads and buildings fade in close up, labels are placed most important first
+  without overlapping, and the district under the pointer gets a dashed outline.
+- **Credit:** "Map data: Open GTA 6 Map, CC BY 4.0, restyled by The Vice Files", linked, along the bottom of the map.
+- **Known gaps:** some islands and parts of the bay have few roads in their data.

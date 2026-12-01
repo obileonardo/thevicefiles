@@ -132,7 +132,10 @@ export type SceneOptions = {
   onPick: (slug: string | null) => void;
   onPickCollectible: (id: string) => void;
   onChange: () => void;
+  /** Tiles drawn by the page instead of the official map's (the Leonida basemap): one 512 px picture per tile, upright. */
+  tileSource?: TileSource | null;
 };
+export type TileSource = (level: number, tx: number, ty: number) => Promise<ImageBitmap | null>;
 
 export type Collectible3D = { id: string; x: number; y: number; layer: string };
 
@@ -177,9 +180,11 @@ export class MapScene {
   private disposed = false;
   private ro: ResizeObserver;
   private theme: Theme3D;
+  private tileSource: TileSource | null = null;
 
   constructor(opts: SceneOptions) {
     this.opts = opts;
+    this.tileSource = opts.tileSource ?? null;
     this.meta = opts.meta;
     this.theme = opts.theme;
     const { canvas } = opts;
@@ -434,9 +439,9 @@ export class MapScene {
   private load(n: Node) {
     if (n.state !== 'idle') return;
     n.state = 'loading';
-    const url = this.meta.tileUrl.replace('{z}', String(n.level)).replace('{x}', String(n.tx)).replace('{y}', String(n.ty));
-    this.loader.load(url, (bitmap) => {
-      if (this.disposed) { (bitmap as ImageBitmap).close?.(); return; }
+    const source = this.tileSource;
+    const done = (bitmap: ImageBitmap) => {
+      if (this.disposed || source !== this.tileSource) { bitmap.close?.(); if (!this.disposed) n.state = 'idle'; return; }
       const tex = new THREE.Texture(bitmap as unknown as HTMLImageElement);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.flipY = false; // ImageBitmapLoader flipped it already
@@ -452,11 +457,29 @@ export class MapScene {
       m.material.uniforms.map.value = tex;
       m.material.uniforms.hasMap.value = 1;
       this.invalidate();
-    }, undefined, () => {
+    };
+    const failed = () => {
+      if (source !== this.tileSource) { n.state = 'idle'; return; }
       n.state = 'error'; // no tiles built (a deploy without the map): the chunk shows the ground colour
       this.ensureMesh(n);
       this.invalidate();
-    });
+    };
+    if (source) { source(n.level, n.tx, n.ty).then((b) => (b ? done(b) : failed()), failed); return; }
+    const url = this.meta.tileUrl.replace('{z}', String(n.level)).replace('{x}', String(n.tx)).replace('{y}', String(n.ty));
+    this.loader.load(url, (bitmap) => done(bitmap as ImageBitmap), undefined, failed);
+  }
+
+  /** Swap where the ground pictures come from (the basemap menu): every tile is fetched or drawn again. */
+  setTileSource(source: TileSource | null) {
+    if (source === this.tileSource) return;
+    this.tileSource = source;
+    for (const n of this.nodes.values()) {
+      n.texture?.dispose();
+      n.texture = null;
+      n.state = 'idle';
+      if (n.mesh) { n.mesh.material.uniforms.map.value = null; n.mesh.material.uniforms.hasMap.value = 0; }
+    }
+    this.invalidate();
   }
 
   private ready(n: Node) { return n.state === 'ready' || n.state === 'error'; }

@@ -7,7 +7,7 @@ import type * as Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { blipSvg, glyphOf } from './blip';
 import { createBlipCanvas } from './blipCanvas';
-import { createOpenMap, type OpenMapData } from './openMap';
+import { createOpenMap, loadOpenShapes } from './openMap';
 import { enableWheelZoom } from './wheelZoom';
 import type { MapCollectible, MapFind, MapMeta } from './types';
 
@@ -507,11 +507,10 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
     if (own.current) { own.current.show(); return; }
     if (ownState.current !== 'idle') return;
     ownState.current = 'loading';
-    fetch(live.current.ownMapUrl!)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<OpenMapData>; })
-      .then((data) => {
+    loadOpenShapes(live.current.ownMapUrl!)
+      .then((shapes) => {
         if (!map.current) return;
-        own.current = createOpenMap(lib, map.current, data, { maxZoom: live.current.meta.maxZoom });
+        own.current = createOpenMap(lib, map.current, shapes, { maxZoom: live.current.meta.maxZoom });
         if (box.current) (box.current as HTMLDivElement & { __vfopen?: unknown }).__vfopen = own.current; // read by the verification scripts
         ownState.current = 'ready';
         if (live.current.basemap === 'own') own.current.show();

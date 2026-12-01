@@ -2,7 +2,8 @@
 // separate chunk the 2D map never downloads. It exposes the same MapApi as the 2D MapCanvas, so the list, filters,
 // popup, drawer and sheet work the same in both views, and pins sit at the same image pixels.
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { MapScene, type Theme3D, type View2D } from './scene';
+import { MapScene, type Theme3D, type TileSource, type View2D } from './scene';
+import { loadOpenShapes, OPEN, paintOpenMap } from '../openMap';
 import { reliefLabel } from './relief';
 import type { MapApi } from '../MapCanvas';
 import type { MapCollectible, MapFind, MapMeta } from '../types';
@@ -15,6 +16,8 @@ type Props = {
   selected: string | null;
   hovered: string | null;
   basemap: 'own' | 'official' | 'muted';
+  /** The Leonida basemap's data (/open-map.json): with the Leonida basemap, 3D shows the same map as 2D. */
+  ownMapUrl?: string;
   start: View2D | null;
   instant: boolean; // opened from the keyboard: skip the tilt-in
   onPin: (slug: string, el: HTMLElement) => void;
@@ -35,6 +38,22 @@ const readTheme = (basemap: 'own' | 'official' | 'muted'): Theme3D => ({
   inverseText: css('--inverse-text', '#0d0c1a'),
   muted: basemap === 'muted',
 });
+
+// The Leonida basemap as 3D ground tiles (Chime, 1 Dec 2026: "3D should still be on the same map"): each tile is
+// drawn from the same data and painter as the 2D map, at the scale of its level, on the sea colour, upright for the
+// scene (which flips pictures as it loads them).
+const openTiles = (url: string, meta: MapMeta): TileSource => {
+  const T = meta.tileSize ?? 256;
+  const c = document.createElement('canvas');
+  c.width = c.height = T;
+  const ctx = c.getContext('2d')!;
+  return async (level, tx, ty) => {
+    const sh = await loadOpenShapes(url);
+    paintOpenMap(ctx, sh, { k: 2 ** (level - meta.maxZoom), ox: tx * T, oy: ty * T, zoom: level, w: T, h: T, dpr: 1, sea: OPEN.sea });
+    return createImageBitmap(c, { imageOrientation: 'flipY', premultiplyAlpha: 'none' });
+  };
+};
+const sourceFor = (p: { basemap: 'own' | 'official' | 'muted'; ownMapUrl?: string; meta: MapMeta }) => (p.basemap === 'own' && p.ownMapUrl ? openTiles(p.ownMapUrl, p.meta) : null);
 
 const webgl = () => {
   try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; }
@@ -74,6 +93,7 @@ const Map3D = forwardRef<Map3DApi, Props>(function Map3D(props, ref) {
         theme: readTheme(live.current.basemap),
         reduced,
         start: live.current.start,
+        tileSource: sourceFor(live.current),
         onPick: (slug) => { if (slug && canvas.current) live.current.onPin(slug, canvas.current); },
         onPickCollectible: (id) => { if (canvas.current) live.current.onCollectible(id, canvas.current); },
         onChange: () => {
@@ -105,6 +125,11 @@ const Map3D = forwardRef<Map3DApi, Props>(function Map3D(props, ref) {
   }, [props.collectibles, props.selectedCollectible]);
   useEffect(() => { scene.current?.setListHover(props.hovered); }, [props.hovered]);
   useEffect(() => { scene.current?.setTheme(readTheme(props.basemap)); }, [props.basemap]);
+  const firstSource = useRef(true);
+  useEffect(() => {
+    if (firstSource.current) { firstSource.current = false; return; } // the scene was built with it
+    scene.current?.setTileSource(sourceFor(live.current));
+  }, [props.basemap, props.ownMapUrl]);
 
   if (failed) {
     return (

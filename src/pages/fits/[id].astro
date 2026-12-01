@@ -17,6 +17,38 @@ const shops = storesOfFit(fit);
 const pins = shops.map((s, i) => ({ n: i + 1, name: s.store.name, kind: s.store.kind ?? 'Store', x: s.store.x, y: s.store.y, pieces: s.items }));
 const pieces = fit.items.map((it, i) => ({ n: i + 1, name: it.name, img: it.img }));
 const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slice(0, 4);
+// "Sold at" under a piece names brands, not every branch: "This / That (4 stores), Suburban" instead of four rows of
+// "This / That - …"; three brands at most, then how many more.
+const soldAt = (ids: string[]) => {
+  if (!ids.length) return 'No known store yet';
+  const count = new Map<string, number>();
+  ids.forEach((id) => { const name = fitStores.get(id)?.name; if (name) { const b = name.split(' - ')[0]; count.set(b, (count.get(b) ?? 0) + 1); } });
+  const brands = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const shown = brands.slice(0, 3).map(([b, n]) => (n > 1 ? `${b} (${n} stores)` : b));
+  const rest = brands.length - shown.length;
+  return `Sold at ${shown.join(', ')}${rest > 0 ? ` and ${rest} more` : ''}`;
+};
+// The store list, grouped so it reads in a glance (Chime, 1 Dec 2026: "too long … group them"): by type of store
+// (Formal, Ammu-Nation…), then by brand, each brand's branches as numbered place chips. Numbers stay the map's.
+// Groups that cover the most pieces come first; only the first is open.
+type Branch = { n: number; place: string | null };
+type Brand = { name: string; branches: Branch[]; pieces: number[] };
+const groupMap = new Map<string, Map<string, Brand>>();
+shops.forEach((s, i) => {
+  const kind = s.store.kind ?? 'Other stores';
+  const [brand, ...rest] = s.store.name.split(' - ');
+  const place = rest.join(' - ') || null;
+  if (!groupMap.has(kind)) groupMap.set(kind, new Map());
+  const g = groupMap.get(kind)!;
+  if (!g.has(brand)) g.set(brand, { name: brand, branches: [], pieces: [] });
+  const b = g.get(brand)!;
+  b.branches.push({ n: i + 1, place });
+  b.pieces = [...new Set([...b.pieces, ...s.items])].sort((x, y) => x - y);
+});
+const groups = [...groupMap.entries()].map(([kind, brands]) => {
+  const list = [...brands.values()];
+  return { kind, brands: list, stores: list.reduce((t, b) => t + b.branches.length, 0), pieces: [...new Set(list.flatMap((b) => b.pieces))].sort((x, y) => x - y) };
+}).sort((a, b) => b.pieces.length - a.pieces.length || b.stores - a.stores || a.kind.localeCompare(b.kind));
 ---
 <Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
@@ -40,7 +72,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
               {it.img ? <img class="fd__thumb" src={it.img} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="fd__thumb" />}
               <span class="fd__itxt">
                 <span class="fd__iname">{it.name}</span>
-                <span class="fd__sold">{it.stores.length ? `Sold at ${[...new Set(it.stores.map((s) => fitStores.get(s)?.name).filter(Boolean))].slice(0, 3).join(', ')}${it.stores.length > 3 ? ` and ${it.stores.length - 3} more` : ''}` : 'No known store yet'}</span>
+                <span class="fd__sold">{soldAt(it.stores)}</span>
               </span>
             </li>
           ))}
@@ -51,9 +83,29 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
         <>
           <h2 class="fd__h">Where to buy</h2>
           <div id="fd-where"><FitStoresMap client:visible stores={pins} pieces={pieces} openMapUrl="/open-map.json" fullMapHref={`/map?fit=${fit.id}`} /></div>
-          <ol class="fd__shops">
-            {shops.map((s, i) => <li data-store={i + 1} role="button" tabindex="0" aria-label={`${s.store.name}: show it on the map`}><span class="fd__pin">{i + 1}</span><span class="fd__sname">{s.store.name}<small>{s.store.kind ?? 'Store'}</small></span><span class="fd__snums">{s.items.map((n) => <span>{n}</span>)}</span></li>)}
-          </ol>
+          <p class="fd__count">{shops.length} {shops.length === 1 ? 'store' : 'stores'} in {groups.length} {groups.length === 1 ? 'group' : 'groups'}. Tap a number to see it on the map.</p>
+          <div class="fd__groups">
+            {groups.map((g, gi) => (
+              <details class="fd__group" open={gi === 0 ? true : undefined}>
+                <summary class="fd__ghead">
+                  <span class="fd__gname">{g.kind}<small>{g.stores} {g.stores === 1 ? 'store' : 'stores'}</small></span>
+                  <span class="fd__snums" aria-label={`Sells piece ${g.pieces.join(', ')}`}>{g.pieces.map((n) => <span>{n}</span>)}</span>
+                  <span class="fd__chev" aria-hidden="true"><Icon name="chevron-down" size="s" /></span>
+                </summary>
+                <ul class="fd__brands" role="list">
+                  {g.brands.map((b) => (
+                    <li class="fd__brand">
+                      <span class="fd__bname">{b.name}</span>
+                      <span class="fd__branches">
+                        {b.branches.map((br) => <button type="button" class="fd__branch" data-store={br.n} aria-label={`${b.name}${br.place ? `, ${br.place}` : ''}: show it on the map`}><span class="fd__pin">{br.n}</span>{br.place ?? 'Show on map'}</button>)}
+                      </span>
+                      <span class="fd__snums fd__snums--brand" aria-label={`Sells piece ${b.pieces.join(', ')}`}>{b.pieces.map((n) => <span>{n}</span>)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </>
       )}
       <p class="fd__credit">Outfit and photos by {fit.player}.</p>
@@ -84,7 +136,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   wire('.fd__item[role="button"]', 'data-piece', 'vf:fit-piece');
-  wire('.fd__shops li[data-store]', 'data-store', 'vf:fit-store');
+  wire('.fd__branch[data-store]', 'data-store', 'vf:fit-store');
 </script>
 
 <style>
@@ -112,14 +164,32 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   .fd__itxt { display: grid; gap: 2px; min-width: 0; }
   .fd__iname { font-weight: 700; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fd__sold { font-size: 13px; color: var(--text-3); }
-  .fd__shops { display: grid; gap: 2px; margin-top: var(--space-3); }
-  .fd__item[role='button'], .fd__shops li[data-store] { cursor: pointer; transition: background 160ms; }
-  @media (hover: hover) and (pointer: fine) { .fd__item[role='button']:hover, .fd__shops li[data-store]:hover { background: var(--surface-2); } }
-  .fd__item[role='button']:focus-visible, .fd__shops li[data-store]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-  .fd__shops li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: var(--border-w) solid var(--border-1); }
-  .fd__sname { display: grid; font-weight: 600; }
-  .fd__sname small { font-size: 12px; font-weight: 400; color: var(--text-3); }
-  .fd__snums { display: flex; gap: 4px; }
+  .fd__item[role='button'] { cursor: pointer; transition: background 160ms; }
+  @media (hover: hover) and (pointer: fine) { .fd__item[role='button']:hover { background: var(--surface-2); } }
+  .fd__item[role='button']:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  /* The grouped store list: one folding card per type of store, a row per brand, a chip per branch. */
+  .fd__count { margin-top: var(--space-3); font-size: 13px; color: var(--text-3); }
+  .fd__groups { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+  .fd__group { border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); overflow: hidden; }
+  .fd__ghead { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: var(--space-3); min-height: 52px; padding: 8px 12px 8px 16px; cursor: pointer; list-style: none; }
+  .fd__ghead::-webkit-details-marker { display: none; }
+  .fd__ghead:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; border-radius: var(--radius-m); }
+  @media (hover: hover) and (pointer: fine) { .fd__ghead:hover { background: var(--surface-2); } }
+  .fd__gname { display: flex; align-items: baseline; gap: 8px; font-weight: 700; color: var(--text-1); }
+  .fd__gname small { font-size: 12px; font-weight: 400; color: var(--text-3); }
+  .fd__chev { display: grid; place-items: center; color: var(--text-3); transition: rotate 200ms var(--ease-out); }
+  .fd__group[open] .fd__chev { rotate: 180deg; }
+  .fd__brands { display: grid; padding: 0 12px 8px 16px; }
+  .fd__brand { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name nums' 'chips chips'; gap: 6px var(--space-3); padding: 10px 0; border-top: var(--border-w) solid var(--border-1); }
+  .fd__bname { grid-area: name; font-weight: 600; color: var(--text-1); }
+  .fd__snums--brand { grid-area: nums; }
+  .fd__branches { grid-area: chips; display: flex; flex-wrap: wrap; gap: 6px; }
+  .fd__branch { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 10px 3px 3px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: transparent; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; transition: background 160ms, color 160ms; }
+  .fd__branch .fd__pin { width: 24px; height: 24px; font-size: 11px; }
+  @media (hover: hover) and (pointer: fine) { .fd__branch:hover { background: var(--surface-2); color: var(--text-1); } }
+  .fd__branch:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .fd__chev { transition: none; } }
+  .fd__snums { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
   .fd__snums span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-full); background: var(--surface-2); font-size: 11px; font-weight: 700; }
   .fd__none { margin-top: var(--space-3); color: var(--text-2); }
   .fd__credit { margin-top: var(--space-8); font-size: 13px; color: var(--text-3); }

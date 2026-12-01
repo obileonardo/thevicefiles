@@ -168,6 +168,32 @@
     "creator": "Arekkz Gaming",
     "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
    }
+  },
+  {
+   "find": "royal-ruby-emerus-vespucci",
+   "manufacturer": "Progen",
+   "model": "Royal Ruby Emerus",
+   "year": null,
+   "class": "Hypercar",
+   "real_life": "McLaren Senna",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Progen Royal Ruby Emerus",
+   "still": {
+    "src": "/vehicles/royal-ruby-emerus-vespucci.jpg",
+    "thumb": "/vehicles/royal-ruby-emerus-vespucci-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+    "at": "5:17"
+   },
+   "stats": null,
+   "video": {
+    "creator": "AlibiGator",
+    "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA"
+   }
   }
  ]
 }

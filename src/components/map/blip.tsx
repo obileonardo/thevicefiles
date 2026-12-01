@@ -20,7 +20,9 @@ let seq = 0;
 const nextId = () => `vfm-${(++seq).toString(36)}`;
 
 /** The glyph a category or collectible layer id draws with (content/categories.json ids). */
-export const glyphOf = (category: string): MapBlipName => (categoryGlyphs as Record<string, MapBlipName>)[category] ?? 'easter-egg';
+// Layers of our own that borrow a glyph: the fit stores draw the shop glyph.
+const LAYER_GLYPHS: Record<string, MapBlipName> = { 'fit-stores': 'shop' };
+export const glyphOf = (category: string): MapBlipName => (categoryGlyphs as Record<string, MapBlipName>)[category] ?? LAYER_GLYPHS[category] ?? 'easter-egg';
 
 /** A blip (`plate`) or map pin (`pin`, anchored at its bottom centre) as SVG markup. */
 export function blipSvg(name: MapBlipName, { form = 'plate', state = 'default', size = 24, label, className, uid }: BlipOptions = {}): string {

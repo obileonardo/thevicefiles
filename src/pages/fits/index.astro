@@ -4,23 +4,25 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/site/PageHead.astro';
 import FilterBar from '../../components/rides/FilterBar.astro';
-import { fits, fitsSource } from '../../lib/fits';
+import { fits, fitsSource, fitStyles } from '../../lib/fits';
 
 const withShops = (f: (typeof fits)[number]) => (f.items.some((i) => i.stores.length) ? 'yes' : 'no');
 const filters = [
   { key: 'shops', label: 'Where to buy', options: [{ value: 'yes', label: 'Has stores on the map', count: fits.filter((f) => withShops(f) === 'yes').length }, { value: 'no', label: 'No stores yet', count: fits.filter((f) => withShops(f) === 'no').length }] },
 ];
 const sorts = [{ value: 'new', label: 'Newest' }, { value: 'name', label: 'Name, A to Z' }];
+// Styles as a row of pills, as on GTA 6 Fits (Chime, 1 Dec 2026), most used first; a fit can have several.
+const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ value: s.id, label: s.label, count: fits.filter((f) => f.styles.includes(s.id)).length })).filter((o) => o.count > 0).sort((a, b) => b.count - a.count) };
 ---
 <Base title="Fits" description={`${fits.length} GTA VI outfits from GTA 6 Fits, each credited to the player who posted it, with every piece and where to buy it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Fits', href: '/fits' }]}>
   <PageHead title="Fits" count={fits.length}>
     <p>Outfits players put together in GTA VI, every piece tagged and every store on the map. From <a href={fitsSource.url} target="_blank" rel="noopener">GTA 6 Fits</a>, each credited to the player who posted it.</p>
   </PageHead>
   <section class="ft" aria-label="All fits" data-rides>
-    <FilterBar search="Search fits and players" filters={filters} sorts={sorts} noun="fits" total={fits.length} />
+    <FilterBar search="Search fits and players" filters={filters} sorts={sorts} noun="fits" total={fits.length} pills={styles} />
     <ul class="ft-grid" role="list" data-grid>
       {fits.map((f) => (
-        <li data-item data-name={`${f.name} ${f.player}`.toLowerCase()} data-shops={withShops(f)} data-added={f.posted ?? ''} data-sortname={f.name}>
+        <li data-item data-name={`${f.name} ${f.player}`.toLowerCase()} data-shops={withShops(f)} data-style={f.styles.join(' ')} data-added={f.posted ?? ''} data-sortname={f.name}>
           <a class="ft-card" href={`/fits/${f.id}`}>
             <span class="ft-card__img"><img src={f.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />{f.photos.length > 1 && <span class="ft-card__n">{f.photos.length} photos</span>}</span>
             <span class="ft-card__name">{f.name}</span>

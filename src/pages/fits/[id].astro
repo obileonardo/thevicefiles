@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import StoresMap from '../../components/rides/StoresMap.astro';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { fits, fitsSource, fitStores, storesOfFit, type Fit } from '../../lib/fits';
+import { fits, fitsSource, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
 
 export function getStaticPaths() {
   return fits.map((f) => ({ params: { id: f.id }, props: { fit: f } }));
@@ -26,6 +26,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
     <div class="fd__side">
       <h1 class="fd__name">{fit.name}</h1>
       <p class="fd__by">by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a> on <a href={fit.url} target="_blank" rel="noopener">GTA 6 Fits</a>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
+      {fit.styles.length > 0 && <ul class="fd__styles" role="list" aria-label="Styles">{fitStyles.filter((s) => fit.styles.includes(s.id)).map((s) => <li><a href={`/fits?style=${s.id}`}>{s.label}</a></li>)}</ul>}
       {fit.description && <p class="fd__desc">{fit.description}</p>}
 
       <h2 class="fd__h">Shop the look</h2>
@@ -78,6 +79,9 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
   .fd__by { margin-top: var(--space-3); color: var(--text-2); }
   .fd__by a, .fd__credit a, .fd__none a { color: var(--accent-text); }
+  .fd__styles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-4); }
+  .fd__styles a { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); color: var(--text-1); font-size: 13px; font-weight: 600; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .fd__styles a:hover { background: var(--surface-2); } }
   .fd__desc { margin-top: var(--space-4); color: var(--text-2); line-height: 1.5; }
   .fd__h { margin-top: var(--space-10); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; text-transform: uppercase; }
   .fd__items { display: grid; gap: var(--space-2); margin-top: var(--space-4); }

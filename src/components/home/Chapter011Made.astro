@@ -1,116 +1,153 @@
 ---
-// Home 011, How it is made (phase 7e, the Places Love: "Curation team: avatar strip, then Mission, Perspective, Approach").
-// Places' "Our curators" block in the site's words: a quiet title, then three headed paragraphs (Places' Mission,
-// Perspective, Approach) that are the About page's "How it is made" principles, one inverse button, a hairline, then
-// a second group ("Our team / Editorial" in Places): what we cite, with the source totals counted from content, the
-// outlets we cite most as link chips and the date the newest change landed (Lightyear's sources and stamp), and the
-// editorial policy link. Phone: one column, as drawn. Desktop and tablet: the same blocks in komoot's two columns,
-// the method left and the sources right (LR77).
+// Home, How it is made, reworked after Chime's review (1 Dec 2026: "the sources section is too generic … rework this
+// whole How It's Made section"). Instead of three general principles, it shows the method on one real find: who
+// spotted it, whose clip shows it, which independent sources back it, the verification level that follows, and our own
+// write-up. Then the site's own numbers (finds by verification level), the finders credited most and the outlets cited
+// most, all counted from content at build time. Nothing here is written by hand except the step headings.
 import ChapterHead from './ChapterHead.astro';
 import Button from '../ui/Button.astro';
-import Chip from '../ui/Chip.astro';
 import Icon from '../ui/Icon.astro';
 import { finds } from '../../lib/content';
-import { outletCredits, creditTotals } from '../../lib/credits';
-import { formatDate } from '../../lib/finds';
+import { findStill } from '../../lib/media';
+import { finders, outletCredits, creditTotals } from '../../lib/credits';
+import { verificationLabel, platformName } from '../../lib/finds';
 
 interface Props { index?: string }
 const { index = '011' } = Astro.props;
 
-// Distinct sources by kind: one video, post, article or wiki page counts once however many finds cite it.
-const distinct = (types: string[]) => new Set(finds.flatMap((f) => f.sources.filter((s) => types.includes(s.type)).map((s) => s.url))).size;
+// The worked example: a safe, multi-source find with a named first finder, a clip and a still, with the most sources.
+const example = finds
+  .filter((f) => !f.spoiler && !f.mature && f.verification === 'multi-source' && f.first_finder && f.clip && findStill(f))
+  .sort((a, b) => b.sources.length - a.sources.length)[0];
+const still = example ? findStill(example) : null;
+const others = example ? [...new Set(example.sources.map((s) => s.creator ?? s.source_id))] : [];
+const shortName = (s: string) => s.replace(/\s*\(.*\)\s*$/, '');
+const sentence = (t: string) => { const s = t.split(/(?<=\.)\s/)[0] ?? t; return s.length > 180 ? `${s.slice(0, 178).trimEnd()}…` : s; };
+
 const fmt = (n: number) => n.toLocaleString('en-GB');
-const totals = [
-  { n: distinct(['youtube']), label: 'videos' },
-  { n: distinct(['x', 'reddit', 'tiktok']), label: 'posts' },
-  { n: distinct(['article']), label: 'articles' },
-  { n: distinct(['wiki']), label: 'wiki pages' },
-].filter((t) => t.n > 0);
-const chips = outletCredits.filter((o) => o.url).slice(0, 4);
-const updated = finds.map((f) => f.updated_at ?? f.added_at ?? '').sort().at(-1);
-const method = [
-  { h: 'Sources first', p: 'No source link, no fact. Each find carries a verification level: multi-source, single source, rumour or debunked. Rumours stay off the site until a second independent source shows them.' },
-  { h: 'Credit the finder', p: "When a source names who found something first, they are credited by handle with a link to their post. Clips play from the creator's own post." },
-  { h: 'Our own words', p: "Summaries are written by us. We never copy another guide's text or another map's pins." },
-];
+const levels = (['multi-source', 'single-source', 'rumor'] as const).map((v) => ({ v, n: finds.filter((f) => f.verification === v).length }));
+const topFinders = finders.filter((p) => p.firstFinds > 0).slice(0, 5);
+const topOutlets = outletCredits.filter((o) => o.url).slice(0, 5);
 ---
 <section class="hm" aria-labelledby="hm-title">
   <div class="container">
     <ChapterHead index={index} label="How it is made" heading={false} />
-    <div class="hm__cols">
-      <div class="hm__method">
-        <h2 class="hm__title" id="hm-title">Sources first, credit always.</h2>
-        <ul class="hm__items" role="list" data-reveal>
-          {method.map((m) => (
-            <li>
-              <h3 class="hm__h">{m.h}</h3>
-              <p class="hm__p">{m.p}</p>
+    <h2 class="hm__title" id="hm-title">How a secret gets on The Vice Files</h2>
+    <p class="hm__lede">Every find follows the same four steps. Here they are on a real one.</p>
+
+    {example && (
+      <div class="hm__case">
+        <a class="hm__shot" href={`/finds/${example.slug}`}>
+          {still && <img src={still.src} srcset={still.srcset} sizes="(max-width: 767px) 100vw, 520px" alt="" width="1280" height="720" loading="lazy" decoding="async" />}
+          <span class="hm__shotcap"><span class="hm__shottag">The example</span><span class="hm__shottitle">{example.title}</span></span>
+        </a>
+        <ol class="hm__steps" role="list">
+          <li class="hm__step">
+            <span class="hm__num">1</span>
+            <div><p class="hm__sh">Spotted</p><p class="hm__sp">First found by <strong>{example.first_finder!.handle}</strong> on {platformName(example.first_finder!.platform)}. They are credited by name on the find, for good.</p></div>
+          </li>
+          <li class="hm__step">
+            <span class="hm__num">2</span>
+            <div><p class="hm__sh">Shown in a clip</p><p class="hm__sp">The clip is <strong>{shortName(example.clip!.creator ?? 'the creator')}</strong>'s {platformName(example.clip!.platform)} post, played from their own account. We never re-upload it.</p></div>
+          </li>
+          <li class="hm__step">
+            <span class="hm__num">3</span>
+            <div>
+              <p class="hm__sh">Checked against {example.sources.length} sources</p>
+              <p class="hm__sp">{others.slice(0, 4).map(shortName).join(', ')}{others.length > 4 ? ` and ${others.length - 4} more` : ''}. Two or more independent ones make it <span class="hm__badge">{verificationLabel[example.verification]}</span>.</p>
+            </div>
+          </li>
+          <li class="hm__step">
+            <span class="hm__num">4</span>
+            <div><p class="hm__sh">Written up in our words</p><p class="hm__sp">“{sentence(example.summary)}”</p><a class="hm__more" href={`/finds/${example.slug}`}>Read the find <Icon name="chevron-right" size={16} stroke={2} /></a></div>
+          </li>
+        </ol>
+      </div>
+    )}
+
+    <div class="hm__ledger">
+      <div class="hm__block">
+        <p class="hm__label">Every find, by how sure we are</p>
+        <ul class="hm__levels" role="list">
+          {levels.map((l) => (
+            <li class={`hm__level hm__level--${l.v}`}>
+              <span class="hm__levn tabular">{fmt(l.n)}</span>
+              <span class="hm__levl">{l.v === 'rumor' ? 'Rumours, labelled' : verificationLabel[l.v]}</span>
             </li>
           ))}
         </ul>
-        <Button href="/finders" variant="inverse" size="m" class="hm__btn">All finders</Button>
+        <p class="hm__note">{fmt(creditTotals.people)} finders and creators and {fmt(creditTotals.outlets)} outlets credited so far.</p>
       </div>
-
-      <div class="hm__sources">
-        <h3 class="hm__title">In the sources</h3>
-        <p class="hm__h hm__h--sub">What we cite</p>
-        <p class="hm__p">Every find lists the posts, videos and articles it comes from. Across all finds we cite {fmt(creditTotals.outlets)} outlets and {fmt(creditTotals.people)} finders and creators, in these distinct sources:</p>
-        <ul class="hm__stats" role="list">
-          {totals.map((t) => <li><span class="hm__num">{fmt(t.n)}</span><span class="hm__unit">{t.label}</span></li>)}
-        </ul>
-        {chips.length > 0 && (
-          <div class="hm__chips">
-            <p class="hm__label">Cited most</p>
-            <ul class="hm__chiplist" role="list">
-              {chips.map((o) => <li><Chip href={o.url!} rel="noopener" target="_blank">{o.name}</Chip></li>)}
-            </ul>
-          </div>
-        )}
-        {updated && <p class="hm__stamp">Last updated {formatDate(updated)}</p>}
-        <a class="hm__link" href="/editorial-policy">Editorial policy <Icon name="chevron-right" size={16} stroke={2} /></a>
+      <div class="hm__block">
+        <p class="hm__label">Finders credited most</p>
+        <ol class="hm__rank" role="list">
+          {topFinders.map((p, i) => (
+            <li><span class="hm__rk tabular">{i + 1}</span>{p.profile ? <a href={p.profile} target="_blank" rel="noopener">{p.name}</a> : <span>{p.name}</span>}<span class="hm__rc tabular">{p.firstFinds} first {p.firstFinds === 1 ? 'find' : 'finds'}</span></li>
+          ))}
+        </ol>
       </div>
+      <div class="hm__block">
+        <p class="hm__label">Outlets cited most</p>
+        <ol class="hm__rank" role="list">
+          {topOutlets.map((o, i) => (
+            <li><span class="hm__rk tabular">{i + 1}</span><a href={o.url!} target="_blank" rel="noopener">{o.name}</a><span class="hm__rc tabular">{o.finds} {o.finds === 1 ? 'find' : 'finds'}</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="hm__actions">
+      <Button href="/finders" variant="inverse" size="m">All finders</Button>
+      <Button href="/editorial-policy" variant="outline" size="m">Editorial policy</Button>
     </div>
   </div>
 </section>
 
 <style>
   .hm { padding-top: var(--space-chapter); }
-  /* Desktop and tablet: komoot's two equal columns, 48 apart. */
-  .hm__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); margin-top: var(--space-12); }
-  .hm__method, .hm__sources { min-width: 0; }
-  /* Places' type, relative to its 15pt body: titles 1.27x, headings 1.13x, body at a 1.3 line. */
-  .hm__title { font-size: var(--text-title-l); font-weight: 500; line-height: 1.3; color: var(--text-1); }
-  .hm__items { display: flex; flex-direction: column; gap: var(--space-6); margin-top: var(--space-6); }
-  .hm__h { font-size: var(--text-title); font-weight: 500; line-height: 1.3; color: var(--text-1); }
-  .hm__h--sub { margin-top: var(--space-6); }
-  .hm__p { margin-top: var(--space-1); max-width: var(--measure); font-size: var(--text-body); line-height: 1.4; color: var(--text-1); }
-  .hm__method :global(.hm__btn) { margin-top: var(--space-6); }
+  .hm__title { margin-top: var(--space-10); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.02; text-transform: uppercase; color: var(--text-1); }
+  .hm__lede { margin-top: var(--space-3); color: var(--text-2); font-size: var(--text-body); }
 
-  /* Dropbox (Like): the totals as numbers over small captions, formatted, no icons. */
-  .hm__stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-10); margin-top: var(--space-4); }
-  .hm__stats li { display: flex; flex-direction: column; gap: 2px; }
-  .hm__num { font-size: var(--text-h1); font-weight: 600; line-height: var(--leading-tight); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--text-1); }
-  .hm__unit { font-size: var(--text-caption); color: var(--text-2); }
-  .hm__chips { margin-top: var(--space-6); }
-  .hm__label { font-size: var(--text-caption); color: var(--text-2); }
-  .hm__chiplist { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
-  .hm__stamp { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-w) solid var(--border-1); font-size: var(--text-caption); color: var(--text-2); }
-  .hm__link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: var(--space-2); font-size: var(--text-body-s); font-weight: 600; color: var(--text-1); }
-  .hm__link :global(.icon) { color: var(--text-2); transition: transform var(--dur-colour) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) {
-    .hm__link:hover :global(.icon) { transform: translateX(3px); }
-  }
+  .hm__case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-10); margin-top: var(--space-8); align-items: start; }
+  .hm__shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-m); border: var(--border-w) solid var(--border-1); background: var(--surface-1); }
+  .hm__shot img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
+  .hm__shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 12 26 / 0.9), rgb(13 12 26 / 0) 55%); }
+  .hm__shotcap { position: absolute; z-index: 1; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); display: grid; gap: 4px; color: #fff; }
+  .hm__shottag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+  .hm__shottitle { font-weight: 600; font-size: 16px; line-height: 1.3; }
+  @media (hover: hover) and (pointer: fine) { .hm__shot:hover img { scale: 1.03; } }
 
-  /* Phone: Places as drawn, one column; the hairline between the two groups. */
+  .hm__steps { display: grid; gap: var(--space-5); position: relative; }
+  .hm__steps::before { content: ''; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 1px; background: var(--border-2); }
+  .hm__step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-4); }
+  .hm__num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); border: var(--border-w) solid var(--border-2); font-family: var(--font-mono); font-size: 13px; color: var(--text-1); }
+  .hm__sh { font-weight: 600; font-size: var(--text-title, 18px); color: var(--text-1); line-height: 32px; }
+  .hm__sp { margin-top: 2px; max-width: 58ch; color: var(--text-2); font-size: var(--text-body-s); line-height: 1.5; }
+  .hm__sp strong { color: var(--text-1); font-weight: 600; }
+  .hm__badge { display: inline-flex; padding: 1px 8px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text); font-size: 12px; font-weight: 600; }
+  .hm__more { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; font-size: var(--text-body-s); font-weight: 600; color: var(--text-1); }
+
+  .hm__ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-12); }
+  .hm__block { padding: var(--space-6); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); min-width: 0; }
+  .hm__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .hm__levels { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .hm__level { display: flex; align-items: baseline; gap: var(--space-3); }
+  .hm__levn { font-size: 32px; font-weight: 600; line-height: 1; color: var(--text-1); min-width: 2.2ch; }
+  .hm__levl { color: var(--text-2); font-size: var(--text-body-s); }
+  .hm__level--multi-source .hm__levn { color: var(--accent-text); }
+  .hm__note { margin-top: var(--space-4); font-size: var(--text-caption); color: var(--text-3); }
+  .hm__rank { display: grid; gap: 2px; margin-top: var(--space-3); }
+  .hm__rank li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 40px; border-bottom: var(--border-w) solid var(--border-1); font-size: var(--text-body-s); color: var(--text-1); }
+  .hm__rank li:last-child { border-bottom: 0; }
+  .hm__rank a, .hm__rank li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hm__rank a { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 3px; }
+  .hm__rk { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+  .hm__rc { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .hm__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+  @media (max-width: 1023px) { .hm__ledger { grid-template-columns: 1fr 1fr; } .hm__ledger .hm__block:first-child { grid-column: 1 / -1; } }
   @media (max-width: 767px) {
-    .hm__cols { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-8); }
-    .hm__stats { gap: var(--space-4) var(--space-6); }
-    .hm__chiplist :global(.chip) { height: var(--ctrl-size); }
-    .hm__p { font-size: var(--text-body-s); line-height: 1.3; }
-    .hm__method :global(.hm__btn) { --h: 44px; }
-    .hm__sources { margin-top: var(--space-6); padding-top: var(--space-8); border-top: var(--border-w) solid var(--border-1); }
+    .hm__case { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+    .hm__ledger { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hm__link :global(.icon) { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .hm__shot img { transition: none; } }
 </style>

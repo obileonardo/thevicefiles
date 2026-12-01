@@ -184,6 +184,24 @@ After Chime's screen recording comparing our map with GTA Base's (decision MS1).
 
 The sea runs past the poster's printed frame to the screen's edges, as GTA Base's map does. Everything outside the frame, inset 10 px past the frame line, is covered by one polygon in the poster's sea colour `#05adc8`, in its own pane above the tiles and under every pin (`MapCanvas.tsx`, `SEA`). The colour is the per-channel median of the pixels in three strips just inside the frame (east, west and north), read from `public/map/base.webp` by script: 3, 173, 200 / 7, 175, 202 / 4, 169, 197. Nobody looked at the image. What is printed inside the frame (the title, the legend box, the seal) still shows; the in-game basemap (IM1) replaces all of it.
 
+### Our own map (1 Dec 2026)
+
+The map's default basemap is now our own vector map, drawn by the browser instead of shown as a picture (decision MS2). The poster stays one click away as "Poster" in Basemap and layers.
+
+**How it is made (code only, nobody views the image):**
+
+```
+node scripts/map/poster-rgb.mjs <poster.jpg> <work>/half.rgb      # sRGB pixels at half size, outside the repo
+python -I scripts/map/trace-poster.py <work>/half.rgb <work>/traced.svg   # numpy + opencv-contrib-python-headless
+node scripts/map/own-map.mjs <work>/traced.svg                     # writes content/own-map.json and checks pins
+```
+
+`trace-poster.py` classifies pixels by colour rules taken from the poster's measured colour clusters (k-means, 14 colours: six cyans are water, 68% of the frame; greens and greys are land; near-white is roads and print; tan is sand). Land keeps the pieces that are mostly green, grey or sand and less than 35% white, so the legend box, the seal and printed titles drop out; enclosed water becomes lakes; grey becomes built-up areas; white lines near land are thinned to centre lines, pieces shorter than 120 px are dropped as lettering, and the rest are sorted into highway, main and minor roads by width. 1 Dec 2026 run: 78 land pieces, 218 lakes, 137 built-up areas, 128 beaches, 1,628 roads (166 highway, 262 main, 1,200 minor); 497 KiB. 695 of 892 collectible pins (77.9%) fall on traced land; most of the rest are fishing spots, stunts over water and pins that sit on water pixels in the poster itself.
+
+**What is not traced:** county and district borders, place names (no OCR) and parks (the poster's greens are relief shading). The drawing is an SVG with the hand-drawing template's layer names (`land`, `water-inland`, `parks`, `wetlands`, `beaches`, `urban`, `airports`, `roads-minor`, `roads-main`, `roads-highway`, `bridges`, `counties`, `districts`, `labels`), so these can be added by hand in Figma or Illustrator and run through `own-map.mjs` again: a closed shape named after a county in `counties` gets GTA Base's dashed outline and name on hover, and a dot named after a place in `labels` gets its name on the map (counties far out, the rest closer in).
+
+**How it draws (`src/components/map/ownMap.ts`):** fills on one canvas over the hidden poster tiles, our own palette (`OWN`), a thin coastline, roads whose width doubles with each zoom level (minor roads from zoom 2.5, highways in yellow with a casing), and two levels more zoom than the poster's tiles allow, since vectors stay sharp. The credit reads "Map: The Vice Files, traced from Rockstar Games' official map."
+
 ### Links
 
 These round-trip, so a view can be shared and survives a reload (`src/components/map/url.ts`): `?q=` (search), `?category=a,b` (type chips), `?region=` (region filter), `?view=3d` (the 3D view; 2D is left out), `?find=` (the open find), `?layer=a,b` (collectible layers that are on, so a page can link straight to a layer). Defaults are left out of the URL and unknown values are ignored. A link with `q`, `category` or `region` shows exactly that view from the default filters (spoilers and mature stay hidden); without them, the filters saved on the device apply.

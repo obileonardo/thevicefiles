@@ -14,7 +14,7 @@ type Props = {
   finds: MapFind[]; // the filtered finds that have a pin
   selected: string | null;
   hovered: string | null;
-  basemap: 'official' | 'muted';
+  basemap: 'own' | 'official' | 'muted';
   start: View2D | null;
   instant: boolean; // opened from the keyboard: skip the tilt-in
   onPin: (slug: string, el: HTMLElement) => void;
@@ -26,7 +26,7 @@ type Props = {
 };
 
 const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-const readTheme = (basemap: 'official' | 'muted'): Theme3D => ({
+const readTheme = (basemap: 'own' | 'official' | 'muted'): Theme3D => ({
   background: css('--bg', '#0d0c1a'),
   ground: css('--map-land', '#1f1f38'),
   accent: css('--accent', '#f976b0'),

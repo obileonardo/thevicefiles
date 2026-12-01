@@ -1060,3 +1060,15 @@
 :where(.vf-map) .lgb__rowwrap .lrow__label { flex: 1; min-width: 0; }
 :where(.vf-map) .lgb__rowwrap .lrow__count { flex: none; margin-left: auto; }
 :where(.vf-map) .lgb__only { position: absolute; right: 40px; top: 9px; background: var(--bg); }
+
+/* Our own vector map (ownMap.ts, docs/MAP.md "Our own map"): the poster's tiles, its blurred base and the sea mask
+   hide; the browser draws the map. The sea colour is OWN.sea. */
+:where(.vf-map) .map-canvas[data-basemap='own'] :is(.map-tiles, .map-base, .map-sea) { visibility: hidden; }
+:where(.vf-map.gb:not(.is-phone)) .map-stage:has(.map-canvas[data-basemap='own']), :where(.vf-map) .map-canvas.leaflet-container[data-basemap='own'] { background: #3fa9c4; }
+:where(.vf-map) .basemap__thumb--own { background: linear-gradient(135deg, #3fa9c4 0 30%, #cfe0b4 30% 70%, #3fa9c4 70%); }
+:where(.vf-map) .own-area-tip { padding: 4px 10px; border: 0; border-radius: 4px; background: rgb(13 12 26 / 0.85); color: #fff; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 14px; text-transform: uppercase; box-shadow: none; }
+:where(.vf-map) .own-area-tip::before { display: none; }
+:where(.vf-map) .own-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #34403a; text-shadow: 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; }
+:where(.vf-map) .own-label--county { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: #1d2621; }
+:where(.vf-map) .map-canvas[data-own-zoom='far'] .own-label:not(.own-label--county) { display: none; }
+:where(.vf-map) .map-canvas[data-own-zoom='near'] .own-label--county { opacity: 0.35; }

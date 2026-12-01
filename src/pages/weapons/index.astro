@@ -1,0 +1,48 @@
+---
+// Unique weapons, built like Rare vehicles (Chime's review, 1 Dec 2026: "the weapon should be similar to the
+// vehicles"): the same filter bar and card; each card opens the weapon's own page with where to get it on the map and
+// the credited video.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/site/PageHead.astro';
+import RideCard from '../../components/rides/RideCard.astro';
+import FilterBar from '../../components/rides/FilterBar.astro';
+import { regionById } from '../../lib/content';
+import { weapons, kindOf, weaponKinds } from '../../lib/weapons';
+import { cardImage } from '../../lib/finds';
+
+const county = (w: (typeof weapons)[number]) => {
+  for (const id of w.f.region_ids) { let r = regionById(id); while (r && r.type !== 'county' && r.parent) r = regionById(r.parent); if (r?.type === 'county') return r.name; }
+  return 'Leonida';
+};
+const counties = [...new Set(weapons.map(county))].sort().map((c) => ({ value: c, label: c, count: weapons.filter((w) => county(w) === c).length }));
+const filters = [
+  { key: 'kind', label: 'Kind', options: weaponKinds().map(([k, n]) => ({ value: k, label: k, count: n })) },
+  { key: 'county', label: 'County', options: counties },
+];
+const sorts = [{ value: 'name', label: 'Name, A to Z' }, { value: 'new', label: 'Newest in the guide' }];
+const pic = (w: (typeof weapons)[number]) => { const s = cardImage(w.f); return s ? { src: s.src, thumb: s.thumb } : null; };
+---
+<Base title="Unique weapons" description={`One-off guns in Leonida and where they are hidden: ${weapons.length} unique weapons, each with its place on the map and the video that shows it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Unique weapons', href: '/weapons' }]}>
+  <PageHead title="Unique weapons" count={weapons.length}>
+    <p>One-off guns hidden around Leonida: what each one is, exactly where it waits and the creator's video that shows the way.</p>
+  </PageHead>
+  <section class="wp" aria-label="All unique weapons" data-rides>
+    <FilterBar search="Search weapons and places" filters={filters} sorts={sorts} noun="weapons" total={weapons.length} />
+    <ul class="wp-grid" role="list" data-grid>
+      {weapons.map((w) => (
+        <li class="wp-item" data-item data-name={`${w.name} ${w.also ?? ''} ${w.in_game_name ?? ''} ${w.f.title} ${w.f.area ?? ''}`.toLowerCase()} data-kind={kindOf(w)} data-county={county(w)} data-added={w.f.added_at ?? ''} data-sortname={w.name}>
+          <RideCard href={`/weapons/${w.slug}`} name={w.name} maker={county(w)} img={pic(w)} pill={kindOf(w)} note={w.also ? `With the ${w.also}` : null} />
+        </li>
+      ))}
+    </ul>
+    <p class="wp-none" data-none hidden>No weapon matches. <button type="button" class="wp-none__btn" data-clear>Clear the filters</button></p>
+  </section>
+</Base>
+
+<style>
+  .wp { margin-top: var(--space-8); }
+  .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+  .wp-item[hidden] { display: none; }
+  .wp-none { margin-top: var(--space-6); color: var(--text-2); }
+  .wp-none__btn { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

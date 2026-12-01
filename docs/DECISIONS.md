@@ -591,3 +591,11 @@ Chime (co-owner), 1 Dec 2026: the map should look and feel like GTA Base's in-ga
 | ID | Decision | Why |
 |---|---|---|
 | IM1 | **The map's basemap is built from the owners' own screenshots of the in-game pause map,** stitched into one image and cut into tiles by a script, then used in place of the official poster. Existing pins move across with a fitted transform from matching points, so none is placed again. The screenshots and the stitched image are Rockstar's game imagery: build-only like the poster (never committed), and processed by script only, never viewed by AI (OS7). The owners check the result by eye. | The poster reads as a static print; the in-game map is what players know and what makes GTA Base's map feel alive. |
+
+## 2026-12-01: the desktop map screen follows GTA Base's layout (MS1)
+
+Chime (co-owner), 1 Dec 2026, from a screen recording comparing our map with GTA Base's: "get all of or most of GTA Base elements … first let us replicate it, then make it better". GTA Base's map image, pins, photos and code are theirs and are not used; the layout and interactions are rebuilt with our own code.
+
+| ID | Decision | Why |
+|---|---|---|
+| MS1 | **The desktop map screen is rebuilt on GTA Base's layout** (docs/MAP.md, "GTA Base layout, desktop"): one sidebar with a live search dropdown, Show all / Hide all / My filters / Hide found, "Only" on each legend row, Reset progress and two report links; continuous zoom; names on hover; the sea full bleed past the poster's frame. The HUD head, the Legend \| List tabs and the bottom hint row leave desktop. Not built yet: county outlines on hover (we have no county borders), photos in pin cards (we have no pictures of collectibles) and accounts. | Chime's recording showed our map with no pins (an old saved setting) inside a framed poster, next to GTA Base's full-screen, hover-and-click map. |

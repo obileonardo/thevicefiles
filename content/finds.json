@@ -6073,5 +6073,55 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "stoner-k17-motel-115",
+    "slug": "stoner-k17-motel-115",
+    "title": "Stoner K17 MCD in motel room 115",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "A motel, room 115 (east of the Couch Potato trailer, per Caspahz)",
+    "region_ids": [],
+    "location_description": "Room 115 of a run-down motel, east of the couch-in-a-tree spot according to Caspahz. The room is full of stoners and the pistol is on the nightstand. The man in the bathtub mutters the room safe's code, 4242.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A unique K17 automatic pistol with an extended magazine, so it fires like a small SMG from a pistol slot.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+      "creator": "Lucky Ghost",
+      "source_id": "yt-lucky-ghost"
+    },
+    "sources": [
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: neither video names the town.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

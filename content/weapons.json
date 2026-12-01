@@ -128,6 +128,20 @@
     "video": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
     "at": "5:27"
    }
+  },
+  {
+   "find": "stoner-k17-motel-115",
+   "name": "Stoner K17 MCD",
+   "kind": "Automatic pistol",
+   "in_game_name": "Stoner K17 MCD",
+   "maker": null,
+   "still": {
+    "src": "/weapons/stoner-k17-motel-115.jpg",
+    "thumb": "/weapons/stoner-k17-motel-115-640.jpg",
+    "creator": "Lucky Ghost",
+    "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+    "at": "8:34"
+   }
   }
  ]
 }

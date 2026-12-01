@@ -74,7 +74,9 @@ jobs:
           public/weapons/couch-potato-mustang-357.jpg
           public/weapons/couch-potato-mustang-357-640.jpg
           public/weapons/cockroach-xtreme-556-tequesta.jpg
-          public/weapons/cockroach-xtreme-556-tequesta-640.jpg'
+          public/weapons/cockroach-xtreme-556-tequesta-640.jpg
+          public/weapons/stoner-k17-motel-115.jpg
+          public/weapons/stoner-k17-motel-115-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

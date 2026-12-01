@@ -114,6 +114,20 @@
     "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
     "at": "10:49"
    }
+  },
+  {
+   "find": "cockroach-xtreme-556-tequesta",
+   "name": "Cockroach Xtreme 556",
+   "kind": "Carbine rifle",
+   "in_game_name": "Cockroach Xtreme 556 Assault Rifle",
+   "maker": null,
+   "still": {
+    "src": "/weapons/cockroach-xtreme-556-tequesta.jpg",
+    "thumb": "/weapons/cockroach-xtreme-556-tequesta-640.jpg",
+    "creator": "Caspahz",
+    "video": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+    "at": "5:27"
+   }
   }
  ]
 }

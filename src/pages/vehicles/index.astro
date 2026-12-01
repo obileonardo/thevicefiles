@@ -1,11 +1,13 @@
 ---
-// Rare vehicles: the garage (Chime's hard reference for vehicles is gtaviper.com, 1 Dec 2026). Its structure, in our
-// own style and words: a split hero (a tilted wall of rides, the headline, two actions, three numbers), "Browse by
-// class" tiles, then the database: search, class / maker / tracker filters, sort, a live count and a grid of cards.
+// Rare vehicles (Chime's reference for vehicles is gtaviper.com, 1 Dec 2026): only how it shows each vehicle and how
+// the section is structured, not its home page. A plain page head, then the database: search, class / maker / tracker
+// filters, sort, a live count and a grid of cards. Each card: the picture with a class pill and a seat count, then
+// the maker over the name in capitals.
 // Every vehicle is one of our vehicle finds (src/lib/vehicles.ts); facts no source states show as a dash.
 // Spoilers: the card is listed with its art covered until the visitor's chapter setting reaches it (as on /explore).
 import Base from '../../layouts/Base.astro';
 import ChapterControl from '../../components/ChapterControl.astro';
+import PageHead from '../../components/site/PageHead.astro';
 import { vehicles, classOf, vehicleClasses, vehicleMakers } from '../../lib/vehicles';
 import { findStill } from '../../lib/media';
 import { cardImage } from '../../lib/finds';
@@ -13,56 +15,16 @@ import { iconSvg } from '../../icons/render';
 
 const classes = vehicleClasses();
 const makers = vehicleMakers();
-const withWhere = vehicles.filter((v) => v.f.location_description).length;
 const art = (v: (typeof vehicles)[number]) => ({ still: cardImage(v.f), late: !cardImage(v.f) && v.f.spoiler && v.f.chapter_gate ? findStill(v.f) : null });
-// The hero wall: every ride, repeated to fill three tilted columns.
-const wall = Array.from({ length: 9 }, (_, i) => vehicles[i % vehicles.length]);
 ---
 <Base title="Rare vehicles" description={`Rare, beautiful rides in Leonida worth hunting for: ${vehicles.length} vehicles, where to find them and what it takes to drive away.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Rare vehicles', href: '/vehicles' }]}>
-  <section class="vh-hero">
-    <div class="vh-wall" aria-hidden="true"><div class="vh-wall__in">
-      {[0, 1, 2].map((c) => (
-        <div class="vh-wall__col">
-          {wall.slice(c * 3, c * 3 + 3).map((v) => {
-            const a = art(v);
-            return <span class="vh-wall__tile">{a.still ? <img src={a.still.thumb} alt="" loading="eager" decoding="async" /> : <span class="vh-glow"><b>{v.model}</b><small>{v.f.spoiler ? ['Spoiler', v.f.chapter_gate].filter(Boolean).join(' · ') : (v.manufacturer ?? '')}</small></span>}</span>;
-          })}
-        </div>
-      ))}
-    </div></div>
-    <div class="vh-hero__text">
-      <p class="vh-kicker">The rare vehicle garage</p>
-      <h1 class="vh-title">Every rare ride.<span>One garage.</span></h1>
-      <p class="vh-lede">Rare, beautiful rides in Leonida worth hunting for: who makes them, the real car behind them, what it takes to drive away, and exactly where they wait.</p>
-      <div class="vh-actions">
-        <a class="vh-btn vh-btn--fill" href="#garage">Browse vehicles</a>
-        <a class="vh-btn" href="/map?category=vehicle">Open the map</a>
-      </div>
-      <dl class="vh-stats">
-        <div><dt>Vehicles</dt><dd>{vehicles.length}</dd></div>
-        <div><dt>Manufacturers</dt><dd>{makers.length}</dd></div>
-        <div><dt>With directions</dt><dd>{withWhere}</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="vh-classes" aria-labelledby="vh-classes-h">
-    <p class="vh-kicker">Pick your ride</p>
-    <h2 class="vh-h2" id="vh-classes-h">Browse by class</h2>
-    <ul class="vh-ctiles" role="list">
-      {classes.map(([c, n]) => (
-        <li><button class="vh-ctile" type="button" data-class-pick={c}><span class="vh-ctile__name">{c}</span><span class="vh-ctile__n">{n} {n === 1 ? 'vehicle' : 'vehicles'}</span><span class="vh-ctile__go" set:html={iconSvg('arrow-right' as never, { size: 18 })} /></button></li>
-      ))}
-    </ul>
-  </section>
+  <PageHead title="Rare vehicles" count={vehicles.length}>
+    <p>Rare, beautiful rides in Leonida worth hunting for: the maker, the class, the real car behind it and exactly where it waits.</p>
+  </PageHead>
 
   <section class="vh-db" id="garage" aria-labelledby="vh-db-h" data-vh>
     <div class="vh-db__head">
-      <div>
-        <p class="vh-kicker">Database</p>
-        <h2 class="vh-h2" id="vh-db-h">Vehicles</h2>
-        <p class="vh-db__lede">Filter every rare ride by class, maker and how it is secured.</p>
-      </div>
+      <h2 class="vh-db__lede" id="vh-db-h">Filter every rare ride by class, maker and how it is secured.</h2>
       <ChapterControl />
     </div>
     <div class="vh-filters">
@@ -80,15 +42,17 @@ const wall = Array.from({ length: 9 }, (_, i) => vehicles[i % vehicles.length]);
           <li class="vh-item" data-name={`${v.name} ${v.f.title}`.toLowerCase()} data-class={classOf(v)} data-maker={v.manufacturer ?? ''} data-tracker={v.tracker === null ? 'unknown' : v.tracker ? 'yes' : 'no'} data-added={v.f.added_at ?? ''} data-model={v.model}>
             <a class="vh-card" href={`/vehicles/${v.slug}`}>
               <span class="vh-card__img">
-                {a.still ? <img src={a.still.thumb} srcset={`${a.still.thumb} 320w, ${a.still.src} 1280w`} sizes="(max-width: 767px) 92vw, 360px" alt="" loading="lazy" decoding="async" /> : <span class="vh-glow"><b>{v.f.spoiler ? 'Spoiler' : 'No clip yet'}</b>{v.f.chapter_gate && <small>{v.f.chapter_gate}</small>}</span>}
+                {a.still ? <img src={a.still.thumb} srcset={`${a.still.thumb} 320w, ${a.still.src} 1280w`} sizes="(max-width: 767px) 92vw, 360px" alt="" loading="lazy" decoding="async" /> : <span class="vh-blank"><span class="vh-blank__maker">{v.manufacturer ?? ''}</span>{v.f.spoiler && <span class="vh-blank__note">Spoiler{v.f.chapter_gate ? ` · ${v.f.chapter_gate}` : ''}</span>}</span>}
                 {a.late && <img class="vh-late" data-chapter-src={a.late.thumb} data-chapter-gate={v.f.chapter_gate} alt="" loading="lazy" decoding="async" hidden />}
-                <span class="vh-badge">{classOf(v)}</span>
-                {v.edition && <span class="vh-badge vh-badge--r">{v.edition}</span>}
+                {v.edition && <span class="vh-pill vh-pill--tl">{v.edition}</span>}
+                <span class="vh-pills">
+                  <span class="vh-pill"><span set:html={iconSvg('car' as never, { size: 14 })} />{classOf(v)}</span>
+                  {v.seats !== null && <span class="vh-pill" title="Seats"><span set:html={iconSvg('person' as never, { size: 14 })} />{v.seats}</span>}
+                </span>
               </span>
               <span class="vh-card__body">
                 <span class="vh-card__maker">{v.manufacturer ?? 'Maker not known'}</span>
                 <span class="vh-card__model">{v.year ? `${v.model} ${v.year}` : v.model}</span>
-                <span class="vh-card__where">{v.f.area}</span>
               </span>
             </a>
           </li>
@@ -121,56 +85,15 @@ const wall = Array.from({ length: 9 }, (_, i) => vehicles[i % vehicles.length]);
       root.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
     };
     root.querySelectorAll('[data-f]').forEach((el) => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply));
-    document.querySelectorAll<HTMLButtonElement>('[data-class-pick]').forEach((b) => b.addEventListener('click', () => {
-      (f('class') as HTMLSelectElement).value = b.dataset.classPick!;
-      apply();
-      root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }));
   }
 </script>
 
 <style>
-  .vh-kicker { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
-  .vh-h2 { margin-top: var(--space-2); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: var(--text-h1, 40px); line-height: var(--leading-display); text-transform: uppercase; }
-
-  /* Hero: gtaviper's split, a tilted wall of rides on the left, the words on the right. */
-  .vh-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; min-height: min(78vh, 720px); }
-  .vh-wall { position: relative; height: min(70vh, 640px); overflow: hidden; border-radius: var(--radius-m); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
-  .vh-wall__in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; transform: rotate(-8deg) scale(1.12); transform-origin: 50% 40%; }
-  .vh-wall__col { display: flex; flex-direction: column; gap: 14px; }
-  .vh-wall__col:nth-child(2) { margin-top: -90px; }
-  .vh-wall__col:nth-child(3) { margin-top: -30px; }
-  .vh-wall__tile { display: block; aspect-ratio: 3 / 4; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); border: 3px solid var(--bg); }
-  .vh-wall__tile img { width: 100%; height: 100%; object-fit: cover; }
-  .vh-glow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; padding: 12px; text-align: center; background: var(--glow-hero), var(--surface-2); color: var(--text-1); }
-  .vh-glow b { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 20px; line-height: 1; text-transform: uppercase; }
-  .vh-glow small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
-  .vh-title { margin-top: var(--space-4); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(48px, 6.4vw, 96px); line-height: 0.92; letter-spacing: var(--tracking-display); text-transform: uppercase; }
-  .vh-title span { display: block; color: var(--accent); }
-  .vh-lede { max-width: 520px; margin-top: var(--space-6); font-size: var(--text-body-l); line-height: var(--leading-body); color: var(--text-2); }
-  .vh-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
-  .vh-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: var(--radius-s); border: 2px solid var(--text-1); font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-1); text-decoration: none; transition: transform var(--dur-press) var(--ease-out); }
-  .vh-btn--fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .vh-btn:active { transform: scale(0.97); }
-  .vh-stats { display: flex; gap: var(--space-8); margin-top: var(--space-10); }
-  .vh-stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
-  .vh-stats div + div { padding-left: var(--space-8); border-left: var(--border-w) solid var(--border-2); }
-  .vh-stats dd { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 52px; line-height: 1; }
-  .vh-stats dt { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
-
-  /* Browse by class: big tiles, name, count, arrow. */
-  .vh-classes { margin-top: var(--space-16, 96px); }
-  .vh-ctiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); margin-top: var(--space-6); }
-  .vh-ctile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 120px; padding: var(--space-5, 20px); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); text-align: left; cursor: pointer; transition: border-color var(--dur-colour) var(--ease-colour); }
-  .vh-ctile__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; }
-  .vh-ctile__n { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
-  .vh-ctile__go { position: absolute; right: 16px; bottom: 16px; display: grid; color: var(--accent-text); }
-  @media (hover: hover) and (pointer: fine) { .vh-ctile:hover { border-color: var(--accent); } }
 
   /* The database. */
-  .vh-db { margin-top: var(--space-16, 96px); scroll-margin-top: 96px; }
+  .vh-db { margin-top: var(--space-8); scroll-margin-top: 96px; }
   .vh-db__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-  .vh-db__lede { margin-top: var(--space-2); color: var(--text-2); }
+  .vh-db__lede { font-size: var(--text-body); font-weight: 400; color: var(--text-2); }
   .vh-filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: var(--space-3); margin-top: var(--space-6); padding: var(--space-4); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); }
   .vh-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .vh-field__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
@@ -185,25 +108,23 @@ const wall = Array.from({ length: 9 }, (_, i) => vehicles[i % vehicles.length]);
   .vh-card__img { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; }
   .vh-card__img img { width: 100%; height: 100%; object-fit: cover; }
   .vh-late:not([hidden]) { position: absolute; inset: 0; }
-  .vh-badge { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: var(--radius-full); background: rgb(0 0 0 / 0.65); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .vh-badge--r { left: auto; right: 10px; background: var(--accent); color: var(--on-accent); }
-  .vh-card__body { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; }
-  .vh-card__maker { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 14px; color: var(--text-2); }
-  .vh-card__model { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; }
-  .vh-card__where { margin-top: 6px; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* gtaviper's card: class and seat pills on the picture, the maker in script over the name in capitals. */
+  .vh-pills { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+  .vh-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .vh-pill span { display: grid; }
+  .vh-pill--tl { position: absolute; left: 10px; top: 10px; background: var(--accent); color: var(--on-accent); }
+  .vh-blank { position: relative; display: block; width: 100%; height: 100%; background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%), var(--surface-2); }
+  .vh-blank__maker { position: absolute; left: 14px; top: 12px; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-1); }
+  .vh-blank__note { position: absolute; left: 14px; bottom: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .vh-card__body { display: flex; flex-direction: column; gap: 0; padding: 12px 16px 16px; }
+  .vh-card__maker { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 17px; line-height: 1.1; color: var(--accent-text); }
+  .vh-card__model { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; }
   @media (hover: hover) and (pointer: fine) { .vh-card:hover { border-color: var(--accent); } }
   .vh-card:active { transform: scale(0.99); }
   .vh-none { margin-top: var(--space-6); color: var(--text-2); }
 
   @media (max-width: 1023px) {
-    .vh-hero { grid-template-columns: 1fr; min-height: 0; }
-    .vh-wall { height: 320px; order: 2; }
     .vh-filters { grid-template-columns: 1fr 1fr; }
     .vh-field--search { grid-column: 1 / -1; }
-  }
-  @media (max-width: 767px) {
-    .vh-stats { gap: var(--space-4); }
-    .vh-stats div + div { padding-left: var(--space-4); }
-    .vh-stats dd { font-size: 40px; }
   }
 </style>

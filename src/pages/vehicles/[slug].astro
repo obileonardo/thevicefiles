@@ -1,0 +1,152 @@
+---
+// One rare vehicle (gtaviper.com's vehicle page, Chime's hard reference, 1 Dec 2026, in our own style): class and
+// edition badges, the maker over the model, the find's summary and the real car behind it, then Stats, Where to find
+// it and Credit, and more rides. The clip, sources and credit stay the find's own (src/lib/vehicles.ts); its full
+// page is one link away. Facts no source states show as a dash. Spoilers: the Clip gate covers the clip.
+import Base from '../../layouts/Base.astro';
+import Clip from '../../components/Clip.astro';
+import Verification from '../../components/Verification.astro';
+import { vehicles, classOf, yesNo, type Vehicle } from '../../lib/vehicles';
+import { cardImage, verificationNote } from '../../lib/finds';
+import { iconSvg } from '../../icons/render';
+
+export function getStaticPaths() {
+  return vehicles.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props as { v: Vehicle };
+const f = v.f;
+const more = vehicles.filter((x) => x.slug !== v.slug);
+const stats: [string, string][] = [
+  ['Class', v.class ?? '—'],
+  ['Manufacturer', v.manufacturer ?? '—'],
+  ['Model year', v.year ?? '—'],
+  ['Seats', v.seats !== null ? String(v.seats) : '—'],
+  ['Tracker', yesNo(v.tracker)],
+  ['Key Cloner needed', yesNo(v.key_cloner)],
+  ['Edition', v.edition ?? 'Every edition'],
+  ['Available from', f.chapter_gate ?? '—'],
+];
+const credits = [...new Set([f.clip?.creator, ...f.sources.map((s) => s.creator)].filter(Boolean))] as string[];
+---
+<Base title={v.name} description={`${v.name}: ${f.summary}`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Rare vehicles', href: '/vehicles' }, { name: v.name, href: `/vehicles/${v.slug}` }]} ogType="article">
+  <nav class="vd-crumbs" aria-label="Breadcrumb"><a href="/vehicles">Rare vehicles</a><span aria-hidden="true">/</span><span>{v.name}</span></nav>
+
+  <section class="vd-top">
+    <div class="vd-media">
+      {f.clip ? <Clip clip={f.clip} title={f.title} spoiler={f.spoiler} mature={f.mature} chapterGate={f.chapter_gate} /> : <span class="vd-glow">No clip yet</span>}
+    </div>
+    <div class="vd-text">
+      <p class="vd-badges">
+        <span class="vd-badge">{classOf(v)}</span>
+        {v.edition && <span class="vd-badge vd-badge--accent">{v.edition}</span>}
+        {f.spoiler && <span class="vd-badge vd-badge--line">Spoiler{f.chapter_gate ? ` · ${f.chapter_gate}` : ''}</span>}
+      </p>
+      <p class="vd-maker">{v.manufacturer ?? 'Maker not known'}</p>
+      <h1 class="vd-model">{v.model}{v.year && <span> {v.year}</span>}</h1>
+      <p class="vd-lede">{f.summary}</p>
+      <p class="vd-real"><span>Real-life inspiration</span>{v.real_life ?? 'Not stated by our sources yet'}</p>
+      {v.naming_note && <p class="vd-note">{v.naming_note}</p>}
+      <div class="vd-actions">
+        <a class="vd-btn vd-btn--fill" href={`/map?find=${encodeURIComponent(v.slug)}`}><span set:html={iconSvg('map' as never, { size: 18 })} />Show on the map</a>
+        <a class="vd-btn" href={`/finds/${v.slug}`}>Clip, sources and credit</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vd-tabs" aria-label="On this page"><a href="#stats">Stats</a><a href="#where">Where to find it</a><a href="#credit">Credit</a></nav>
+
+  <section class="vd-sec" id="stats" aria-labelledby="stats-h">
+    <h2 class="vd-h2" id="stats-h">Stats</h2>
+    <dl class="vd-stats">
+      {stats.map(([k, val]) => <div class:list={{ 'is-empty': val === '—' }}><dt>{k}</dt><dd>{val}</dd></div>)}
+    </dl>
+    <p class="vd-small">A dash means none of our sources says yet. Seen it in game? <a href="/corrections">Tell us</a>.</p>
+  </section>
+
+  <section class="vd-sec" id="where" aria-labelledby="where-h">
+    <h2 class="vd-h2" id="where-h">Where to find it</h2>
+    <div class="vd-where">
+      <p class="vd-area"><span set:html={iconSvg('pin' as never, { size: 20 })} />{f.area ?? 'Leonida'}</p>
+      {f.location_description ? <p class="vd-directions">{f.location_description}</p> : <p class="vd-directions">No confirmed location yet.</p>}
+      <p class="vd-small">{f.pin ? 'Pinned on the map.' : 'Not pinned on the map yet: pins are placed by hand from each clip. The map opens on its written directions.'}</p>
+      <a class="vd-btn" href={`/map?find=${encodeURIComponent(v.slug)}`}>Open the map</a>
+    </div>
+  </section>
+
+  <section class="vd-sec" id="credit" aria-labelledby="credit-h">
+    <h2 class="vd-h2" id="credit-h">Credit</h2>
+    <div class="vd-credit">
+      <p><Verification level={f.verification} /> <span class="vd-small">{verificationNote[f.verification] ?? ''}</span></p>
+      {credits.length > 0 && <p>From {credits.join(', ')}. {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${v.slug}`}>find page</a>.</p>}
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="vd-sec" aria-labelledby="more-h">
+      <h2 class="vd-h2" id="more-h">More rare rides</h2>
+      <ul class="vd-more" role="list">
+        {more.map((m) => {
+          const still = cardImage(m.f);
+          return (
+            <li><a class="vd-card" href={`/vehicles/${m.slug}`}>
+              <span class="vd-card__img">{still ? <img src={still.thumb} alt="" loading="lazy" decoding="async" /> : <span class="vd-glow"><b>{m.f.spoiler ? 'Spoiler' : 'No clip yet'}</b>{m.f.chapter_gate && <small>{m.f.chapter_gate}</small>}</span>}<span class="vd-badge vd-badge--on">{classOf(m)}</span></span>
+              <span class="vd-card__maker">{m.manufacturer ?? '—'}</span>
+              <span class="vd-card__model">{m.model}</span>
+            </a></li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .vd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .vd-crumbs a { color: var(--accent-text); }
+  .vd-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-10); align-items: start; margin-top: var(--space-6); }
+  .vd-media { border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); }
+  .vd-glow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; min-height: 120px; aspect-ratio: 16 / 9; padding: 12px; background: var(--glow-hero), var(--surface-2); text-align: center; }
+  .vd-glow b { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 20px; text-transform: uppercase; }
+  .vd-glow small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .vd-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vd-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-full); background: var(--surface-2); color: var(--text-1); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .vd-badge--accent { background: var(--accent); color: var(--on-accent); }
+  .vd-badge--line { background: none; border: var(--border-w) solid var(--border-2); color: var(--text-2); }
+  .vd-badge--on { position: absolute; left: 8px; top: 8px; background: rgb(0 0 0 / 0.65); color: #fff; }
+  .vd-maker { margin-top: var(--space-5, 20px); font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 20px; color: var(--text-2); }
+  .vd-model { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase; }
+  .vd-model span { color: var(--accent); }
+  .vd-lede { margin-top: var(--space-5, 20px); font-size: var(--text-body-l); line-height: var(--leading-body); color: var(--text-2); }
+  .vd-real { display: flex; flex-direction: column; gap: 4px; margin-top: var(--space-5, 20px); padding-left: 14px; border-left: 3px solid var(--accent); font-weight: 600; }
+  .vd-real span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .vd-note { margin-top: var(--space-2); font-size: 13px; color: var(--text-3); }
+  .vd-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .vd-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid var(--text-1); font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-1); text-decoration: none; }
+  .vd-btn span { display: grid; }
+  .vd-btn--fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .vd-tabs { position: sticky; top: 84px; z-index: 5; display: flex; gap: var(--space-2); margin-top: var(--space-12); padding: 6px; width: fit-content; border-radius: var(--radius-full); background: var(--glass-fill-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: var(--border-w) solid var(--glass-border); }
+  .vd-tabs a { padding: 8px 16px; border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .vd-tabs a:hover { background: var(--glass-hover); color: var(--text-1); } }
+  .vd-sec { margin-top: var(--space-12); scroll-margin-top: 150px; }
+  .vd-h2 { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 32px; text-transform: uppercase; }
+  .vd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: var(--space-5, 20px); border-radius: var(--radius-m); overflow: hidden; background: var(--border-1); border: var(--border-w) solid var(--border-1); }
+  .vd-stats div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: var(--surface-1); }
+  .vd-stats dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .vd-stats dd { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; text-transform: uppercase; }
+  .vd-stats .is-empty dd { color: var(--text-3); }
+  .vd-small { margin-top: var(--space-3); font-size: 13px; color: var(--text-3); }
+  .vd-small a, .vd-credit a { color: var(--accent-text); }
+  .vd-where { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); max-width: 760px; margin-top: var(--space-5, 20px); padding: var(--space-6); border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); }
+  .vd-area { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .vd-area span { display: grid; color: var(--accent-text); }
+  .vd-directions { font-size: var(--text-body-l); line-height: var(--leading-body); color: var(--text-2); }
+  .vd-credit { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5, 20px); color: var(--text-2); }
+  .vd-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-5, 20px); }
+  .vd-card { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; }
+  .vd-card__img { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 8px; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-2); }
+  .vd-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .vd-card__maker { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 14px; color: var(--text-2); }
+  .vd-card__model { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 22px; text-transform: uppercase; }
+  @media (max-width: 1023px) { .vd-top { grid-template-columns: 1fr; } .vd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

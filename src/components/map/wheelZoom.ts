@@ -79,12 +79,12 @@ export function enableWheelZoom(lib: typeof Leaflet, map: Leaflet.Map) {
 
   // Safari's trackpad pinch: gesture events carry the scale since the gesture began.
   type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number };
-  box.addEventListener('gesturestart', (e) => { e.preventDefault(); gestureStart = 1; gestureZoom = map.getZoom(); begin(e as GestureEvent); }, { passive: false } as AddEventListenerOptions);
+  box.addEventListener('gesturestart', (e) => { e.preventDefault(); gestureStart = 1; gestureZoom = map.getZoom(); const g = e as GestureEvent; begin({ x: g.clientX, y: g.clientY }); }, { passive: false } as AddEventListenerOptions);
   box.addEventListener('gesturechange', (e) => {
     e.preventDefault();
     const g = e as GestureEvent;
     const want = clamp(gestureZoom + Math.log2(g.scale / gestureStart));
-    nudge(want - target, g);
+    nudge(want - target, { x: g.clientX, y: g.clientY });
   }, { passive: false } as AddEventListenerOptions);
   box.addEventListener('gestureend', (e) => { e.preventDefault(); }, { passive: false } as AddEventListenerOptions);
 }

@@ -1,12 +1,12 @@
 ---
-// One fit, after gtafits' outfit page (Chime's reference, 1 Dec 2026): the photos, the name and the player who posted
-// it, "Shop the look" (every tagged piece and the stores that sell it) and "Where to buy" (the stores numbered on a
-// window of our map). Credited to the player and to GTA 6 Fits, with a link to the original post.
+// One fit: the photos, the name and the player who made it, "Shop the look" (every tagged piece and the stores that
+// sell it) and "Where to buy" (the stores numbered on a window of our map). Credited to the player by name, as plain
+// text that links nowhere (Chime, 1 Dec 2026). Nothing on the page links away from the site.
 import Base from '../../layouts/Base.astro';
 import StoresMap from '../../components/rides/StoresMap.astro';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { fits, fitsSource, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
+import { fits, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
 
 export function getStaticPaths() {
   return fits.map((f) => ({ params: { id: f.id }, props: { fit: f } }));
@@ -16,7 +16,7 @@ const shops = storesOfFit(fit);
 const spots = shops.map((s, i) => ({ x: s.store.x, y: s.store.y, n: i + 1, label: s.store.name }));
 const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slice(0, 4);
 ---
-<Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}. From GTA 6 Fits.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
+<Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
   <div class="fd">
     <div class="fd__photos">
@@ -25,19 +25,19 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
     <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
       <h1 class="fd__name">{fit.name}</h1>
-      <p class="fd__by">by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a> on <a href={fit.url} target="_blank" rel="noopener">GTA 6 Fits</a>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
+      <p class="fd__by">Made by <span class="fd__player">{fit.player}</span>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
       {fit.styles.length > 0 && <ul class="fd__styles" role="list" aria-label="Styles">{fitStyles.filter((s) => fit.styles.includes(s.id)).map((s) => <li><a href={`/fits?style=${s.id}`}>{s.label}</a></li>)}</ul>}
       {fit.description && <p class="fd__desc">{fit.description}</p>}
 
       <h2 class="fd__h">Shop the look</h2>
-      {fit.items.length === 0 ? <p class="fd__none">No pieces tagged yet. <a href={fit.url} target="_blank" rel="noopener">See it on GTA 6 Fits</a>.</p> : (
+      {fit.items.length === 0 ? <p class="fd__none">No pieces tagged yet.</p> : (
         <ol class="fd__items">
           {fit.items.map((it, i) => (
             <li class="fd__item">
               <span class="fd__num">{i + 1}</span>
               {it.img ? <img class="fd__thumb" src={it.img} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="fd__thumb" />}
               <span class="fd__itxt">
-                <a class="fd__iname" href={it.url} target="_blank" rel="noopener">{it.name}</a>
+                <span class="fd__iname">{it.name}</span>
                 <span class="fd__sold">{it.stores.length ? `Sold at ${[...new Set(it.stores.map((s) => fitStores.get(s)?.name).filter(Boolean))].slice(0, 3).join(', ')}${it.stores.length > 3 ? ` and ${it.stores.length - 3} more` : ''}` : 'No known store yet'}</span>
               </span>
             </li>
@@ -54,7 +54,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
           </ol>
         </>
       )}
-      <p class="fd__credit">Outfit, photos and store data from <a href={fitsSource.url} target="_blank" rel="noopener">GTA 6 Fits</a>; posted by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a>. <a href={fit.url} target="_blank" rel="noopener">Original post</a>.</p>
+      <p class="fd__credit">Outfit and photos by {fit.player}.</p>
     </div>
   </div>
 
@@ -78,7 +78,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   @media (hover: hover) and (pointer: fine) { .fd__photo:hover img { scale: 1.02; } .fd__zoom { opacity: 0; } .fd__photo:hover .fd__zoom, .fd__photo:focus-visible .fd__zoom { opacity: 1; } }
   .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
   .fd__by { margin-top: var(--space-3); color: var(--text-2); }
-  .fd__by a, .fd__credit a, .fd__none a { color: var(--accent-text); }
+  .fd__player { color: var(--text-1); font-weight: 600; }
   .fd__styles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-4); }
   .fd__styles a { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); color: var(--text-1); font-size: 13px; font-weight: 600; text-decoration: none; }
   @media (hover: hover) and (pointer: fine) { .fd__styles a:hover { background: var(--surface-2); } }

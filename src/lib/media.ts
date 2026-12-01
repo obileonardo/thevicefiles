@@ -3,6 +3,7 @@
 // that `pnpm clips:resolve` writes. Shorts are skipped: their thumbnails are portrait and crop badly.
 // A find without a still falls back to the sunrise glow (--glow-hero) in the components.
 import { categoryById, type Find } from './content';
+import { regionLabel as placeOf } from './map-fields';
 import { categorySingular } from './map-fields';
 import { clipKey, clipStill, clipEmbed, clipVerb, clipLabels, youtubeId, ytThumb, type ClipMedia, type ClipRef, type Still } from './clip';
 import type { IconName } from '../components/ui/icons';
@@ -73,3 +74,14 @@ const chips: Record<string, string> = {
   activity: 'Activities', glitch: 'Glitches', paranormal: 'Paranormal',
 };
 export const categoryChipLabel = (id: string) => chips[id] ?? categoryById(id)?.label ?? id;
+
+/**
+ * The words on a find card that has no picture (Card's glow), so a row of them is not one label repeated: a spoiler
+ * says so; a crossover names the game it points to; anything else names its place.
+ */
+export const glowText = (f: Find) => {
+  if (f.spoiler) return 'Spoiler';
+  const game = f.crossover_games?.[0]?.replace(/^Grand Theft Auto\s*/i, 'GTA ').replace(/\s*\(.*\)$/, '').replace(/: The Definitive Edition$/, '');
+  if (game) return game;
+  return placeOf(f);
+};

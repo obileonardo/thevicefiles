@@ -2,14 +2,15 @@
 // The card. One style for every card on the site (Apple TV row cards): 16:9 media with a 12px radius and a 1px edge,
 // then a kicker, a title and a meta line set under the media, on the page ground.
 // framed: puts the whole card on --surface-1 with a 1px border and padding (panels, Going cards, About cards).
-// No image: the card shows the dispersed sunrise glow with the kicker in display caps (finds without art).
+// No image: the card shows the dispersed sunrise glow with the kicker in display caps (finds without art), or `glow`
+// when given (Chime, 1 Dec 2026: a wall of identical "ROCKSTAR CROSSOVER" tiles; finds now pass their game or place).
 // The whole card is one link when href is set.
 // line: Unseen Studio's caption (home "Selected finds"): no kicker line; the title and the meta sit on two lines at
 // one size (20, 600 and 400) with an arrow at the right and a 1px rule 8px under, each line ellipsed. The kicker
 // still names the glow when there is no image. Hover lifts the media 4px and nudges the arrow.
 import Icon from './Icon.astro';
-interface Props { href?: string; image?: string | null; srcset?: string; sizes?: string; imageAlt?: string; kicker?: string; title: string; meta?: string; framed?: boolean; line?: boolean; ratio?: string; class?: string; loading?: 'lazy' | 'eager' }
-const { href, image, srcset, sizes, imageAlt = '', kicker, title, meta, framed = false, line = false, ratio = '16 / 9', class: className, loading = 'lazy' } = Astro.props;
+interface Props { glow?: string | null; glowLogo?: string | null; href?: string; image?: string | null; srcset?: string; sizes?: string; imageAlt?: string; kicker?: string; title: string; meta?: string; framed?: boolean; line?: boolean; ratio?: string; class?: string; loading?: 'lazy' | 'eager' }
+const { glow = null, glowLogo = null, href, image, srcset, sizes, imageAlt = '', kicker, title, meta, framed = false, line = false, ratio = '16 / 9', class: className, loading = 'lazy' } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 <Tag class:list={['card', { 'card--framed': framed, 'card--line': line }, className]} href={href}>
@@ -17,7 +18,7 @@ const Tag = href ? 'a' : 'div';
     {image ? (
       <img src={image} srcset={srcset} sizes={sizes} alt={imageAlt} loading={loading} decoding="async" width="1280" height="720" />
     ) : (
-      <div class="card__glow" aria-hidden="true"><span>{kicker}</span></div>
+      <div class="card__glow" aria-hidden="true">{glowLogo ? <img class="card__logo" src={glowLogo} alt="" loading="lazy" decoding="async" /> : <span>{glow ?? kicker}</span>}</div>
     )}
     <slot name="media" />
   </div>
@@ -53,6 +54,8 @@ const Tag = href ? 'a' : 'div';
   .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-card-lift) var(--ease-out); }
   /* A still that failed to load shows the no-image glow (Base.astro marks it data-failed). */
   .card__media:has(> img[data-failed]) { background: var(--glow-hero), var(--surface-1); }
+  .card__glow:has(> .card__logo) { display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; }
+  .card__media .card__glow > img.card__logo { display: block; position: static; inset: auto; object-fit: contain !important; width: 68%; max-width: 68%; height: auto; max-height: 40%; object-fit: contain; opacity: 0.95; }
   .card__glow {
     position: absolute;
     inset: 0;

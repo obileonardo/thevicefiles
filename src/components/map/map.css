@@ -930,3 +930,81 @@
 :where(.vf-map) .lgb .lrow[aria-pressed='false'] .lgb__progress { opacity: 0.4; }
 :where(.vf-map) .ccard__found { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 36px; margin-top: 8px; padding: 0 14px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); font-weight: 600; color: var(--text-1); }
 :where(.vf-map) .ccard__found.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---- GTA Base layout (Chime's hard reference, 1 Dec 2026): a docked full-height sidebar that folds away, square
+   controls down the top right, a card on the map at the picked pin with a pulsing ring, X / Y under the pointer. ---- */
+:where(.vf-map.gb:not(.is-phone)) .mpanel {
+  left: 0; top: 0; bottom: 0; height: 100%; max-height: none;
+  border-radius: 0; border-width: 0 var(--border-w) 0 0;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  transition: translate 240ms var(--ease-out), opacity var(--dur-peek-in) var(--ease-out);
+}
+:where(.vf-map.gb:not(.is-phone)) .mpanel__scroll { padding-top: 12px; border-radius: 0; }
+:where(.vf-map.gb)[data-panel='closed'] .mpanel { translate: -100% 0; }
+:where(.vf-map.gb) .gb-fold {
+  position: absolute; top: 50%; left: var(--map-panel-w); z-index: 31; display: grid; place-items: center; width: 24px; height: 56px; margin-top: -28px;
+  border-radius: 0 var(--radius-s) var(--radius-s) 0; background: color-mix(in srgb, var(--bg) 94%, transparent); border: var(--border-w) solid var(--border-1); border-left: 0; color: var(--text-2);
+  transition: left 240ms var(--ease-out);
+}
+:where(.vf-map.gb)[data-panel='closed'] .gb-fold { left: 0; }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map.gb) .gb-fold:hover { color: var(--text-1); } }
+:where(.vf-map.gb:not(.is-phone)) .mbar { left: calc(var(--map-panel-w) + var(--map-inset)); transition: left 240ms var(--ease-out); }
+:where(.vf-map.gb)[data-panel='closed'] .mbar { left: var(--map-inset); }
+
+:where(.vf-map.gb) .gb-ctl { position: absolute; right: var(--map-inset); top: var(--map-panel-top); z-index: 30; display: flex; flex-direction: column; transition: right 240ms var(--ease-out); }
+:where(.vf-map.gb):not([data-find='closed']) .gb-ctl { right: calc(var(--map-detail-w) + 2 * var(--map-inset)); }
+:where(.vf-map.gb) .gb-ctl__btn { display: grid; place-items: center; width: 44px; height: 44px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: var(--border-w) solid var(--border-1); color: var(--text-1); }
+:where(.vf-map.gb) .gb-ctl__btn + .gb-ctl__btn { border-top: 0; }
+:where(.vf-map.gb) .gb-ctl__btn.gb-ctl__gap { margin-top: 12px; border-top: var(--border-w) solid var(--border-1); }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map.gb) .gb-ctl__btn:hover { background: var(--surface-2); } }
+:where(.vf-map.gb) .gb-xy { position: absolute; right: var(--map-inset); bottom: 6px; z-index: 20; margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text-3); pointer-events: none; white-space: pre; }
+
+/* The ring on the picked pin: two rings that grow and fade, in the pin's group colour. */
+:where(.vf-map.gb) .gb-ring { position: absolute; left: 0; top: 0; z-index: 24; width: 0; height: 0; pointer-events: none; }
+:where(.vf-map.gb) .gb-ring::before, :where(.vf-map.gb) .gb-ring::after { content: ''; position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ring, var(--accent)); animation: gb-ring 1.6s var(--ease-out) infinite; }
+:where(.vf-map.gb) .gb-ring::after { animation-delay: 0.8s; }
+@keyframes gb-ring { from { opacity: 0.9; scale: 0.5; } to { opacity: 0; scale: 1.5; } }
+@media (prefers-reduced-motion: reduce) { :where(.vf-map.gb) .gb-ring::before { animation: none; opacity: 0.9; } :where(.vf-map.gb) .gb-ring::after { display: none; } }
+
+/* The card on the map (GTA Base): title and close, type and number, the note, a Found box, credit, then zoom,
+   link and previous / next through the layer. */
+:where(.vf-map.gb) .gb-pop { position: absolute; left: 0; top: 0; z-index: 35; width: 340px; padding: 14px 16px 0; border-radius: var(--radius-s); background: color-mix(in srgb, var(--bg) 96%, transparent); border: var(--border-w) solid var(--border-2); box-shadow: 0 18px 50px rgb(0 0 0 / 0.5); color: var(--text-1); animation: gb-pop 180ms var(--ease-out) both; }
+@keyframes gb-pop { from { opacity: 0; margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { :where(.vf-map.gb) .gb-pop { animation: none; } }
+:where(.vf-map.gb) .gb-pop__head { display: flex; align-items: flex-start; gap: 8px; }
+:where(.vf-map.gb) .gb-pop__title { flex: 1; margin: 0; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 20px; line-height: 1.05; text-transform: uppercase; }
+:where(.vf-map.gb) .gb-pop__x { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--radius-s); background: var(--surface-2); color: var(--text-1); }
+:where(.vf-map.gb) .gb-pop__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 14px; }
+:where(.vf-map.gb) .gb-pop__type { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+:where(.vf-map.gb) .gb-pop__type .blip-box { line-height: 0; }
+:where(.vf-map.gb) .gb-pop__num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); white-space: nowrap; }
+:where(.vf-map.gb) .gb-pop__note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
+:where(.vf-map.gb) .gb-pop__found { position: relative; display: flex; align-items: center; justify-content: space-between; height: 40px; margin-top: 12px; padding: 0 10px 0 12px; border: var(--border-w) solid var(--border-2); background: var(--surface-1); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 16px; text-transform: uppercase; cursor: pointer; }
+:where(.vf-map.gb) .gb-pop__found input { position: absolute; opacity: 0; pointer-events: none; }
+:where(.vf-map.gb) .gb-pop__found:has(input:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+:where(.vf-map.gb) .gb-pop__box { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--text-1); }
+:where(.vf-map.gb) .gb-pop__found.is-on { border-color: var(--accent); }
+:where(.vf-map.gb) .gb-pop__found.is-on .gb-pop__box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+:where(.vf-map.gb) .gb-pop__credit { margin: 8px 0 0; font-size: 12px; color: var(--text-3); }
+:where(.vf-map.gb) .gb-pop__credit a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+:where(.vf-map.gb) .gb-pop__foot { display: flex; align-items: center; gap: 4px; margin: 12px -16px 0; padding: 6px 10px; border-top: var(--border-w) solid var(--border-1); }
+:where(.vf-map.gb) .gb-pop__icon, :where(.vf-map.gb) .gb-pop__step button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-s); color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map.gb) .gb-pop__icon:hover, :where(.vf-map.gb) .gb-pop__step button:hover { background: var(--surface-2); color: var(--text-1); } }
+:where(.vf-map.gb) .gb-pop__step { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); }
+
+/* Legend rows that open into every item of their layer (GTA Base's chevron). */
+:where(.vf-map) .lgb__rowwrap { display: flex; align-items: flex-start; gap: 2px; }
+:where(.vf-map) .lgb__rowwrap .lrow { flex: 1; min-width: 0; width: auto; margin-right: 0; }
+:where(.vf-map) .lgb__more { display: grid; place-items: center; flex: none; width: 32px; height: 40px; margin-top: 2px; border-radius: var(--radius-s); color: var(--text-3); }
+:where(.vf-map) .lgb__more svg { transition: rotate var(--dur-colour) var(--ease-out); }
+:where(.vf-map) .lgb__more[aria-expanded='true'] svg { rotate: 180deg; }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .lgb__more:hover { background: var(--glass-hover-soft); color: var(--text-1); } }
+:where(.vf-map) .lgb__items { max-height: 260px; overflow-y: auto; margin: 2px 0 8px 36px; padding: 4px 0; list-style: none; border-left: var(--border-w) solid var(--border-1); scrollbar-width: thin; }
+:where(.vf-map) .lgb__item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; text-align: left; font-size: 13px; color: var(--text-2); border-radius: var(--radius-s); }
+:where(.vf-map) .lgb__item.is-on { background: var(--surface-2); color: var(--text-1); }
+:where(.vf-map) .lgb__item.is-found .lgb__ilabel { text-decoration: line-through; text-decoration-color: var(--text-3); }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .lgb__item:hover { background: var(--glass-hover-soft); color: var(--text-1); } }
+:where(.vf-map) .lgb__num { flex: none; min-width: 36px; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+:where(.vf-map) .lgb__ilabel { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.vf-map) .lgb__tick { color: var(--accent-text); }
+:where(.vf-map) .lgb__wait { padding: 6px 8px; font-size: 13px; color: var(--text-3); }

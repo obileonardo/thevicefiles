@@ -1,0 +1,96 @@
+---
+// One fit, after gtafits' outfit page (Chime's reference, 1 Dec 2026): the photos, the name and the player who posted
+// it, "Shop the look" (every tagged piece and the stores that sell it) and "Where to buy" (the stores numbered on a
+// window of our map). Credited to the player and to GTA 6 Fits, with a link to the original post.
+import Base from '../../layouts/Base.astro';
+import StoresMap from '../../components/rides/StoresMap.astro';
+import { fits, fitsSource, fitStores, storesOfFit, type Fit } from '../../lib/fits';
+
+export function getStaticPaths() {
+  return fits.map((f) => ({ params: { id: f.id }, props: { fit: f } }));
+}
+const { fit } = Astro.props as { fit: Fit };
+const shops = storesOfFit(fit);
+const spots = shops.map((s, i) => ({ x: s.store.x, y: s.store.y, n: i + 1, label: s.store.name }));
+const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slice(0, 4);
+---
+<Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}. From GTA 6 Fits.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
+  <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
+  <div class="fd">
+    <div class="fd__photos">
+      {fit.photos.map((p, i) => <img src={p} alt={i === 0 ? `${fit.name} by ${fit.player}` : ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />)}
+    </div>
+    <div class="fd__side">
+      <h1 class="fd__name">{fit.name}</h1>
+      <p class="fd__by">by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a> on <a href={fit.url} target="_blank" rel="noopener">GTA 6 Fits</a>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
+      {fit.description && <p class="fd__desc">{fit.description}</p>}
+
+      <h2 class="fd__h">Shop the look</h2>
+      {fit.items.length === 0 ? <p class="fd__none">No pieces tagged yet. <a href={fit.url} target="_blank" rel="noopener">See it on GTA 6 Fits</a>.</p> : (
+        <ol class="fd__items">
+          {fit.items.map((it, i) => (
+            <li class="fd__item">
+              <span class="fd__num">{i + 1}</span>
+              {it.img ? <img class="fd__thumb" src={it.img} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="fd__thumb" />}
+              <span class="fd__itxt">
+                <a class="fd__iname" href={it.url} target="_blank" rel="noopener">{it.name}</a>
+                <span class="fd__sold">{it.stores.length ? `Sold at ${[...new Set(it.stores.map((s) => fitStores.get(s)?.name).filter(Boolean))].slice(0, 3).join(', ')}${it.stores.length > 3 ? ` and ${it.stores.length - 3} more` : ''}` : 'No known store yet'}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {shops.length > 0 && (
+        <>
+          <h2 class="fd__h">Where to buy</h2>
+          <StoresMap spots={spots} href="/map" />
+          <ol class="fd__shops">
+            {shops.map((s, i) => <li><span class="fd__pin">{i + 1}</span><span class="fd__sname">{s.store.name}<small>{s.store.kind ?? 'Store'}</small></span><span class="fd__snums">{s.items.map((n) => <span>{n}</span>)}</span></li>)}
+          </ol>
+        </>
+      )}
+      <p class="fd__credit">Outfit, photos and store data from <a href={fitsSource.url} target="_blank" rel="noopener">GTA 6 Fits</a>; posted by <a href={fit.player_url} target="_blank" rel="noopener">{fit.player}</a>. <a href={fit.url} target="_blank" rel="noopener">Original post</a>.</p>
+    </div>
+  </div>
+
+  {more.length > 0 && (
+    <section class="fd-more" aria-labelledby="more-h">
+      <h2 class="fd__h" id="more-h">More fits by {fit.player}</h2>
+      <ul class="fd-more__grid" role="list">{more.map((m) => <li><a href={`/fits/${m.id}`}><img src={m.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>{m.name}</span></a></li>)}</ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .fd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .fd-crumbs a { color: var(--accent-text); }
+  .fd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-10); margin-top: var(--space-6); align-items: start; }
+  .fd__photos { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
+  .fd__photos img { width: 100%; border-radius: var(--radius-m); background: var(--surface-2); }
+  .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
+  .fd__by { margin-top: var(--space-3); color: var(--text-2); }
+  .fd__by a, .fd__credit a, .fd__none a { color: var(--accent-text); }
+  .fd__desc { margin-top: var(--space-4); color: var(--text-2); line-height: 1.5; }
+  .fd__h { margin-top: var(--space-10); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; text-transform: uppercase; }
+  .fd__items { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+  .fd__item { display: grid; grid-template-columns: 28px 64px minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: 8px; border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-1); }
+  .fd__num, .fd__pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; }
+  .fd__thumb { width: 64px; height: 64px; object-fit: contain; border-radius: var(--radius-s); background: var(--surface-2); }
+  .fd__itxt { display: grid; gap: 2px; min-width: 0; }
+  .fd__iname { font-weight: 700; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fd__sold { font-size: 13px; color: var(--text-3); }
+  .fd__shops { display: grid; gap: 2px; margin-top: var(--space-3); }
+  .fd__shops li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: var(--border-w) solid var(--border-1); }
+  .fd__sname { display: grid; font-weight: 600; }
+  .fd__sname small { font-size: 12px; font-weight: 400; color: var(--text-3); }
+  .fd__snums { display: flex; gap: 4px; }
+  .fd__snums span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-full); background: var(--surface-2); font-size: 11px; font-weight: 700; }
+  .fd__none { margin-top: var(--space-3); color: var(--text-2); }
+  .fd__credit { margin-top: var(--space-8); font-size: 13px; color: var(--text-3); }
+  .fd-more { margin-top: var(--space-16, 64px); }
+  .fd-more__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .fd-more__grid a { display: grid; gap: 6px; color: var(--text-1); font-weight: 700; text-decoration: none; }
+  .fd-more__grid img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; border-radius: var(--radius-m); background: var(--surface-2); }
+  @media (max-width: 1023px) { .fd { grid-template-columns: 1fr; } .fd__photos { position: static; } }
+</style>

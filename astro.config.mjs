@@ -32,6 +32,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [react(), robotsHeader],
+  // No Astro dev toolbar (the Menu / Inspect / Audit / Settings bar at the bottom of local previews): Chime, 1 Dec 2026.
+  devToolbar: { enabled: false },
   fonts: [
     // Big Shoulders Display now ships inside the "Big Shoulders" family as its optical size axis; opsz 72 is the
     // Display cut, fixed here so every size uses the Display drawing.

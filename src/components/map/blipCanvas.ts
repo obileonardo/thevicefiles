@@ -7,6 +7,7 @@
 import type * as Leaflet from 'leaflet';
 import { blipSvg, glyphOf } from './blip';
 import type { MapCollectible } from './types';
+import { layerColour } from './groups';
 
 const PAD = 0.15; // canvas margin around the view, as a share of its size, so short pans never show an empty edge
 const REST = 20; // pin sizes as in ICONS.md: 20 on the map, 28 selected
@@ -42,7 +43,9 @@ export function createBlipCanvas(lib: typeof Leaflet, opts: BlipCanvasOptions) {
     sprites.set(key, null);
     const px = (sel ? SEL : REST) * dpr;
     const svg = blipSvg(glyphOf(layer), { form: 'pin', size: px, state: sel ? 'selected' : 'default', uid: `cv-${layer}-${sel ? 's' : 'r'}` })
-      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+      // Each layer group's own plate colour (groups.ts): a sprite is an image, so CSS variables cannot reach it.
+      .replaceAll('var(--blip-plate, var(--blip-collectible, #f76685))', layerColour(layer));
     const img = new Image();
     img.onload = () => {
       const c = document.createElement('canvas');

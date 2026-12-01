@@ -1,7 +1,7 @@
 // Map blips for the React island: the same output as blipSvg() in src/icons/render.ts, drawn from the generated
 // subset src/icons/blips-map.ts so the island never bundles the whole icon family (docs/ICONS.md, step 6).
 // scripts/test/icons.test.ts checks that both renderers give the same markup for every category and state.
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { blipBadges, categoryGlyphs, mapBlips, type MapBlipName } from '../../icons/blips-map';
 
 export type BlipForm = 'plate' | 'pin';
@@ -35,7 +35,8 @@ export function blipSvg(name: MapBlipName, { form = 'plate', state = 'default', 
 }
 
 /** React wrapper: a decorative blip in a span (lists, legend rows, the category rail). */
-export function Blip({ category, size = 24, state = 'default', form = 'plate', className }: { category: string; size?: number; state?: BlipState; form?: BlipForm; className?: string }) {
+export function Blip({ category, size = 24, state = 'default', form = 'plate', className, colour }: { category: string; size?: number; state?: BlipState; form?: BlipForm; className?: string; colour?: string }) {
   const uid = useId(); // the same on the server and in the browser, so hydration matches
-  return <span className={['blip-box', className].filter(Boolean).join(' ')} aria-hidden="true" dangerouslySetInnerHTML={{ __html: blipSvg(glyphOf(category), { size, state, form, uid }) }} />;
+  // colour: a collectible group's plate colour (groups.ts), passed down to the SVG through its CSS variable.
+  return <span className={['blip-box', className].filter(Boolean).join(' ')} style={colour ? ({ '--blip-collectible': colour } as CSSProperties) : undefined} aria-hidden="true" dangerouslySetInnerHTML={{ __html: blipSvg(glyphOf(category), { size, state, form, uid }) }} />;
 }

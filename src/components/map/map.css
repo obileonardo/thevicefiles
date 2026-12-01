@@ -903,3 +903,30 @@
 @media (prefers-reduced-transparency: reduce) {
   :where(.vf-map) :is(.mpanel, .drawer, .popover, .hint, .seg, .mbar__meta, .toast, .map-toggle, .map-search, .mpill, .mchip, .map-credit, .map-grid-label, .cluster__pop, .map3d__note, .map3d__compass, .pcard) { background: var(--surface-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* GTA Base-style legend (Chime's hard reference, 1 Dec 2026): an icon rail down the left that jumps to each group,
+   Show all / Hide all, then folding groups with an eye each, caps headings and found counts per row. */
+:where(.vf-map) .lgb { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; margin-left: -8px; }
+:where(.vf-map) .lgb__rail { position: sticky; top: 8px; align-self: start; display: flex; flex-direction: column; gap: 4px; padding: 4px 0; border-right: var(--border-w) solid var(--border-1); }
+:where(.vf-map) .lgb__rbtn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-s); color: var(--text-2); line-height: 0; }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .lgb__rbtn:hover { background: var(--glass-hover-soft); color: var(--text-1); } }
+:where(.vf-map) .lgb__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+:where(.vf-map) .lgb__act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border: var(--border-w) solid var(--border-2); border-radius: var(--radius-s); font-family: var(--font-mono); font-size: var(--text-mono-caps); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-1); }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .lgb__act:hover { background: var(--glass-hover-soft); } }
+:where(.vf-map) .lgb__group { padding: 6px 0 10px; scroll-margin-top: 8px; }
+:where(.vf-map) .lgb__group + .lgb__group { border-top: var(--border-w) solid var(--border-1); }
+:where(.vf-map) .lgb__head { display: flex; align-items: center; gap: 4px; }
+:where(.vf-map) .lgb__fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; text-align: left; color: var(--text-1); cursor: pointer; }
+:where(.vf-map) .lgb__h { margin: 0; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 17px; letter-spacing: 0.02em; text-transform: uppercase; }
+:where(.vf-map) .lgb__note { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-mono); color: var(--text-3); white-space: nowrap; }
+:where(.vf-map) .lgb__chev { flex: none; color: var(--text-3); transition: rotate var(--dur-colour) var(--ease-out); }
+:where(.vf-map) .lgb__fold[aria-expanded='false'] .lgb__chev { rotate: -90deg; }
+:where(.vf-map) .lgb__eye { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-full); color: var(--text-1); }
+:where(.vf-map) .lgb__eye.is-off { color: var(--text-3); }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .lgb__eye:hover { background: var(--glass-hover-soft); } }
+:where(.vf-map) .lgb .lrow { flex-wrap: wrap; row-gap: 0; padding-block: 6px; }
+:where(.vf-map) .lgb__progress { flex-basis: 100%; height: 2px; margin: 4px 0 0 36px; border-radius: 2px; background: var(--border-1); overflow: hidden; }
+:where(.vf-map) .lgb__progress > span { display: block; height: 100%; }
+:where(.vf-map) .lgb .lrow[aria-pressed='false'] .lgb__progress { opacity: 0.4; }
+:where(.vf-map) .ccard__found { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 36px; margin-top: 8px; padding: 0 14px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); font-weight: 600; color: var(--text-1); }
+:where(.vf-map) .ccard__found.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }

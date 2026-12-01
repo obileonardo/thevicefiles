@@ -6173,5 +6173,60 @@
     "notes": "Not pinned: the spot is open water and neither video names the nearest coast.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "banshee-sunrise-premium-autos",
+    "slug": "banshee-sunrise-premium-autos",
+    "title": "Bravado Banshee in the Sunrise Premium Autos showroom, Southside",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Southside, Vice City (Sunrise Premium Autos showroom, Elhovven Boulevard)",
+    "region_ids": [
+      "southside"
+    ],
+    "location_description": "On display inside the Sunrise Premium Autos showroom on Elhovven Boulevard in Southside, between Vice City International Airport and Peacock Bay, across from a gas station. Walk in, clone the key at the driver's door (Randy gives you the key cloner app in Chapter 3), then drive it straight out through the showroom window.",
+    "pin": {
+      "x": 3525,
+      "y": 5045
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Southside, from Open GTA 6 Map's place label; HarryNinetyFour's in-game map marks the showroom in Southside",
+    "summary": "A blue Bravado Banshee with white racing stripes, the game's Dodge Viper, on show in a car dealership. Driving it out through the glass recreates the showroom Banshee steal from GTA III, and AlibiGator says it unlocks the Capital Offense trophy. Both videos say a Banshee is always there, which makes this the sure one for Randy's wish list.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=_3HEth1ZsJM",
+      "creator": "HarryNinetyFour",
+      "source_id": "yt-harryninetyfour"
+    },
+    "sources": [
+      {
+        "source_id": "yt-harryninetyfour",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=_3HEth1ZsJM",
+        "creator": "HarryNinetyFour",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "AlibiGator gives the registration fee as $24,500 and says the rest of the showroom's stock rotates.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

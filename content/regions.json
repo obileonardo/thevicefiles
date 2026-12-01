@@ -651,7 +651,9 @@
     ],
     "research_ref": "research/gta6-world.md sections 4 and 5",
     "notes": null,
-    "evidence_finds": [],
+    "evidence_finds": [
+      "banshee-sunrise-premium-autos"
+    ],
     "updated_at": "2026-11-23"
   },
   {

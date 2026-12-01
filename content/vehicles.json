@@ -324,6 +324,32 @@
     "creator": "Maka91Productions",
     "url": "https://www.youtube.com/watch?v=F8QqCqhDw8w"
    }
+  },
+  {
+   "find": "banshee-sunrise-premium-autos",
+   "manufacturer": "Bravado",
+   "model": "Banshee",
+   "year": null,
+   "class": "Sports",
+   "real_life": "Dodge Viper",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Bravado Banshee",
+   "still": {
+    "src": "/vehicles/banshee-sunrise-premium-autos.jpg",
+    "thumb": "/vehicles/banshee-sunrise-premium-autos-640.jpg",
+    "creator": "HarryNinetyFour",
+    "video": "https://www.youtube.com/watch?v=_3HEth1ZsJM",
+    "at": "0:49"
+   },
+   "stats": null,
+   "video": {
+    "creator": "HarryNinetyFour",
+    "url": "https://www.youtube.com/watch?v=_3HEth1ZsJM"
+   }
   }
  ]
 }

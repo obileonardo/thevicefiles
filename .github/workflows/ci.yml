@@ -78,7 +78,9 @@ jobs:
           public/weapons/stoner-k17-motel-115.jpg
           public/weapons/stoner-k17-motel-115-640.jpg
           public/weapons/double-cross-vatra-sunken.jpg
-          public/weapons/double-cross-vatra-sunken-640.jpg'
+          public/weapons/double-cross-vatra-sunken-640.jpg
+          public/vehicles/banshee-sunrise-premium-autos.jpg
+          public/vehicles/banshee-sunrise-premium-autos-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

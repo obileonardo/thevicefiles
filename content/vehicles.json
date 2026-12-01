@@ -298,6 +298,32 @@
     "creator": "Arekkz Gaming",
     "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
    }
+  },
+  {
+   "find": "driveshaft-gauntlet-grayson",
+   "manufacturer": "Bravado",
+   "model": "Driveshaft Gauntlet",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Dodge Charger (Dom's car in the Fast and Furious films)",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Bravado Driveshaft Gauntlet",
+   "still": {
+    "src": "/vehicles/driveshaft-gauntlet-grayson.jpg",
+    "thumb": "/vehicles/driveshaft-gauntlet-grayson-640.jpg",
+    "creator": "Maka91Productions",
+    "video": "https://www.youtube.com/watch?v=F8QqCqhDw8w",
+    "at": "1:08"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Maka91Productions",
+    "url": "https://www.youtube.com/watch?v=F8QqCqhDw8w"
+   }
   }
  ]
 }

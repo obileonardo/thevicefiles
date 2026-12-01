@@ -29,13 +29,19 @@ const safe = (f: Find) => !f.spoiler && !f.mature;
 const catOrder = categories.filter((c) => c.kind === 'find').map((c) => c.id);
 const tops = regions.filter((r) => r.parent === state?.id && (r.type === 'county' || r.type === 'region'));
 const inside = (f: Find, ids: Set<string>) => f.region_ids.some((id) => ids.has(id));
+// The top areas a find sits in (a county or a region under the state), from its places and their parents.
+const topsOf = (f: Find) => tops.filter((t) => inside(f, new Set(subtree(t.id))));
 const areas = tops
   .map((r) => {
     const all = findsInRegion(r.id);
     const shown = all.filter(safe);
-    // The card's finds: the best sourced first (multi-source), then the content's order.
-    const newest = [...shown].sort((a, b) => (b.added_at ?? '').localeCompare(a.added_at ?? ''));
-    const top = [...newest.filter((f) => findStill(f)), ...newest.filter((f) => !findStill(f))].slice(0, 3);
+    // The card's finds (Chime, 1 Dec 2026: "ensure the finds in each region are correct, not random"): only finds
+    // placed in this area alone. A find whose place is disputed ("Disputed: A or B") or that spans more than one of
+    // these areas stays off the card (it is still counted and listed on the region pages). Every find was added the
+    // same day, so "latest" meant nothing: the best backed come first (multi-source, most sources), then with a still.
+    const sure = shown.filter((f) => !/^disputed/i.test(f.area ?? '') && topsOf(f).length === 1);
+    const rank = (f: Find) => (f.verification === 'multi-source' ? 100 : 0) + f.sources.length + (findStill(f) ? 1000 : 0);
+    const top = [...sure].sort((a, b) => rank(b) - rank(a) || a.title.localeCompare(b.title)).slice(0, 3);
     // The mark: the find type the area has most of (ties by the categories' order).
     const tally = new Map<string, number>();
     shown.forEach((f) => tally.set(f.category, (tally.get(f.category) ?? 0) + 1));
@@ -79,7 +85,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
       {areas.map((a, i) => (
         <div class="ch10__panel" role="group" aria-label={a.name} data-ch10-panel={i} data-ch10-off={i !== 0 ? '' : undefined}>
           <h3 class="ch10__ph">{a.name}</h3>
-          <p class="ch10__latest">Latest finds in {a.name}</p>
+          <p class="ch10__latest">Best-backed finds in {a.name}</p>
           <ul class="ch10__stills" role="list">
             {a.top.map((f) => {
               const still = findStill(f);
@@ -90,6 +96,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
                       {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 30vw, 200px" alt="" loading="lazy" decoding="async" /> : <span class="ch10__glow"><span>{categoryLabel(f)}</span></span>}
                     </span>
                     <span class="ch10__stitle">{f.title}</span>
+                    {f.area && <span class="ch10__sarea">{f.area}</span>}
                   </a>
                 </li>
               );
@@ -184,6 +191,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
   /* The area's name over its card, for the stacked cards without JavaScript; with it, the chosen name says it. */
   :global(html.js) .ch10__ph { display: none; }
   .ch10__ph { margin-bottom: var(--space-2); font-size: var(--text-title-l); font-weight: 600; line-height: 1.3; color: var(--text-1); }
+  .ch10__sarea { display: block; margin-top: 2px; font-size: 12px; line-height: 1.3; color: var(--text-3); }
   .ch10__latest { font-size: var(--text-body-s); font-weight: 600; line-height: 1.35; color: var(--text-2); }
   .ch10__stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
   .ch10__stills li { min-width: 0; }

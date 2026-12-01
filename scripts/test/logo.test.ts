@@ -51,11 +51,15 @@ test('the committed favicon files match the logo code', async () => {
   for (const [name, buf] of Object.entries(files)) assert.ok(await matches(name, buf), `public/${name} is out of date: run pnpm brand:icons`);
 });
 
-// The 8 car stills on /vehicles were added with a maintainer's approval (Chime, 1 Dec 2026).
-const carStills = ['gauntlet-hellfire-hamlet', 'grotti-cheetah-95', 'paul-walker-eclipse', 'pegassi-infernus-96']
-  .flatMap((n) => [`public/vehicles/${n}.jpg`, `public/vehicles/${n}-640.jpg`]);
+// The car and weapon stills (a frame of each from its creator's video, credited) were approved by a maintainer
+// (Chime, 1 Dec 2026). The guard must allow exactly the stills content/vehicles.json and content/weapons.json use.
+const stillsOf = (file: string, key: string) =>
+  (JSON.parse(readFileSync(new URL(`../../content/${file}`, import.meta.url), 'utf8'))[key] as { still?: { src: string; thumb: string } | null }[])
+    .flatMap((x) => (x.still ? [x.still.src, x.still.thumb] : []))
+    .map((p) => `public${p}`);
+const carStills = [...stillsOf('vehicles.json', 'vehicles'), ...stillsOf('weapons.json', 'weapons')];
 
-test('the CI asset guard allows exactly the favicon images and the approved car stills, by exact path', () => {
+test('the CI asset guard allows exactly the favicon images and the approved car and weapon stills, by exact path', () => {
   const block = ci.match(/ALLOWLIST='([^']*)'/)![1];
   const allowed = block.split('\n').map((l) => l.trim()).filter(Boolean).sort();
   assert.deepEqual(allowed, ['public/apple-touch-icon.png', 'public/favicon-32.png', 'public/favicon.svg', 'public/icon-512.png', ...carStills].sort());

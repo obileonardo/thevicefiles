@@ -10,15 +10,23 @@ import type { MapCollectible } from './types';
 import { layerColour } from './groups';
 
 const PAD = 0.15; // canvas margin around the view, as a share of its size, so short pans never show an empty edge
-const REST = 20; // pin sizes as in ICONS.md: 20 on the map, 28 selected
-const SEL = 28;
+const REST = 24; // pin sizes: 24 on the map, 32 selected (larger than ICONS.md's 20, after GTA Base, 1 Dec 2026)
+const SEL = 32;
 const CELL = 32; // hit-test grid, in CSS px
-const HIT = 15; // a 30 px target around the plate's centre (44 on touch)
+const HIT = 16; // a 30 px target around the plate's centre (44 on touch)
 // Pin geometry (20 unit grid): the pointer's tip is 0.96 of the size down, the plate's centre 0.4425.
 const TIP = 0.96, MID = 0.4425;
 
 type Item = MapCollectible & { ring: number; of: number };
-export type BlipCanvasOptions = { maxZoom: number; numbersFrom: number; onPick: (id: string) => void };
+export type BlipCanvasOptions = {
+  maxZoom: number;
+  numbersFrom: number;
+  onPick: (id: string) => void;
+  /** The collectible under the pointer and where its plate is, in container px (GTA Base's name on hover). */
+  onHover?: (id: string | null, at: { x: number; y: number } | null) => void;
+};
+// With this many pins or fewer on the map (one layer, say), checklist numbers show at every zoom, as on GTA Base.
+const FEW = 60;
 
 export function createBlipCanvas(lib: typeof Leaflet, opts: BlipCanvasOptions) {
   const dpr = Math.min(3, Math.max(1, typeof devicePixelRatio === 'number' ? devicePixelRatio : 1));
@@ -34,6 +42,7 @@ export function createBlipCanvas(lib: typeof Leaflet, opts: BlipCanvasOptions) {
   let grid = new Map<string, number[]>(); // "cx,cy" -> indexes into placed
   let placed: { id: string; x: number; y: number; r: number }[] = []; // plate centres in layer px
   let frame = 0;
+  let hovered: string | null = null; // the collectible under the pointer
   let fontOn = ''; // the font the context holds (resizing the canvas resets it)
   const widths = new Map<string, number>(); // number tag text widths (the font never changes)
 
@@ -95,7 +104,7 @@ export function createBlipCanvas(lib: typeof Leaflet, opts: BlipCanvasOptions) {
     ctx.clearRect(min.x, min.y, w, h);
     const k = 2 ** (zoom - opts.maxZoom);
     const origin = map.getPixelOrigin();
-    const numbers = zoom >= opts.numbersFrom;
+    const numbers = zoom >= opts.numbersFrom || items.length <= FEW;
     const t = tokens();
     // Setting ctx.font resolves it against the canvas's computed style, which forced a style pass over the whole map
     // at the end of every zoom (8 ms at 4x CPU throttling). The context keeps its font, so set it only when numbers
@@ -175,7 +184,16 @@ export function createBlipCanvas(lib: typeof Leaflet, opts: BlipCanvasOptions) {
           const id = hit(e.layerPoint, (e.originalEvent as PointerEvent).pointerType === 'touch');
           if (id) opts.onPick(id);
         },
-        mousemove: (e: Leaflet.LeafletMouseEvent) => { map?.getContainer().classList.toggle('is-pointing', !!hit(e.layerPoint, false)); },
+        mousemove: (e: Leaflet.LeafletMouseEvent) => {
+          const id = hit(e.layerPoint, false);
+          map?.getContainer().classList.toggle('is-pointing', !!id);
+          if (id === hovered) return;
+          hovered = id;
+          const q = id ? placed.find((p) => p.id === id) : null;
+          opts.onHover?.(id, q && map ? map.layerPointToContainerPoint(lib.point(q.x, q.y - (id === selected ? SEL : REST) * 0.45)) : null);
+        },
+        mouseout: () => { if (hovered) { hovered = null; opts.onHover?.(null, null); } },
+        movestart: () => { if (hovered) { hovered = null; opts.onHover?.(null, null); } },
       };
     },
   });

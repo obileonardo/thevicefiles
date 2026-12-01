@@ -12,8 +12,13 @@ import ChapterControl from '../components/ChapterControl.astro';
 import { cardImage } from '../lib/finds';
 import { iconSvg } from '../icons/render';
 import { categoryGlyphs } from '../icons/family';
-import { vehicles as garage } from '../lib/vehicles';
-const vehicleSlugs = new Set(garage.map((v) => v.slug));
+import { vehicles as garage, classOf } from '../lib/vehicles';
+import { weapons as armory, kindOf } from '../lib/weapons';
+import RideCard from '../components/rides/RideCard.astro';
+// Vehicles and weapons show as the same card as /vehicles and /weapons (Chime, 1 Dec 2026): the picture, the maker
+// or kind in script and the name. No Watch button on any card: the video plays on the item's own page.
+const carBy = new Map(garage.map((v) => [v.slug, v]));
+const gunBy = new Map(armory.map((w) => [w.slug, w]));
 
 const safe = finds.filter((f) => !f.mature);
 const newest = (list: Find[]) => [...list].sort((a, b) => (b.added_at ?? '').localeCompare(a.added_at ?? ''));
@@ -38,7 +43,7 @@ const tabs: Tab[] = [
     shelves: [
       { title: 'Latest finds', note: 'Newest first', href: '/finds', items: stillsFirst(newest(findsOnly)).slice(0, 12) },
       { title: 'Rare vehicles', note: 'Where to take them', href: '/vehicles', items: vehicles },
-      { title: 'Unique weapons', note: 'Where they are hidden', href: '/categories/weapon', items: weapons },
+      { title: 'Unique weapons', note: 'Where they are hidden', href: '/weapons', items: weapons },
       ...findTypes.slice(0, 2).map((t) => ({ title: t.label, href: `/categories/${t.id}`, items: t.items.slice(0, 12) })),
     ],
   },
@@ -47,7 +52,7 @@ const tabs: Tab[] = [
     shelves: findTypes.map((t) => ({ title: t.label, href: `/categories/${t.id}`, items: t.items })),
   },
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: vehicles.length, shelves: [{ title: 'Rare vehicles', note: 'Rare, beautiful rides worth hunting, and where to take them', href: '/vehicles', items: vehicles }] },
-  { id: 'weapons', label: 'Weapons', icon: 'weapon', count: weapons.length, shelves: [{ title: 'Unique weapons', note: 'One-off guns and where they are hidden', href: '/categories/weapon', items: weapons }] },
+  { id: 'weapons', label: 'Weapons', icon: 'weapon', count: weapons.length, shelves: [{ title: 'Unique weapons', note: 'One-off guns and where they are hidden', href: '/weapons', items: weapons }] },
   { id: 'fits', label: 'Fits', icon: 'shop', shelves: [], soon: 'Outfits from players on Instagram, X and YouTube, every piece credited and linked to where you get it. Coming soon.' },
 ];
 const total = safe.length;
@@ -86,22 +91,24 @@ const total = safe.length;
             </div>
             <ul class="ex__row" role="list" data-row>
               {s.items.map((f) => {
+                const car = carBy.get(f.slug), gun = gunBy.get(f.slug);
+                if (car) return <li class="ex__item"><RideCard href={`/vehicles/${car.slug}`} name={car.year ? `${car.model} ${car.year}` : car.model} maker={car.manufacturer} img={car.still ?? null} pill={classOf(car)} corner={car.edition} sizes="(max-width: 767px) 72vw, 320px" /></li>;
+                if (gun) { const gs = cardImage(gun.f); return <li class="ex__item"><RideCard href={`/weapons/${gun.slug}`} name={gun.name} img={gs ? { src: gs.src, thumb: gs.thumb } : null} pill={kindOf(gun)} note={gun.f.area} sizes="(max-width: 767px) 72vw, 320px" /></li>; }
                 const still = cardImage(f);
                 const late = !still && f.spoiler && f.chapter_gate ? findStill(f) : null;
                 return (
                   <li class="ex__item">
-                    <a class="ex__card" href={f.category === 'vehicle' && vehicleSlugs.has(f.slug) ? `/vehicles/${f.slug}` : `/finds/${f.slug}`}>
+                    <a class="ex__card" href={`/finds/${f.slug}`}>
                       <span class="ex__img">
-                        {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 72vw, 320px" alt="" loading="lazy" decoding="async" /> : <span class="ex__glow"><span>{f.spoiler ? 'Spoiler' : categoryLabel(f)}</span>{f.spoiler && f.chapter_gate && <small>{f.chapter_gate}</small>}</span>}
+                        {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 72vw, 320px" alt="" loading="lazy" decoding="async" /> : <span class="ex__glow"><span>{f.spoiler ? 'Spoiler' : categoryLabel(f)}</span><small>{f.spoiler ? (f.chapter_gate ?? 'Opens on Finished') : ''}</small></span>}
                         {late && <img class="ex__late" data-chapter-src={late.thumb} data-chapter-gate={f.chapter_gate} alt="" loading="lazy" decoding="async" hidden />}
                         <span class="ex__type"><span set:html={iconSvg(glyph(f.category) as never, { size: 16 })} />{categoryLabel(f)}</span>
                       </span>
                       <span class="ex__body">
                         <span class="ex__text">
                           <span class="ex__name">{f.title}</span>
-                          <span class="ex__where">{f.area ?? ''}{f.clip?.creator ? ` · Clip by ${f.clip.creator}` : ''}{f.spoiler ? ' · Spoiler' : ''}</span>
+                          <span class="ex__where">{f.area ?? ''}{f.clip?.creator ? ` · Clip by ${f.clip.creator}` : ''}</span>
                         </span>
-                        <span class="ex__go">{f.clip ? 'Watch' : 'Open'}</span>
                       </span>
                     </a>
                   </li>

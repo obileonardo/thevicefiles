@@ -9,7 +9,6 @@
 // find shown in an earlier chapter is skipped where a later one would repeat it.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import AskBar from '../components/home/AskBar.astro';
 import Spotlight from '../components/home/Spotlight.astro';
 import Manifesto from '../components/home/Manifesto.astro';
 import ByType from '../components/home/ByType.astro';
@@ -47,8 +46,7 @@ const spot = spotlightFinds(featured);
   <Hero featured={featured} />
 
   <div class="chapters">
-    {/* The search band (LR28): unnumbered, so Spotlight stays 001. */}
-    <AskBar />
+    {/* The "Ask the map" search band (LR28) came off on 1 Dec 2026 (Chime's review); search returns in a new form. */}
     <Spotlight index={1} finds={spot} />
     <Manifesto index={2} />
     <ByType index={3} types={typeEntries()} />

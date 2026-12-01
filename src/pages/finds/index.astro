@@ -55,7 +55,7 @@ const sorts = [{ value: 'new', label: 'Newest in the guide' }, { value: 'name', 
       const img = cardImage(f);
       const late = !img && f.spoiler && !f.mature && f.chapter_gate ? findStill(f) : null;
       return (
-        <li data-item data-category={f.category} data-type={f.category} data-area={topOf(f)} data-sure={f.verification} data-name={`${f.title} ${f.area ?? ''} ${f.clip?.creator ?? ''} ${f.first_finder?.handle ?? ''}`.toLowerCase()} data-sortname={f.title} data-added={f.added_at ?? ''} data-lens-games={gameIdsOfFind(f).join(' ')}>
+        <li data-item data-category={f.category} data-type={f.category} data-area={topOf(f)} data-sure={f.verification} data-name={(f.mature ? `${publicTitle(f)} ${f.area ?? ''}` : `${f.title} ${f.area ?? ''} ${f.clip?.creator ?? ''} ${f.first_finder?.handle ?? ''}`).toLowerCase()} data-sortname={publicTitle(f)} data-added={f.added_at ?? ''} data-lens-games={gameIdsOfFind(f).join(' ')}>
           <Card
             href={`/finds/${f.slug}`}
             image={img?.src}

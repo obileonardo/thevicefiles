@@ -4628,7 +4628,12 @@
       "infernus-cheetah"
     ],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=2bjZ_2WLWhw",
+      "creator": "HarryNinetyFour",
+      "source_id": "yt-harryninetyfour"
+    },
     "sources": [
       {
         "source_id": "hotcars",
@@ -4638,11 +4643,20 @@
         "published": "2026-11-20",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-harryninetyfour",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2bjZ_2WLWhw",
+        "creator": "HarryNinetyFour",
+        "published": null,
+        "embeddable": true,
+        "fetched": false
       }
     ],
     "notes": "Location conflict unresolved.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "grotti-cheetah-95",
@@ -4668,7 +4682,12 @@
       "infernus-cheetah"
     ],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=yN5qV3vfOUA",
+      "creator": "PerfectParadox",
+      "source_id": "yt-perfectparadox"
+    },
     "sources": [
       {
         "source_id": "hotcars",
@@ -4678,11 +4697,20 @@
         "published": "2026-11-20",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-perfectparadox",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=yN5qV3vfOUA",
+        "creator": "PerfectParadox",
+        "published": null,
+        "embeddable": true,
+        "fetched": false
       }
     ],
     "notes": null,
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "gauntlet-hellfire-hamlet",
@@ -4706,7 +4734,12 @@
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=1h_-MtbLE2o",
+      "creator": "HarryNinetyFour",
+      "source_id": "yt-harryninetyfour"
+    },
     "sources": [
       {
         "source_id": "hotcars",
@@ -4716,11 +4749,20 @@
         "published": "2026-11-20",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "yt-harryninetyfour",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1h_-MtbLE2o",
+        "creator": "HarryNinetyFour",
+        "published": null,
+        "embeddable": true,
+        "fetched": false
       }
     ],
     "notes": "chapter_gate is derived: the find sits on Randy's wish list, which research/gta6-mechanics.md section 5 (HotCars) places in Chapter 3.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-01"
   },
   {
     "id": "boat-stuck-on-bridge-glitch",

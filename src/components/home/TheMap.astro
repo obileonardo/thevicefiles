@@ -40,7 +40,14 @@ const path = (pts: { x: number; y: number }[]) => pts
   .join('');
 const dots = path(collectiblePins);
 // Each listed region's pinned finds, drawn in their own group so the region's row can light them (LR23).
-const regionPins = regions.map((r) => ({ id: r.id, d: path(finds.filter((f) => f.pin && f.region_ids.includes(r.id)).map((f) => f.pin!)) }));
+const toVB = (p: { x: number; y: number }) => [((p.x - fr.x0) / fw) * VB, ((p.y - fr.y0) / fw) * VB];
+// Each region's pins also carry their box in drawing units, so hovering its row can zoom the drawing onto them.
+const regionPins = regions.map((r) => {
+  const pts = finds.filter((f) => f.pin && f.region_ids.includes(r.id)).map((f) => f.pin!);
+  const xy = pts.map(toVB);
+  const box = xy.length ? [Math.min(...xy.map((p) => p[0])), Math.min(...xy.map((p) => p[1])), Math.max(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[1]))].map((v) => v.toFixed(1)).join(' ') : undefined;
+  return { id: r.id, d: path(pts), box };
+});
 const hasCoast = existsSync(join(process.cwd(), 'public/media/hero/coast.json'));
 
 // The preview: the map's zoom 3 tiles (public/map/, built at deploy) shown at 256 CSS px each, so the whole map is
@@ -81,15 +88,18 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
       </div>
       <a class="mp__art" href="/map" aria-label="Open the map" tabindex="-1" data-mp-art data-coast={hasCoast ? '/media/hero/coast.json' : undefined}>
         <span class="mp__tilt">
-          <svg class="mp__svg" viewBox={`0 0 ${VB} ${Math.round(VB * aspect)}`} preserveAspectRatio="xMaxYMin meet" aria-hidden="true" focusable="false">
-            <g class="mp__coast" data-mp-coast></g>
-            <path class="mp__dots" d={dots} />
-            {regionPins.filter((p) => p.d).map((p) => (
-              <g class="mp__pins" data-mp-pins={p.id} data-active={p.id === regions[0]?.id ? '' : undefined}>
-                <path class="mp__pin" d={p.d} />
-                <path class="mp__pin mp__pin--lit" d={p.d} />
-              </g>
-            ))}
+          <svg class="mp__svg" viewBox={`0 0 ${VB} ${Math.round(VB * aspect)}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <g data-mp-zoom>
+              <g class="mp__coast" data-mp-coast></g>
+              <path class="mp__dots" d={dots} />
+              {regionPins.filter((p) => p.d).map((p) => (
+                <g class="mp__pins" data-mp-pins={p.id} data-box={p.box} data-active={p.id === regions[0]?.id ? '' : undefined}>
+                  <path class="mp__pin" d={p.d} />
+                  <path class="mp__pin mp__pin--ring" d={p.d} />
+                  <path class="mp__pin mp__pin--lit" d={p.d} />
+                </g>
+              ))}
+            </g>
           </svg>
         </span>
         <span class="mp__tags" aria-hidden="true">
@@ -141,10 +151,11 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
   .mp__foot { margin-top: auto; padding-top: var(--space-10); font-size: var(--text-caption); color: var(--text-3); max-width: 280px; }
 
   /* The drawing: our coast in 1px lines at about 40% of --text-3, the collectible dots fainter still, tilted. */
-  .mp__art { position: relative; display: block; perspective: 1600px; margin-right: calc(-1 * var(--page-pad)); overflow: hidden; overflow: clip; }
+  /* Centred in its column, level with the list (it sat low and hard right, Chime, 1 Dec 2026). */
+  .mp__art { position: relative; display: block; perspective: 1600px; overflow: hidden; overflow: clip; }
   /* The whole coast stays in view, its right edge on the page margin (it ran 46% past the bottom and off the screen
      on the right, Chime, 25 Nov 2026). -6% at the bottom is the most the tilt allows without a cut (measured). */
-  .mp__tilt { position: absolute; inset: 0 var(--page-pad) -6% 4%; display: block; transform: rotateX(28deg); transform-origin: 50% 30%; }
+  .mp__tilt { position: absolute; inset: -4% 0 0; display: block; transform: rotateX(22deg); transform-origin: 50% 40%; }
   .mp__svg { width: 100%; height: 100%; overflow: visible; }
   .mp__svg :global(.mp__coast path), .pv__fallback :global(.mp__coast path) { fill: none; stroke: var(--text-3); stroke-opacity: 0.55; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
   .mp__dots { fill: none; stroke: var(--text-3); stroke-opacity: 0.45; stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -160,6 +171,11 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
      swap like LR13: the old fades out over --dur-swap-out, then the new fades in over --dur-swap-in, opacity only. */
   .mp__pin { fill: none; stroke: var(--text-2); stroke-width: 7px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .mp__pin--lit { stroke: var(--accent-ink); opacity: 0; transition: opacity var(--dur-swap-out) var(--ease-standard); }
+  /* While the map is zoomed onto a region, its pins grow and send out a ring, so they read as the place to look. */
+  .mp__pin--ring { stroke: var(--accent-ink); stroke-width: 7px; opacity: 0; }
+  .mp[data-zoomed] .mp__pins[data-active] .mp__pin--lit { stroke-width: 11px; }
+  .mp[data-zoomed] .mp__pins[data-active] .mp__pin--ring { animation: mp-ring 1600ms var(--ease-out) 300ms infinite; }
+  @keyframes mp-ring { from { stroke-width: 11px; opacity: 0.5; } to { stroke-width: 34px; opacity: 0; } }
   .mp__pins[data-active] .mp__pin--lit { opacity: 1; transition: opacity var(--dur-swap-in) var(--ease-out) var(--dur-swap-out); }
   .mp__tags { position: absolute; left: 4%; top: 0; display: grid; max-width: 92%; pointer-events: none; opacity: 0; transition: opacity var(--dur-swap-out) var(--ease-standard); }
   .mp[data-engaged] .mp__tags { opacity: 1; transition: opacity var(--dur-swap-in) var(--ease-out); }
@@ -239,6 +255,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     :global(html.js:not(.rv-off)) .mp__art:not([data-in]) .mp__svg { clip-path: none; opacity: 0; }
     .mp__art[data-in='in'] .mp__svg { animation: mp-fade var(--dur-fade-reduced) linear both; }
     .pv__btn :global(.icon) { transition: none; }
+    .mp[data-zoomed] .mp__pins[data-active] .mp__pin--ring { animation: none; }
     .mp__tags, .mp__tag, .mp__pin--lit, .mp[data-engaged] .mp__tags, .mp__tag[data-active], .mp__pins[data-active] .mp__pin--lit { transition: opacity var(--dur-fade-reduced) linear; }
     .pv:hover .pv__btn :global(.icon) { transform: none; }
   }

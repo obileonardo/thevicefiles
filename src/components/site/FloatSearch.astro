@@ -7,6 +7,8 @@
 //   to its pin and opens its directions. Scope pills (All, Finds, Vehicles, Weapons, Fits) narrow the list.
 // - Fits (fitSearch.ts over /fits-search.json): fit names, creators, styles and pieces. A clothing question ("old money
 //   outfit", "where can I buy a gold chain") lists fits first, and leaves out finds that only matched part of it.
+// - Suggestions (suggest.ts): as you type, names from the guide that complete it (finds, fits, styles, places, example
+//   questions), a "Did you mean" for a typo, and for a question nothing answers, example questions and top picks.
 //   Before typing it shows the example questions (content/search-terms.json) and the newest finds.
 // - Search is the map's own (components/map/search.ts) over /search.json, fetched on first focus: questions and
 //   keywords alike, our synonyms, money amounts. Locked spoilers and mature finds never show (types.ts, passes).
@@ -50,6 +52,7 @@ const scopes = [
   import { passes, defaultFilters, type MapFind } from '../map/types.ts';
   import { readChapter } from '../../lib/chapter.ts';
   import { searchFits, asksForFits, styleOf, type FitEntry } from './fitSearch.ts';
+  import { suggest, didYouMean, vocabulary, type Suggestion } from './suggest.ts';
 
   type Item = MapFind & { hasClip: boolean; added: string | null; pin: true | null };
   const root = document.querySelector<HTMLElement>('[data-fs]');
@@ -64,10 +67,15 @@ const scopes = [
     let fitList: FitEntry[] | null = null;
     let loading: Promise<void> | null = null;
     let scope = 'all';
+    let vocab = new Map<string, number>();
 
     const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
     const load = () => (loading ??= Promise.all([get('/search.json'), get('/fits-search.json').catch(() => [])])
-      .then(([d, f]: [Item[], FitEntry[]]) => { items = d; fitList = f; setSearchCorpus(d); render(); })
+      .then(([d, f]: [Item[], FitEntry[]]) => {
+        items = d; fitList = f; setSearchCorpus(d);
+        vocab = vocabulary([...d.flatMap((x) => [x.title, x.summary, x.area ?? '', x.regionLabel, x.categoryLabel]), ...f.flatMap((x) => [x.name, x.player, ...x.styles, ...x.pieces])]);
+        render();
+      })
       .catch(() => { loading = null; body.replaceChildren(el('p', 'fs__note', 'The guide did not load. Check your connection and try again.')); }));
 
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -140,23 +148,81 @@ const scopes = [
       return g;
     };
 
+    // What the suggestions draw from, in the current tab. Finds go through visible(), so spoilers stay hidden.
+    const candidates = (): Suggestion[] => {
+      const out: Suggestion[] = [];
+      const findsOn = scope !== 'fits', fitsOn = scope === 'all' || scope === 'fits';
+      if (scope === 'all') for (const e of examples) out.push({ kind: 'question', label: e, query: e });
+      if (fitsOn) {
+        for (const l of new Set((fitList ?? []).flatMap((f) => f.styles))) out.push({ kind: 'style', label: `${l} fits`, query: `${l} fits` });
+        for (const f of fitList ?? []) out.push({ kind: 'fit', label: f.name, href: `/fits/${encodeURIComponent(f.id)}` });
+      }
+      if (findsOn) {
+        const seen = visible('');
+        for (const f of seen) out.push({ kind: 'find', label: f.title, href: `/map?find=${encodeURIComponent(f.slug)}` });
+        if (scope === 'all' || scope === 'finds') {
+          for (const p of new Set(seen.flatMap((f) => [f.area, f.regionLabel]).filter(Boolean) as string[])) out.push({ kind: 'place', label: p, query: p });
+          for (const t of new Set(seen.map((f) => f.categoryLabel))) out.push({ kind: 'type', label: t, query: t });
+        }
+      }
+      return out;
+    };
+    const kindLabel: Record<Suggestion['kind'], string> = { find: 'Find', fit: 'Fit', style: 'Style', place: 'Place', type: 'Type', question: 'Question' };
+    const ask = (text: string) => { input.value = text; render(); input.focus(); };
+    const suggestions = (q: string) => {
+      const list = suggest(candidates(), q, 5).filter((x) => x.label.toLowerCase() !== q.toLowerCase());
+      if (!list.length) return null;
+      const ul = el('ul', 'fs__sugs');
+      ul.setAttribute('role', 'list');
+      ul.setAttribute('aria-label', 'Suggestions');
+      for (const x of list) {
+        const li = el('li');
+        const a = x.href ? el('a', 'fs__sug') : el('button', 'fs__sug');
+        if (a instanceof HTMLAnchorElement) a.href = x.href!;
+        else { (a as HTMLButtonElement).type = 'button'; a.addEventListener('click', () => ask(x.query!)); }
+        a.append(el('span', 'fs__sugicon'), el('span', 'fs__sugtext', x.label), el('span', 'fs__sugkind', kindLabel[x.kind]));
+        li.append(a);
+        ul.append(li);
+      }
+      return ul;
+    };
+    const tryChips = (label: string) => {
+      const tryHere = examples.filter((e) => visible(e).length > 0 || searchFits(fitList ?? [], e).list.length > 0);
+      if (!tryHere.length) return null;
+      const wrap = el('div', 'fs__try');
+      wrap.append(el('p', 'fs__label', label));
+      for (const e of tryHere) {
+        const b = el('button', 'fs__chip', e);
+        b.type = 'button';
+        b.addEventListener('click', () => ask(e));
+        wrap.append(b);
+      }
+      return wrap;
+    };
+    // Offered only when the corrected question is answered in full.
+    const meant = (q: string) => {
+      const dm = didYouMean(vocab, q);
+      if (!dm) return null;
+      const findsFull = scope !== 'fits' && visible(dm).length > 0 && describeSearch(dm).ignored.length === 0;
+      const fitsFull = (scope === 'all' || scope === 'fits') && searchFits(fitList ?? [], dm).strong;
+      if (!findsFull && !fitsFull) return null;
+      const p = el('p', 'fs__note fs__dym', 'Did you mean ');
+      const b = el('button', 'fs__dymq', dm);
+      b.type = 'button';
+      b.addEventListener('click', () => ask(dm));
+      p.append(b, '?');
+      return p;
+    };
+
     function render() {
       const q = input.value.trim();
       body.replaceChildren();
       if (!items) { body.append(el('p', 'fs__note', 'Loading the guide…')); return; }
+      const sugs = q ? suggestions(q) : null;
       if (!queryWords(q).length) {
-        const tryHere = examples.filter((e) => visible(e).length > 0);
-        if (tryHere.length) {
-          const wrap = el('div', 'fs__try');
-          wrap.append(el('p', 'fs__label', 'Try'));
-          for (const e of tryHere) {
-            const b = el('button', 'fs__chip', e);
-            b.type = 'button';
-            b.addEventListener('click', () => { input.value = e; render(); input.focus(); });
-            wrap.append(b);
-          }
-          body.append(wrap);
-        }
+        if (sugs) body.append(sugs);
+        const chips = scope === 'all' ? tryChips('Try') : null;
+        if (chips) body.append(chips);
         const popular = scope === 'all' || scope === 'fits' ? [...(fitList ?? [])].sort((a, b) => b.likes - a.likes) : [];
         if (scope === 'fits') { if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits')); return; }
         const latest = visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
@@ -177,12 +243,26 @@ const scopes = [
       const showFinds = list.length > 0 && !(clothes && fitsWhole && !findsWhole);
       const showFits = fit.list.length > 0 && (scope === 'fits' || clothes || fitsWhole || !list.length);
       const mapHref = `/map?${new URLSearchParams({ q })}`;
+      if (sugs) body.append(sugs);
       if (!showFinds && !showFits) {
+        // Nothing answers it: a typo fix, example questions, and the newest finds and top fits to browse.
         body.append(el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`));
+        const dm = meant(q);
+        if (dm) body.append(dm);
+        const chips = tryChips('Try asking');
+        if (chips) body.append(chips);
+        const latest = scope === 'fits' ? [] : visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
+        if (latest.length) body.append(row('Latest', latest, '/map'));
+        const popular = scope === 'all' || scope === 'fits' ? [...(fitList ?? [])].sort((a, b) => b.likes - a.likes) : [];
+        if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits'));
         return;
       }
       const leftOut = fitsFirst ? fit.ignored : findsLeftOut;
-      if (leftOut.length) body.append(el('p', 'fs__note fs__note--s', `Closest matches. Left out: ${leftOut.join(', ')}`));
+      if (leftOut.length) {
+        body.append(el('p', 'fs__note fs__note--s', `Closest matches. Left out: ${leftOut.join(', ')}`));
+        const dm = meant(q);
+        if (dm) body.append(dm);
+      }
       const st = styleOf(fitList ?? [], q);
       const addFits = () => { if (showFits) body.append(fitRow('Fits', fit.list, st ? `/fits?style=${encodeURIComponent(st.id)}` : '/fits', st ? `All ${st.label} fits` : 'All fits')); };
       if (fitsFirst) addFits();
@@ -307,6 +387,16 @@ const scopes = [
   .fs__chip { height: 34px; padding: 0 14px; border-radius: var(--radius-full); background: var(--surface-1); border: var(--border-w) solid var(--border-1); color: var(--text-1); font-size: var(--text-body-s); cursor: pointer; }
   @media (hover: hover) and (pointer: fine) { .fs__chip:hover { border-color: var(--border-2); } }
 
+  /* Suggestions: one line each, what it is on the right. */
+  .fs__sugs { display: grid; gap: 2px; margin: 0 0 12px; padding: 0 8px; list-style: none; }
+  .fs__sug { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border-radius: 12px; color: var(--text-1); text-align: left; text-decoration: none; font-size: var(--text-body-s); cursor: pointer; }
+  .fs__sugicon { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text-3); position: relative; }
+  .fs__sugicon::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 6px; height: 2px; background: var(--text-3); rotate: 45deg; }
+  .fs__sugtext { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fs__sugkind { flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+  @media (hover: hover) and (pointer: fine) { .fs__sug:hover { background: var(--glass-hover); } }
+  .fs__sug:focus-visible, .fs__dymq:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .fs__dymq { color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .fs__group + .fs__group { margin-top: 16px; }
   .fs__ghead { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px 8px; }
   .fs__gtitle { font-size: var(--text-body); font-weight: 700; }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "own-map.schema.json",
+  "title": "Our own vector map of Leonida (docs/MAP.md, \"Our own map\")",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "source", "updated_at", "width", "height", "features"],
+  "properties": {
+    "about": { "type": "string" },
+    "source": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "format": "date" },
+    "width": { "const": 5775 },
+    "height": { "const": 7900 },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer", "kind", "name"],
+        "properties": {
+          "layer": { "enum": ["land", "water-inland", "parks", "wetlands", "beaches", "urban", "airports", "roads-minor", "roads-main", "roads-highway", "bridges", "counties", "districts", "labels"] },
+          "kind": { "enum": ["polygon", "line", "point"] },
+          "name": { "type": ["string", "null"] },
+          "points": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } } },
+          "at": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } }
+        }
+      }
+    }
+  }
+}

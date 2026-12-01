@@ -220,7 +220,7 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
         wheelDebounceTime: 10,
         minZoom: 0,
         maxZoom: sharp.maxZoom,
-        maxBoundsViscosity: 0.8,
+        maxBoundsViscosity: 0.5,
         keyboard: true,
         keyboardPanDelta: 120,
         bounceAtZoomLimits: false,
@@ -248,8 +248,10 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       lib.polygon([ring(-far, -far, meta.width + far, meta.height + far), ring(meta.frame.x0 + inset, meta.frame.y0 + inset, meta.frame.x1 - inset, meta.frame.y1 - inset)], { pane: 'vf-sea', stroke: false, fillColor: SEA, fillOpacity: 1, interactive: false, className: 'map-sea' }).addTo(m);
       const p = live.current.fitPadding;
       m.fitBounds(frame, { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], animate: false });
-      m.setMinZoom(Math.max(0, m.getZoom() - 0.5));
-      m.setMaxBounds(image.pad(0.15));
+      // Zoom out well past the fitted view, to Leonida small in the sea, as on GTA Base (Chime, 1 Dec 2026: "I can't
+      // zoom out"). The old floor was half a level under the fit. The sea mask reaches far past the image.
+      m.setMinZoom(m.getZoom() - 2);
+      m.setMaxBounds(image.pad(1));
       m.getContainer().setAttribute('aria-label', 'Map of Leonida. Use the arrow keys to move and plus or minus to zoom.');
       grid.current = lib.layerGroup().addTo(m); // under everything else
       links.current = lib.layerGroup().addTo(m);

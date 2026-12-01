@@ -27,14 +27,14 @@ import './map.css';
 // The 3D view (docs/MAP-3D.md) and Three.js load only when the visitor opens 3D: a separate chunk.
 const Map3D = lazy(() => import('./three/Map3D'));
 
-type Props = { finds: MapFind[]; categories: MapCategory[]; regions: MapRegion[]; meta: MapMeta; layers: MapLayer[]; collectiblesUrl: string };
-type View = { basemap: 'official' | 'muted'; grid: boolean; layers: string[] };
+type Props = { finds: MapFind[]; categories: MapCategory[]; regions: MapRegion[]; meta: MapMeta; layers: MapLayer[]; collectiblesUrl: string; ownMapUrl?: string };
+type View = { basemap: 'own' | 'official' | 'muted'; grid: boolean; layers: string[] };
 type Sort = 'newest' | 'az';
-const defaultView: View = { basemap: 'official', grid: false, layers: [] }; // GTA Base: no grid over the map
+const defaultView: View = { basemap: 'own', grid: false, layers: [] }; // GTA Base: no grid over the map
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view-3'; // -3: every layer on and the grid off for everyone once (GTA Base rebuild, 1 Dec 2026)
+const VIEW_STORE = 'vf-map-view-4'; // -4: our own vector map, every layer on and no grid, for everyone once (1 Dec 2026)
 // Words for the sidebar search: lower case, no accents.
 const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")
@@ -113,7 +113,7 @@ function CollectibleCard({ item, layer, onClose, found, onFound }: { item: MapCo
   );
 }
 
-export default function MapApp({ finds, categories, regions, meta, layers, collectiblesUrl }: Props) {
+export default function MapApp({ finds, categories, regions, meta, layers, collectiblesUrl, ownMapUrl }: Props) {
   setSearchCorpus(finds); // search.ts: words that match no find are left out of a question
   const [phone, setPhone] = useState(false);
   const [filters, setFiltersState] = useState<Filters>(defaultFilters);
@@ -547,7 +547,8 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const shown = lastFind.current;
   const countText = <><RollNumber value={listed.length} instant={keyboard.current} /> {listed.length === 1 ? 'find' : 'finds'}</>;
   const layersOn = view.layers.length;
-  const credit = `${meta.attribution}.`;
+  // Our own map is traced by script from Rockstar's official map (docs/MAP.md, "Our own map"): say so.
+  const credit = view.basemap === 'own' && ownMapUrl ? `Map: The Vice Files, traced from Rockstar Games' official map.` : `${meta.attribution}.`;
 
   const empty = (
     <div className="map-empty">
@@ -806,7 +807,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
 
       {/* The map, full bleed under everything */}
       <div className="map-stage">
-        <MapCanvas ref={api} meta={meta} finds={pinned} selected={selected ?? preview} hovered={hovered} found={found} basemap={view.basemap} grid={view.grid} fitPadding={fitPadding} covered={{ left: 0, right: !phone && (selected || picked) ? detailW() + 32 : 16 }} onPin={onPin} onPinHover={onPinHover} collectibles={shownCollectibles} selectedCollectible={picked} onCollectible={onCollectible} onMove={onMove} onCursor={(p) => { if (xyRef.current) xyRef.current.textContent = p ? `X ${p.x}  ·  Y ${p.y}` : ''; }} onReady={() => {
+        <MapCanvas ref={api} meta={meta} ownMapUrl={ownMapUrl} finds={pinned} selected={selected ?? preview} hovered={hovered} found={found} basemap={view.basemap} grid={view.grid} fitPadding={fitPadding} covered={{ left: 0, right: !phone && (selected || picked) ? detailW() + 32 : 16 }} onPin={onPin} onPinHover={onPinHover} collectibles={shownCollectibles} selectedCollectible={picked} onCollectible={onCollectible} onMove={onMove} onCursor={(p) => { if (xyRef.current) xyRef.current.textContent = p ? `X ${p.x}  ·  Y ${p.y}` : ''; }} onReady={() => {
           setTick((t) => t + 1);
           onMove();
           // A shared link to a find lands on its pin (no flight: it is the page arriving, not an action).

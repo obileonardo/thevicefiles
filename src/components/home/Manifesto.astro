@@ -41,10 +41,18 @@ const words = quote.split(' ');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const last = words.map(() => -1);
     // Softer (Chime, 1 Dec 2026: "let it not be very instant, let it be cleaner when you scroll"): the band no longer
-    // jumps with each scroll step. The scroll sets a target; the shown progress eases toward it a little every frame,
-    // and each word fills over the space of 2.5 words with a smooth start and end, so neighbours overlap.
-    const SPAN = 2.5;
-    const smooth = (t: number) => t * t * (3 - 2 * t);
+    // jumps with each scroll step. The scroll sets a target; the shown progress eases toward it a little every frame.
+    // One band at a time (Chime, 1 Dec 2026: "it should just be one, not two"): words used to fill over the space of
+    // 2.5 words, so the end of one line and the start of the next filled together. Now one band travels through the
+    // words in reading order at an even speed (each word takes its share by width), and a line is full before the next
+    // one starts.
+    let spans: { from: number; len: number }[] = [];
+    const measure = () => {
+      let at = 0;
+      spans = words.map((w) => { const len = Math.max(1, w.offsetWidth); const s = { from: at, len }; at += len; return s; });
+      const total = at || 1;
+      spans = spans.map((s) => ({ from: s.from / total, len: s.len / total }));
+    };
     let near = false, frame = 0, target = 0, shown = -1;
     const progress = () => {
       const r = quote.getBoundingClientRect();
@@ -52,9 +60,10 @@ const words = quote.split(' ');
       return Math.min(Math.max((vh * 0.85 - r.top) / (vh * 0.4 + r.height), 0), 1);
     };
     const paint = () => {
+      if (spans.length !== words.length) measure();
       words.forEach((w, i) => {
-        const t = Math.min(Math.max((shown * (words.length + SPAN) - i) / SPAN, 0), 1);
-        const hl = Math.round(smooth(t) * 1000) / 1000;
+        const t = Math.min(Math.max((shown - spans[i].from) / spans[i].len, 0), 1);
+        const hl = Math.round(t * 1000) / 1000;
         if (hl !== last[i]) { last[i] = hl; w.style.setProperty('--hl', String(hl)); }
       });
     };
@@ -81,7 +90,8 @@ const words = quote.split(' ');
       if (on !== fig.hasAttribute('data-selecting')) fig.toggleAttribute('data-selecting', on);
     });
     addEventListener('scroll', request, { passive: true });
-    addEventListener('resize', request);
+    addEventListener('resize', () => { measure(); request(); });
+    document.fonts?.ready.then(() => { measure(); update(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) request(); else update(); }, { rootMargin: '25% 0px 25% 0px' }).observe(quote);
     } else near = true;

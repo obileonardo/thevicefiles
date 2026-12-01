@@ -5,7 +5,7 @@
 // Phone: Corner's clean full-bleed map with round corner buttons, a pills row and an edge-to-edge category rail over
 //   the bar (list toggle and search); a tapped pin brings Hypelist's card carousel; Tide Guide's glass menus and hint.
 // Every find opens from the list, so the screen works before any pin is placed. Styles: ./map.css.
-import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { MapCanvas, type MapApi } from './MapCanvas';
 import type { Map3DApi } from './three/Map3D';
 import { useFound } from './found';
@@ -142,6 +142,12 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const { found: cFound, toggle: toggleCFound } = useFoundCollectibles();
   const groups = useMemo(() => groupLayers(layers), [layers]);
   const [closedGroups, setClosedGroups] = useState<Set<string>>(() => new Set());
+  const [openRows, setOpenRows] = useState<Set<string>>(() => new Set()); // layer rows opened into their item list
+  const [panelOpen, setPanelOpen] = useState(true); // GTA Base's sidebar folds away with its edge button
+  const popRef = useRef<HTMLDivElement>(null); // the on-map card of the picked collectible
+  const ringRef = useRef<HTMLSpanElement>(null); // the pulsing ring on the picked pin
+  const xyRef = useRef<HTMLSpanElement>(null); // the pointer's X / Y readout
+  const pendingC = useRef<string | null>(null); // ?c=<collectible id> from a shared link, opened once the pins load
 
   const api = useRef<MapApi>(null);
   const api3 = useRef<Map3DApi>(null);
@@ -171,6 +177,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     setView({ ...v, layers: url.hasLayers ? url.layers : saved });
     if (url.find) { setSelected(url.find); setFindSnap('full'); }
     if (url.view === '3d') setMode('3d');
+    pendingC.current = new URLSearchParams(location.search).get('c');
     setChapter(readChapter());
     onChapterChange(setChapter);
     const kd = (e: KeyboardEvent) => {
@@ -211,6 +218,53 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const layerFound = useMemo(() => { const m = new Map<string, number>(); for (const c of collectibles) if (cFound.has(c.id)) m.set(c.layer, (m.get(c.layer) ?? 0) + 1); return m; }, [collectibles, cFound]);
   const pickedItem = picked ? collectibles.find((c) => c.id === picked) ?? null : null;
   const closePicked = () => { setPicked(null); const back = opener.current; if (back?.isConnected) back.focus({ preventScroll: true }); };
+  // Each layer's items in checklist order, for the legend's item lists and the card's previous / next (GTA Base).
+  const itemsByLayer = useMemo(() => {
+    const m = new Map<string, MapCollectible[]>();
+    for (const c of collectibles) { const l = m.get(c.layer); if (l) l.push(c); else m.set(c.layer, [c]); }
+    for (const l of m.values()) l.sort((a, b) => (a.number ?? 1e9) - (b.number ?? 1e9) || a.label.localeCompare(b.label));
+    return m;
+  }, [collectibles]);
+  /** Open a collectible from the legend, the card's arrows or a link: its layer turns on and the map flies to it. */
+  const pickItem = (c: MapCollectible, instant = false) => {
+    if (!view.layers.includes(c.layer)) setViewSaved({ ...view, layers: [...view.layers, c.layer] });
+    if (selected) { setSelected(null); setFindSnap('closed'); }
+    setPreview(null);
+    setPicked(c.id);
+    // Land the pin in the free part of the map, low enough that its card fits above it.
+    api.current?.flyToPoint?.(c.x, c.y, phone ? { instant, offsetY: 120 } : { instant, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 });
+  };
+  // A shared ?c= link: open that collectible once the pins have loaded.
+  useEffect(() => {
+    const id = pendingC.current;
+    if (!id || !collectibles.length) return;
+    pendingC.current = null;
+    const c = collectibles.find((x) => x.id === id);
+    if (c) requestAnimationFrame(() => pickItem(c, true));
+  }, [collectibles]);
+  // ?c= follows the open collectible, so the address bar can be shared as it is.
+  useEffect(() => {
+    if (!urlReady.current) return;
+    const u = new URL(location.href);
+    if (picked) u.searchParams.set('c', picked); else u.searchParams.delete('c');
+    if (u.href !== location.href) history.replaceState(history.state, '', u);
+  }, [picked]);
+  // The card and the ring sit on the picked pin and follow it as the map moves (written straight to the page).
+  const placePop = () => {
+    const item = pickedItem;
+    const pop = popRef.current, ring = ringRef.current;
+    if (!item || !pop || !ring) return;
+    const p = api.current?.pointAt(item.x, item.y);
+    if (!p) return;
+    const w = innerWidth;
+    const half = 170;
+    const left = Math.min(Math.max(p.x, (panelOpen ? panelW() : 0) + half + 12), w - half - 12);
+    const below = p.y < 300; // near the top: the card opens under the pin instead
+    pop.style.transform = `translate(${Math.round(left - half)}px, ${Math.round(below ? p.y + 18 : p.y - 30)}px) translateY(${below ? '0' : '-100%'})`;
+    if (below) pop.dataset.below = ''; else delete pop.dataset.below;
+    ring.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y - 10)}px)`;
+  };
+  useLayoutEffect(() => { placePop(); });
   const resetFilters = () => { setFilters(defaultFilters); setSearch(''); };
   const toggleFoundFlip = (slug: string) => { if (filters.hideFound) flip.capture(listRef.current); toggleFound(slug); };
 
@@ -232,7 +286,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   // Exits: each surface stays mounted while it leaves the way it came in, at 60 to 75% of its entrance
   // (map.css: [data-state='closing']), and reverses from where it is if it is opened again.
   const drawerP = usePresence(!phone ? current : null, 180);
-  const cdrawerP = usePresence(!phone && !current ? pickedItem : null, 180);
+  const cdrawerP = usePresence(!phone && !current && mode === '3d' ? pickedItem : null, 180); // 2D: the card sits on the map (gb-pop)
   const carouselP = usePresence(phone && previewFind && !selected ? previewFind : null, 180);
   const ccardP = usePresence(phone && pickedItem && !selected ? pickedItem : null, 180);
   const toastP = usePresence(toast, 260);
@@ -421,6 +475,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   // The HUD's zoom level and scale bar (one printed grid cell), written straight to the page as the map moves.
   const cellPx = (zoom: number) => 600 * 2 ** (zoom - meta.maxZoom);
   const onMove = () => {
+    placePop();
     const z = mapApi()?.zoom?.() ?? null;
     if (z === null) return;
     if (zoomRef.current) zoomRef.current.textContent = `${z.toFixed(1)}z`;
@@ -622,14 +677,33 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                   {g.items.map((l) => {
                     const on = view.layers.includes(l.id);
                     const n = layerFound.get(l.id) ?? 0;
+                    const open = openRows.has(l.id);
+                    const items = itemsByLayer.get(l.id) ?? [];
                     return (
-                      <li key={l.id}>
-                        <button type="button" className="lrow" aria-pressed={on} aria-label={`${l.label}: found ${n} of ${l.count}. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => setLayersOn(on ? view.layers.filter((x) => x !== l.id) : [...view.layers, l.id])}>
-                          <Blip category={l.id} size={24} colour={g.colour} state={on ? 'default' : 'dim'} />
-                          <span className="lrow__label">{l.label}</span>
-                          <span className="lrow__count tabular">{n}/{l.count}</span>
-                          <span className="lgb__progress" aria-hidden="true"><span style={{ width: `${l.count ? (100 * n) / l.count : 0}%`, background: g.colour }} /></span>
-                        </button>
+                      <li key={l.id} className="lgb__li">
+                        <div className="lgb__rowwrap">
+                          <button type="button" className="lrow" aria-pressed={on} aria-label={`${l.label}: found ${n} of ${l.count}. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => setLayersOn(on ? view.layers.filter((x) => x !== l.id) : [...view.layers, l.id])}>
+                            <Blip category={l.id} size={24} colour={g.colour} state={on ? 'default' : 'dim'} />
+                            <span className="lrow__label">{l.label}</span>
+                            <span className="lrow__count tabular">{n}/{l.count}</span>
+                            <span className="lgb__progress" aria-hidden="true"><span style={{ width: `${l.count ? (100 * n) / l.count : 0}%`, background: g.colour }} /></span>
+                          </button>
+                          <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${l.id}`} aria-label={`${open ? 'Hide' : 'List'} every ${l.label.toLowerCase()}`} onClick={() => setOpenRows((old) => { const x = new Set(old); if (x.has(l.id)) x.delete(l.id); else x.add(l.id); return x; })}><Icon name="chevron-down" size={16} /></button>
+                        </div>
+                        {open && (
+                          <ul className="lgb__items" role="list" id={`lg-items-${l.id}`}>
+                            {items.length === 0 && <li className="lgb__wait">Loading…</li>}
+                            {items.map((c) => (
+                              <li key={c.id}>
+                                <button type="button" className={`lgb__item${picked === c.id ? ' is-on' : ''}${cFound.has(c.id) ? ' is-found' : ''}`} onClick={(e) => { opener.current = e.currentTarget; pickItem(c); }}>
+                                  <span className="lgb__num tabular">{c.number !== null ? `#${c.number}` : '–'}</span>
+                                  <span className="lgb__ilabel">{c.label}</span>
+                                  {cFound.has(c.id) && <Icon name="check" size={16} className="lgb__tick" />}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
                     );
                   })}
@@ -659,12 +733,12 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const foundTotal = finds.filter((f) => found.has(f.slug)).length;
 
   return (
-    <section className={`map-app vf-map${phone ? ' is-phone' : ''}`} data-list={listSnap} data-find={selected ? findSnap : 'closed'} data-view={mode} data-carousel={carouselP.item && !carouselP.closing ? 'open' : undefined} aria-label="Map of Leonida">
+    <section className={`map-app vf-map gb${phone ? ' is-phone' : ''}`} data-panel={!phone && !panelOpen ? 'closed' : undefined} data-list={listSnap} data-find={selected ? findSnap : 'closed'} data-view={mode} data-carousel={carouselP.item && !carouselP.closing ? 'open' : undefined} aria-label="Map of Leonida">
       <h1 className="sr-only map-h1">Map of Leonida</h1>
 
       {/* The map, full bleed under everything */}
       <div className="map-stage">
-        <MapCanvas ref={api} meta={meta} finds={pinned} selected={selected ?? preview} hovered={hovered} found={found} basemap={view.basemap} grid={view.grid} fitPadding={fitPadding} covered={{ left: 0, right: !phone && (selected || picked) ? detailW() + 32 : 16 }} onPin={onPin} onPinHover={onPinHover} collectibles={shownCollectibles} selectedCollectible={picked} onCollectible={onCollectible} onMove={onMove} onReady={() => {
+        <MapCanvas ref={api} meta={meta} finds={pinned} selected={selected ?? preview} hovered={hovered} found={found} basemap={view.basemap} grid={view.grid} fitPadding={fitPadding} covered={{ left: 0, right: !phone && (selected || picked) ? detailW() + 32 : 16 }} onPin={onPin} onPinHover={onPinHover} collectibles={shownCollectibles} selectedCollectible={picked} onCollectible={onCollectible} onMove={onMove} onCursor={(p) => { if (xyRef.current) xyRef.current.textContent = p ? `X ${p.x}  ·  Y ${p.y}` : ''; }} onReady={() => {
           setTick((t) => t + 1);
           onMove();
           // A shared link to a find lands on its pin (no flight: it is the page arriving, not an action).
@@ -681,7 +755,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
 
       {/* Desktop: Felt's Legend | List panel, headed by Jeff christy C12's HUD */}
       {!phone && (
-        <aside className="mpanel" aria-label="Finds">
+        <aside className="mpanel" aria-label="Map legend and finds" id="map-panel" inert={!panelOpen || undefined}>
           <div className="mpanel__scroll">
             <header className="mhud">
               <p className="mhud__title"><span className="mhud__region">Leonida</span> <span className="mhud__count"><RollNumber value={visible.length} instant={keyboard.current} /></span></p>
@@ -709,6 +783,66 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
           </div>
         </aside>
       )}
+      {!phone && (
+        <button type="button" className="gb-fold" aria-expanded={panelOpen} aria-controls="map-panel" aria-label={panelOpen ? 'Hide the sidebar' : 'Show the sidebar'} onClick={() => setPanelOpen(!panelOpen)}>
+          <Icon name={panelOpen ? 'chevron-left' : 'chevron-right'} size={18} />
+        </button>
+      )}
+
+      {/* Desktop: GTA Base's square buttons down the top right */}
+      {!phone && (
+        <div className="gb-ctl" role="group" aria-label="Map controls">
+          <button type="button" className="gb-ctl__btn" aria-label="Zoom in" onClick={() => mapApi()?.zoomBy(0.5)}><Icon name="plus" size={20} /></button>
+          <button type="button" className="gb-ctl__btn" aria-label="Zoom out" onClick={() => mapApi()?.zoomBy(-0.5)}><Icon name="minus" size={20} /></button>
+          <button type="button" className="gb-ctl__btn gb-ctl__gap" aria-label="Show all of Leonida" onClick={() => { const c = covered(); mapApi()?.fit({ top: c.top, right: c.right, bottom: c.bottom, left: panelOpen ? c.left : 16 }); }}><Icon name="map" size={20} /></button>
+          <button type="button" className="gb-ctl__btn" aria-label="Full screen" onClick={() => { const el = document.querySelector('.map-app'); if (document.fullscreenElement) document.exitFullscreen(); else el?.requestFullscreen?.().catch(() => {}); }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
+          <button type="button" className="gb-ctl__btn" aria-label="Copy a link to this view" onClick={async () => { try { await navigator.clipboard.writeText(location.href); showToast({ id: Date.now(), icon: 'link', text: 'Link to this view copied.' }); } catch { showToast({ id: Date.now(), icon: 'hand', text: 'Copy the address bar to share this view.' }); } }}><Icon name="share" size={20} /></button>
+        </div>
+      )}
+      {!phone && <p className="gb-xy tabular" aria-hidden="true"><span ref={xyRef}></span></p>}
+
+      {/* Desktop: GTA Base's card on the map, on the picked collectible, and the ring that marks its pin */}
+      {!phone && mode === '2d' && pickedItem && (() => {
+        const item = pickedItem;
+        const layer = layers.find((l) => l.id === item.layer);
+        const list = itemsByLayer.get(item.layer) ?? [];
+        const i = list.findIndex((x) => x.id === item.id);
+        const isFound = cFound.has(item.id);
+        const colour = layerColour(item.layer);
+        return (
+          <>
+            <span className="gb-ring" ref={ringRef} aria-hidden="true" style={{ '--ring': colour } as CSSProperties} />
+            <div className="gb-pop" ref={popRef} role="dialog" aria-labelledby={`gbp-${item.id}`} key={item.id}>
+              <div className="gb-pop__head">
+                <h2 className="gb-pop__title" id={`gbp-${item.id}`}>{item.label}</h2>
+                <button type="button" className="gb-pop__x" aria-label="Close" onClick={closePicked}><Icon name="close" size={16} /></button>
+              </div>
+              <p className="gb-pop__meta">
+                <span className="gb-pop__type"><Blip category={item.layer} size={18} colour={colour} />{layer?.label ?? item.layer}</span>
+                {item.number !== null && layer && <span className="gb-pop__num tabular">No. {item.number} of {layer.total}</span>}
+              </p>
+              {item.note && <p className="gb-pop__note">{item.note}</p>}
+              <label className={`gb-pop__found${isFound ? ' is-on' : ''}`}>
+                <span>Found</span>
+                <input type="checkbox" checked={isFound} onChange={() => toggleCFound(item.id)} />
+                <span className="gb-pop__box" aria-hidden="true">{isFound && <Icon name="check" size={16} />}</span>
+              </label>
+              <p className="gb-pop__credit">Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a></p>
+              <div className="gb-pop__foot">
+                <button type="button" className="gb-pop__icon" aria-label="Zoom in on it" onClick={() => api.current?.flyToPoint?.(item.x, item.y, { zoomIn: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 })}><Icon name="plus" size={16} /></button>
+                <button type="button" className="gb-pop__icon" aria-label="Copy a link to it" onClick={async () => { try { await navigator.clipboard.writeText(`${location.origin}/map?c=${encodeURIComponent(item.id)}`); showToast({ id: Date.now(), icon: 'link', text: 'Link copied.' }); } catch { /* the address bar already holds ?c= */ } }}><Icon name="link" size={16} /></button>
+                {list.length > 1 && (
+                  <span className="gb-pop__step">
+                    <button type="button" aria-label={`Previous ${layer?.label ?? ''}`} onClick={() => pickItem(list[(i - 1 + list.length) % list.length])}><Icon name="chevron-left" size={16} /></button>
+                    <span className="tabular">{i + 1} / {list.length}</span>
+                    <button type="button" aria-label={`Next ${layer?.label ?? ''}`} onClick={() => pickItem(list[(i + 1) % list.length])}><Icon name="chevron-right" size={16} /></button>
+                  </span>
+                )}
+              </div>
+            </div>
+          </>
+        );
+      })()}
 
       {/* Desktop: Jeff christy C12's hint row along the bottom, Felt's bottom corners */}
       {!phone && (
@@ -728,11 +862,6 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               <span className="mbar__scale"><span className="mbar__bar" ref={scaleRef} aria-hidden="true" />1 cell</span>
               <span className="mbar__credit">{credit}{layersOn > 0 && <> Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</span>
             </p>
-          </div>
-          <div className="mbar__right" role="group" aria-label="Map controls">
-            {fitBtn}
-            <Button variant="glass" size="m" icon="minus" iconOnly label="Zoom out" className="map-ctrl" onClick={() => mapApi()?.zoomBy(-0.5)} />
-            <Button variant="glass" size="m" icon="plus" iconOnly label="Zoom in" className="map-ctrl" onClick={() => mapApi()?.zoomBy(0.5)} />
           </div>
         </div>
       )}
@@ -892,7 +1021,7 @@ function SortMenu({ at, sort, onPick, onClose }: { at: MenuAt | null; sort: Sort
   }, []);
   const opts: { id: Sort; label: string; icon: 'arrow-down' | 'grid' }[] = [{ id: 'newest', label: 'Newest', icon: 'arrow-down' }, { id: 'az', label: 'A to Z', icon: 'grid' }];
   return (
-    <div ref={box} id="map-sort" className="popover popover--sort" role="menu" aria-label="Sort finds" data-up={at?.up || undefined} data-right={at?.right || undefined} style={at ? ({ '--mx': `${at.x}px`, '--my': `${at.y}px` } as React.CSSProperties) : undefined}>
+    <div ref={box} id="map-sort" className="popover popover--sort" role="menu" aria-label="Sort finds" data-up={at?.up || undefined} data-right={at?.right || undefined} style={at ? ({ '--mx': `${at.x}px`, '--my': `${at.y}px` } as CSSProperties) : undefined}>
       {opts.map((o) => (
         <button key={o.id} type="button" role="menuitemradio" aria-checked={sort === o.id} className="msortrow" onClick={() => onPick(o.id)}>
           <span>{o.label}</span><Icon name={o.icon} size={18} />

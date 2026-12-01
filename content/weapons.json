@@ -86,6 +86,20 @@
     "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
     "at": "6:25"
    }
+  },
+  {
+   "find": "clunker-556-boat-works",
+   "name": "Clunker 556",
+   "kind": "Carbine rifle",
+   "in_game_name": "Clunker 556",
+   "maker": null,
+   "still": {
+    "src": "/weapons/clunker-556-boat-works.jpg",
+    "thumb": "/weapons/clunker-556-boat-works-640.jpg",
+    "creator": "Legacy Gaming",
+    "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+    "at": "8:47"
+   }
   }
  ]
 }

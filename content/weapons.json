@@ -71,6 +71,21 @@
     "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
     "at": "0:47"
    }
+  },
+  {
+   "find": "black-eagle-m306-kalinga",
+   "name": "Black Eagle Import M306 TMR",
+   "kind": "Marksman rifle",
+   "in_game_name": "Black Eagle Import M306 TMR",
+   "maker": null,
+   "also": "Black Eagle Import Kalinga .50",
+   "still": {
+    "src": "/weapons/black-eagle-m306-kalinga.jpg",
+    "thumb": "/weapons/black-eagle-m306-kalinga-640.jpg",
+    "creator": "Lucky Ghost",
+    "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+    "at": "6:25"
+   }
   }
  ]
 }

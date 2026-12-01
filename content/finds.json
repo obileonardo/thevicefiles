@@ -5831,5 +5831,64 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "black-eagle-m306-kalinga",
+    "slug": "black-eagle-m306-kalinga",
+    "title": "Black Eagle Import M306 TMR and Kalinga .50 in the Black Eagle warehouse",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Black Eagle Munitions, north-west of Vice City",
+    "region_ids": [],
+    "location_description": "In the Black Eagle Munitions warehouse, a short way north-west of the Balsero trailer that hides the Conspiracist Type 9. Rifle: go in through the shop door, take the forklift and lift away the crates blocking a weapon case. Pistol: a door near the entrance opens with 789987, and the safe inside with 031462 (also shown on the computer screen). Staff may call the police.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "Two unique Black Eagle Import guns in one building: the M306 TMR, a suppressed marksman rifle with a scope, and the Kalinga .50, a heavy pistol with some of the highest damage of any sidearm.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+      "creator": "Lucky Ghost",
+      "source_id": "yt-lucky-ghost"
+    },
+    "sources": [
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NsJ4RIdL0x8",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-20",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

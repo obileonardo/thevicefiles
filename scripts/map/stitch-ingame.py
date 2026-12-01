@@ -7,7 +7,11 @@
 # shot (cursor, legend, buttons) are found as the pixels that do not change between shots and masked out; where shots
 # overlap, the median of the unmasked pixels is kept.
 #
-#   python -I scripts/map/stitch-ingame.py <folder of PNG/JPG> <out.png> [--report report.json]
+#   python -I scripts/map/stitch-ingame.py <folder of PNG/JPG> <out.png> [--report report.json] [--crop L,T,R,B]
+#
+# --crop drops a share of each edge of every shot before matching (default 0.05,0.09,0.14,0.05: GTA VI's pause map on
+# PS5 at 3840x2160, where the top tabs and clock, the left filter column, the money and button hints on the right and
+# the road-name tag at the bottom are see-through, so they change with the map and the unchanging-pixel test misses them).
 # Needs numpy and opencv-contrib-python-headless (or opencv-python-headless). Keep inputs and output outside the repo.
 import sys, json, glob, os
 import numpy as np
@@ -62,9 +66,13 @@ def verify(ia, ib, shift, mask):
 def main():
     folder, out = sys.argv[1], sys.argv[2]
     report_path = sys.argv[sys.argv.index("--report") + 1] if "--report" in sys.argv else None
+    crop = [float(v) for v in (sys.argv[sys.argv.index("--crop") + 1] if "--crop" in sys.argv else "0.05,0.09,0.14,0.05").split(",")]
     files, imgs = load(folder)
     h, w = imgs[0].shape[:2]
     mask = static_mask(imgs)
+    edge = np.zeros((h, w), bool)
+    edge[int(h * crop[1]):h - int(h * crop[3]), int(w * crop[0]):w - int(w * crop[2])] = True
+    mask &= edge
     E = [edges(i, mask) for i in imgs]
     n = len(imgs)
     links = []

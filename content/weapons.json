@@ -100,6 +100,20 @@
     "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
     "at": "8:47"
    }
+  },
+  {
+   "find": "couch-potato-mustang-357",
+   "name": "Couch Potato Mustang .357",
+   "kind": "Magnum revolver",
+   "in_game_name": "Couch Potato Mustang .357",
+   "maker": null,
+   "still": {
+    "src": "/weapons/couch-potato-mustang-357.jpg",
+    "thumb": "/weapons/couch-potato-mustang-357-640.jpg",
+    "creator": "Legacy Gaming",
+    "video": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+    "at": "10:49"
+   }
   }
  ]
 }

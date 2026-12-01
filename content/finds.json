@@ -5954,5 +5954,69 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "couch-potato-mustang-357",
+    "slug": "couch-potato-mustang-357",
+    "title": "Couch Potato Mustang .357 in a couch hanging from a tree",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (beside Dunk's trailer)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "A couch hangs from a tree next to Dunk's trailer in Port Gellhorn. Shoot the ropes (a suppressed gun keeps the locals calm), sit on the couch, and the revolver comes out from between the cushions.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's district label",
+    "summary": "A unique Mustang .357 magnum revolver: six shots and well-rounded stats, with slightly better handling than the standard one.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+      "creator": "Legacy Gaming",
+      "source_id": "yt-legacy-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-legacy-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+        "creator": "Legacy Gaming",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

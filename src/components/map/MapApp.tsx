@@ -232,7 +232,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     setPreview(null);
     setPicked(c.id);
     // Land the pin in the free part of the map, low enough that its card fits above it.
-    api.current?.flyToPoint?.(c.x, c.y, phone ? { instant, offsetY: 120 } : { instant, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 });
+    api.current?.flyToPoint?.(c.x, c.y, phone ? { instant, zoomIn: true, offsetY: 120 } : { instant, zoomIn: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 });
   };
   // A shared ?c= link: open that collectible once the pins have loaded.
   useEffect(() => {
@@ -412,6 +412,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     setPreview(null);
     if (selected) { setSelected(null); setFindSnap('closed'); }
     setPicked(id);
+    // GTA Base: a clicked pin zooms in and centres itself, with room for its card above it.
+    const c = collectibles.find((x) => x.id === id);
+    if (c) api.current?.flyToPoint?.(c.x, c.y, phone ? { zoomIn: true, offsetY: 120 } : { zoomIn: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 });
   };
   // Pin hovered: light its row and scroll it into view only if it is out of view (no jump otherwise).
   const onPinHover = (slug: string | null) => {
@@ -829,7 +832,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               </label>
               <p className="gb-pop__credit">Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a></p>
               <div className="gb-pop__foot">
-                <button type="button" className="gb-pop__icon" aria-label="Zoom in on it" onClick={() => api.current?.flyToPoint?.(item.x, item.y, { zoomIn: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 })}><Icon name="plus" size={16} /></button>
+                <button type="button" className="gb-pop__icon" aria-label="Zoom in on it" onClick={() => api.current?.flyToPoint?.(item.x, item.y, { closer: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 })}><Icon name="plus" size={16} /></button>
                 <button type="button" className="gb-pop__icon" aria-label="Copy a link to it" onClick={async () => { try { await navigator.clipboard.writeText(`${location.origin}/map?c=${encodeURIComponent(item.id)}`); showToast({ id: Date.now(), icon: 'link', text: 'Link copied.' }); } catch { /* the address bar already holds ?c= */ } }}><Icon name="link" size={16} /></button>
                 {list.length > 1 && (
                   <span className="gb-pop__step">

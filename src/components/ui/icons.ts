@@ -49,6 +49,7 @@ export const icons = {
   plus: { line: '<path d="M12 5v14M5 12h14"/>' },
   minus: { line: '<path d="M5 12h14"/>' },
   share: { line: '<path d="M12 3.75v11M8.25 7.5 12 3.75l3.75 3.75"/><path d="M8.75 10.5H6.75v9.75h10.5V10.5h-2"/>' },
+  download: { line: '<path d="M12 3.75v11M8.25 11 12 14.75 15.75 11"/><path d="M5 15.5v3.25c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5V15.5"/>' },
   link: { line: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.25 1.25"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.25-1.25"/>' },
   search: { line: '<circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.4 15.4 4.6 4.6"/>' },
   grid: {

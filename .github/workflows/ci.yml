@@ -33,10 +33,20 @@ jobs:
           # Add a path only with a maintainer's approval.
           # The favicon and app icons of the Case File logo: owner decision of 24 Nov 2026 (docs/DECISIONS.md LG6).
           # Drawn by `pnpm brand:icons` from src/brand/logo.ts, so they only change with the logo.
+          # The car stills on /vehicles, one frame from each credited creator's video:
+          # maintainer approval (Chime), 1 Dec 2026.
           ALLOWLIST='public/favicon.svg
           public/favicon-32.png
           public/apple-touch-icon.png
-          public/icon-512.png'
+          public/icon-512.png
+          public/vehicles/gauntlet-hellfire-hamlet.jpg
+          public/vehicles/gauntlet-hellfire-hamlet-640.jpg
+          public/vehicles/grotti-cheetah-95.jpg
+          public/vehicles/grotti-cheetah-95-640.jpg
+          public/vehicles/paul-walker-eclipse.jpg
+          public/vehicles/paul-walker-eclipse-640.jpg
+          public/vehicles/pegassi-infernus-96.jpg
+          public/vehicles/pegassi-infernus-96-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

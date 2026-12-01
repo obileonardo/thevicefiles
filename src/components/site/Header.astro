@@ -144,21 +144,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </section>
 
-      <div class="menu__foot menu__fade">
-        <ul class="menu__util" role="list" aria-label="More">
-          {utility.map((u) => (
-            <li><a class="menu__util-link" href={u.href} rel={u.external ? 'noopener' : undefined}>{u.label}{u.external && <Icon name="arrow-up-right" size={14} />}</a></li>
-          ))}
-        </ul>
-        <ChapterControl class="menu__chapter" />
-      </div>
-
-      <div class="menu__corner menu__fade">
-        <button class="menu__theme" type="button" data-theme-toggle aria-label="Switch to light theme">
-          <span class="theme-icon theme-icon--sun"><Icon name="sun" size={20} /></span>
-          <span class="theme-icon theme-icon--moon"><Icon name="moon" size={20} /></span>
-        </button>
-        <CursorControl class="menu__cursor" />
+      <div class="menu__settings">
+        <div class="menu__corner menu__fade">
+          <button class="menu__theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <span class="theme-icon theme-icon--sun"><Icon name="sun" size={20} /></span>
+            <span class="theme-icon theme-icon--moon"><Icon name="moon" size={20} /></span>
+          </button>
+          <CursorControl class="menu__cursor" />
+        </div>
+        <div class="menu__foot menu__fade">
+          <ul class="menu__util" role="list" aria-label="More">
+            {utility.map((u) => (
+              <li><a class="menu__util-link" href={u.href} rel={u.external ? 'noopener' : undefined}>{u.label}{u.external && <Icon name="arrow-up-right" size={14} />}</a></li>
+            ))}
+          </ul>
+          <ChapterControl class="menu__chapter" />
+        </div>
       </div>
     </div>
   </div>
@@ -556,13 +557,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    /* The settings (theme, cursor, chapter) sit under the art, not in a bottom row: there the floating search bar and
+       the screen's edge hid them (Chime, 1 Dec 2026: "our cursor settings is not visible … move it up"). The art takes
+       the height of the search and the guide, and shrinks to fit it. */
     grid-template-areas:
       'art    search games'
       'art    guide  games'
-      'art    latest games'
-      'art    .      games'
-      'corner foot   games';
+      'set    latest games'
+      'set    .      games';
     column-gap: clamp(32px, 4vw, 64px);
     row-gap: var(--space-6);
     padding: var(--top) var(--gutter) var(--space-8);
@@ -769,11 +772,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .games__all:hover { color: var(--text-1); }
   }
 
-  /* ---------- Foot: utility links, chapter setting; corner: theme and the cursor setting ---------- */
-  .menu__foot { grid-area: foot; align-self: end; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  /* ---------- Under the art: corner (theme and the cursor setting), then foot (utility links, chapter setting) ---------- */
+  .menu__settings { grid-area: set; align-self: start; display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+  .menu__foot { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
   .menu__util { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .menu__util-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--text-2); font-size: var(--text-body-s); transition: color var(--dur-colour) var(--ease-colour); }
-  .menu__corner { grid-area: corner; align-self: end; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+  .menu__corner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
   .menu__theme {
     display: grid;
     place-items: center;
@@ -830,6 +834,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .menu__guide { order: 1; }
     .menu__search { order: 0; }
     .games { order: 2; }
+    .menu__settings { display: contents; } /* the sheet orders the foot and the corner itself */
+    .menu__settings > * { flex-shrink: 0; }
     .menu__foot { order: 4; }
     .menu__corner { order: 5; margin-top: calc(-1 * var(--space-4)); }
     .games__scroll { overflow: visible; gap: 16px; }

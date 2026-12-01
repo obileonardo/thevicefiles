@@ -1,0 +1,49 @@
+---
+// One control in place of a row of twelve type chips (Chime's review, 1 Dec 2026: "too many pills"): the type you are
+// on, as a dropdown that lists every type with its count, linking to its page. A native <details>, so it works
+// without JavaScript; a small script closes it on an outside click or Escape.
+import { categoryHubs, findsInCategory } from '../lib/hubs';
+import { blipSvg } from '../icons/render';
+import { categoryGlyphs } from '../icons/family';
+interface Props { current: string }
+const { current } = Astro.props;
+const blip = (id: string) => blipSvg(categoryGlyphs[id as keyof typeof categoryGlyphs] ?? 'pin', { size: 24 });
+const here = categoryHubs.find((c) => c.id === current);
+---
+<div class="ts">
+  <a class="ts__all" href="/finds">All finds</a>
+  <span class="ts__sep" aria-hidden="true">/</span>
+  <details class="ts__dd" data-ts>
+    <summary class="ts__btn"><span class="ts__blip" set:html={blip(current)} /><span>{here?.label ?? 'Types'}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+    <ul class="ts__pop" role="list">
+      {categoryHubs.map((c) => (
+        <li><a class="ts__opt" href={`/categories/${c.id}`} aria-current={c.id === current ? 'page' : undefined}><span class="ts__blip" set:html={blip(c.id)} /><span class="ts__lbl">{c.label}</span><span class="ts__n tabular">{findsInCategory(c.id).length}</span></a></li>
+      ))}
+    </ul>
+  </details>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-ts]').forEach((d) => {
+    document.addEventListener('pointerdown', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+  });
+</script>
+
+<style>
+  .ts { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-8); }
+  .ts__all { font-weight: 600; color: var(--text-2); }
+  .ts__sep { color: var(--text-3); }
+  .ts__dd { position: relative; }
+  .ts__btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font-weight: 600; cursor: pointer; list-style: none; }
+  .ts__btn::-webkit-details-marker { display: none; }
+  .ts__btn svg { transition: rotate var(--dur-colour) var(--ease-out); }
+  .ts__dd[open] .ts__btn svg { rotate: 180deg; }
+  .ts__blip { display: flex; line-height: 0; }
+  .ts__pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; display: grid; min-width: 280px; padding: 6px; border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+  .ts__opt { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: var(--radius-s); color: var(--text-1); text-decoration: none; font-size: 14px; }
+  .ts__opt[aria-current='page'] { background: var(--surface-2); font-weight: 600; }
+  .ts__lbl { flex: 1; }
+  .ts__n { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+  @media (hover: hover) and (pointer: fine) { .ts__opt:hover { background: var(--surface-2); } .ts__all:hover { color: var(--text-1); } }
+</style>

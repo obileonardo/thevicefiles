@@ -194,6 +194,32 @@
     "creator": "AlibiGator",
     "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA"
    }
+  },
+  {
+   "find": "purple-drank-emerus-waxman",
+   "manufacturer": "Progen",
+   "model": "Purple Drank Emerus",
+   "year": null,
+   "class": "Hypercar",
+   "real_life": "McLaren Senna",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Progen Purple Drank Emerus",
+   "still": {
+    "src": "/vehicles/purple-drank-emerus-waxman.jpg",
+    "thumb": "/vehicles/purple-drank-emerus-waxman-640.jpg",
+    "creator": "dkdynamite",
+    "video": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+    "at": "8:57"
+   },
+   "stats": null,
+   "video": {
+    "creator": "dkdynamite",
+    "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE"
+   }
   }
  ]
 }

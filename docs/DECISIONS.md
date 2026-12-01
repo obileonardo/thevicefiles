@@ -599,3 +599,11 @@ Chime (co-owner), 1 Dec 2026, from a screen recording comparing our map with GTA
 | ID | Decision | Why |
 |---|---|---|
 | MS1 | **The desktop map screen is rebuilt on GTA Base's layout** (docs/MAP.md, "GTA Base layout, desktop"): one sidebar with a live search dropdown, Show all / Hide all / My filters / Hide found, "Only" on each legend row, Reset progress and two report links; continuous zoom; names on hover; the sea full bleed past the poster's frame. The HUD head, the Legend \| List tabs and the bottom hint row leave desktop. Not built yet: county outlines on hover (we have no county borders), photos in pin cards (we have no pictures of collectibles) and accounts. | Chime's recording showed our map with no pins (an old saved setting) inside a framed poster, next to GTA Base's full-screen, hover-and-click map. |
+
+## 2026-12-01: our own vector map is the default basemap (MS2)
+
+Chime (co-owner), 1 Dec 2026: "we should be recreating a dynamic map … I want us to draw our own", and the drawing is ours to do, not Chime's.
+
+| ID | Decision | Why |
+|---|---|---|
+| MS2 | **The map's default basemap is our own vector map, traced by script from the official poster's pixels** (docs/MAP.md, "Our own map"), drawn by the browser with our own palette; the poster stays selectable. The trace is code only (colour rules, morphology, contours), as the grid measurement and the collectible registration were: nothing is viewed by AI (OS7). The owners check it by eye. County borders, place names and parks are added by hand to the same SVG layers. Supersedes IM1's in-game screenshots as the next step; IM1 stays possible later. | A printed poster reads as a picture with pins on it however the controls work. Vector shapes stay sharp at every zoom, roads widen as you zoom, and counties can light up on hover. |

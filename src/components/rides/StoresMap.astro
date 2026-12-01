@@ -1,0 +1,35 @@
+---
+// Several numbered spots on one window of the map (gtafits' "Where to buy", Chime's reference, 1 Dec 2026): the
+// window zooms to fit every spot, each pin carries a number the list beside it repeats. Map pixels are the official
+// poster's; the window is the map's own preview image, zoomed in CSS (as LocationMap).
+interface Spot { x: number; y: number; n: number; label: string }
+interface Props { spots: Spot[]; href?: string }
+const { spots, href = '/map' } = Astro.props;
+const W = 5775, H = 7900;
+const xs = spots.map((s) => s.x), ys = spots.map((s) => s.y);
+const PAD = 500; // map px of room around the outermost pins
+const spanX = Math.max(...xs) - Math.min(...xs) + 2 * PAD, spanY = Math.max(...ys) - Math.min(...ys) + 2 * PAD;
+// The window is 16:10: at zoom z it shows W / z map px across and (W / z) * 10 / 16 down.
+const zoom = Math.max(0.6, Math.min(6, W / spanX, (W * 10) / 16 / spanY));
+const visW = W / zoom, visH = visW * 10 / 16;
+// Keep the window inside the printed frame (187..5582, 186..7706), so the poster's white edge never shows.
+const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
+const cx = clamp((Math.min(...xs) + Math.max(...xs)) / 2, 187 + visW / 2, 5582 - visW / 2);
+const cy = clamp((Math.min(...ys) + Math.max(...ys)) / 2, 186 + visH / 2, 7706 - visH / 2);
+const style = `--mx:${((cx / W) * 100).toFixed(3)};--my:${((cy / H) * 100).toFixed(3)};--zoom:${zoom.toFixed(2)};--ratio:${(H / W).toFixed(4)}`;
+---
+{spots.length > 0 && (
+  <a class="sm" href={href} style={style} aria-label="Open the full map">
+    <span class="sm__img" aria-hidden="true">
+      {spots.map((s) => <span class="sm__pin" style={`left:${((s.x / W) * 100).toFixed(3)}%;top:${((s.y / H) * 100).toFixed(3)}%`} title={s.label}>{s.n}</span>)}
+    </span>
+    <span class="sm__credit">Map © Rockstar Games · stores via GTA 6 Fits</span>
+  </a>
+)}
+
+<style>
+  .sm { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-m); border: var(--border-w) solid var(--border-1); background: #05adc8; }
+  .sm__img { position: absolute; left: 50%; top: 50%; width: calc(var(--zoom) * 100%); aspect-ratio: 1 / var(--ratio); background: url('/map/preview.jpg') center / 100% 100% no-repeat; translate: calc(var(--mx) * -1%) calc(var(--my) * -1%); }
+  .sm__pin { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; translate: -50% -50%; border-radius: 50%; background: var(--accent); color: var(--on-accent); border: 2px solid #0d0c1a; font-size: 12px; font-weight: 800; box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); }
+  .sm__credit { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: rgb(0 0 0 / 0.7); }
+</style>

@@ -5593,5 +5593,69 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "vanessas-growler-la-perle",
+    "slug": "vanessas-growler-la-perle",
+    "title": "Vanessa's pink Pfister Growler and a free garage in La Perle",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "La Perle, Vice City (a garage beside Auntie's Place)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "From Chapter 3, in the Vice City apartment, look at the two pictures of Muffins the dog, then unlock the bedroom laptop with Muffins, Queen, 15. A message from an unknown sender names a garage beside Auntie's Place in La Perle and its code, 92665. dkdynamite says the garage can no longer be reached once you move out of that apartment.",
+    "pin": {
+      "x": 3876,
+      "y": 3627
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: La Perle, from Open GTA 6 Map's place label; all three videos put the garage in La Perle",
+    "summary": "Vanessa's pink Pfister Growler, the game's take on a modern Porsche sports car. Opening the garage also gives you the garage itself, to store other cars. Missable.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dkdynamite",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+        "creator": "dkdynamite",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "dkdynamite says it sells for about $20,000 and costs about $29,000 to register.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

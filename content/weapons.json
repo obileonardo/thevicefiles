@@ -142,6 +142,20 @@
     "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
     "at": "8:34"
    }
+  },
+  {
+   "find": "double-cross-vatra-sunken",
+   "name": "Double Cross Vatra",
+   "kind": "Heavy SMG",
+   "in_game_name": "Double Cross Vatra",
+   "maker": null,
+   "still": {
+    "src": "/weapons/double-cross-vatra-sunken.jpg",
+    "thumb": "/weapons/double-cross-vatra-sunken-640.jpg",
+    "creator": "Lucky Ghost",
+    "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+    "at": "21:12"
+   }
   }
  ]
 }

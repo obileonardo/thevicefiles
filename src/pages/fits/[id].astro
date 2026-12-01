@@ -48,7 +48,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
       {shops.length > 0 && (
         <>
           <h2 class="fd__h">Where to buy</h2>
-          <StoresMap spots={spots} href="/map" />
+          <StoresMap spots={spots} href={`/map?fit=${fit.id}`} />
           <ol class="fd__shops">
             {shops.map((s, i) => <li><span class="fd__pin">{i + 1}</span><span class="fd__sname">{s.store.name}<small>{s.store.kind ?? 'Store'}</small></span><span class="fd__snums">{s.items.map((n) => <span>{n}</span>)}</span></li>)}
           </ol>

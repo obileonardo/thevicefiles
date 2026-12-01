@@ -1072,3 +1072,10 @@
 :where(.vf-map) .own-label--county { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: #1d2621; }
 :where(.vf-map) .map-canvas[data-own-zoom='far'] .own-label:not(.own-label--county) { display: none; }
 :where(.vf-map) .map-canvas[data-own-zoom='near'] .own-label--county { opacity: 0.35; }
+
+/* Where to buy one fit (/map?fit=): a bar over the map naming the fit, with a way back to it and out of the view. */
+:where(.vf-map) .fitbar { position: absolute; left: 50%; top: 96px; z-index: 900; translate: -50% 0; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 8px 8px 8px 16px; border-radius: var(--radius-full); background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 12px 32px rgb(0 0 0 / 0.3); color: var(--text-1); font-size: 14px; }
+:where(.vf-map) .fitbar__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.vf-map) .fitbar__link { flex: none; color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+:where(.vf-map) .fitbar__x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text-1); }
+@media (max-width: 767px) { :where(.vf-map) .fitbar { top: auto; bottom: 120px; font-size: 13px; } }

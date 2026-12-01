@@ -137,6 +137,8 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const [view, setView] = useState<View>(defaultView);
   const [picked, setPicked] = useState<string | null>(null); // the open collectible
   const [collectibles, setCollectibles] = useState<MapCollectible[]>([]); // fetched once, when a layer is first turned on
+  // Where to buy one fit (/map?fit=<id>, from the fit page): only its stores, numbered as on the fit page.
+  const [fitFocus, setFitFocus] = useState<{ id: string; name: string; stores: string[] } | null>(null);
   const collectiblesState = useRef<'idle' | 'loading' | 'ready'>('idle');
   const [listSnap, setListSnap] = useState('closed');
   const [findSnap, setFindSnap] = useState('closed');
@@ -194,6 +196,10 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     if (url.find) { setSelected(url.find); setFindSnap('full'); }
     if (url.view === '3d') setMode('3d');
     pendingC.current = new URLSearchParams(location.search).get('c');
+    const fitId = new URLSearchParams(location.search).get('fit');
+    if (fitId && /^\d+$/.test(fitId)) {
+      fetch(`/fit-stores/${fitId}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.stores?.length) setFitFocus(d); }).catch(() => {});
+    }
     setChapter(readChapter());
     onChapterChange(setChapter);
     const kd = (e: KeyboardEvent) => {
@@ -222,14 +228,31 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     if (pickedItem && !ids.includes(pickedItem.layer)) setPicked(null);
   };
   useEffect(() => {
-    if ((!view.layers.length && !search.trim()) || collectiblesState.current !== 'idle') return;
+    if ((!view.layers.length && !search.trim() && !fitFocus) || collectiblesState.current !== 'idle') return;
     collectiblesState.current = 'loading';
     fetch(collectiblesUrl)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<MapCollectible[]>; })
       .then((items) => { collectiblesState.current = 'ready'; setCollectibles(items); })
       .catch(() => { collectiblesState.current = 'idle'; showToast({ id: Date.now(), icon: 'hand', text: 'Collectibles did not load. Turn the layer off and on to try again.' }, 5000); });
-  }, [view.layers.length, !!search.trim()]);
-  const shownCollectibles = useMemo(() => collectibles.filter((c) => view.layers.includes(c.layer) && !(filters.hideFound && cFound.has(c.id))), [collectibles, view.layers, filters.hideFound, cFound]);
+  }, [view.layers.length, !!search.trim(), !!fitFocus]);
+  const shownCollectibles = useMemo(() => {
+    if (fitFocus) {
+      const byId = new Map(collectibles.map((c) => [c.id, c]));
+      return fitFocus.stores.flatMap((id, i) => { const c = byId.get(`fit-stores-${id}`); return c ? [{ ...c, number: i + 1 }] : []; });
+    }
+    return collectibles.filter((c) => view.layers.includes(c.layer) && !(filters.hideFound && cFound.has(c.id)));
+  }, [collectibles, view.layers, filters.hideFound, cFound, fitFocus]);
+  // Open on the fit's stores once they are known and loaded.
+  const fitFramed = useRef(false);
+  useEffect(() => {
+    if (!fitFocus || fitFramed.current || !shownCollectibles.length) return;
+    fitFramed.current = true;
+    requestAnimationFrame(() => api.current?.fitPoints?.(shownCollectibles, fitPadding));
+  }, [fitFocus, shownCollectibles]);
+  const closeFitFocus = () => {
+    setFitFocus(null);
+    const u = new URL(location.href); u.searchParams.delete('fit'); history.replaceState(history.state, '', u);
+  };
   // Found per layer, for the legend's "found x of y" (GTA Base).
   const layerFound = useMemo(() => { const m = new Map<string, number>(); for (const c of collectibles) if (cFound.has(c.id)) m.set(c.layer, (m.get(c.layer) ?? 0) + 1); return m; }, [collectibles, cFound]);
   const pickedItem = picked ? collectibles.find((c) => c.id === picked) ?? null : null;
@@ -974,6 +997,13 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       })()}
 
       {/* Desktop: the credit along the bottom edge (docs/LEGAL.md: wherever the map shows) */}
+      {fitFocus && (
+        <div className="fitbar" role="status">
+          <span className="fitbar__txt">Where to buy <b>{fitFocus.name}</b>: {fitFocus.stores.length} {fitFocus.stores.length === 1 ? 'store' : 'stores'}, numbered as on the fit</span>
+          <a className="fitbar__link" href={`/fits/${fitFocus.id}`}>Back to the fit</a>
+          <button type="button" className="fitbar__x" aria-label="Show the whole map" onClick={closeFitFocus}><Icon name="close" size={16} /></button>
+        </div>
+      )}
       {!phone && <p className="gb-credit">{credit}{checklistOn && checklist && <> Collectible locations: <a href={checklist.url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</p>}
 
       {/* Desktop: the find, as Jeff christy C08's frosted panel (Felt's inspector place) */}

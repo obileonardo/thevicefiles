@@ -5492,5 +5492,51 @@
     "notes": "AlibiGator gives the registration fee as $29,900. Not pinned: our map has no Waxman Island label yet.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "firebug-dominator-port-gellhorn",
+    "slug": "firebug-dominator-port-gellhorn",
+    "title": "Firebug Dominator at an abandoned motel in Port Gellhorn",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (an abandoned motel, a criminal activity)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "Parked beside an abandoned motel in Port Gellhorn, a criminal-activity location with armed enemies. Clear them first: you will not get away while they are shooting at you.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's district label",
+    "summary": "A red Vapid Dominator, the game's Ford Mustang, with a custom paint job and upgrades already fitted, nitrous included.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far. Written guides name the motel, but none we could check confirms the car there.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

@@ -220,6 +220,32 @@
     "creator": "dkdynamite",
     "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE"
    }
+  },
+  {
+   "find": "firebug-dominator-port-gellhorn",
+   "manufacturer": "Vapid",
+   "model": "Firebug Dominator",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Ford Mustang",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Firebug Dominator",
+   "still": {
+    "src": "/vehicles/firebug-dominator-port-gellhorn.jpg",
+    "thumb": "/vehicles/firebug-dominator-port-gellhorn-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+    "at": "8:37"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Arekkz Gaming",
+    "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
+   }
   }
  ]
 }

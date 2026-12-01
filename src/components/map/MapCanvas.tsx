@@ -25,6 +25,8 @@ export type MapApi = {
   fit: (pad: Padding) => void;
   /** The current zoom, for the HUD's zoom level readout. */
   zoom: () => number | null;
+  /** Fly to a point in map pixels (a collectible), zooming in to at least `minZoom` levels under full detail. */
+  flyToPoint?: (x: number, y: number, opts?: { offsetX?: number; offsetY?: number; instant?: boolean; zoomIn?: boolean }) => void;
 };
 
 type Props = {
@@ -45,6 +47,8 @@ type Props = {
   onCollectible: (id: string, el: HTMLElement) => void;
   onMove: () => void;
   onReady: () => void;
+  /** The pointer's spot in map pixels, for the coordinates readout (GTA Base's X / Y). */
+  onCursor?: (p: { x: number; y: number } | null) => void;
 };
 
 /**
@@ -178,6 +182,15 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       m.flyToBounds(b, { paddingTopLeft: [pad.left, pad.top], paddingBottomRight: [pad.right, pad.bottom], maxZoom: meta.maxZoom - 1, duration: reduced() ? 0 : 0.6, animate: !reduced() });
     },
     zoom: () => map.current?.getZoom() ?? null,
+    flyToPoint: (x, y, opts = {}) => {
+      const m = map.current;
+      if (!m) return;
+      const zoom = opts.zoomIn ? Math.min(Math.max(m.getZoom() + 1, props.meta.maxZoom - 1.5), m.getMaxZoom()) : Math.min(Math.max(m.getZoom(), props.meta.maxZoom - 2), m.getMaxZoom());
+      const target = m.project(toLatLng(x, y), zoom).add([opts.offsetX ?? 0, opts.offsetY ?? 0]);
+      const centre = m.unproject(target, zoom);
+      if (reduced() || opts.instant) m.setView(centre, zoom, { animate: false });
+      else m.flyTo(centre, zoom, { duration: 0.6 });
+    },
   }));
 
   // Build the map once.
@@ -240,6 +253,8 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       m.on('zoomend', () => { gridLabels(); cancelAnimationFrame(next); next = requestAnimationFrame(() => { next = requestAnimationFrame(() => draw(true)); }); });
       m.on('moveend', () => { placeTags(); });
       m.on('move zoom', () => live.current.onMove());
+      m.on('mousemove', (e: Leaflet.LeafletMouseEvent) => { const p = m.project(e.latlng, meta.maxZoom); live.current.onCursor?.({ x: Math.round(p.x), y: Math.round(p.y) }); });
+      m.on('mouseout', () => live.current.onCursor?.(null));
       drawGrid();
       draw(false);
       drawCollectibles();

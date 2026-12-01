@@ -276,7 +276,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const urlReady = useRef(false);
   useEffect(() => {
     if (!urlReady.current) { urlReady.current = true; return; }
-    writeUrl({ q: search, categories: filters.categories.filter((c) => c !== NONE_SHOWN), region: filters.region, view: mode, find: selected, layers: view.layers });
+    writeUrl({ q: search, categories: filters.categories.filter((c) => c !== NONE_SHOWN), region: filters.region, view: mode, find: selected, layers: view.layers.length === layers.length ? [] : view.layers }); // every layer on is the default: no ?layer
   }, [search, filters.categories, filters.region, mode, selected, view.layers]);
 
   // 2D and 3D: 3D opens on the spot and scale the 2D map shows, and hands its spot back when it closes.

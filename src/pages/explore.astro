@@ -12,6 +12,8 @@ import ChapterControl from '../components/ChapterControl.astro';
 import { cardImage } from '../lib/finds';
 import { iconSvg } from '../icons/render';
 import { categoryGlyphs } from '../icons/family';
+import { vehicles as garage } from '../lib/vehicles';
+const vehicleSlugs = new Set(garage.map((v) => v.slug));
 
 const safe = finds.filter((f) => !f.mature);
 const newest = (list: Find[]) => [...list].sort((a, b) => (b.added_at ?? '').localeCompare(a.added_at ?? ''));
@@ -35,7 +37,7 @@ const tabs: Tab[] = [
     id: 'all', label: 'All', icon: 'grid', count: safe.length,
     shelves: [
       { title: 'Latest finds', note: 'Newest first', href: '/finds', items: stillsFirst(newest(findsOnly)).slice(0, 12) },
-      { title: 'Rare vehicles', note: 'Where to take them', href: '/categories/vehicle', items: vehicles },
+      { title: 'Rare vehicles', note: 'Where to take them', href: '/vehicles', items: vehicles },
       { title: 'Unique weapons', note: 'Where they are hidden', href: '/categories/weapon', items: weapons },
       ...findTypes.slice(0, 2).map((t) => ({ title: t.label, href: `/categories/${t.id}`, items: t.items.slice(0, 12) })),
     ],
@@ -44,7 +46,7 @@ const tabs: Tab[] = [
     id: 'finds', label: 'Finds', icon: 'finds', count: findsOnly.length,
     shelves: findTypes.map((t) => ({ title: t.label, href: `/categories/${t.id}`, items: t.items })),
   },
-  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: vehicles.length, shelves: [{ title: 'Rare vehicles', note: 'Rare, beautiful rides worth hunting, and where to take them', href: '/categories/vehicle', items: vehicles }] },
+  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: vehicles.length, shelves: [{ title: 'Rare vehicles', note: 'Rare, beautiful rides worth hunting, and where to take them', href: '/vehicles', items: vehicles }] },
   { id: 'weapons', label: 'Weapons', icon: 'weapon', count: weapons.length, shelves: [{ title: 'Unique weapons', note: 'One-off guns and where they are hidden', href: '/categories/weapon', items: weapons }] },
   { id: 'fits', label: 'Fits', icon: 'shop', shelves: [], soon: 'Outfits from players on Instagram, X and YouTube, every piece credited and linked to where you get it. Coming soon.' },
 ];
@@ -88,7 +90,7 @@ const total = safe.length;
                 const late = !still && f.spoiler && f.chapter_gate ? findStill(f) : null;
                 return (
                   <li class="ex__item">
-                    <a class="ex__card" href={`/finds/${f.slug}`}>
+                    <a class="ex__card" href={f.category === 'vehicle' && vehicleSlugs.has(f.slug) ? `/vehicles/${f.slug}` : `/finds/${f.slug}`}>
                       <span class="ex__img">
                         {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 72vw, 320px" alt="" loading="lazy" decoding="async" /> : <span class="ex__glow"><span>{f.spoiler ? 'Spoiler' : categoryLabel(f)}</span>{f.spoiler && f.chapter_gate && <small>{f.chapter_gate}</small>}</span>}
                         {late && <img class="ex__late" data-chapter-src={late.thumb} data-chapter-gate={f.chapter_gate} alt="" loading="lazy" decoding="async" hidden />}

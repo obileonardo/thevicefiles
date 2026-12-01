@@ -1,0 +1,57 @@
+{
+  "note": "Rare vehicles (Chime's plan, 30 Nov 2026; layout after gtaviper.com, 1 Dec 2026). One entry per vehicle find in finds.json, keyed by its slug. Only facts our find's own sources state; null where none does, shown as a dash. Never copied from another site's database (decisions C1, OS7). class is our own grouping, from the find's own words (\"supercar\", \"muscle car\", \"tuner\").",
+  "vehicles": [
+    {
+      "find": "paul-walker-eclipse",
+      "manufacturer": "Maibatsu",
+      "model": "Penumbra",
+      "year": "'97",
+      "class": "Tuner",
+      "real_life": "1995 Mitsubishi Eclipse (Brian O'Conner's car in The Fast and the Furious)",
+      "seats": null,
+      "key_cloner": null,
+      "tracker": null,
+      "edition": null,
+      "naming_note": "Model name from video descriptions only."
+    },
+    {
+      "find": "pegassi-infernus-96",
+      "manufacturer": "Pegassi",
+      "model": "Infernus",
+      "year": "'96",
+      "class": "Super",
+      "real_life": null,
+      "seats": null,
+      "key_cloner": true,
+      "tracker": true,
+      "edition": null,
+      "naming_note": null
+    },
+    {
+      "find": "grotti-cheetah-95",
+      "manufacturer": "Grotti",
+      "model": "Cheetah",
+      "year": "'95",
+      "class": null,
+      "real_life": null,
+      "seats": null,
+      "key_cloner": null,
+      "tracker": null,
+      "edition": "Ultimate Edition",
+      "naming_note": null
+    },
+    {
+      "find": "gauntlet-hellfire-hamlet",
+      "manufacturer": "Bravado",
+      "model": "Gauntlet Hellfire",
+      "year": null,
+      "class": "Muscle",
+      "real_life": null,
+      "seats": null,
+      "key_cloner": true,
+      "tracker": null,
+      "edition": null,
+      "naming_note": null
+    }
+  ]
+}

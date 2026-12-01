@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import FitStoresMap from '../../components/fits/FitStoresMap';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
+import SwipeDeck from '../../components/fits/SwipeDeck.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { fits, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
 
@@ -53,9 +54,7 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
 <Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
   <div class="fd">
-    <div class="fd__photos">
-      {fit.photos.map((p, i) => <button type="button" class="fd__photo" data-pv-open={i} aria-label={`Open photo ${i + 1} of ${fit.photos.length} full screen`}><img src={p} alt={i === 0 ? `${fit.name} by ${fit.player}` : ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" /><span class="fd__zoom" aria-hidden="true"><Icon name="plus" size="s" />Zoom</span></button>)}
-    </div>
+    <div class="fd__photos"><SwipeDeck photos={fit.photos} name={fit.name} player={fit.player} /></div>
     <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
       <h1 class="fd__name">{fit.name}</h1>
@@ -143,12 +142,8 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
   .fd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
   .fd-crumbs a { color: var(--accent-text); }
   .fd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-10); margin-top: var(--space-6); align-items: start; }
-  .fd__photos { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
-  .fd__photo { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
-  .fd__photo img { display: block; width: 100%; transition: scale 600ms var(--ease-out); }
-  .fd__photo:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-  .fd__zoom { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.72); color: #fff; font-size: 12px; font-weight: 600; opacity: 0.9; transition: opacity 160ms; }
-  @media (hover: hover) and (pointer: fine) { .fd__photo:hover img { scale: 1.02; } .fd__zoom { opacity: 0; } .fd__photo:hover .fd__zoom, .fd__photo:focus-visible .fd__zoom { opacity: 1; } }
+  /* The photos are one swipe deck (SwipeDeck.astro), held in view while the side column scrolls. */
+  .fd__photos { position: sticky; top: 96px; display: grid; justify-items: center; }
   .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
   .fd__by { margin-top: var(--space-3); color: var(--text-2); }
   .fd__player { color: var(--text-1); font-weight: 600; }
@@ -198,4 +193,5 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
   .fd-more__grid a { display: grid; gap: 6px; color: var(--text-1); font-weight: 700; text-decoration: none; }
   .fd-more__grid img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; border-radius: var(--radius-m); background: var(--surface-2); }
   @media (max-width: 1023px) { .fd { grid-template-columns: 1fr; } .fd__photos { position: static; } }
+  @media (max-width: 767px) { .fd__photos :global(.sd) { max-width: min(420px, 100%); } }
 </style>

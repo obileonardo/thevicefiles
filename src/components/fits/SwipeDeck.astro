@@ -1,0 +1,80 @@
+---
+// A fit's photos as a swipe deck (Chime, 1 Dec 2026: "instead of this long scroll … one picture where you can easily
+// swipe, and prompt the user"). Rebuilt from Design Bookmark's Swipe deck (motion studies) with its springs unchanged:
+// the top card follows the pointer (--spring-deck-drag 900 50) and tilts around the point you grabbed; the cards
+// behind rise as you drag (depth 260 22); throw it past 110 px (--deck-threshold) or fast enough and it flies off
+// (70 17) and goes to the back; let go short of that and it springs home (--spring-deck-return 280 16).
+// Tapping a card opens it in the photo viewer (PhotoViewer.astro, data-pv-open) to zoom, download and share. The
+// arrows and the keyboard (left and right, when the deck has focus) step through the photos too. On first view the
+// top card nudges once to show it moves. Behaviour: swipe-deck.ts. A fit with one photo shows one still card.
+import Icon from '../ui/Icon.astro';
+
+interface Props { photos: string[]; name: string; player: string }
+const { photos, name, player } = Astro.props;
+const many = photos.length > 1;
+---
+<div class="sd" data-sd={many ? '' : undefined} role="group" aria-roledescription="photo deck" aria-label={`Photos of ${name}, ${photos.length} in all`}>
+  <div class="sd__deck" data-sd-deck tabindex={many ? 0 : undefined}>
+    {photos.map((p, i) => (
+      <button type="button" class="sd__card" data-sd-card={i} data-pv-open={i} aria-label={`Photo ${i + 1} of ${photos.length}: open it full screen to zoom`} style={`z-index:${40 - i}`} tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
+        <img src={p} alt={i === 0 ? `${name} by ${player}` : ''} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" draggable="false" />
+        <span class="sd__zoom" aria-hidden="true"><Icon name="plus" size="s" />Tap to zoom</span>
+      </button>
+    ))}
+    {many && <span class="sd__hint" data-sd-hint aria-hidden="true"><span class="sd__hand">←</span>Swipe for {photos.length - 1} more {photos.length === 2 ? 'photo' : 'photos'}<span class="sd__hand">→</span></span>}
+  </div>
+  {many && (
+    <div class="sd__bar">
+      <button type="button" class="sd__btn" data-sd-step="-1" aria-label="Previous photo"><Icon name="chevron-left" /></button>
+      <span class="sd__dots" aria-hidden="true">{photos.map((_, i) => <i data-sd-dot={i} data-on={i === 0 ? '' : undefined}></i>)}</span>
+      <span class="sd__count tabular" data-sd-count aria-live="polite">1 / {photos.length}</span>
+      <button type="button" class="sd__btn" data-sd-step="1" aria-label="Next photo"><Icon name="chevron-right" /></button>
+    </div>
+  )}
+</div>
+
+<script>
+  import { initSwipeDeck } from './swipe-deck';
+  document.querySelectorAll<HTMLElement>('[data-sd]').forEach(initSwipeDeck);
+</script>
+
+<style>
+  /* A thrown card flies past the page edge; clip it there instead of adding a sideways scrollbar. */
+  :global(html:has(.sd)) { overflow-x: clip; }
+  /* As tall as the screen allows under the header with the bar still in view; minmax(0) keeps the 4:5 deck from
+     widening its own track. */
+  .sd { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); width: 100%; max-width: min(560px, (100dvh - 380px) * 0.8); }
+  /* Room under the top card for the two cards peeking out behind it (5.4% of its height each, as the original). */
+  .sd__deck { position: relative; aspect-ratio: 4 / 5; margin-bottom: 11%; border-radius: var(--radius-xl); outline: none; }
+  .sd__deck:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+  .sd__card {
+    position: absolute; inset: 0; display: block; padding: 0; border: 0; border-radius: var(--radius-xl); overflow: hidden;
+    background: var(--surface-2); cursor: zoom-in; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    will-change: transform; transform-origin: 50% 50%;
+  }
+  [data-sd] .sd__card { cursor: grab; }
+  [data-sd] .sd__card.is-dragging { cursor: grabbing; }
+  .sd__card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .sd__card:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .sd__zoom { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px 5px 9px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.72); color: #fff; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity 160ms; }
+  .sd__card.is-top .sd__zoom { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .sd__card.is-top .sd__zoom { opacity: 0; } .sd__card.is-top:hover .sd__zoom, .sd__card.is-top:focus-visible .sd__zoom { opacity: 1; } }
+  /* The prompt: a pill over the top card until the first swipe. */
+  .sd__hint { position: absolute; left: 50%; bottom: 16px; z-index: 60; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; transition: opacity 240ms var(--ease-out), translate 240ms var(--ease-out); }
+  .sd__hint.is-gone { opacity: 0; translate: -50% 8px; }
+  .sd__hand { display: inline-block; animation: sd-nudge 1400ms var(--ease-in-out) infinite; }
+  .sd__hand:first-child { animation-direction: reverse; }
+  @keyframes sd-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .sd__bar { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 44px; align-items: center; gap: var(--space-3); }
+  .sd__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: var(--border-w) solid var(--border-2); background: transparent; color: var(--text-1); cursor: pointer; transition: background 160ms; }
+  @media (hover: hover) and (pointer: fine) { .sd__btn:hover { background: var(--surface-2); } }
+  .sd__btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .sd__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .sd__dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--border-2); transition: width 240ms var(--ease-out), background 240ms; }
+  .sd__dots i[data-on] { width: 18px; background: var(--accent); }
+  .sd__count { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  @media (prefers-reduced-motion: reduce) {
+    .sd__hand { animation: none; }
+    .sd__hint, .sd__dots i { transition: opacity var(--dur-fade-reduced) linear; }
+  }
+</style>

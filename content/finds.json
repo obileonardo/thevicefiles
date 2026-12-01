@@ -5324,5 +5324,57 @@
     "notes": "dkdynamite says it registers for about $14,000; the scan panel in Arekkz Gaming's video is too small to read the fee.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "andrew-node-thrax-starfish",
+    "slug": "andrew-node-thrax-starfish",
+    "title": "Andrew Node's Truffade Thrax in a Starfish Island garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Starfish Island, Vice City (a guarded mansion's garage)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "Scan all 10 blue 'No Flusher' toilet graffiti tags around Vice Beach with the phone's scanner. The tags lead to the group's hideout in Ocean Beach (the door code is on the back of the note by the entrance), and a map inside points to Andrew Node's mansion on Starfish Island. Deal with the guards out front and open the garage.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off blue and black Truffade Thrax, the game's Bugatti Divo, which both videos call the fastest car in the game before upgrades. It has no tracker and needs no cloned key, but registering it costs $70,000.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "A standard Thrax with an advanced tracker can also spawn on a trailer at the Boone Speedway entrance in Hamlet (AlibiGator, dkdynamite). Not pinned: our map has no Starfish Island label yet.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

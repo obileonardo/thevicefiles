@@ -8,6 +8,7 @@ export type NavItem = { href: string; label: string; icon: IconName; count?: num
 export const nav: NavItem[] = [
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/map', label: 'Map', icon: 'map' },
+  { href: '/explore', label: 'Explore', icon: 'grid' },
   { href: '/finds', label: 'Finds', icon: 'finds', count: finds.length },
   { href: '/explainers', label: 'Explainers', icon: 'explainers', count: explainers.length },
   { href: '/gtaverse', label: 'GTAverse', icon: 'lore', count: connections.length },

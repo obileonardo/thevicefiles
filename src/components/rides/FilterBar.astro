@@ -150,7 +150,8 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
   .fb__applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 44px; margin-top: var(--space-3); }
   .fb__count { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
   .fb__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .fb__tag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border-radius: var(--radius-full); background: var(--surface-2); color: var(--text-1); font: inherit; font-size: 13px; font-weight: 600; }
+  /* The chips are made by the script, so they don't carry this component's scope: style them globally inside it. */
+  .fb__tags :global(.fb__tag) { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border-radius: var(--radius-full); background: var(--surface-2); color: var(--text-1); font: inherit; font-size: 13px; font-weight: 600; }
   .fb__clear { font-size: 13px; font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 767px) {
     .fb__search { max-width: none; flex-basis: 100%; }

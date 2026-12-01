@@ -1008,3 +1008,55 @@
 :where(.vf-map) .lgb__ilabel { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :where(.vf-map) .lgb__tick { color: var(--accent-text); }
 :where(.vf-map) .lgb__wait { padding: 6px 8px; font-size: 13px; color: var(--text-3); }
+
+/* ---- GTA Base sidebar, round 2 (Chime's screen recording, 1 Dec 2026): a title, a search with a live dropdown,
+   Show all / Hide all / My filters / Hide found, the legend with "Only" on hover, Reset progress, and two links
+   pinned to the bottom. The old HUD, the Legend | List tabs and the bottom hint row are gone on desktop. ---- */
+:where(.vf-map.gb:not(.is-phone)) .map-stage, :where(.vf-map.gb:not(.is-phone)) .map-canvas.leaflet-container { background: #05adc8; }
+:where(.vf-map.gb:not(.is-phone)) .map-vignette { display: none; }
+:where(.vf-map) .map-canvas[data-basemap='muted'] .map-sea { filter: saturate(0.2) brightness(0.62); }
+:where(.vf-map) .gbs-head { padding: 8px 20px 12px; }
+:where(.vf-map) .gbs-title { margin: 0; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+:where(.vf-map) .gbs-sub { margin: 6px 0 0; font-size: 12px; line-height: 16px; color: var(--text-3); }
+:where(.vf-map) .gbs-search { position: relative; margin: 0 20px 12px; }
+:where(.vf-map) .gbs-search .msearch { margin: 0; border-radius: var(--radius-s); }
+:where(.vf-map) .gbs-results { margin-top: 6px; border: var(--border-w) solid var(--border-1); border-radius: var(--radius-s); background: var(--surface-1); overflow: hidden; }
+:where(.vf-map) .gbs-results ul { margin: 0; padding: 4px 0; list-style: none; }
+:where(.vf-map) .gbs-res { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; text-align: left; font-size: 13px; color: var(--text-1); }
+:where(.vf-map) .gbs-res .blip-box { flex: none; line-height: 0; }
+:where(.vf-map) .gbs-res__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.vf-map) .gbs-res__type { flex: none; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; color: var(--text-3); }
+:where(.vf-map) .gbs-res:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { :where(.vf-map) .gbs-res:hover { background: var(--glass-hover-soft); } }
+:where(.vf-map) .gbs-more, :where(.vf-map) .gbs-none { margin: 0; padding: 8px 10px; border-top: var(--border-w) solid var(--border-1); font-size: 12px; color: var(--text-3); }
+:where(.vf-map) .gbs-none { border-top: 0; }
+:where(.vf-map) .gbs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 20px 12px; }
+:where(.vf-map) .gbs-hide { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 4px; font-size: 13px; color: var(--text-2); }
+:where(.vf-map) .gbs-reset { margin: 4px 20px 16px; }
+:where(.vf-map) .gbs-reset .lgb__act { width: 100%; }
+:where(.vf-map) .mpanel .lgb { margin: 0 20px 0 12px; }
+:where(.vf-map) .gbs-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; padding: 12px 20px 16px; border-top: var(--border-w) solid var(--border-1); }
+:where(.vf-map) .gbs-foot .lgb__act { text-decoration: none; font-size: 11px; }
+
+/* "Only" on a legend row: shows on hover or focus, stays while it is on. */
+:where(.vf-map) .lgb__only { flex: none; align-self: center; height: 22px; padding: 0 6px; border: var(--border-w) solid var(--border-2); border-radius: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); opacity: 0; transition: opacity var(--dur-colour) var(--ease-colour); }
+:where(.vf-map) .lgb__rowwrap:hover .lgb__only, :where(.vf-map) .lgb__rowwrap:focus-within .lgb__only, :where(.vf-map) .lgb__only.is-on { opacity: 1; }
+:where(.vf-map) .lgb__only.is-on { background: var(--text-1); border-color: var(--text-1); color: var(--bg); }
+@media (hover: none) { :where(.vf-map) .lgb__only { opacity: 1; } }
+
+/* A pin's name on hover (GTA Base), placed by MapCanvas above the plate. */
+:where(.vf-map) .gb-tip { position: absolute; left: 0; top: 0; z-index: 650; padding: 5px 9px; border-radius: 4px; background: color-mix(in srgb, var(--bg) 94%, transparent); border: var(--border-w) solid var(--border-2); color: var(--text-1); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; translate: -50% calc(-100% - 10px); opacity: 0; transition: opacity 120ms var(--ease-colour); }
+:where(.vf-map) .gb-tip.is-on { opacity: 1; }
+
+:where(.vf-map.gb) .gb-ctl__txt { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+:where(.vf-map.gb) .gb-ctl__btn[aria-pressed='true'] { background: var(--text-1); color: var(--bg); }
+:where(.vf-map.gb) .gb-credit { position: absolute; left: calc(var(--map-panel-w) + var(--map-inset)); bottom: 6px; z-index: 20; margin: 0; font-size: 11px; color: rgb(0 0 0 / 0.65); transition: left 240ms var(--ease-out); }
+:where(.vf-map.gb) .gb-credit a { color: inherit; text-decoration: underline; }
+:where(.vf-map.gb)[data-panel='closed'] .gb-credit { left: var(--map-inset); }
+:where(.vf-map.gb) .gb-xy { color: rgb(0 0 0 / 0.65); }
+/* Rows keep their label on one line where it fits; "Only" floats over the count instead of taking room. */
+:where(.vf-map) .lgb__rowwrap { position: relative; }
+:where(.vf-map) .lgb__rowwrap .lrow { gap: 10px; }
+:where(.vf-map) .lgb__rowwrap .lrow__label { flex: 1; min-width: 0; }
+:where(.vf-map) .lgb__rowwrap .lrow__count { flex: none; margin-left: auto; }
+:where(.vf-map) .lgb__only { position: absolute; right: 40px; top: 9px; background: var(--bg); }

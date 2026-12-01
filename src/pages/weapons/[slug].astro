@@ -18,7 +18,9 @@ export function getStaticPaths() {
 const { w } = Astro.props as { w: Weapon };
 const f = w.f;
 const s = cardImage(f);
-const pic = s ? { src: s.src, thumb: s.thumb } : null;
+// The weapon's own still when it has one (a frame of the creator's video), else the clip's thumbnail.
+const pic = w.still ?? (s ? { src: s.src, thumb: s.thumb } : null);
+const stillHref = w.still ? `${w.still.video}${w.still.video.includes('?') ? '&' : '?'}t=${w.still.at.split(':').reduce((a, b) => a * 60 + Number(b), 0)}` : null;
 const more = weapons.filter((x) => x.slug !== w.slug);
 const mapHref = `/map?find=${encodeURIComponent(w.slug)}`;
 const credits = [...new Set([f.clip?.creator, ...f.sources.map((x) => x.creator)].filter(Boolean))] as string[];
@@ -52,6 +54,7 @@ const facts: [string, string][] = [
     <div class="wd-about">
       <p class="wd-prose">{f.summary}</p>
       <dl class="wd-facts">{facts.map(([k, v]) => <div class:list={{ 'is-empty': v === '—' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {w.still && <p class="wd-credit">Picture: <a href={stillHref} target="_blank" rel="noopener">{w.still.creator}'s video, {w.still.at}</a></p>}
     </div>
   </section>
 
@@ -94,13 +97,15 @@ const facts: [string, string][] = [
     <section class="wd-sec" aria-labelledby="more-h">
       <h2 class="wd-h2" id="more-h">More unique weapons</h2>
       <ul class="wd-more" role="list">
-        {more.map((m) => { const ms = cardImage(m.f); return <li><RideCard href={`/weapons/${m.slug}`} name={m.name} note={m.f.area} img={ms ? { src: ms.src, thumb: ms.thumb } : null} pill={kindOf(m)} /></li>; })}
+        {more.map((m) => { const ms = cardImage(m.f); return <li><RideCard href={`/weapons/${m.slug}`} name={m.name} note={m.f.area} img={m.still ?? (ms ? { src: ms.src, thumb: ms.thumb } : null)} pill={kindOf(m)} /></li>; })}
       </ul>
     </section>
   )}
 </Base>
 
 <style>
+  .wd-credit { grid-column: 1 / -1; margin-top: 8px; font-size: 12px; color: var(--text-3); }
+  .wd-credit a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
   .wd-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--space-6)); padding: var(--space-16, 64px) 0 var(--space-10); min-height: 460px; display: flex; align-items: flex-end; border-radius: var(--radius-l, 20px); overflow: hidden; background: var(--surface-1); }
   .wd-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
   .wd-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 12 26 / 0.96) 0%, rgb(13 12 26 / 0.72) 45%, rgb(13 12 26 / 0.25) 100%), linear-gradient(to right, rgb(13 12 26 / 0.7), transparent 70%); }

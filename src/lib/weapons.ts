@@ -3,8 +3,11 @@
 // credit, place, pin, chapter gate). Mature finds and entries whose find is not published are left out.
 import raw from '../../content/weapons.json';
 import { finds, type Find } from './content';
+import type { RideStill } from './vehicles';
 
-export type WeaponFacts = { find: string; name: string; kind: string | null; in_game_name: string | null; maker: string | null; also?: string };
+/** `still`: a frame of the weapon from a creator's video, credited with the video and time (Chime, 1 Dec 2026), as the
+ * vehicles have. Without one, the page shows the clip's own thumbnail. */
+export type WeaponFacts = { find: string; name: string; kind: string | null; in_game_name: string | null; maker: string | null; also?: string; still?: RideStill | null };
 export type Weapon = WeaponFacts & { slug: string; f: Find };
 
 const bySlug = new Map(finds.map((f) => [f.slug, f]));

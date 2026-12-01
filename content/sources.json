@@ -1218,5 +1218,35 @@
     "url": "https://www.youtube.com/@ZoneXbez",
     "status": "active",
     "notes": "Channel URL verified in research/gta6-sources.md."
+  },
+  {
+    "id": "yt-gta6info",
+    "name": "GTA6Info",
+    "handle": null,
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/channel/UCA44gkEsGMx-63EAJK6rFVA",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a weapon location video watched for the weapons pages."
+  },
+  {
+    "id": "yt-mic-fury",
+    "name": "Mic Fury",
+    "handle": null,
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/channel/UCdhpYnwdEhMYmkII-yn3EIw",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a weapon location video watched for the weapons pages."
+  },
+  {
+    "id": "yt-ooo-gaming",
+    "name": "OOO_Gaming",
+    "handle": null,
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/channel/UCzmCUs78ChhZInwBc-kdKzA",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a weapon location video watched for the weapons pages."
   }
 ]

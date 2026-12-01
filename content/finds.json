@@ -6123,5 +6123,55 @@
     "notes": "Not pinned: neither video names the town.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "double-cross-vatra-sunken",
+    "slug": "double-cross-vatra-sunken",
+    "title": "Double Cross Vatra on the sea floor under a drifting boat",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Open sea (a boat with bodies floating around it)",
+    "region_ids": [],
+    "location_description": "Out at sea, look for a boat with corpses floating beside it. Dive straight down; the SMG lies on the sea floor, no diving gear needed. The yacht nearby holds cash and drugs.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A unique Vatra heavy SMG with a 36-round magazine, the biggest of its variants, at the cost of some accuracy.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+      "creator": "Lucky Ghost",
+      "source_id": "yt-lucky-ghost"
+    },
+    "sources": [
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: the spot is open water and neither video names the nearest coast.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

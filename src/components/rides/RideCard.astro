@@ -1,0 +1,51 @@
+---
+// The card for one rare vehicle or unique weapon (gtaviper's card, the style Chime picked on 1 Dec 2026): the picture
+// with a class pill (and an optional corner pill), then the maker in script over the name in capitals. No Watch
+// button: the card opens the item's own page, where the video plays with its credit. Used on /vehicles, /weapons,
+// Explore's shelves and the "more" rows, so every list shows the same card.
+interface Props {
+  href: string;
+  name: string;
+  maker?: string | null;
+  img?: { src: string; thumb: string } | null;
+  pill?: string | null;
+  corner?: string | null;
+  note?: string | null;
+  sizes?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, name, maker = null, img = null, pill = null, corner = null, note = null, sizes = '(max-width: 767px) 92vw, 360px', class: className, ...rest } = Astro.props;
+---
+<a class:list={['rc', className]} href={href} {...rest}>
+  <span class="rc__img">
+    {img ? <img src={img.thumb} srcset={`${img.thumb} 640w, ${img.src} 1280w`} sizes={sizes} alt="" loading="lazy" decoding="async" /> : <span class="rc__blank"><span>{maker ?? ''}</span></span>}
+    {corner && <span class="rc__pill rc__pill--corner">{corner}</span>}
+    {pill && <span class="rc__pill rc__pill--class">{pill}</span>}
+  </span>
+  <span class="rc__body">
+    {maker && <span class="rc__maker">{maker}</span>}
+    <span class="rc__name">{name}</span>
+    {note && <span class="rc__note">{note}</span>}
+  </span>
+</a>
+
+<style>
+  .rc { display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); border: var(--border-w) solid var(--border-1); color: inherit; text-decoration: none; transition: border-color var(--dur-colour) var(--ease-colour), translate var(--dur-press) var(--ease-out); }
+  .rc__img { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; }
+  .rc__img img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
+  .rc__blank { display: flex; align-items: flex-end; width: 100%; height: 100%; padding: 14px; background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%), var(--surface-2); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .rc__pill { position: absolute; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .rc__pill--class { right: 10px; bottom: 10px; }
+  .rc__pill--corner { left: 10px; top: 10px; background: var(--accent); color: var(--on-accent); }
+  .rc__body { display: flex; flex-direction: column; padding: 12px 16px 16px; }
+  .rc__maker { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-size: 17px; line-height: 1.15; color: var(--accent-text); }
+  .rc__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--text-1); }
+  .rc__note { margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--text-3); }
+  .rc:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .rc:hover { border-color: var(--accent); translate: 0 -2px; }
+    .rc:hover .rc__img img { scale: 1.04; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rc, .rc__img img { transition: none; } }
+</style>

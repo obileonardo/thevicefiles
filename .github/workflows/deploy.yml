@@ -54,11 +54,12 @@ jobs:
           path: |
             .cache/
             public/media/
-          key: media-${{ runner.os }}-${{ hashFiles('content/hero-media.json', 'content/games.json', 'content/map.json', 'scripts/media/**', 'scripts/map/**') }}
+          key: media-${{ runner.os }}-${{ hashFiles('content/hero-media.json', 'content/games.json', 'content/map.json', 'content/fits.json', 'scripts/media/**', 'scripts/map/**') }}
           restore-keys: |
             media-${{ runner.os }}-
 
-      # map:fetch, map:tiles, media:fetch, media:build, logos:fetch, clips:resolve, then build (which validates).
+      # map:fetch, map:tiles, media:fetch, media:build, logos:fetch, fits:fetch (fit photos, into public/media/fits/),
+      # clips:resolve, then build (which validates).
       # No secrets here.
       - name: Build site
         run: pnpm run deploy:build

@@ -5657,5 +5657,57 @@
     "notes": "dkdynamite says it sells for about $20,000 and costs about $29,000 to register.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "driveshaft-gauntlet-grayson",
+    "slug": "driveshaft-gauntlet-grayson",
+    "title": "Dom's Charger: the Bravado Driveshaft Gauntlet in Grayson",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": "Chapter 2",
+    "area": "Grayson, Lummox County (a carport beside a run-down house)",
+    "region_ids": [
+      "grayson"
+    ],
+    "location_description": "Under the carport of a run-down wooden house in Grayson, in South West Lummox County; AlibiGator places it behind Sid Thompson's house. It is locked but has no alarm and no tracker, so you can keep it from Chapter 2.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A rusty Bravado Driveshaft Gauntlet that fans read as Dominic Toretto's Dodge Charger from the Fast and Furious films, still in need of repair as in the story. Maka91Productions resprays it black to match and points out its front plate, DAY TWO. Rockstar has not confirmed the tribute.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=F8QqCqhDw8w",
+      "creator": "Maka91Productions",
+      "source_id": "yt-maka91productions"
+    },
+    "sources": [
+      {
+        "source_id": "yt-maka91productions",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=F8QqCqhDw8w",
+        "creator": "Maka91Productions",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Grayson label yet.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

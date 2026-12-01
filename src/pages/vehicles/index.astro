@@ -15,7 +15,7 @@ import { iconSvg } from '../../icons/render';
 
 const classes = vehicleClasses();
 const makers = vehicleMakers();
-const art = (v: (typeof vehicles)[number]) => ({ still: cardImage(v.f), late: !cardImage(v.f) && v.f.spoiler && v.f.chapter_gate ? findStill(v.f) : null });
+const art = (v: (typeof vehicles)[number]) => ({ still: cardImage(v.f), late: !cardImage(v.f) && v.f.spoiler ? findStill(v.f) : null });
 ---
 <Base title="Rare vehicles" description={`Rare, beautiful rides in Leonida worth hunting for: ${vehicles.length} vehicles, where to find them and what it takes to drive away.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Rare vehicles', href: '/vehicles' }]}>
   <PageHead title="Rare vehicles" count={vehicles.length}>
@@ -43,7 +43,7 @@ const art = (v: (typeof vehicles)[number]) => ({ still: cardImage(v.f), late: !c
             <a class="vh-card" href={`/vehicles/${v.slug}`}>
               <span class="vh-card__img">
                 {a.still ? <img src={a.still.thumb} srcset={`${a.still.thumb} 320w, ${a.still.src} 1280w`} sizes="(max-width: 767px) 92vw, 360px" alt="" loading="lazy" decoding="async" /> : <span class="vh-blank"><span class="vh-blank__maker">{v.manufacturer ?? ''}</span>{v.f.spoiler && <span class="vh-blank__note">Spoiler{v.f.chapter_gate ? ` · ${v.f.chapter_gate}` : ''}</span>}</span>}
-                {a.late && <img class="vh-late" data-chapter-src={a.late.thumb} data-chapter-gate={v.f.chapter_gate} alt="" loading="lazy" decoding="async" hidden />}
+                {a.late && <img class="vh-late" data-chapter-src={a.late.thumb} data-chapter-gate={v.f.chapter_gate ?? ''} alt="" loading="lazy" decoding="async" hidden />}
                 {v.edition && <span class="vh-pill vh-pill--tl">{v.edition}</span>}
                 <span class="vh-pills">
                   <span class="vh-pill"><span set:html={iconSvg('car' as never, { size: 14 })} />{classOf(v)}</span>

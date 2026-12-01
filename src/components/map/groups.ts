@@ -52,6 +52,12 @@ export function useFoundCollectibles() {
     setIds(next);
     dispatchEvent(new Event(EVENT));
   }, []);
+  /** Reset progress (GTA Base): forget every found collectible on this device. */
+  const clear = useCallback(() => {
+    try { localStorage.removeItem(STORE); } catch { /* blocked */ }
+    setIds([]);
+    dispatchEvent(new Event(EVENT));
+  }, []);
   const found = useMemo(() => new Set(ids), [ids]);
-  return { found, toggle };
+  return { found, toggle, clear };
 }

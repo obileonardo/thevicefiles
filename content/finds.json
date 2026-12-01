@@ -5376,5 +5376,69 @@
     "notes": "A standard Thrax with an advanced tracker can also spawn on a trailer at the Boone Speedway entrance in Hamlet (AlibiGator, dkdynamite). Not pinned: our map has no Starfish Island label yet.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "royal-ruby-emerus-vespucci",
+    "slug": "royal-ruby-emerus-vespucci",
+    "title": "Royal Ruby Emerus at Vespucci Mansion",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Vespucci Island, Vice City (Vespucci Mansion, Neptune Circle)",
+    "region_ids": [
+      "vespucci-island"
+    ],
+    "location_description": "In the small open garage off the front courtyard of Vespucci Mansion, a guarded drug lord's house behind a locked gate on Neptune Circle, on the western side of Vespucci Island. Open the driveway gate before you drive out, or you are boxed into the courtyard. Arekkz Gaming finds it one property over from a Pfister Comet spawn.",
+    "pin": {
+      "x": 4428,
+      "y": 3850
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vespucci Island, the same area pin as the island's other finds; the in-game map in Arekkz Gaming's video marks Vespucci Mansion on the island",
+    "summary": "A red and black Progen Emerus, the game's McLaren Senna, with no lock and no tracker, so it drives straight out and can be registered. AlibiGator gives the fee as $29,900.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+      "creator": "AlibiGator",
+      "source_id": "yt-alibigator"
+    },
+    "sources": [
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dkdynamite",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+        "creator": "dkdynamite",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "AlibiGator also points to the Kingpin Heathen rifle on the mansion's armory wall.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

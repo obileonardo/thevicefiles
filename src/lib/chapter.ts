@@ -60,20 +60,30 @@ export const revealClip = (fig: HTMLElement, focus = false) => {
   if (focus) fig.querySelector<HTMLElement>('.clip-play, .clip__photo, .clip__out')?.focus();
 };
 
-/** Applies the setting to everything on the page that carries a chapter gate. Only ever un-gates. */
+/**
+ * Applies the setting to everything on the page that carries a chapter gate. Spoiler art follows the setting both
+ * ways: picking an earlier chapter (or "No chapter yet") covers again what a later one had opened (Chime, 1 Dec 2026:
+ * "when you click chapter 2, it hides the spoiler"). A spoiler block the setting opened closes again; one the visitor
+ * opened by hand stays open. An opened clip stays open for the visit.
+ */
 export const applyChapter = (s: ChapterSetting = readChapter()) => {
   document.querySelectorAll<HTMLElement>('.clip[data-chapter-gate]').forEach((fig) => {
+    // A clip, once its gate is open, stays open for this visit (its gate is removed from the page).
     if (isUnlocked(fig.dataset.chapterGate ?? null, s)) revealClip(fig);
   });
-  document.querySelectorAll<HTMLImageElement>('img[data-chapter-src]').forEach((img) => {
-    if (!isUnlocked(img.dataset.chapterGate ?? null, s)) return;
-    if (img.dataset.chapterSrcset) img.srcset = img.dataset.chapterSrcset;
-    img.src = img.dataset.chapterSrc!;
-    img.removeAttribute('data-chapter-src');
-    img.hidden = false;
+  document.querySelectorAll<HTMLImageElement>('img[data-chapter-gate]').forEach((img) => {
+    const on = isUnlocked(img.dataset.chapterGate ?? null, s);
+    if (on && img.dataset.chapterSrc && !img.getAttribute('src')) {
+      if (img.dataset.chapterSrcset) img.srcset = img.dataset.chapterSrcset;
+      img.src = img.dataset.chapterSrc;
+    }
+    if (img.dataset.chapterSrc) img.hidden = !on;
+    img.closest<HTMLElement>('[data-spoiler-card]')?.toggleAttribute('data-open', on);
   });
   document.querySelectorAll<HTMLDetailsElement>('details.spoiler').forEach((d) => {
-    if (isUnlocked(d.dataset.chapter ?? null, s)) d.open = true;
+    const on = isUnlocked(d.dataset.chapter ?? null, s);
+    if (on && !d.open) { d.open = true; d.dataset.autoOpen = ''; }
+    else if (!on && d.dataset.autoOpen !== undefined) { d.open = false; delete d.dataset.autoOpen; }
   });
 };
 

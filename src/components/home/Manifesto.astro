@@ -40,19 +40,35 @@ const words = quote.split(' ');
     const quote = fig.querySelector<HTMLElement>('.mf__quote')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const last = words.map(() => -1);
-    let near = false, ticking = false;
-    const update = () => {
-      ticking = false;
-      if (reduce.matches) return;
+    // Softer (Chime, 1 Dec 2026: "let it not be very instant, let it be cleaner when you scroll"): the band no longer
+    // jumps with each scroll step. The scroll sets a target; the shown progress eases toward it a little every frame,
+    // and each word fills over the space of 2.5 words with a smooth start and end, so neighbours overlap.
+    const SPAN = 2.5;
+    const smooth = (t: number) => t * t * (3 - 2 * t);
+    let near = false, frame = 0, target = 0, shown = -1;
+    const progress = () => {
       const r = quote.getBoundingClientRect();
       const vh = innerHeight;
-      const p = Math.min(Math.max((vh * 0.85 - r.top) / (vh * 0.4 + r.height), 0), 1);
+      return Math.min(Math.max((vh * 0.85 - r.top) / (vh * 0.4 + r.height), 0), 1);
+    };
+    const paint = () => {
       words.forEach((w, i) => {
-        const hl = Math.round(Math.min(Math.max(p * words.length - i, 0), 1) * 1000) / 1000;
+        const t = Math.min(Math.max((shown * (words.length + SPAN) - i) / SPAN, 0), 1);
+        const hl = Math.round(smooth(t) * 1000) / 1000;
         if (hl !== last[i]) { last[i] = hl; w.style.setProperty('--hl', String(hl)); }
       });
     };
-    const request = () => { if (near && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    const step = () => {
+      frame = 0;
+      if (reduce.matches) return;
+      target = progress();
+      shown = shown < 0 ? target : shown + (target - shown) * 0.14;
+      if (Math.abs(target - shown) < 0.0015) shown = target;
+      paint();
+      if (shown !== target) frame = requestAnimationFrame(step);
+    };
+    const update = () => { if (!reduce.matches) { shown = -1; target = progress(); shown = target; paint(); } };
+    const request = () => { if (near && !frame) frame = requestAnimationFrame(step); };
     const reset = () => { words.forEach((w, i) => { w.style.removeProperty('--hl'); last[i] = -1; }); if (!reduce.matches) update(); };
     reduce.addEventListener('change', reset);
     // Selecting text in the quote (#80 review N2): the pink copies sit over the real words and would hide the

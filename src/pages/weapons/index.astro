@@ -20,7 +20,7 @@ const filters = [
   { key: 'county', label: 'County', options: counties },
 ];
 const sorts = [{ value: 'name', label: 'Name, A to Z' }, { value: 'new', label: 'Newest in the guide' }];
-const pic = (w: (typeof weapons)[number]) => { const s = cardImage(w.f); return s ? { src: s.src, thumb: s.thumb } : null; };
+const pic = (w: (typeof weapons)[number]) => { if (w.still) return w.still; const s = cardImage(w.f); return s ? { src: s.src, thumb: s.thumb } : null; };
 ---
 <Base title="Unique weapons" description={`One-off guns in Leonida and where they are hidden: ${weapons.length} unique weapons, each with its place on the map and the video that shows it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Unique weapons', href: '/weapons' }]}>
   <PageHead title="Unique weapons" count={weapons.length}>

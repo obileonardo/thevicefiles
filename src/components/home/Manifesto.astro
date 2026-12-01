@@ -78,15 +78,21 @@ const words = quote.split(' ');
     const words = [...fig.querySelectorAll<HTMLElement>('[data-w]')];
     const assign = () => {
       let line = -1, top = NaN;
-      words.forEach((w) => {
+      words.forEach((w, i) => {
         const t = w.offsetTop;
         if (!(Math.abs(t - top) < 4)) { line++; top = t; }
         w.style.setProperty('--line', String(line));
+        // One band per line (Chime, 1 Dec 2026: "like the selected state"): each word's band reaches across the space
+        // to the next word on the same line, so the bands join. The last word on a line keeps its own edge.
+        const next = words[i + 1];
+        const gap = next && Math.abs(next.offsetTop - t) < 4 ? next.offsetLeft - (w.offsetLeft + w.offsetWidth) : 0;
+        w.style.setProperty('--gap', `${Math.max(gap, 0)}px`);
       });
       fig.style.setProperty('--lines', String(line + 1));
     };
     assign();
     addEventListener('resize', assign);
+    document.fonts?.ready.then(assign);
     highlight(fig, words);
     if (document.documentElement.classList.contains('nav-back') || !('IntersectionObserver' in window)) { fig.dataset.in = 'skip'; return; }
     const io = new IntersectionObserver(([e]) => {
@@ -129,7 +135,8 @@ const words = quote.split(' ');
   .mf__w::after {
     content: attr(data-text);
     position: absolute;
-    inset: 0 -0.08em;
+    /* --gap (set by the script) stretches the band over the space to the next word on its line. */
+    inset: 0 calc(-0.08em - var(--gap, 0px)) 0 -0.08em;
     padding-inline: 0.08em;
     white-space: nowrap;
     color: var(--on-accent);

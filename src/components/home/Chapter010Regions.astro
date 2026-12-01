@@ -12,10 +12,13 @@
 // Without JavaScript (LR100): the names, which need the script to choose, are hidden and every area's card shows,
 // stacked under its name as a heading, so every area's finds and region page are reachable. The cards not chosen are
 // hidden only under html.js (Base.astro sets it before first paint); the script turns that start state into `hidden`.
+// Merged with Most credited (Chime's review, 1 Dec 2026): the card now shows the chosen area's latest finds as stills
+// with their titles (Most credited's "Latest finds in ..."), newest first, finds with a still before those without.
 import ChapterHead from './ChapterHead.astro';
 import { regions, categories, type Find } from '../../lib/content';
 import { findsInRegion, hasRegionHub, subtree } from '../../lib/hubs';
 import { categoryGlyphs } from '../../icons/family';
+import { findStill, categoryLabel } from '../../lib/media';
 import { iconSvg } from '../../icons/render';
 
 interface Props { index?: string }
@@ -31,7 +34,8 @@ const areas = tops
     const all = findsInRegion(r.id);
     const shown = all.filter(safe);
     // The card's finds: the best sourced first (multi-source), then the content's order.
-    const top = [...shown.filter((f) => f.verification === 'multi-source'), ...shown.filter((f) => f.verification !== 'multi-source')].slice(0, 3);
+    const newest = [...shown].sort((a, b) => (b.added_at ?? '').localeCompare(a.added_at ?? ''));
+    const top = [...newest.filter((f) => findStill(f)), ...newest.filter((f) => !findStill(f))].slice(0, 3);
     // The mark: the find type the area has most of (ties by the categories' order).
     const tally = new Map<string, number>();
     shown.forEach((f) => tally.set(f.category, (tally.get(f.category) ?? 0) + 1));
@@ -75,8 +79,21 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
       {areas.map((a, i) => (
         <div class="ch10__panel" role="group" aria-label={a.name} data-ch10-panel={i} data-ch10-off={i !== 0 ? '' : undefined}>
           <h3 class="ch10__ph">{a.name}</h3>
-          <ul class="ch10__finds" role="list">
-            {a.top.map((f) => <li><a class="ch10__find" href={`/finds/${f.slug}`}>{f.title}</a></li>)}
+          <p class="ch10__latest">Latest finds in {a.name}</p>
+          <ul class="ch10__stills" role="list">
+            {a.top.map((f) => {
+              const still = findStill(f);
+              return (
+                <li>
+                  <a class="ch10__still" href={`/finds/${f.slug}`}>
+                    <span class="ch10__img">
+                      {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 30vw, 200px" alt="" loading="lazy" decoding="async" /> : <span class="ch10__glow"><span>{categoryLabel(f)}</span></span>}
+                    </span>
+                    <span class="ch10__stitle">{f.title}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <p class="ch10__foot">
             <span class="ch10__count">{findsLabel(a.count)}</span>
@@ -154,7 +171,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
      grid cell, so the card keeps the height of the tallest and nothing below it moves on a swap. */
   .ch10__card {
     display: grid;
-    width: min(440px, 100%);
+    width: min(680px, 100%);
     margin-top: var(--space-10);
     padding: var(--space-4);
     background: var(--surface-1);
@@ -167,7 +184,15 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
   /* The area's name over its card, for the stacked cards without JavaScript; with it, the chosen name says it. */
   :global(html.js) .ch10__ph { display: none; }
   .ch10__ph { margin-bottom: var(--space-2); font-size: var(--text-title-l); font-weight: 600; line-height: 1.3; color: var(--text-1); }
-  .ch10__finds li { min-width: 0; }
+  .ch10__latest { font-size: var(--text-body-s); font-weight: 600; line-height: 1.35; color: var(--text-2); }
+  .ch10__stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+  .ch10__stills li { min-width: 0; }
+  .ch10__still { display: flex; flex-direction: column; gap: var(--space-2); }
+  .ch10__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-s, 6px); background: var(--surface-2); }
+  .ch10__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ch10__glow { display: grid; place-items: center; width: 100%; height: 100%; padding: 6px; text-align: center; background: var(--glow-hero), var(--surface-2); container-type: inline-size; }
+  .ch10__glow span { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(12px, 12cqi, 18px); line-height: 1; text-transform: uppercase; color: var(--text-1); }
+  .ch10__stitle { font-size: var(--text-body-s); font-weight: 500; line-height: 1.35; color: var(--text-1); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ch10__find {
     display: block;
     font-size: var(--text-body);
@@ -183,7 +208,8 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
   .ch10__count { flex: none; color: var(--text-2); font-variant-numeric: tabular-nums; }
   .ch10__all { min-width: 0; color: var(--text-1); text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) {
-    .ch10__find:hover { text-decoration-line: underline; }
+    .ch10__stitle { transition: color var(--dur-colour) var(--ease-colour); }
+    .ch10__still:hover .ch10__stitle { color: var(--accent-text); }
     .ch10__all:hover { color: var(--accent-text); }
   }
 
@@ -229,7 +255,7 @@ const findsLabel = (n: number) => (n === 1 ? '1 find' : `${n} finds`);
     .ch10__n { display: block; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
     .ch10__card { width: 100%; margin-top: var(--space-8); }
     /* Touch targets: every link in the card is 44 high. */
-    .ch10__find { line-height: 44px; }
+    .ch10__stitle { font-size: var(--text-caption); }
     .ch10__foot { align-items: center; margin-top: 0; }
     .ch10__all { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; }
   }

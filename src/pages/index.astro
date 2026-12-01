@@ -3,7 +3,7 @@
 // line art) behind the A24 stack of featured finds on desktop and the Apple TV slides on the phone.
 // Featured = the first five published finds (content order) that are safe to show and have a still, with titles
 // short enough to sit on one line of the A24 stack (47 characters).
-// Below the hero, ten numbered chapters (fifteen until the 1 Dec 2026 review) (round 2 of the taste board, docs/DESIGN-SYSTEM.md "Home chapters"),
+// Below the hero, nine numbered chapters (fifteen until the 1 Dec 2026 review) (round 2 of the taste board, docs/DESIGN-SYSTEM.md "Home chapters"),
 // each opened by a 1px rule and a mono index. Media chapters alternate with type-led ones so no two neighbours look
 // alike; they are 160px apart (--space-chapter). Every list and number comes from content (src/lib/home.ts), and a
 // find shown in an earlier chapter is skipped where a later one would repeat it.
@@ -19,7 +19,6 @@ import TheMap from '../components/home/TheMap.astro';
 // To bring it back: import Chapter009Numbers from '../components/home/Chapter009Numbers.astro' and place it below.
 import Chapter010Regions from '../components/home/Chapter010Regions.astro';
 import Chapter011Made from '../components/home/Chapter011Made.astro';
-import Chapter012Finders from '../components/home/Chapter012Finders.astro';
 import Chapter013Explainers from '../components/home/Chapter013Explainers.astro';
 import Chapter014Leads from '../components/home/Chapter014Leads.astro';
 import Chapter015Gtaverse from '../components/home/Chapter015Gtaverse.astro';
@@ -55,11 +54,11 @@ const spot = spotlightFinds(featured);
   {/* The chapters below each open with their own --space-chapter of room above and add nothing below. Their
       numbers follow on from the ones above (the components default to their old 009 to 015). */}
   <Chapter010Regions index="005" />
+  {/* Most credited (012) is merged into Regions above: its latest-find stills now sit in the Regions card. */}
   <Chapter011Made index="006" />
-  <Chapter012Finders index="007" />
-  <Chapter013Explainers index="008" />
-  <Chapter014Leads index="009" />
-  <Chapter015Gtaverse index="010" />
+  <Chapter013Explainers index="007" />
+  <Chapter014Leads index="008" />
+  <Chapter015Gtaverse index="009" />
 </Base>
 
 <style>

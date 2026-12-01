@@ -68,6 +68,7 @@ check('regions.schema.json', regions, 'content/regions.json');
 check('categories.schema.json', categories, 'content/categories.json');
 check('sources.schema.json', sources, 'content/sources.json');
 check('games.schema.json', games, 'content/games.json');
+check('own-map.schema.json', readJson('content/own-map.json'), 'content/own-map.json');
 
 // Map extras (docs/MAP.md, docs/MAP-3D.md): our search words and our hand-drawn relief.
 const searchTerms = readJson('content/search-terms.json');

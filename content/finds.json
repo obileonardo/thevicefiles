@@ -5440,5 +5440,57 @@
     "notes": "AlibiGator also points to the Kingpin Heathen rifle on the mansion's armory wall.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "purple-drank-emerus-waxman",
+    "slug": "purple-drank-emerus-waxman",
+    "title": "Purple Drank Emerus at Chatfield Storage on Waxman Island",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": "Chapter 1",
+    "area": "Waxman Island, Vice City (Chatfield Storage and Logistics)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "At Chatfield Storage and Logistics on Waxman Island, east of central Vice City, a criminal-activity location. AlibiGator finds it inside a shipping container; dkdynamite drives it out of the yard.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A custom purple Progen Emerus with a pearlescent paint job and its own mods, stashed by car thieves. It has no tracker, and dkdynamite says you can take it from the start of the game.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+      "creator": "dkdynamite",
+      "source_id": "yt-dkdynamite"
+    },
+    "sources": [
+      {
+        "source_id": "yt-dkdynamite",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+        "creator": "dkdynamite",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "AlibiGator gives the registration fee as $29,900. Not pinned: our map has no Waxman Island label yet.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

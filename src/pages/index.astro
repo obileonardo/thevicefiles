@@ -3,7 +3,7 @@
 // line art) behind the A24 stack of featured finds on desktop and the Apple TV slides on the phone.
 // Featured = the first five published finds (content order) that are safe to show and have a still, with titles
 // short enough to sit on one line of the A24 stack (47 characters).
-// Below the hero, fifteen numbered chapters (round 2 of the taste board, docs/DESIGN-SYSTEM.md "Home chapters"),
+// Below the hero, ten numbered chapters (fifteen until the 1 Dec 2026 review) (round 2 of the taste board, docs/DESIGN-SYSTEM.md "Home chapters"),
 // each opened by a 1px rule and a mono index. Media chapters alternate with type-led ones so no two neighbours look
 // alike; they are 160px apart (--space-chapter). Every list and number comes from content (src/lib/home.ts), and a
 // find shown in an earlier chapter is skipped where a later one would repeat it.
@@ -11,14 +11,13 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import AskBar from '../components/home/AskBar.astro';
 import Spotlight from '../components/home/Spotlight.astro';
-import SelectedFinds from '../components/home/SelectedFinds.astro';
-import NewThisWeek from '../components/home/NewThisWeek.astro';
-import WatchClips from '../components/home/WatchClips.astro';
 import Manifesto from '../components/home/Manifesto.astro';
 import ByType from '../components/home/ByType.astro';
 import TheMap from '../components/home/TheMap.astro';
-import CollectibleLayers from '../components/home/CollectibleLayers.astro';
-import Chapter009Numbers from '../components/home/Chapter009Numbers.astro';
+// Homepage review, 1 Dec 2026 (Chime): Selected finds (its full grid already lives on /finds), New this week, Watch the
+// clips and Collectible layers came off the homepage; the components stay in the repo. By the numbers is parked, not
+// dropped: Chime likes it but it costs four screens of scrolling, so it is meant to come back in a shorter form.
+// To bring it back: import Chapter009Numbers from '../components/home/Chapter009Numbers.astro' and place it below.
 import Chapter010Regions from '../components/home/Chapter010Regions.astro';
 import Chapter011Made from '../components/home/Chapter011Made.astro';
 import Chapter012Finders from '../components/home/Chapter012Finders.astro';
@@ -27,8 +26,7 @@ import Chapter014Leads from '../components/home/Chapter014Leads.astro';
 import Chapter015Gtaverse from '../components/home/Chapter015Gtaverse.astro';
 import { finds } from '../lib/content';
 import { findStill, findClipLabels } from '../lib/media';
-import { addedThisWeek } from '../lib/feed';
-import { spotlightFinds, findIndex, newThisWeek, clipFinds, typeEntries, topRegions, layerCards, collectibleTotal } from '../lib/home';
+import { spotlightFinds, typeEntries, topRegions } from '../lib/home';
 import { website, organization } from '../lib/seo';
 
 // Finds with a still come first; finds without one still qualify and show the sunrise glow instead.
@@ -37,13 +35,8 @@ const featured = [...safe.filter((f) => findStill(f)), ...safe.filter((f) => !fi
 const lead = featured[0];
 const leadStill = lead ? findStill(lead) : null;
 
-// What 001 to 008 show (src/lib/home.ts); 009 to 015 read their own data.
+// What Spotlight, By type and The map show (src/lib/home.ts); the chapters after them read their own data.
 const spot = spotlightFinds(featured);
-// Selected finds is the full index of safe finds (LR55), so New this week skips only what the hero and Spotlight show.
-const shownAbove = [...featured, ...spot];
-const fresh = newThisWeek(shownAbove);
-const freshTotal = addedThisWeek().length;
-const layers = layerCards();
 ---
 <Base
   title="The Vice Files"
@@ -57,22 +50,18 @@ const layers = layerCards();
     {/* The search band (LR28): unnumbered, so Spotlight stays 001. */}
     <AskBar />
     <Spotlight index={1} finds={spot} />
-    <SelectedFinds index={2} entries={findIndex()} />
-    <NewThisWeek index={3} finds={fresh} total={freshTotal} />
-    <WatchClips index={4} finds={clipFinds()} />
-    <Manifesto index={5} />
-    <ByType index={6} types={typeEntries()} />
-    <TheMap index={7} regions={topRegions()} />
-    <CollectibleLayers index={8} layers={layers} total={collectibleTotal} />
+    <Manifesto index={2} />
+    <ByType index={3} types={typeEntries()} />
+    <TheMap index={4} regions={topRegions()} />
   </div>
-  {/* 009 to 015 each open with their own --space-chapter of room above and add nothing below. */}
-  <Chapter009Numbers />
-  <Chapter010Regions />
-  <Chapter011Made />
-  <Chapter012Finders />
-  <Chapter013Explainers />
-  <Chapter014Leads />
-  <Chapter015Gtaverse />
+  {/* The chapters below each open with their own --space-chapter of room above and add nothing below. Their
+      numbers follow on from the ones above (the components default to their old 009 to 015). */}
+  <Chapter010Regions index="005" />
+  <Chapter011Made index="006" />
+  <Chapter012Finders index="007" />
+  <Chapter013Explainers index="008" />
+  <Chapter014Leads index="009" />
+  <Chapter015Gtaverse index="010" />
 </Base>
 
 <style>

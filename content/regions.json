@@ -485,7 +485,9 @@
     ],
     "research_ref": "research/gta6-world.md section 4",
     "notes": "Home of Stock 305 and Electric Fang Tattoo.",
-    "evidence_finds": [],
+    "evidence_finds": [
+      "bourbon-windsor-stockyard-studio"
+    ],
     "updated_at": "2026-11-23"
   },
   {

@@ -246,6 +246,32 @@
     "creator": "Arekkz Gaming",
     "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
    }
+  },
+  {
+   "find": "bourbon-windsor-stockyard-studio",
+   "manufacturer": "Buckingham",
+   "model": "Bourbon Windsor",
+   "year": null,
+   "class": "Luxury",
+   "real_life": "Rolls-Royce",
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Named Bourbon Windsor by both videos; neither shows the game's scan panel.",
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/bourbon-windsor-stockyard-studio.jpg",
+    "thumb": "/vehicles/bourbon-windsor-stockyard-studio-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+    "at": "6:44"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Arekkz Gaming",
+    "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
+   }
   }
  ]
 }

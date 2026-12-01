@@ -20,6 +20,8 @@ import { RollNumber, listFlip, usePresence } from './motion';
 import { activeFilterCount, defaultFilters, findUrl, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
 import { onChapterChange, readChapter, type ChapterSetting } from '../../lib/chapter';
 import { groupLayers, layerColour, useFoundCollectibles } from './groups';
+import { writeFound } from '../../lib/found-store';
+import { correctionLink, submitFindLink } from '../../lib/issues';
 import './map.css';
 
 // The 3D view (docs/MAP-3D.md) and Three.js load only when the visitor opens 3D: a separate chunk.
@@ -28,11 +30,14 @@ const Map3D = lazy(() => import('./three/Map3D'));
 type Props = { finds: MapFind[]; categories: MapCategory[]; regions: MapRegion[]; meta: MapMeta; layers: MapLayer[]; collectiblesUrl: string };
 type View = { basemap: 'official' | 'muted'; grid: boolean; layers: string[] };
 type Sort = 'newest' | 'az';
-const defaultView: View = { basemap: 'official', grid: true, layers: [] };
+const defaultView: View = { basemap: 'official', grid: false, layers: [] }; // GTA Base: no grid over the map
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view-2'; // -2: every collectible layer on by default (GTA Base reference, 1 Dec 2026)
+const VIEW_STORE = 'vf-map-view-3'; // -3: every layer on and the grid off for everyone once (GTA Base rebuild, 1 Dec 2026)
+// Words for the sidebar search: lower case, no accents.
+const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")
 const HINT_STORE = 'vf-map-hint';
 const NONE_SHOWN = '__none'; // the Legend's "None": a type list no find matches
 const readJson = <T,>(key: string, fallback: T): T => { try { const v = localStorage.getItem(key); return v ? { ...fallback, ...JSON.parse(v) } : fallback; } catch { return fallback; } };
@@ -139,7 +144,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const [onlyInView, setOnlyInView] = useState(false);
   const [inView, setInView] = useState<Set<string> | null>(null);
   const { found, toggle: toggleFound, merge: mergeFound } = useFound();
-  const { found: cFound, toggle: toggleCFound } = useFoundCollectibles();
+  const { found: cFound, toggle: toggleCFound, clear: clearCFound } = useFoundCollectibles();
   const groups = useMemo(() => groupLayers(layers), [layers]);
   const [closedGroups, setClosedGroups] = useState<Set<string>>(() => new Set());
   const [openRows, setOpenRows] = useState<Set<string>>(() => new Set()); // layer rows opened into their item list
@@ -171,7 +176,12 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     const known = new Set(layers.map((l) => l.id));
     const url = readUrl({ categories: new Set(categories.map((c) => c.id)), regions: new Set(regions.map((r) => r.id)), finds: new Set(finds.map((f) => f.slug)), layers: known });
     if (url.hasFilters) { setFiltersState({ ...defaultFilters, categories: url.categories, region: url.region }); setSearch(url.q); }
-    else setFiltersState(loadFilters());
+    else {
+      // A saved "hide every type" from an older version left the map empty on a later visit (Chime's recording,
+      // 1 Dec 2026): types hidden with Hide all last for the visit only.
+      const saved = loadFilters();
+      setFiltersState({ ...saved, categories: saved.categories.filter((c) => c !== NONE_SHOWN) });
+    }
     const v = readJson(VIEW_STORE, { ...defaultView, layers: layers.map((l) => l.id) });
     const saved = Array.isArray(v.layers) ? v.layers.filter((id) => known.has(id)) : [];
     setView({ ...v, layers: url.hasLayers ? url.layers : saved });
@@ -199,20 +209,20 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     setFiltersState(next);
     saveFilters(next);
   };
-  const setSearchFlip = (q: string) => { flip.capture(listRef.current); setSearch(q); if (q && !phone) setTab('list'); };
+  const setSearchFlip = (q: string) => { flip.capture(listRef.current); setSearch(q); };
   const setViewSaved = (v: View) => { setView(v); writeJson(VIEW_STORE, v); };
   const setLayersOn = (ids: string[]) => {
     setViewSaved({ ...view, layers: ids });
     if (pickedItem && !ids.includes(pickedItem.layer)) setPicked(null);
   };
   useEffect(() => {
-    if (!view.layers.length || collectiblesState.current !== 'idle') return;
+    if ((!view.layers.length && !search.trim()) || collectiblesState.current !== 'idle') return;
     collectiblesState.current = 'loading';
     fetch(collectiblesUrl)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<MapCollectible[]>; })
       .then((items) => { collectiblesState.current = 'ready'; setCollectibles(items); })
       .catch(() => { collectiblesState.current = 'idle'; showToast({ id: Date.now(), icon: 'hand', text: 'Collectibles did not load. Turn the layer off and on to try again.' }, 5000); });
-  }, [view.layers.length]);
+  }, [view.layers.length, !!search.trim()]);
   const shownCollectibles = useMemo(() => collectibles.filter((c) => view.layers.includes(c.layer) && !(filters.hideFound && cFound.has(c.id))), [collectibles, view.layers, filters.hideFound, cFound]);
   // Found per layer, for the legend's "found x of y" (GTA Base).
   const layerFound = useMemo(() => { const m = new Map<string, number>(); for (const c of collectibles) if (cFound.has(c.id)) m.set(c.layer, (m.get(c.layer) ?? 0) + 1); return m; }, [collectibles, cFound]);
@@ -348,7 +358,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   };
 
   // Room the floating parts take, so the map centres a pin in the free area between them.
-  const covered = () => phone ? { left: 0, right: 0, top: 120, bottom: 300 } : { left: panelW() + 32, right: selected || picked ? detailW() + 32 : 16, top: 96, bottom: 116 };
+  const covered = () => phone ? { left: 0, right: 0, top: 120, bottom: 300 } : { left: panelW() + 32, right: selected || picked ? detailW() + 32 : 16, top: 80, bottom: 24 };
   const fly = (f: MapFind) => {
     if (!f.pin) return;
     const c = covered();
@@ -533,7 +543,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     if (f && f.slug !== preview) { setPreview(f.slug); fly(f); }
   };
 
-  const fitPadding = phone ? { top: 130, right: 16, bottom: 240, left: 16 } : { top: 96, right: 16, bottom: 116, left: Math.round((typeof innerWidth === 'number' ? panelW() : 320) + 32) };
+  const fitPadding = phone ? { top: 130, right: 16, bottom: 240, left: 16 } : { top: 80, right: 16, bottom: 24, left: Math.round((typeof innerWidth === 'number' ? panelW() : 320) + 32) };
   const shown = lastFind.current;
   const countText = <><RollNumber value={listed.length} instant={keyboard.current} /> {listed.length === 1 ? 'find' : 'finds'}</>;
   const layersOn = view.layers.length;
@@ -612,6 +622,17 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const findsShown = !filters.categories.includes(NONE_SHOWN);
   const showAll = () => { setFilters({ ...filters, categories: [] }); setLayersOn(allLayerIds); };
   const hideAll = () => { setFilters({ ...filters, categories: [NONE_SHOWN] }); setLayersOn([]); };
+  // GTA Base's "Only": hovering a row shows it; it leaves that one type on the map and hides the rest. Again: all back.
+  const isOnlyLayer = (id: string) => view.layers.length === 1 && view.layers[0] === id && filters.categories.includes(NONE_SHOWN);
+  const isOnlyType = (id: string) => !view.layers.length && filters.categories.length === 1 && filters.categories[0] === id;
+  const onlyLayer = (id: string) => { if (isOnlyLayer(id)) { showAll(); return; } setFilters({ ...filters, categories: [NONE_SHOWN] }); setLayersOn([id]); };
+  const onlyType = (id: string) => { if (isOnlyType(id)) { showAll(); return; } setFilters({ ...filters, categories: [id] }); setLayersOn([]); };
+  const onlyBtn = (label: string, on: boolean, run: () => void) => (
+    <button type="button" className={`lgb__only${on ? ' is-on' : ''}`} aria-pressed={on} aria-label={on ? 'Show every type again' : `Show only ${label.toLowerCase()}`} onClick={run}>Only</button>
+  );
+  const toggleRow = (key: string) => setOpenRows((old) => { const x = new Set(old); if (x.has(key)) x.delete(key); else x.add(key); return x; });
+  // A type's finds for its row's list: every find of that type the visitor may see, whatever the type filter.
+  const findsOf = (id: string) => finds.filter((f) => f.category === id && passes(f, { ...filters, categories: [] }, '', null, found, chapter));
   const fold = (id: string) => setClosedGroups((old) => { const n = new Set(old); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const jump = (id: string) => {
     setClosedGroups((old) => { const n = new Set(old); n.delete(id); return n; });
@@ -642,24 +663,40 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
         ))}
       </nav>
       <div className="lgb__body">
-        <div className="lgb__acts">
-          <button type="button" className="lgb__act" onClick={showAll}><Eye />Show all</button>
-          <button type="button" className="lgb__act" onClick={hideAll}><Eye off />Hide all</button>
-        </div>
-
         <section className="lgb__group" id="lg-sec-finds" aria-labelledby="lg-finds">
           {groupHead('finds', 'Finds', findsShown && !filters.categories.length, findsShown, () => setFilters({ ...filters, categories: findsShown ? [NONE_SHOWN] : [] }), `${pinnedTotal} of ${finds.length} pinned`)}
           {!closedGroups.has('finds') && (
             <ul className="lrows" role="list" id="lg-rows-finds">
               {categories.map((c) => {
                 const on = shownTypes.has(c.id);
+                const key = `f:${c.id}`;
+                const open = openRows.has(key);
+                const list = open ? findsOf(c.id) : [];
                 return (
-                  <li key={c.id}>
-                    <button type="button" className="lrow" aria-pressed={on} onClick={() => legendToggle(c.id)}>
-                      <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
-                      <span className="lrow__label">{c.label}</span>
-                      <span className="lrow__count tabular">{c.count}</span>
-                    </button>
+                  <li key={c.id} className="lgb__li">
+                    <div className="lgb__rowwrap">
+                      <button type="button" className="lrow" aria-pressed={on} aria-label={`${c.label}: ${c.count} finds. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => legendToggle(c.id)}>
+                        <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
+                        <span className="lrow__label">{c.label}</span>
+                        <span className="lrow__count tabular">{c.count}</span>
+                      </button>
+                      {onlyBtn(c.label, isOnlyType(c.id), () => onlyType(c.id))}
+                      <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${key}`} aria-label={`${open ? 'Hide' : 'List'} every ${c.label.toLowerCase()} find`} onClick={() => toggleRow(key)}><Icon name="chevron-down" size={16} /></button>
+                    </div>
+                    {open && (
+                      <ul className="lgb__items" role="list" id={`lg-items-${key}`}>
+                        {list.length === 0 && <li className="lgb__wait">Hidden by your filters or chapter setting.</li>}
+                        {list.map((f) => (
+                          <li key={f.slug}>
+                            <button type="button" className={`lgb__item${selected === f.slug ? ' is-on' : ''}${found.has(f.slug) ? ' is-found' : ''}`} onClick={(e) => openFind(f, e.currentTarget)}>
+                              <span className="lgb__ilabel">{f.title}</span>
+                              {!f.pin && <span className="lgb__num">no pin</span>}
+                              {found.has(f.slug) && <Icon name="check" size={16} className="lgb__tick" />}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 );
               })}
@@ -691,7 +728,8 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                             <span className="lrow__count tabular">{n}/{l.count}</span>
                             <span className="lgb__progress" aria-hidden="true"><span style={{ width: `${l.count ? (100 * n) / l.count : 0}%`, background: g.colour }} /></span>
                           </button>
-                          <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${l.id}`} aria-label={`${open ? 'Hide' : 'List'} every ${l.label.toLowerCase()}`} onClick={() => setOpenRows((old) => { const x = new Set(old); if (x.has(l.id)) x.delete(l.id); else x.add(l.id); return x; })}><Icon name="chevron-down" size={16} /></button>
+                          {onlyBtn(l.label, isOnlyLayer(l.id), () => onlyLayer(l.id))}
+                          <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${l.id}`} aria-label={`${open ? 'Hide' : 'List'} every ${l.label.toLowerCase()}`} onClick={() => toggleRow(l.id)}><Icon name="chevron-down" size={16} /></button>
                         </div>
                         {open && (
                           <ul className="lgb__items" role="list" id={`lg-items-${l.id}`}>
@@ -716,15 +754,42 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
           );
         })}
         {layers.length > 0 && <p className="lgroup__credit">Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists<Icon name="arrow-up-right" size={16} /></a>. Counts are what we have transcribed so far.</p>}
-        <section className="lgroup lgroup--last" aria-label="Verification">
-          <p className="lgroup__dotrow"><span className="ldot" aria-hidden="true" />Verification</p>
-          <p className="lgroup__badges">
-            <Verification level="multi-source" /><Verification level="single-source" /><Verification level="rumor" /><Verification level="debunked" />
-          </p>
-        </section>
       </div>
     </div>
   );
+
+  // The sidebar search's dropdown (GTA Base): our finds first, then every collectible, type or group whose words
+  // start with what was typed; a few rows, then how many more.
+  const layerById = useMemo(() => new Map(layers.map((l) => [l.id, l])), [layers]);
+  const groupOf = useMemo(() => new Map(groups.flatMap((g) => g.items.map((l) => [l.id, g.label] as const))), [groups]);
+  const results = useMemo(() => {
+    const q = norm(search.trim());
+    if (!q) return null;
+    const words = q.split(/\s+/).filter(Boolean);
+    const hit = (text: string) => { const hay = ` ${norm(text).replace(/[^a-z0-9]+/g, ' ')}`; return words.every((w) => hay.includes(` ${w}`)); };
+    type R = { key: string; name: string; type: string; icon: string; colour?: string; open: (el: HTMLElement) => void };
+    const rows: R[] = visible.map((f) => ({ key: `f:${f.slug}`, name: f.title, type: f.categoryLabel, icon: f.category, open: (el: HTMLElement) => openFind(f, el) }));
+    for (const c of collectibles) {
+      const l = layerById.get(c.layer);
+      if (!hit(`${c.label} ${l?.label ?? ''} ${groupOf.get(c.layer) ?? ''}`)) continue;
+      rows.push({ key: `c:${c.id}`, name: c.label, type: l?.label ?? c.layer, icon: c.layer, colour: layerColour(c.layer), open: (el: HTMLElement) => { opener.current = el; pickItem(c); } });
+    }
+    return { rows: rows.slice(0, RESULTS), more: Math.max(0, rows.length - RESULTS), first: rows[0] };
+  }, [search, visible, collectibles, layerById, groupOf, view, selected, panelOpen, phone]);
+  const onSearchKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && results?.first) { e.preventDefault(); results.first.open(e.target as HTMLElement); }
+    if (e.key === 'ArrowDown') { const b = (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('.gbs-res'); const i = [...b].indexOf(document.activeElement as HTMLElement); b[Math.min(b.length - 1, i + 1)]?.focus(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { const b = (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('.gbs-res'); const i = [...b].indexOf(document.activeElement as HTMLElement); if (i <= 0) searchRef.current?.focus(); else b[i - 1]?.focus(); e.preventDefault(); }
+  };
+  const totalPlaces = layers.reduce((n, l) => n + l.count, 0) + pinnedTotal;
+  // GTA Base's Reset progress: forget every found find and collectible on this device, after asking.
+  const resetProgress = () => {
+    if (!found.size && !cFound.size) { showToast({ id: Date.now(), icon: 'check', text: 'Nothing is marked found yet.' }); return; }
+    if (!confirm(`Forget all ${found.size + cFound.size} places you marked found in this browser?`)) return;
+    writeFound([]);
+    clearCFound();
+    showToast({ id: Date.now(), icon: 'check', text: 'Progress reset.' });
+  };
 
   const segView = (
     <div className="seg" role="group" aria-label="Map view">
@@ -760,30 +825,54 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       {!phone && (
         <aside className="mpanel" aria-label="Map legend and finds" id="map-panel" inert={!panelOpen || undefined}>
           <div className="mpanel__scroll">
-            <header className="mhud">
-              <p className="mhud__title"><span className="mhud__region">Leonida</span> <span className="mhud__count"><RollNumber value={visible.length} instant={keyboard.current} /></span></p>
-              <span className="mhud__rule" aria-hidden="true" />
-              <button type="button" className="mobj" aria-expanded={menu === 'filters'} aria-controls="map-filters" onClick={(e) => openMenu('filters', e)}>
-                <span className="mobj__plate">{oneType ? <Blip category={oneType.id} size={32} /> : <span className="mobj__glyph"><Icon name="filter" size={18} /></span>}</span>
-                <span className="mobj__label">{typeLabel}{otherFilters ? ` + ${otherFilters}` : ''}</span>
-                <Icon name="chevron-down" size={16} className="mobj__chev" />
-              </button>
-              <ol className="mcheck">
-                <li className={foundTotal ? 'is-done' : undefined}><span className="mcheck__dot" aria-hidden="true" /><span className="mcheck__text">Found <span className="tabular">{foundTotal}</span> of <span className="tabular">{finds.length}</span></span></li>
-                <li className={filters.hideFound ? 'is-done' : undefined}><span className="mcheck__dot" aria-hidden="true" /><button type="button" className="mcheck__btn" aria-pressed={filters.hideFound} onClick={() => setFilters({ ...filters, hideFound: !filters.hideFound })}>Hide found</button></li>
-                <li><span className="mcheck__dot" aria-hidden="true" /><button type="button" className="mcheck__btn" aria-controls="map-filters" onClick={openFoundCode}>Export or import</button></li>
-              </ol>
+            <header className="gbs-head">
+              <h2 className="gbs-title">Leonida map</h2>
+              <p className="gbs-sub"><span className="tabular">{totalPlaces}</span> places · <span className="tabular">{foundTotal + cFound.size}</span> found · progress saved in this browser</p>
             </header>
-            <label className="msearch">
-              <Icon name="search" size={20} />
-              <span className="sr-only">Search finds</span>
-              <input ref={searchRef} type="search" placeholder="Search or ask a question" value={search} enterKeyHint="search" autoComplete="off" onChange={(e) => setSearchFlip(e.target.value)} />
-              {search && <button type="button" className="msearch__clear" aria-label="Clear search" onClick={() => { setSearchFlip(''); searchRef.current?.focus(); }}><Icon name="close" size={18} /></button>}
-            </label>
-            <Tabs id="mappanel" label="Map panel" selected={tab} onSelect={setTab} tabs={[{ id: 'legend', label: 'Legend' }, { id: 'list', label: 'List' }]}>
-              {(t) => (t === 'list' ? listTab : legendTab)}
-            </Tabs>
+            <div className="gbs-search" onKeyDown={onSearchKey}>
+              <label className="msearch">
+                <Icon name="search" size={20} />
+                <span className="sr-only">Search locations, types or finds</span>
+                <input ref={searchRef} type="search" placeholder="Search locations or categories" value={search} enterKeyHint="search" autoComplete="off" role="combobox" aria-expanded={!!results} aria-controls="gbs-results" aria-autocomplete="list" onChange={(e) => setSearchFlip(e.target.value)} />
+                {search && <button type="button" className="msearch__clear" aria-label="Clear search" onClick={() => { setSearchFlip(''); searchRef.current?.focus(); }}><Icon name="close" size={18} /></button>}
+              </label>
+              {results && (
+                <div className="gbs-results" id="gbs-results">
+                  {results.rows.length === 0 && <p className="gbs-none">Nothing matches “{search.trim()}”.</p>}
+                  <ul role="listbox" aria-label="Search results">
+                    {results.rows.map((r) => (
+                      <li key={r.key} role="option" aria-selected={false}>
+                        <button type="button" className="gbs-res" onClick={(e) => r.open(e.currentTarget)}>
+                          <Blip category={r.icon} size={20} colour={r.colour} />
+                          <span className="gbs-res__name">{r.name}</span>
+                          <span className="gbs-res__type">{r.type}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {results.more > 0 && <p className="gbs-more"><span className="tabular">{results.more}</span> more, type a bit more of the name.</p>}
+                </div>
+              )}
+            </div>
+            <div className="gbs-acts">
+              <button type="button" className="lgb__act" onClick={showAll}><Eye />Show all</button>
+              <button type="button" className="lgb__act" onClick={hideAll}><Eye off />Hide all</button>
+              <button type="button" className="lgb__act" aria-expanded={menu === 'filters'} aria-controls="map-filters" onClick={(e) => openMenu('filters', e)}><Icon name="filter" size={16} />My filters{otherFilters ? ` (${otherFilters})` : ''}</button>
+              <label className="mswitch gbs-hide">
+                <input type="checkbox" role="switch" checked={filters.hideFound} onChange={() => setFilters({ ...filters, hideFound: !filters.hideFound })} />
+                <span className="mswitch__track" aria-hidden="true" />
+                Hide found
+              </label>
+            </div>
+            {legendTab}
+            <div className="gbs-reset">
+              <button type="button" className="lgb__act" onClick={resetProgress}>Reset progress</button>
+            </div>
           </div>
+          <footer className="gbs-foot">
+            <a className="lgb__act" href={submitFindLink()} target="_blank" rel="noopener noreferrer">+ Submit a find</a>
+            <a className="lgb__act" href={correctionLink()} target="_blank" rel="noopener noreferrer">Report a problem</a>
+          </footer>
         </aside>
       )}
       {!phone && (
@@ -799,7 +888,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
           <button type="button" className="gb-ctl__btn" aria-label="Zoom out" onClick={() => mapApi()?.zoomBy(-0.5)}><Icon name="minus" size={20} /></button>
           <button type="button" className="gb-ctl__btn gb-ctl__gap" aria-label="Show all of Leonida" onClick={() => { const c = covered(); mapApi()?.fit({ top: c.top, right: c.right, bottom: c.bottom, left: panelOpen ? c.left : 16 }); }}><Icon name="map" size={20} /></button>
           <button type="button" className="gb-ctl__btn" aria-label="Full screen" onClick={() => { const el = document.querySelector('.map-app'); if (document.fullscreenElement) document.exitFullscreen(); else el?.requestFullscreen?.().catch(() => {}); }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
-          <button type="button" className="gb-ctl__btn" aria-label="Copy a link to this view" onClick={async () => { try { await navigator.clipboard.writeText(location.href); showToast({ id: Date.now(), icon: 'link', text: 'Link to this view copied.' }); } catch { showToast({ id: Date.now(), icon: 'hand', text: 'Copy the address bar to share this view.' }); } }}><Icon name="share" size={20} /></button>
+          <button type="button" className="gb-ctl__btn gb-ctl__gap" aria-label={layersOn ? `Basemap and layers, ${layersOn} on` : 'Basemap and layers'} title="Basemap and layers" aria-expanded={menu === 'basemap'} aria-controls="map-basemap" onClick={(e) => openMenu('basemap', e)}><Icon name="layers" size={20} /></button>
+          <button type="button" className="gb-ctl__btn gb-ctl__txt" aria-pressed={mode === '3d'} aria-label={mode === '3d' ? 'Back to the flat map' : 'Tilt the map into 3D'} title="3D" onClick={() => switchMode(mode === '3d' ? '2d' : '3d')}>3D</button>
+          <button type="button" className="gb-ctl__btn gb-ctl__gap" aria-label="Copy a link to this view" onClick={async () => { try { await navigator.clipboard.writeText(location.href); showToast({ id: Date.now(), icon: 'link', text: 'Link to this view copied.' }); } catch { showToast({ id: Date.now(), icon: 'hand', text: 'Copy the address bar to share this view.' }); } }}><Icon name="share" size={20} /></button>
         </div>
       )}
       {!phone && <p className="gb-xy tabular" aria-hidden="true"><span ref={xyRef}></span></p>}
@@ -830,7 +921,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                 <input type="checkbox" checked={isFound} onChange={() => toggleCFound(item.id)} />
                 <span className="gb-pop__box" aria-hidden="true">{isFound && <Icon name="check" size={16} />}</span>
               </label>
-              <p className="gb-pop__credit">Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a></p>
+              <p className="gb-pop__credit">Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a> · <a href={correctionLink()} target="_blank" rel="noopener noreferrer">Report a problem</a></p>
               <div className="gb-pop__foot">
                 <button type="button" className="gb-pop__icon" aria-label="Zoom in on it" onClick={() => api.current?.flyToPoint?.(item.x, item.y, { closer: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 })}><Icon name="plus" size={16} /></button>
                 <button type="button" className="gb-pop__icon" aria-label="Copy a link to it" onClick={async () => { try { await navigator.clipboard.writeText(`${location.origin}/map?c=${encodeURIComponent(item.id)}`); showToast({ id: Date.now(), icon: 'link', text: 'Link copied.' }); } catch { /* the address bar already holds ?c= */ } }}><Icon name="link" size={16} /></button>
@@ -847,27 +938,8 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
         );
       })()}
 
-      {/* Desktop: Jeff christy C12's hint row along the bottom, Felt's bottom corners */}
-      {!phone && (
-        <div className="mbar">
-          <div className="mbar__left">
-            <div className="mbar__hints">
-              <button type="button" className="hint" aria-expanded={menu === 'filters'} aria-controls="map-filters" onClick={(e) => openMenu('filters', e)}>
-                <span className="hint__glyph"><Icon name="filter" size={16} /></span>Filters: {filterCount ? `${filterCount} on` : 'All'}
-              </button>
-              {segView}
-              <button type="button" className="hint" aria-expanded={menu === 'basemap'} aria-controls="map-basemap" onClick={(e) => openMenu('basemap', e)}>
-                <span className="hint__glyph"><Icon name="layers" size={16} /></span>Layers: {layersOn ? `${layersOn} on` : 'Off'}
-              </button>
-            </div>
-            <p className="mbar__meta">
-              <span className="mbar__zoom tabular" ref={zoomRef}>0.0z</span>
-              <span className="mbar__scale"><span className="mbar__bar" ref={scaleRef} aria-hidden="true" />1 cell</span>
-              <span className="mbar__credit">{credit}{layersOn > 0 && <> Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</span>
-            </p>
-          </div>
-        </div>
-      )}
+      {/* Desktop: the credit along the bottom edge (docs/LEGAL.md: wherever the map shows) */}
+      {!phone && <p className="gb-credit">{credit}{layersOn > 0 && <> Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</p>}
 
       {/* Desktop: the find, as Jeff christy C08's frosted panel (Felt's inspector place) */}
       {drawerP.item && (() => { const df = drawerP.item; return (

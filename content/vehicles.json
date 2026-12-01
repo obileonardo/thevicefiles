@@ -116,6 +116,32 @@
     "creator": "HarryNinetyFour",
     "url": "https://www.youtube.com/watch?v=1h_-MtbLE2o"
    }
+  },
+  {
+   "find": "charred-toros-la-perle",
+   "manufacturer": "Pegassi",
+   "model": "Charred Toros",
+   "year": null,
+   "class": "SUV",
+   "real_life": "Lamborghini Urus",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pegassi Charred Toros",
+   "still": {
+    "src": "/vehicles/charred-toros-la-perle.jpg",
+    "thumb": "/vehicles/charred-toros-la-perle-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+    "at": "1:20"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Arekkz Gaming",
+    "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
+   }
   }
  ]
 }

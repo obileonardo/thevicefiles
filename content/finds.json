@@ -5269,5 +5269,60 @@
     "notes": null,
     "added_at": "2026-11-23",
     "updated_at": "2026-11-23"
+  },
+  {
+    "id": "charred-toros-la-perle",
+    "slug": "charred-toros-la-perle",
+    "title": "Charred Toros, the yellow and black Pegassi SUV in La Perle",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "La Perle, Vice City (outside a house)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "Parked outside a house in a residential street of La Perle; the people hanging around it turn on you when you take it. Both videos show the same house: Arekkz Gaming describes La Perle as the western side of Vice City, dkdynamite as the north.",
+    "pin": {
+      "x": 3876,
+      "y": 3627
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: La Perle, from Open GTA 6 Map's place label; both videos put the house in La Perle",
+    "summary": "A one-off Pegassi Toros, the game's take on the Lamborghini Urus, in a yellow and black two-tone with yellow neon underglow and an exhaust that shoots flames. Unlike most Toros it has no tracker, so you can keep it without a cloned key.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dkdynamite",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+        "creator": "dkdynamite",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "dkdynamite says it registers for about $14,000; the scan panel in Arekkz Gaming's video is too small to read the fee.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

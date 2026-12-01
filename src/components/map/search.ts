@@ -21,6 +21,8 @@ const STOP = new Set([
   'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'is', 'are', 'where', 'what', 'how', 'find', 'finds', 'found', 'by', 'with', 'gta', 'gta6', 'vi', '6', 'grand', 'theft', 'auto', 'location', 'locations',
   // Question words, so a question reads like its keywords.
   'can', 'i', 'im', 'get', 'got', 'getting', 'me', 'my', 'we', 'you', 'your', 'u', 'there', 'any', 'do', 'does', 'did', 'see', 'show', 'tell', 'which', 'who', 'whats', 'wheres', 'game', 'ingame', 'please', 'some', 'someone', 'something', 'cannot', 'cant', 'would', 'could', 'should', 'will', 'want', 'need', 'be', 'it', 'its', 'this', 'that', 'from', 'into', 'about', 'have', 'has', 'give', 'look', 'looking', 'list', 'all', 'every', 'when', 'why', 'way', 'ways', 'go',
+  // Words that describe the asking, not the thing ("show me different luxury cars", "what kinds of guns are there").
+  'different', 'various', 'kinds', 'kind', 'types', 'sorts', 'options', 'available', 'possible', 'exist', 'exists', 'many', 'much', 'more', 'other', 'others',
 ]);
 
 /** Lower case, accents dropped, punctuation to spaces. */
@@ -55,7 +57,7 @@ function haystack(f: MapFind) {
   let h = cache.get(f);
   if (h) return h;
   const parts = [
-    f.title, f.categoryLabel, f.category.replace(/-/g, ' '), f.regionLabel, f.summary, f.where ?? '', f.area ?? '',
+    f.title, f.categoryLabel, f.category.replace(/-/g, ' '), f.regionLabel, f.summary, f.where ?? '', f.area ?? '', f.keywords ?? '',
     f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? ''),
     ...(catTerms[f.category] ?? []), ...f.regionIds.flatMap((id) => [id.replace(/-/g, ' '), ...(regTerms[id] ?? [])]),
     moneyAmount(f) > 0 ? 'money' : '',
@@ -144,7 +146,8 @@ export function describeSearch(query: string) {
 }
 
 /**
- * How well a matching find fits, for ordering: 3 every word is in the title, 2.5 every word names the find's type
+ * How well a matching find fits, for ordering: 3 every word is in the title, 2.75 a car's or weapon's own words (and
+ * its type) hold every word, 2.5 every word names the find's type
  * ("guns" and a weapon), 2 every word is in the find's own text (title, place, finder, creators), 1 the match needed
  * one of our synonyms. So "bigfoot" lists the Skunk Ape first, then the other paranormal finds. Money questions add
  * ten times the log of the find's biggest dollar amount, so the biggest payout comes first.
@@ -154,10 +157,16 @@ export function searchRank(f: MapFind, query: string) {
   if (!words.length) return 0;
   // Money questions: the biggest dollar amount first, whatever the tier; finds that only say "cash" or "loot" follow.
   const bonus = money ? 10 * Math.log10(1 + moneyAmount(f)) : 0;
-  const title = ` ${normalise(f.title).replace(/'/g, '')} `;
+  const title = ` ${normalise(`${f.title} ${f.rideName ?? ''}`).replace(/'/g, '')} `;
   if (words.every((alts) => hits(title, alts))) return 3 + bonus;
-  const own = ` ${normalise([f.title, f.summary, f.where ?? '', f.area ?? '', f.regionLabel, f.categoryLabel, f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? '')].join(' ')).replace(/['@]/g, '')} `;
+  const own = ` ${normalise([f.title, f.keywords ?? '', f.summary, f.where ?? '', f.area ?? '', f.regionLabel, f.categoryLabel, f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? '')].join(' ')).replace(/['@]/g, '')} `;
   const type = ` ${normalise([f.categoryLabel, f.category.replace(/-/g, ' '), ...(catTerms[f.category] ?? [])].join(' '))} `;
+  // A car's or weapon's own words (make, model, class, kind) answer it more exactly than its type: "pistol" puts the
+  // pistols above the other weapons, "luxury cars" the luxury cars above the other cars.
+  const spec = f.keywords ? ` ${normalise(f.keywords).replace(/'/g, '')} ` : '';
+  // Whole words only here, so "cars" is not a "carbine".
+  const whole = (text: string, alts: string[]) => alts.some((a) => text.includes(` ${a} `) || text.includes(` ${a}s `));
+  if (spec && words.some((alts) => whole(spec, alts)) && words.every((alts) => whole(spec, alts) || hits(title, alts) || hits(type, alts))) return 2.75 + bonus;
   if (words.every((alts) => hits(type, alts))) return 2.5 + bonus;
   return (words.every((alts) => hits(own, alts)) ? 2 : 1) + bonus;
 }

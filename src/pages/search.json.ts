@@ -5,6 +5,11 @@
 import { finds } from '../lib/content';
 import { findStill, categoryIcon } from '../lib/media';
 import { searchFields } from '../lib/map-fields';
+import { vehicles } from '../lib/vehicles';
+import { weapons } from '../lib/weapons';
+
+// A car's or weapon's own still (the frame on its page) beats its clip's thumbnail on a search card.
+const rideStill = new Map<string, string>([...vehicles, ...weapons].flatMap((r) => (r.still ? [[r.slug, r.still.thumb] as [string, string]] : [])));
 
 export function GET() {
   const items = finds
@@ -15,7 +20,7 @@ export function GET() {
         ...searchFields(f),
         icon: categoryIcon(f.category),
         pin: f.pin ? true : null,
-        still: still ? still.thumb : null,
+        still: rideStill.get(f.slug) ?? (still ? still.thumb : null),
         hasClip: Boolean(f.clip),
         added: (f as { added_at?: string | null }).added_at ?? null,
       };

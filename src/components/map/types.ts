@@ -35,6 +35,9 @@ export type MapFind = {
   connections: number; // GTAverse connections it belongs to (the detail panel's numbers)
   games: number; // other games it crosses over with
   related: string[]; // finds that share a connection with it (the selected pin's connection lines)
+  keywords?: string | null; // a car's or weapon's make, model, class and kind, for search (map-fields.ts)
+  rideName?: string | null; // a car's or weapon's short name ("Bravado Banshee")
+  href?: string | null; // a car's or weapon's own page
 };
 
 export type MapCategory = { id: string; label: string; icon: IconName; count: number };

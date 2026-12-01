@@ -10,6 +10,15 @@
 // - Suggestions (suggest.ts): as you type, names from the guide that complete it (finds, fits, styles, places, example
 //   questions), a "Did you mean" for a typo, and for a question nothing answers, example questions and top picks.
 //   Before typing it shows the example questions (content/search-terms.json) and the newest finds.
+// - Everything is searchable (Chime, 2 Dec 2026: "I searched Banshee … it did not pull up the car"):
+//   - Cars and weapons always show, with their make, model, class, real car and kind as search words ("luxury cars",
+//     "lamborghini", "shotgun"), and open their own page. Their name and picture are not spoilers; where they are stays
+//     behind the reveal on that page.
+//   - Other spoiler finds stay hidden until the chapter setting reaches them; a line says how many matched and offers
+//     to show them for this search.
+//   - The site's own pages (pageSearch.ts over /pages-search.json): sections, explainers, places, types, GTAverse
+//     stories and games, as a Pages list.
+//   - A typo that finds nothing shows the corrected search straight away, and says so.
 // - Search is the map's own (components/map/search.ts) over /search.json, fetched on first focus: questions and
 //   keywords alike, our synonyms, money amounts. Locked spoilers and mature finds never show (types.ts, passes).
 // - "/" or Cmd/Ctrl+K focuses the bar; Escape closes the panel. Hidden on /map, which has its own search.
@@ -48,11 +57,12 @@ const scopes = [
 </div>
 
 <script>
-  import { setSearchCorpus, searchRank, describeSearch, queryWords } from '../map/search.ts';
+  import { setSearchCorpus, searchRank, describeSearch, queryWords, normalise } from '../map/search.ts';
   import { passes, defaultFilters, type MapFind } from '../map/types.ts';
   import { readChapter } from '../../lib/chapter.ts';
   import { searchFits, asksForFits, styleOf, type FitEntry } from './fitSearch.ts';
   import { suggest, didYouMean, vocabulary, type Suggestion } from './suggest.ts';
+  import { searchPages, type PageEntry } from './pageSearch.ts';
 
   type Item = MapFind & { hasClip: boolean; added: string | null; pin: true | null };
   const root = document.querySelector<HTMLElement>('[data-fs]');
@@ -65,15 +75,17 @@ const scopes = [
     const examples: string[] = JSON.parse(root.querySelector('template[data-fs-examples]')?.innerHTML || '[]');
     let items: Item[] | null = null;
     let fitList: FitEntry[] | null = null;
+    let pageList: PageEntry[] = [];
+    let spoilersOn = false; // "Show them": locked spoilers listed for this search
     let loading: Promise<void> | null = null;
     let scope = 'all';
     let vocab = new Map<string, number>();
 
     const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
-    const load = () => (loading ??= Promise.all([get('/search.json'), get('/fits-search.json').catch(() => [])])
-      .then(([d, f]: [Item[], FitEntry[]]) => {
-        items = d; fitList = f; setSearchCorpus(d);
-        vocab = vocabulary([...d.flatMap((x) => [x.title, x.summary, x.area ?? '', x.regionLabel, x.categoryLabel]), ...f.flatMap((x) => [x.name, x.player, ...x.styles, ...x.pieces])]);
+    const load = () => (loading ??= Promise.all([get('/search.json'), get('/fits-search.json').catch(() => []), get('/pages-search.json').catch(() => [])])
+      .then(([d, f, pg]: [Item[], FitEntry[], PageEntry[]]) => {
+        items = d; fitList = f; pageList = pg; setSearchCorpus(d);
+        vocab = vocabulary([...d.flatMap((x) => [x.title, x.summary, x.area ?? '', x.regionLabel, x.categoryLabel, x.keywords ?? '']), ...f.flatMap((x) => [x.name, x.player, ...x.styles, ...x.pieces]), ...pg.map((x) => x.title)]);
         render();
       })
       .catch(() => { loading = null; body.replaceChildren(el('p', 'fs__note', 'The guide did not load. Check your connection and try again.')); }));
@@ -86,16 +98,25 @@ const scopes = [
     };
     const groupOf = (f: Item) => (f.category === 'vehicle' ? 'vehicles' : f.category === 'weapon' ? 'weapons' : 'finds');
     const groupLabel: Record<string, string> = { vehicles: 'Vehicles', weapons: 'Weapons', finds: 'Finds' };
-    const visible = (q: string) => {
+    // Cars and weapons are never hidden as spoilers here (their own page hides where they are); other spoilers show once
+    // the chapter setting reaches them, or when the visitor asks for them (spoilersOn).
+    const CAR_WORDS = new Set(['car', 'cars', 'vehicle', 'vehicles', 'ride', 'rides', 'supercar', 'supercars', 'whip', 'whips']);
+    const GUN_WORDS = new Set(['gun', 'guns', 'weapon', 'weapons', 'rifle', 'rifles', 'pistol', 'pistols', 'shotgun', 'shotguns', 'smg', 'smgs', 'sniper', 'snipers']);
+    const RIDE_WORDS = new Set([...CAR_WORDS, ...GUN_WORDS]);
+    // The plain type words: "pistol" or "supercar" asks for some of them, "cars" or "guns" for all.
+    const GENERIC = new Set(['car', 'cars', 'vehicle', 'vehicles', 'ride', 'rides', 'whip', 'whips', 'gun', 'guns', 'weapon', 'weapons']);
+    const isRide = (f: Item) => f.category === 'vehicle' || f.category === 'weapon';
+    const visible = (q: string, all = spoilersOn) => {
       const ch = readChapter();
-      return (items ?? []).filter((f) => passes(f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
+      return (items ?? []).filter((f) => passes(isRide(f) || all ? { ...f, spoiler: false } : f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
     };
+    const locked = (f: Item) => f.spoiler && !isRide(f) && !passes(f, defaultFilters, '', null, undefined, readChapter());
 
     // PamPam's picture card: the still (or a tinted tile with the type), the name, then place and type.
     const card = (f: Item) => {
       const li = el('li', 'fs__item');
       const a = el('a', 'fs__card');
-      a.href = `/map?find=${encodeURIComponent(f.slug)}`;
+      a.href = f.href ?? `/map?find=${encodeURIComponent(f.slug)}`;
       const img = el('span', 'fs__img');
       if (f.still) {
         const i = el('img');
@@ -103,8 +124,13 @@ const scopes = [
         img.append(i);
       } else img.append(el('span', 'fs__glow', f.categoryLabel));
       if (f.hasClip) img.append(el('span', 'fs__play', 'Clip'));
-      a.append(img, el('span', 'fs__name', f.title), el('span', 'fs__meta', `${f.area || f.regionLabel} · ${f.categoryLabel}`));
-      a.setAttribute('aria-label', `${f.title}, ${f.categoryLabel} in ${f.area || f.regionLabel}. Open on the map`);
+      const spoil = locked(f);
+      if (spoil) img.append(el('span', 'fs__spoil', `Spoiler${f.chapterGate ? ` · ${f.chapterGate}` : ''}`));
+      // A car or weapon: its short name, its class or kind, and its own page; a spoiler car keeps its place off the card.
+      const name = f.rideName || f.title;
+      const meta = isRide(f) ? (f.spoiler ? f.categoryLabel : `${f.categoryLabel} · ${f.regionLabel}`) : `${f.area || f.regionLabel} · ${f.categoryLabel}`;
+      a.append(img, el('span', 'fs__name', name), el('span', 'fs__meta', meta));
+      a.setAttribute('aria-label', `${name}, ${meta}. ${f.href ? 'Open its page' : 'Open on the map'}`);
       li.append(a);
       return li;
     };
@@ -159,15 +185,19 @@ const scopes = [
       }
       if (findsOn) {
         const seen = visible('');
-        for (const f of seen) out.push({ kind: 'find', label: f.title, href: `/map?find=${encodeURIComponent(f.slug)}` });
+        for (const f of seen) {
+          if (f.rideName && f.href) out.push({ kind: f.category === 'weapon' ? 'weapon' : 'vehicle', label: f.rideName, href: f.href });
+          else out.push({ kind: 'find', label: f.title, href: `/map?find=${encodeURIComponent(f.slug)}` });
+        }
         if (scope === 'all' || scope === 'finds') {
           for (const p of new Set(seen.flatMap((f) => [f.area, f.regionLabel]).filter(Boolean) as string[])) out.push({ kind: 'place', label: p, query: p });
           for (const t of new Set(seen.map((f) => f.categoryLabel))) out.push({ kind: 'type', label: t, query: t });
         }
       }
+      if (scope === 'all') for (const p of pageList) out.push({ kind: 'page', label: p.title, href: p.href });
       return out;
     };
-    const kindLabel: Record<Suggestion['kind'], string> = { find: 'Find', fit: 'Fit', style: 'Style', place: 'Place', type: 'Type', question: 'Question' };
+    const kindLabel: Record<Suggestion['kind'], string> = { find: 'Find', fit: 'Fit', style: 'Style', place: 'Place', type: 'Type', question: 'Question', vehicle: 'Vehicle', weapon: 'Weapon', page: 'Page' };
     const ask = (text: string) => { input.value = text; render(); input.focus(); };
     const suggestions = (q: string) => {
       const list = suggest(candidates(), q, 5).filter((x) => x.label.toLowerCase() !== q.toLowerCase());
@@ -199,6 +229,26 @@ const scopes = [
       }
       return wrap;
     };
+    // Pages: one line each, the kind on the right, as the suggestions.
+    const pageRows = (list: PageEntry[]) => {
+      const g = el('section', 'fs__group');
+      const h = el('div', 'fs__ghead');
+      const t = el('h3', 'fs__gtitle', 'Pages');
+      t.append(el('span', 'fs__gcount', String(list.length)));
+      h.append(t);
+      const ul = el('ul', 'fs__sugs fs__pages');
+      ul.setAttribute('role', 'list');
+      for (const p of list.slice(0, 6)) {
+        const li = el('li');
+        const a = el('a', 'fs__sug');
+        a.href = p.href;
+        a.append(el('span', 'fs__sugicon'), el('span', 'fs__sugtext', p.title), el('span', 'fs__sugkind', p.kind));
+        li.append(a);
+        ul.append(li);
+      }
+      g.append(h, ul);
+      return g;
+    };
     // Offered only when the corrected question is answered in full.
     const meant = (q: string) => {
       const dm = didYouMean(vocab, q);
@@ -215,7 +265,7 @@ const scopes = [
     };
 
     function render() {
-      const q = input.value.trim();
+      let q = input.value.trim();
       body.replaceChildren();
       if (!items) { body.append(el('p', 'fs__note', 'Loading the guide…')); return; }
       const sugs = q ? suggestions(q) : null;
@@ -230,8 +280,28 @@ const scopes = [
         if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits'));
         return;
       }
+      // A typo that finds nothing at all: search the corrected words straight away, and say so.
+      const answers = (x: string) => (scope !== 'fits' && visible(x).length > 0) || ((scope === 'all' || scope === 'fits') && searchFits(fitList ?? [], x).list.length > 0) || (scope === 'all' && searchPages(pageList, x).length > 0);
+      let corrected: string | null = null;
+      if (!answers(q)) {
+        const dm = didYouMean(vocab, q);
+        if (dm && answers(dm)) { corrected = q; q = dm; }
+      }
       // Finds (vehicles, weapons, the rest), unless the Fits tab is on.
-      const list = scope === 'fits' ? [] : visible(q).sort((a, b) => searchRank(b, q) - searchRank(a, q));
+      const ranked = scope === 'fits' ? [] : visible(q).sort((a, b) => searchRank(b, q) - searchRank(a, q));
+      // When some cars or weapons answer it exactly ("pistol": the pistols), the ones that only share the type go.
+      // A question about cars lists no weapons, and one about guns no cars ("cars" is not a "carbine").
+      const qw = queryWords(q);
+      const wantsCars = qw.some((w) => CAR_WORDS.has(w)), wantsGuns = qw.some((w) => GUN_WORDS.has(w));
+      // Only a type ("cars", "guns"): every car or weapon answers it, and other finds only when they say the word whole.
+      const pureType = qw.length > 0 && qw.every((w) => GENERIC.has(w));
+      const exact = !pureType && !describeSearch(q).money && ranked.some((f) => searchRank(f, q) >= 2.75 && searchRank(f, q) < 3);
+      const saysWhole = (f: Item) => { const t = ` ${normalise(`${f.title} ${f.summary}`).replace(/'/g, '')} `; return qw.every((w) => [w, w.replace(/s$/, '')].some((x) => t.includes(` ${x} `) || t.includes(` ${x}s `))); };
+      const list = (exact ? ranked.filter((f) => { const r = searchRank(f, q); return r >= 2.75 || r < 2.5; }) : ranked)
+        .filter((f) => !(wantsCars && !wantsGuns && f.category === 'weapon') && !(wantsGuns && !wantsCars && f.category === 'vehicle'))
+        .filter((f) => !pureType || isRide(f) || saysWhole(f));
+      const hiddenSpoilers = spoilersOn || scope === 'fits' ? 0 : visible(q, true).length - ranked.length;
+      const pages = scope === 'all' ? searchPages(pageList, q) : [];
       const findsLeftOut = list.length ? describeSearch(q).ignored : [];
       // Fits, on All and on the Fits tab.
       const clothes = asksForFits(q);
@@ -239,14 +309,44 @@ const scopes = [
       const fitsWhole = fit.strong;
       const findsWhole = list.length > 0 && findsLeftOut.length === 0;
       // A clothing question that fits answer in full: fits first, and finds only when they matched every word too.
-      const fitsFirst = fit.list.length > 0 && (scope === 'fits' || clothes || (fitsWhole && !findsWhole));
-      const showFinds = list.length > 0 && !(clothes && fitsWhole && !findsWhole);
-      const showFits = fit.list.length > 0 && (scope === 'fits' || clothes || fitsWhole || !list.length);
+      // A phrase that names fits ("old money", "baddie") and no find: the fits answer it, so finds that only matched
+      // its words one by one ("old" here, "money" there) are left out.
+      const words = queryWords(q);
+      const phrase = words.length > 1 ? ` ${words.join(' ')}` : '';
+      const fitsHavePhrase = !!phrase && fit.list.some((f) => ` ${normalise(`${f.name} ${f.styles.join(' ')}`)}`.includes(phrase));
+      const findsHavePhrase = !!phrase && list.some((f) => ` ${normalise(`${f.title} ${f.rideName ?? ''} ${f.keywords ?? ''} ${f.summary} ${f.where ?? ''} ${f.area ?? ''}`)}`.includes(phrase));
+      const phraseIsFits = fitsHavePhrase && !findsHavePhrase;
+      const showFinds = list.length > 0 && !(clothes && fitsWhole && !findsWhole) && !phraseIsFits;
+      const fitsFirst = fit.list.length > 0 && (scope === 'fits' || clothes || phraseIsFits || (fitsWhole && !findsWhole));
+      // A question about cars or guns is not about clothes, even when a fit's piece shares a word.
+      const asksRides = words.some((w) => RIDE_WORDS.has(w)) || describeSearch(q).money; // money questions too
+      const showFits = fit.list.length > 0 && (scope === 'fits' || clothes || phraseIsFits || (fitsWhole && !asksRides) || !list.length);
       const mapHref = `/map?${new URLSearchParams({ q })}`;
       if (sugs) body.append(sugs);
+      if (corrected) {
+        const p = el('p', 'fs__note fs__dym', `No match for “${corrected}”. Showing results for `);
+        p.append(el('strong', undefined, q), '.');
+        body.append(p);
+      }
+      const spoilerNote = () => {
+        if (!hiddenSpoilers) return;
+        const p = el('p', 'fs__note fs__note--s', `${hiddenSpoilers} more ${hiddenSpoilers === 1 ? 'result is a story spoiler' : 'results are story spoilers'} for a chapter you haven't reached. `);
+        const b = el('button', 'fs__dymq', 'Show them');
+        b.type = 'button';
+        b.addEventListener('click', () => { spoilersOn = true; render(); input.focus(); });
+        p.append(b);
+        body.append(p);
+      };
+      if (!showFinds && !showFits && pages.length) {
+        // Only pages answer it (a place, an explainer, a game): list them.
+        body.append(pageRows(pages));
+        spoilerNote();
+        return;
+      }
       if (!showFinds && !showFits) {
         // Nothing answers it: a typo fix, example questions, and the newest finds and top fits to browse.
         body.append(el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`));
+        spoilerNote();
         const dm = meant(q);
         if (dm) body.append(dm);
         const chips = tryChips('Try asking');
@@ -273,6 +373,8 @@ const scopes = [
         }
       }
       if (!fitsFirst) addFits();
+      if (pages.length) body.append(pageRows(pages));
+      if (showFinds) spoilerNote();
       if (showFinds) {
         const all = el('a', 'fs__more', `See all ${list.length} on the map`);
         all.href = mapHref;
@@ -295,7 +397,7 @@ const scopes = [
     };
 
     input.addEventListener('focus', open);
-    input.addEventListener('input', () => { open(); render(); });
+    input.addEventListener('input', () => { spoilersOn = false; open(); render(); });
     scrim.addEventListener('click', close);
     root.querySelector('[data-fs-close]')?.addEventListener('click', () => { close(); input.blur(); });
     root.querySelectorAll<HTMLButtonElement>('[data-scope]').forEach((b) => b.addEventListener('click', () => {
@@ -303,11 +405,13 @@ const scopes = [
       root.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       render();
     }));
-    // Enter: the map, as before, unless the panel lists fits first; then the top fit opens.
+    // Enter: the map, as before, unless the panel lists fits first (the top fit opens) or one car or weapon (its page).
     form.addEventListener('submit', (e) => {
       if (!input.value.trim()) { e.preventDefault(); input.focus(); return; }
       const first = body.querySelector<HTMLAnchorElement>('.fs__group:first-of-type .fs__card');
-      if (first && first.pathname.startsWith('/fits/')) { e.preventDefault(); location.href = first.href; }
+      // A car or weapon opens its page when it is the only answer ("banshee"); several ("luxury cars") open on the map.
+      const one = body.querySelectorAll('.fs__group .fs__card').length === 1;
+      if (first && (first.pathname.startsWith('/fits/') || (one && /^\/(vehicles|weapons)\//.test(first.pathname)))) { e.preventDefault(); location.href = first.href; }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !panel.hidden) { close(); input.blur(); return; }
@@ -414,6 +518,7 @@ const scopes = [
   .fs__img--fit { aspect-ratio: 4 / 5; }
   .fs__img--fit img { object-position: 50% 20%; }
   .fs__glow { display: grid; place-items: center; width: 100%; height: 100%; padding: 8px; text-align: center; background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .fs__spoil { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(13 12 26 / 0.7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: 12px; font-weight: 700; }
   .fs__play { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: var(--radius-full); background: rgb(0 0 0 / 0.6); color: #fff; font-size: 11px; font-weight: 600; }
   .fs__name { margin-top: 4px; font-size: var(--text-body-s); font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .fs__meta { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -4,9 +4,14 @@
 import raw from '../../content/vehicles.json';
 import { finds, type Find } from './content';
 
+/** A still taken from a creator's video (Chime, 1 Dec 2026), always credited to that video and time. */
+export type RideStill = { src: string; thumb: string; creator: string; video: string; at: string };
+/** The game's own 0 to 10 stat bars, read from a video that shows them, with where they were read. */
+export type RideStats = { speed: number; acceleration: number; handling: number; offroad: number; strength: number; source: { creator: string; video: string; at: string; what: string } };
 export type VehicleFacts = {
   find: string; manufacturer: string | null; model: string; year: string | null; class: string | null; real_life: string | null;
   seats: number | null; key_cloner: boolean | null; tracker: boolean | null; edition: string | null; naming_note: string | null;
+  in_game_name?: string | null; still?: RideStill | null; stats?: RideStats | null; video?: { creator: string; url: string } | null;
 };
 export type Vehicle = VehicleFacts & { slug: string; f: Find; name: string };
 

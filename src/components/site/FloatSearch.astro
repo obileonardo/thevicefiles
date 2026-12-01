@@ -1,0 +1,286 @@
+---
+// The floating search (Chime's review, 1 Dec 2026; picks from the Mobbin board: Grok, komoot, PamPam).
+// - The bar (Grok): a glass bar that floats at the bottom of every page and stays put while the page scrolls under it.
+//   It replaces the home page's "Ask the map" band. A plain GET form to /map?q=, so it works without JavaScript.
+// - The panel (komoot and PamPam): typing opens a glass panel above the bar. Results are grouped by type (Vehicles,
+//   Weapons, then Finds), each as a row of picture cards. A card opens the map on that find (/map?find=), which flies
+//   to its pin and opens its directions. Scope pills (All, Finds, Vehicles, Weapons, Fits soon) narrow the list.
+//   Before typing it shows the example questions (content/search-terms.json) and the newest finds.
+// - Search is the map's own (components/map/search.ts) over /search.json, fetched on first focus: questions and
+//   keywords alike, our synonyms, money amounts. Locked spoilers and mature finds never show (types.ts, passes).
+// - "/" or Cmd/Ctrl+K focuses the bar; Escape closes the panel. Hidden on /map, which has its own search.
+import { iconSvg } from '../../icons/render';
+import terms from '../../../content/search-terms.json';
+const examples = (terms as { examples?: string[] }).examples ?? [];
+const scopes = [
+  { id: 'all', label: 'All', icon: 'grid' },
+  { id: 'finds', label: 'Finds', icon: 'finds' },
+  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle' },
+  { id: 'weapons', label: 'Weapons', icon: 'weapon' },
+  { id: 'fits', label: 'Fits', icon: 'shop', soon: true },
+];
+---
+<div class="fs" data-fs>
+  <div class="fs__scrim" data-fs-scrim hidden></div>
+  <div class="fs__panel" id="fs-panel" data-fs-panel hidden>
+    <div class="fs__scopes" role="group" aria-label="Search in">
+      {scopes.map((s, i) => (
+        <button class="fs__scope" type="button" data-scope={s.id} aria-pressed={i === 0 ? 'true' : 'false'} disabled={s.soon}>
+          <span set:html={iconSvg(s.icon as never, { size: 16 })} />{s.label}{s.soon && <span class="fs__soon">Soon</span>}
+        </button>
+      ))}
+      <button class="fs__close" type="button" data-fs-close aria-label="Close search" set:html={iconSvg('close' as never, { size: 18 })} />
+    </div>
+    <div class="fs__body" data-fs-body aria-live="polite"></div>
+    <template data-fs-examples>{JSON.stringify(examples)}</template>
+  </div>
+
+  <form class="fs__bar" action="/map" method="get" role="search" data-fs-form>
+    <span class="fs__icon" set:html={iconSvg('search' as never, { size: 20 })} />
+    <input class="fs__input" data-fs-input type="search" name="q" placeholder="Ask Leonida: guns, a Banshee, 200k…" aria-label="Search finds, vehicles and weapons, or ask a question" aria-controls="fs-panel" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120" />
+    <kbd class="fs__kbd" aria-hidden="true">/</kbd>
+    <button class="fs__go" type="submit" aria-label="Show on the map" set:html={iconSvg('arrow-right' as never, { size: 20 })} />
+  </form>
+</div>
+
+<script>
+  import { setSearchCorpus, searchRank, describeSearch, queryWords } from '../map/search.ts';
+  import { passes, defaultFilters, type MapFind } from '../map/types.ts';
+  import { readChapter } from '../../lib/chapter.ts';
+
+  type Item = MapFind & { hasClip: boolean; added: string | null; pin: true | null };
+  const root = document.querySelector<HTMLElement>('[data-fs]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-fs-form]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-fs-input]')!;
+    const panel = root.querySelector<HTMLElement>('[data-fs-panel]')!;
+    const body = root.querySelector<HTMLElement>('[data-fs-body]')!;
+    const scrim = root.querySelector<HTMLElement>('[data-fs-scrim]')!;
+    const examples: string[] = JSON.parse(root.querySelector('template[data-fs-examples]')?.innerHTML || '[]');
+    let items: Item[] | null = null;
+    let loading: Promise<void> | null = null;
+    let scope = 'all';
+
+    const load = () => (loading ??= fetch('/search.json').then((r) => r.json()).then((d: Item[]) => { items = d; setSearchCorpus(d); render(); }).catch(() => { loading = null; }));
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const groupOf = (f: Item) => (f.category === 'vehicle' ? 'vehicles' : f.category === 'weapon' ? 'weapons' : 'finds');
+    const groupLabel: Record<string, string> = { vehicles: 'Vehicles', weapons: 'Weapons', finds: 'Finds' };
+    const visible = (q: string) => {
+      const ch = readChapter();
+      return (items ?? []).filter((f) => passes(f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
+    };
+
+    // PamPam's picture card: the still (or a tinted tile with the type), the name, then place and type.
+    const card = (f: Item) => {
+      const li = el('li', 'fs__item');
+      const a = el('a', 'fs__card');
+      a.href = `/map?find=${encodeURIComponent(f.slug)}`;
+      const img = el('span', 'fs__img');
+      if (f.still) {
+        const i = el('img');
+        i.src = f.still; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+        img.append(i);
+      } else img.append(el('span', 'fs__glow', f.categoryLabel));
+      if (f.hasClip) img.append(el('span', 'fs__play', 'Clip'));
+      a.append(img, el('span', 'fs__name', f.title), el('span', 'fs__meta', `${f.area || f.regionLabel} · ${f.categoryLabel}`));
+      a.setAttribute('aria-label', `${f.title}, ${f.categoryLabel} in ${f.area || f.regionLabel}. Open on the map`);
+      li.append(a);
+      return li;
+    };
+    const row = (title: string, list: Item[], href?: string, count = list.length) => {
+      const g = el('section', 'fs__group');
+      const h = el('div', 'fs__ghead');
+      const t = el('h3', 'fs__gtitle', title);
+      t.append(el('span', 'fs__gcount', String(count)));
+      h.append(t);
+      if (href) { const m = el('a', 'fs__gall', 'On the map'); m.href = href; h.append(m); }
+      const ul = el('ul', 'fs__row');
+      ul.setAttribute('role', 'list');
+      list.forEach((f) => ul.append(card(f)));
+      g.append(h, ul);
+      return g;
+    };
+
+    function render() {
+      const q = input.value.trim();
+      body.replaceChildren();
+      if (!items) { body.append(el('p', 'fs__note', 'Loading the guide…')); return; }
+      if (!queryWords(q).length) {
+        const tryHere = examples.filter((e) => visible(e).length > 0);
+        if (tryHere.length) {
+          const wrap = el('div', 'fs__try');
+          wrap.append(el('p', 'fs__label', 'Try'));
+          for (const e of tryHere) {
+            const b = el('button', 'fs__chip', e);
+            b.type = 'button';
+            b.addEventListener('click', () => { input.value = e; render(); input.focus(); });
+            wrap.append(b);
+          }
+          body.append(wrap);
+        }
+        const latest = visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
+        if (latest.length) body.append(row('Latest', latest, '/map'));
+        return;
+      }
+      const list = visible(q).sort((a, b) => searchRank(b, q) - searchRank(a, q));
+      const mapHref = `/map?${new URLSearchParams({ q })}`;
+      if (!list.length) {
+        const p = el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`);
+        body.append(p);
+        return;
+      }
+      const { ignored } = describeSearch(q);
+      if (ignored.length) body.append(el('p', 'fs__note fs__note--s', `Left out: ${ignored.join(', ')}`));
+      const order = ['vehicles', 'weapons', 'finds'];
+      for (const g of order) {
+        const inG = list.filter((f) => groupOf(f) === g);
+        if (inG.length) body.append(row(groupLabel[g], inG.slice(0, 12), g === 'finds' ? mapHref : `${mapHref}&category=${g === 'vehicles' ? 'vehicle' : 'weapon'}`, inG.length));
+      }
+      const all = el('a', 'fs__more', `See all ${list.length} on the map`);
+      all.href = mapHref;
+      body.append(all);
+    }
+
+    const open = () => {
+      if (!panel.hidden) return;
+      panel.hidden = false; scrim.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      root.dataset.open = '';
+      load();
+      render();
+    };
+    const close = () => {
+      panel.hidden = true; scrim.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      delete root.dataset.open;
+    };
+
+    input.addEventListener('focus', open);
+    input.addEventListener('input', () => { open(); render(); });
+    scrim.addEventListener('click', close);
+    root.querySelector('[data-fs-close]')?.addEventListener('click', () => { close(); input.blur(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-scope]').forEach((b) => b.addEventListener('click', () => {
+      scope = b.dataset.scope!;
+      root.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    form.addEventListener('submit', (e) => { if (!input.value.trim()) { e.preventDefault(); input.focus(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { close(); input.blur(); return; }
+      const t = e.target as HTMLElement;
+      const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+      if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); input.focus(); }
+    });
+  }
+</script>
+
+<style is:global>
+  /* Global, not scoped: the results are built by the script, so they carry no scoped attribute. Every class is fs__. */
+  /* Below the header's menu (z-overlay), above the page. */
+  .fs { position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-header) + 5); pointer-events: none; }
+  .fs > * { pointer-events: auto; }
+  .fs__scrim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); }
+  .fs__scrim[hidden], .fs__panel[hidden] { display: none; }
+
+  /* Grok's bar: glass, round, floating, one line. */
+  .fs__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: min(640px, calc(100% - 32px));
+    height: var(--btn-h-xl);
+    margin: 0 auto max(16px, env(safe-area-inset-bottom, 0px));
+    padding: 0 6px 0 18px;
+    border-radius: var(--radius-full);
+    background: var(--glass-fill-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: var(--border-w) solid var(--glass-border);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .fs__bar:has(.fs__input:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .fs__icon { display: grid; color: var(--text-2); }
+  .fs__input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; color: var(--text-1); font: inherit; font-size: 17px; outline: none; }
+  .fs__input::placeholder { color: var(--text-3); opacity: 1; }
+  .fs__input::-webkit-search-cancel-button { display: none; }
+  .fs__kbd { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px; border: var(--border-w) solid var(--glass-border); color: var(--text-3); font-family: var(--font-mono); font-size: 12px; }
+  .fs[data-open] .fs__kbd { display: none; }
+  .fs__go { display: grid; place-items: center; flex: none; width: var(--ctrl-size); height: var(--ctrl-size); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); transition: transform var(--dur-press) var(--ease-out); }
+  .fs__go:active { transform: scale(0.97); }
+
+  /* komoot's panel: floats above the bar, results grouped by type. */
+  .fs__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(760px, calc(100% - 32px));
+    max-height: min(62vh, 620px);
+    margin: 0 auto 10px;
+    border-radius: 24px;
+    background: var(--glass-fill-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: var(--border-w) solid var(--glass-border);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+    overflow: hidden;
+    animation: fs-in var(--dur-colour, 160ms) var(--ease-out) both;
+  }
+  @keyframes fs-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .fs__panel { animation: none; } }
+  .fs__scopes { display: flex; align-items: center; gap: var(--space-2); padding: 12px 12px 10px; border-bottom: var(--border-w) solid var(--glass-border); overflow-x: auto; scrollbar-width: none; }
+  .fs__scope { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 34px; padding: 0 12px; border-radius: var(--radius-full); border: var(--border-w) solid var(--glass-border); color: var(--text-2); font-size: var(--text-body-s); font-weight: 600; cursor: pointer; }
+  .fs__scope span { display: grid; }
+  .fs__scope[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .fs__scope:disabled { opacity: 0.55; cursor: default; }
+  .fs__soon { margin-left: 2px; padding: 1px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-radius: var(--radius-full); background: var(--accent-tint); color: var(--accent-text); }
+  .fs__close { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-left: auto; border-radius: var(--radius-full); color: var(--text-2); }
+  @media (hover: hover) and (pointer: fine) {
+    .fs__scope:not(:disabled):not([aria-pressed='true']):hover, .fs__close:hover { background: var(--glass-hover); color: var(--text-1); }
+  }
+  .fs__body { overflow-y: auto; padding: 14px 0 16px; overscroll-behavior: contain; }
+
+  .fs__try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 16px 14px; }
+  .fs__label { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-right: 4px; }
+  .fs__chip { height: 34px; padding: 0 14px; border-radius: var(--radius-full); background: var(--surface-1); border: var(--border-w) solid var(--border-1); color: var(--text-1); font-size: var(--text-body-s); cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) { .fs__chip:hover { border-color: var(--border-2); } }
+
+  .fs__group + .fs__group { margin-top: 16px; }
+  .fs__ghead { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px 8px; }
+  .fs__gtitle { font-size: var(--text-body); font-weight: 700; }
+  .fs__gcount { margin-left: 6px; font-weight: 500; color: var(--text-3); font-size: 0.85em; }
+  .fs__gall, .fs__more { color: var(--accent-text); font-size: var(--text-body-s); font-weight: 600; }
+  .fs__more { display: block; margin: 16px 16px 0; text-align: center; padding: 10px; border-radius: var(--radius-full); border: var(--border-w) solid var(--glass-border); }
+
+  /* PamPam's cards: a row of picture cards that scrolls sideways. */
+  .fs__row { display: flex; gap: 10px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+  .fs__item { flex: none; width: 168px; scroll-snap-align: start; }
+  .fs__card { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+  .fs__img { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--surface-2, var(--surface-1)); }
+  .fs__img img { width: 100%; height: 100%; object-fit: cover; }
+  .fs__glow { display: grid; place-items: center; width: 100%; height: 100%; padding: 8px; text-align: center; background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .fs__play { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: var(--radius-full); background: rgb(0 0 0 / 0.6); color: #fff; font-size: 11px; font-weight: 600; }
+  .fs__name { margin-top: 4px; font-size: var(--text-body-s); font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fs__meta { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (hover: hover) and (pointer: fine) { .fs__card:hover .fs__name { color: var(--accent-text); } }
+  .fs__card:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 14px; }
+  .fs__note { padding: 4px 16px 8px; color: var(--text-2); }
+  .fs__note--s { font-size: 12px; color: var(--text-3); padding-top: 0; }
+
+  @media (max-width: 767px) {
+    .fs__bar { width: calc(100% - 24px); margin-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+    .fs__kbd { display: none; }
+    .fs__panel { width: calc(100% - 16px); max-height: 70vh; }
+    .fs__item { width: 150px; }
+  }
+</style>
+<style is:global>
+  /* Room under the footer so the floating bar never covers its last line. */
+  body.has-fs .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+</style>

@@ -10,28 +10,48 @@ import { type TypeEntry } from '../../lib/home';
 import { findStill } from '../../lib/media';
 import { blipSvg } from '../../icons/render';
 import { categoryGlyphs } from '../../icons/family';
+import { fits } from '../../lib/fits';
 
 interface Props { types: TypeEntry[]; index: number }
 const { types, index } = Astro.props;
 const blip = (id: string, size: number) => blipSvg(categoryGlyphs[id as keyof typeof categoryGlyphs] ?? 'pin', { size });
-const total = types.reduce((n, t) => n + t.count, 0);
+// Chime, 1 Dec 2026: Fits takes Memorials' place in the grid ("many people always look for fits"). Memorial
+// finds stay on /finds, Explore and their type page.
+const shown = types.filter((t) => t.id !== 'memorial');
+const fitsAt = Math.min(Math.max(0, types.findIndex((t) => t.id === 'memorial')), shown.length - 1);
+const topFit = [...fits].sort((a, b) => b.likes - a.likes)[0];
+const total = shown.reduce((n, t) => n + t.count, 0);
 // One line under the name: the first sentence of the type's description, kept short.
 const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.length > 90 ? `${s.slice(0, 88).trimEnd()}…` : s; };
 ---
 <section class="bt" aria-labelledby="bt-label">
   <div class="container">
-    <ChapterHead index={index} label="By type" count={types.length} id="bt-label">
+    <ChapterHead index={index} label="By type" count={shown.length + 1} id="bt-label">
       <a slot="end" class="bt__headlink" href="/explore">Open Explore<span aria-hidden="true"> &rarr;</span></a>
     </ChapterHead>
     <div class="bt__intro">
       <h3 class="bt__title">What are you hunting?</h3>
-      <p class="bt__lede">{total} finds across {types.length} kinds of secret. Pick one, or open Explore for finds, rare vehicles and unique weapons in one place.</p>
+      <p class="bt__lede">{total} finds across {shown.length} kinds of secret, plus {fits.length} fits. Pick one, or open Explore for finds, rare vehicles and unique weapons in one place.</p>
     </div>
     <ul class="bt__grid" role="list">
-      {types.map((t) => {
+      {shown.map((t, i) => {
         const lead = t.leads[0];
         const s = lead ? findStill(lead) : null;
-        return (
+        return (<>
+          {i === fitsAt && (
+            <li>
+              <a class="bt__tile" href="/fits">
+                {topFit?.photos[0] ? <img class="bt__art" src={topFit.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
+                <span class="bt__shade" aria-hidden="true"></span>
+                <span class="bt__blip" set:html={blipSvg('shop', { size: 36 })} />
+                <span class="bt__count tabular">{fits.length}</span>
+                <span class="bt__text">
+                  <span class="bt__name">Fits</span>
+                  <span class="bt__desc">Players' outfits, with where to buy each piece.</span>
+                </span>
+              </a>
+            </li>
+          )}
           <li>
             <a class="bt__tile" href={`/categories/${t.id}`}>
               {s ? <img class="bt__art" src={s.thumb} srcset={`${s.thumb} 320w, ${s.src} 1280w`} sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async" /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
@@ -44,7 +64,7 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
               </span>
             </a>
           </li>
-        );
+        </>);
       })}
     </ul>
     <div class="bt__cta">

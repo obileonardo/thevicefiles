@@ -8,6 +8,8 @@ import type { MapLayer } from './types';
 export type LayerGroup = { id: string; label: string; icon: string; colour: string; layers: string[] };
 
 export const LAYER_GROUPS: LayerGroup[] = [
+  // Fits (Chime, 1 Dec 2026): the clothing stores that sell the pieces in our fits (content/fits.json).
+  { id: 'fits', label: 'Fits', icon: 'fit-stores', colour: '#e879f9', layers: ['fit-stores'] },
   { id: 'collectibles', label: 'Collectibles', icon: 'card-sets', colour: '#f76685', layers: ['card-sets', 'magazines-books-comics', 'meteorites', 'cocaine-flamingos'] },
   { id: 'activities', label: 'Activities', icon: 'stunts', colour: '#3cc8b4', layers: ['stunts', 'drone-time-trials', 'fishing', 'meditation-spots'] },
   { id: 'jobs', label: 'Jobs', icon: 'kitty-litter-labs', colour: '#f5b53d', layers: ['kitty-litter-labs', 'payday-loan-jobs'] },

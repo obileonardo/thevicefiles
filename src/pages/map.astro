@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Base from '../layouts/Base.astro';
 import MapApp from '../components/map/MapApp';
+import { fits, fitStores } from '../lib/fits';
 import { finds, regionById, connections, categories as allCategories } from '../lib/content';
 import { findStill, mapClip, categoryIcon, categoryChipLabel } from '../lib/media';
 import { searchFields } from '../lib/map-fields';
@@ -57,6 +58,9 @@ const layers: MapLayer[] = collectiblesJson.layers.map((l) => ({
   source: 'Game Checklists',
   url: l.source_image.replace(/\/photo\/\d+$/, ''), // the post their map came from, for the credit link
 }));
+// The Fits group: the clothing stores that sell pieces in our fits (pins from /collectibles.json, like the rest).
+const fitStoreCount = new Set(fits.flatMap((f) => f.items.flatMap((it) => it.stores)).filter((id) => fitStores.has(id))).size;
+layers.unshift({ id: 'fit-stores', label: 'Clothing stores', count: fitStoreCount, marked: fitStoreCount, total: fitStoreCount, source: 'The Vice Files', url: '' });
 
 const meta: MapMeta = {
   width: mapJson.image.width,

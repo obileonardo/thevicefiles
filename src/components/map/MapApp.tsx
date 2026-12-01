@@ -41,6 +41,9 @@ const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').
 const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")
 const HINT_STORE = 'vf-map-hint-2'; // -2: the hint about the map starting clear
 const NONE_SHOWN = '__none'; // the Legend's "None": a type list no find matches
+// Find types the Legend shows as groups of their own, after Finds, and their group names.
+const RIDE_TYPES = ['vehicle', 'weapon'];
+const RIDE_LABEL: Record<string, string> = { vehicle: 'Vehicles', weapon: 'Weapons' };
 const readJson = <T,>(key: string, fallback: T): T => { try { const v = localStorage.getItem(key); return v ? { ...fallback, ...JSON.parse(v) } : fallback; } catch { return fallback; } };
 const writeJson = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage blocked: lasts for this page only */ } };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -101,14 +104,16 @@ function CollectibleCard({ item, layer, onClose, found, onFound }: { item: MapCo
     <div className="ccard" role="dialog" aria-labelledby={`cc-${item.id}`}>
       <span className="ccard__kicker"><Blip category={item.layer} size={20} colour={layerColour(item.layer)} />{layer?.label ?? item.layer}</span>
       <h2 className="ccard__title" id={`cc-${item.id}`}>{item.label}</h2>
-      <span className="ccard__line tabular">{item.number !== null && layer ? `Number ${item.number} of ${layer.total} in their checklist` : 'Checklist number not readable'}</span>
+      {layer?.source === 'Game Checklists' && <span className="ccard__line tabular">{item.number !== null ? `Number ${item.number} of ${layer.total} in their checklist` : 'Checklist number not readable'}</span>}
       {item.note && <span className="ccard__note">{item.note}</span>}
       <button type="button" className={`ccard__found${found ? ' is-on' : ''}`} aria-pressed={found} onClick={onFound}>
         <Icon name="check" size={16} />{found ? 'Found' : 'Mark as found'}
       </button>
-      <a className="ccard__credit" href={item.url} target="_blank" rel="noopener noreferrer">
-        Location: Game Checklists<Icon name="arrow-up-right" size={16} />
-      </a>
+      {item.url && (
+        <a className="ccard__credit" href={item.url} target="_blank" rel="noopener noreferrer">
+          Location: Game Checklists<Icon name="arrow-up-right" size={16} />
+        </a>
+      )}
       <Button variant="ghost" size="m" icon="close" iconOnly label="Close" className="ccard__close" onClick={onClose} />
     </div>
   );
@@ -462,6 +467,18 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     now.delete(NONE_SHOWN);
     setFilters({ ...filters, categories: now.size ? [...now] : [NONE_SHOWN] });
   };
+  // Vehicles and weapons are finds, but the Legend shows them as groups of their own after Finds (Chime, 1 Dec 2026:
+  // "there should be fits, vehicles and the likes"), each with its own eye; the Finds eye leaves them as they are.
+  const findCats = categories.filter((c) => !RIDE_TYPES.includes(c.id));
+  const rideCats = RIDE_TYPES.map((id) => categories.find((c) => c.id === id)).filter((c): c is MapCategory => !!c);
+  const findsSome = findCats.some((c) => shownTypes.has(c.id));
+  const findsEvery = findCats.every((c) => shownTypes.has(c.id));
+  const toggleFindsGroup = () => {
+    const now = new Set(shownTypes);
+    now.delete(NONE_SHOWN);
+    for (const c of findCats) if (findsSome) now.delete(c.id); else now.add(c.id);
+    setFilters({ ...filters, categories: now.size ? [...now] : [NONE_SHOWN] });
+  };
   const railToggle = (id: string) => {
     const has = filters.categories.includes(id);
     setFilters({ ...filters, categories: has ? filters.categories.filter((c) => c !== id) : [...filters.categories.filter((c) => c !== NONE_SHOWN), id] });
@@ -622,6 +639,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   // Show all and Hide all, then one section per group, each with an eye for the whole group, a chevron to fold it,
   // and one row per type or layer with its count ("found 0 of 21" for collectibles). Every row toggles its pins.
   const allLayerIds = layers.map((l) => l.id);
+  // Game Checklists' layers, for their credit (our own layers, such as the fit stores, need none).
+  const checklist = layers.find((l) => l.source === 'Game Checklists');
+  const checklistOn = view.layers.some((id) => layers.find((l) => l.id === id)?.source === 'Game Checklists');
   const findsShown = !filters.categories.includes(NONE_SHOWN);
   const showAll = () => { setFilters({ ...filters, categories: [] }); setLayersOn(allLayerIds); };
   const hideAll = () => { setFilters({ ...filters, categories: [NONE_SHOWN] }); setLayersOn([]); };
@@ -657,55 +677,67 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       <button type="button" className={`lgb__eye${some ? '' : ' is-off'}`} aria-pressed={on} aria-label={`${on ? 'Hide' : 'Show'} ${label.toLowerCase()} on the map`} onClick={onEye}><Eye off={!some} /></button>
     </div>
   );
+  // One Legend row for a find type: its toggle, Only, and the list of its finds.
+  const typeRow = (c: MapCategory) => {
+    const on = shownTypes.has(c.id);
+    const key = `f:${c.id}`;
+    const open = openRows.has(key);
+    const list = open ? findsOf(c.id) : [];
+    return (
+      <li key={c.id} className="lgb__li">
+        <div className="lgb__rowwrap">
+          <button type="button" className="lrow" aria-pressed={on} aria-label={`${c.label}: ${c.count} finds. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => legendToggle(c.id)}>
+            <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
+            <span className="lrow__label">{c.label}</span>
+            <span className="lrow__count tabular">{c.count}</span>
+          </button>
+          {onlyBtn(c.label, isOnlyType(c.id), () => onlyType(c.id))}
+          <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${key}`} aria-label={`${open ? 'Hide' : 'List'} every ${c.label.toLowerCase()} find`} onClick={() => toggleRow(key)}><Icon name="chevron-down" size={16} /></button>
+        </div>
+        {open && (
+          <ul className="lgb__items" role="list" id={`lg-items-${key}`}>
+            {list.length === 0 && <li className="lgb__wait">Hidden by your filters or chapter setting.</li>}
+            {list.map((f) => (
+              <li key={f.slug}>
+                <button type="button" className={`lgb__item${selected === f.slug ? ' is-on' : ''}${found.has(f.slug) ? ' is-found' : ''}`} onClick={(e) => openFind(f, e.currentTarget)}>
+                  <span className="lgb__ilabel">{f.title}</span>
+                  {!f.pin && <span className="lgb__num">no pin</span>}
+                  {found.has(f.slug) && <Icon name="check" size={16} className="lgb__tick" />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    );
+  };
   const legendTab = (
     <div className="legend lgb">
       <nav className="lgb__rail" aria-label="Jump to a group">
         <button type="button" className="lgb__rbtn" title="Finds" aria-label="Finds" onClick={() => jump('finds')}><Icon name="finds" size={20} /></button>
+        {rideCats.map((c) => (
+          <button key={c.id} type="button" className="lgb__rbtn" title={RIDE_LABEL[c.id]} aria-label={RIDE_LABEL[c.id]} onClick={() => jump(c.id)}><Blip category={c.id} size={24} /></button>
+        ))}
         {groups.map((g) => (
           <button key={g.id} type="button" className="lgb__rbtn" title={g.label} aria-label={g.label} onClick={() => jump(g.id)}><Blip category={g.icon} size={24} colour={g.colour} /></button>
         ))}
       </nav>
       <div className="lgb__body">
         <section className="lgb__group" id="lg-sec-finds" aria-labelledby="lg-finds">
-          {groupHead('finds', 'Finds', findsShown && !filters.categories.length, findsShown, () => setFilters({ ...filters, categories: findsShown ? [NONE_SHOWN] : [] }), `${pinnedTotal} of ${finds.length} pinned`)}
+          {groupHead('finds', 'Finds', findsEvery, findsSome, toggleFindsGroup, `${pinnedTotal} of ${finds.length} pinned`)}
           {!closedGroups.has('finds') && (
             <ul className="lrows" role="list" id="lg-rows-finds">
-              {categories.map((c) => {
-                const on = shownTypes.has(c.id);
-                const key = `f:${c.id}`;
-                const open = openRows.has(key);
-                const list = open ? findsOf(c.id) : [];
-                return (
-                  <li key={c.id} className="lgb__li">
-                    <div className="lgb__rowwrap">
-                      <button type="button" className="lrow" aria-pressed={on} aria-label={`${c.label}: ${c.count} finds. ${on ? 'Shown' : 'Hidden'} on the map`} onClick={() => legendToggle(c.id)}>
-                        <Blip category={c.id} size={24} state={on ? 'default' : 'dim'} />
-                        <span className="lrow__label">{c.label}</span>
-                        <span className="lrow__count tabular">{c.count}</span>
-                      </button>
-                      {onlyBtn(c.label, isOnlyType(c.id), () => onlyType(c.id))}
-                      <button type="button" className="lgb__more" aria-expanded={open} aria-controls={`lg-items-${key}`} aria-label={`${open ? 'Hide' : 'List'} every ${c.label.toLowerCase()} find`} onClick={() => toggleRow(key)}><Icon name="chevron-down" size={16} /></button>
-                    </div>
-                    {open && (
-                      <ul className="lgb__items" role="list" id={`lg-items-${key}`}>
-                        {list.length === 0 && <li className="lgb__wait">Hidden by your filters or chapter setting.</li>}
-                        {list.map((f) => (
-                          <li key={f.slug}>
-                            <button type="button" className={`lgb__item${selected === f.slug ? ' is-on' : ''}${found.has(f.slug) ? ' is-found' : ''}`} onClick={(e) => openFind(f, e.currentTarget)}>
-                              <span className="lgb__ilabel">{f.title}</span>
-                              {!f.pin && <span className="lgb__num">no pin</span>}
-                              {found.has(f.slug) && <Icon name="check" size={16} className="lgb__tick" />}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
+              {findCats.map((c) => typeRow(c))}
             </ul>
           )}
         </section>
+
+        {rideCats.map((c) => (
+          <section key={c.id} className="lgb__group" id={`lg-sec-${c.id}`} aria-labelledby={`lg-${c.id}`}>
+            {groupHead(c.id, RIDE_LABEL[c.id], shownTypes.has(c.id), shownTypes.has(c.id), () => legendToggle(c.id), `${c.count}`)}
+            {!closedGroups.has(c.id) && <ul className="lrows" role="list" id={`lg-rows-${c.id}`}>{typeRow(c)}</ul>}
+          </section>
+        ))}
 
         {groups.map((g) => {
           const onIds = g.items.filter((l) => view.layers.includes(l.id)).map((l) => l.id);
@@ -756,7 +788,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
             </section>
           );
         })}
-        {layers.length > 0 && <p className="lgroup__credit">Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists<Icon name="arrow-up-right" size={16} /></a>. Counts are what we have transcribed so far.</p>}
+        {checklist && <p className="lgroup__credit">Collectible locations: <a href={checklist.url} target="_blank" rel="noopener noreferrer">Game Checklists<Icon name="arrow-up-right" size={16} /></a>. Counts are what we have transcribed so far.</p>}
       </div>
     </div>
   );
@@ -916,7 +948,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               </div>
               <p className="gb-pop__meta">
                 <span className="gb-pop__type"><Blip category={item.layer} size={18} colour={colour} />{layer?.label ?? item.layer}</span>
-                {item.number !== null && layer && <span className="gb-pop__num tabular">No. {item.number} of {layer.total}</span>}
+                {item.number !== null && layer && <span className="gb-pop__num tabular">No. {item.number}{layer.source === 'Game Checklists' ? ` of ${layer.total}` : ''}</span>}
               </p>
               {item.note && <p className="gb-pop__note">{item.note}</p>}
               <label className={`gb-pop__found${isFound ? ' is-on' : ''}`}>
@@ -924,7 +956,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                 <input type="checkbox" checked={isFound} onChange={() => toggleCFound(item.id)} />
                 <span className="gb-pop__box" aria-hidden="true">{isFound && <Icon name="check" size={16} />}</span>
               </label>
-              <p className="gb-pop__credit">Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a> · <a href={correctionLink()} target="_blank" rel="noopener noreferrer">Report a problem</a></p>
+              <p className="gb-pop__credit">{item.url && <>Location: <a href={item.url} target="_blank" rel="noopener noreferrer">Game Checklists</a> · </>}<a href={correctionLink()} target="_blank" rel="noopener noreferrer">Report a problem</a></p>
               <div className="gb-pop__foot">
                 <button type="button" className="gb-pop__icon" aria-label="Zoom in on it" onClick={() => api.current?.flyToPoint?.(item.x, item.y, { closer: true, offsetX: panelOpen ? -panelW() / 2 : 0, offsetY: -150 })}><Icon name="plus" size={16} /></button>
                 <button type="button" className="gb-pop__icon" aria-label="Copy a link to it" onClick={async () => { try { await navigator.clipboard.writeText(`${location.origin}/map?c=${encodeURIComponent(item.id)}`); showToast({ id: Date.now(), icon: 'link', text: 'Link copied.' }); } catch { /* the address bar already holds ?c= */ } }}><Icon name="link" size={16} /></button>
@@ -942,7 +974,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
       })()}
 
       {/* Desktop: the credit along the bottom edge (docs/LEGAL.md: wherever the map shows) */}
-      {!phone && <p className="gb-credit">{credit}{layersOn > 0 && <> Collectible locations: <a href={layers[0].url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</p>}
+      {!phone && <p className="gb-credit">{credit}{checklistOn && checklist && <> Collectible locations: <a href={checklist.url} target="_blank" rel="noopener noreferrer">Game Checklists</a>.</>}</p>}
 
       {/* Desktop: the find, as Jeff christy C08's frosted panel (Felt's inspector place) */}
       {drawerP.item && (() => { const df = drawerP.item; return (
@@ -1072,7 +1104,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               {search && <button type="button" className="map-search__clear" aria-label="Clear search" onClick={() => { setSearchFlip(''); searchRef.current?.focus(); }}><Icon name="close" size={18} /></button>}
             </label>
           </div>
-          <p className="map-credit">{credit}{layersOn > 0 && ' Collectible locations: Game Checklists.'}</p>
+          <p className="map-credit">{credit}{checklistOn && ' Collectible locations: Game Checklists.'}</p>
         </div>
       )}
 

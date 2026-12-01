@@ -272,6 +272,32 @@
     "creator": "Arekkz Gaming",
     "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
    }
+  },
+  {
+   "find": "vanessas-growler-la-perle",
+   "manufacturer": "Pfister",
+   "model": "Growler",
+   "year": null,
+   "class": "Sports",
+   "real_life": "Porsche (modern sports car)",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": "Vanessa's",
+   "naming_note": null,
+   "in_game_name": "Pfister Vanessa's Growler",
+   "still": {
+    "src": "/vehicles/vanessas-growler-la-perle.jpg",
+    "thumb": "/vehicles/vanessas-growler-la-perle-640.jpg",
+    "creator": "dkdynamite",
+    "video": "https://www.youtube.com/watch?v=Tpafa9P2XyE",
+    "at": "15:02"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Arekkz Gaming",
+    "url": "https://www.youtube.com/watch?v=Gw6t8MWowH0"
+   }
   }
  ]
 }

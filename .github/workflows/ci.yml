@@ -58,7 +58,9 @@ jobs:
           public/vehicles/firebug-dominator-port-gellhorn.jpg
           public/vehicles/firebug-dominator-port-gellhorn-640.jpg
           public/vehicles/bourbon-windsor-stockyard-studio.jpg
-          public/vehicles/bourbon-windsor-stockyard-studio-640.jpg'
+          public/vehicles/bourbon-windsor-stockyard-studio-640.jpg
+          public/vehicles/vanessas-growler-la-perle.jpg
+          public/vehicles/vanessas-growler-la-perle-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

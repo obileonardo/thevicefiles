@@ -1,0 +1,48 @@
+{
+ "note": "Unique weapons (Chime's review, 1 Dec 2026): one entry per weapon find in finds.json, keyed by its slug, built like the vehicles. Names and kinds as the game's pickup labels show them in the creators' videos, which were watched for this; null where no video shows one. Pictures are the clip creator's own YouTube thumbnail, credited.",
+ "weapons": [
+  {
+   "find": "golden-ak-palmer-fishing",
+   "name": "La Polilla Negra KZ-59",
+   "kind": "Assault rifle",
+   "in_game_name": "La Polilla Negra KZ-59 Assault Rifle",
+   "maker": null
+  },
+  {
+   "find": "crabshack-vf5-giant-crab",
+   "name": "Crabshack VF5",
+   "kind": "SMG",
+   "in_game_name": null,
+   "maker": null
+  },
+  {
+   "find": "crashed-glider-turnt-nipper",
+   "name": "Turnt Nipper .38",
+   "kind": null,
+   "in_game_name": null,
+   "maker": null
+  },
+  {
+   "find": "conspiracist-trailer-bunker",
+   "name": "Conspiracist Type 9",
+   "kind": "Machine pistol",
+   "in_game_name": null,
+   "maker": null
+  },
+  {
+   "find": "pelican-valley-cabin-guns",
+   "name": "Cruel Huntsman's SM-69",
+   "kind": "Sniper rifle",
+   "in_game_name": null,
+   "maker": null,
+   "also": "Swamp Bait Akulus"
+  },
+  {
+   "find": "kingfishers-shack-w22",
+   "name": "Kingfishers W-22",
+   "kind": "Small game rifle",
+   "in_game_name": "Kingfishers W-22 Small Game Rifle",
+   "maker": null
+  }
+ ]
+}

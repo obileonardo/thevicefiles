@@ -4,7 +4,9 @@
 //   It replaces the home page's "Ask the map" band. A plain GET form to /map?q=, so it works without JavaScript.
 // - The panel (komoot and PamPam): typing opens a glass panel above the bar. Results are grouped by type (Vehicles,
 //   Weapons, then Finds), each as a row of picture cards. A card opens the map on that find (/map?find=), which flies
-//   to its pin and opens its directions. Scope pills (All, Finds, Vehicles, Weapons, Fits soon) narrow the list.
+//   to its pin and opens its directions. Scope pills (All, Finds, Vehicles, Weapons, Fits) narrow the list.
+// - Fits (fitSearch.ts over /fits-search.json): fit names, creators, styles and pieces. A clothing question ("old money
+//   outfit", "where can I buy a gold chain") lists fits first, and leaves out finds that only matched part of it.
 //   Before typing it shows the example questions (content/search-terms.json) and the newest finds.
 // - Search is the map's own (components/map/search.ts) over /search.json, fetched on first focus: questions and
 //   keywords alike, our synonyms, money amounts. Locked spoilers and mature finds never show (types.ts, passes).
@@ -17,7 +19,7 @@ const scopes = [
   { id: 'finds', label: 'Finds', icon: 'finds' },
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle' },
   { id: 'weapons', label: 'Weapons', icon: 'weapon' },
-  { id: 'fits', label: 'Fits', icon: 'shop', soon: true },
+  { id: 'fits', label: 'Fits', icon: 'shop' },
 ];
 ---
 <div class="fs" data-fs>
@@ -25,8 +27,8 @@ const scopes = [
   <div class="fs__panel" id="fs-panel" data-fs-panel hidden>
     <div class="fs__scopes" role="group" aria-label="Search in">
       {scopes.map((s, i) => (
-        <button class="fs__scope" type="button" data-scope={s.id} aria-pressed={i === 0 ? 'true' : 'false'} disabled={s.soon}>
-          <span set:html={iconSvg(s.icon as never, { size: 16 })} />{s.label}{s.soon && <span class="fs__soon">Soon</span>}
+        <button class="fs__scope" type="button" data-scope={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span set:html={iconSvg(s.icon as never, { size: 16 })} />{s.label}
         </button>
       ))}
       <button class="fs__close" type="button" data-fs-close aria-label="Close search" set:html={iconSvg('close' as never, { size: 18 })} />
@@ -37,7 +39,7 @@ const scopes = [
 
   <form class="fs__bar" action="/map" method="get" role="search" data-fs-form>
     <span class="fs__icon" set:html={iconSvg('search' as never, { size: 20 })} />
-    <input class="fs__input" data-fs-input type="search" name="q" placeholder="Ask Leonida: guns, a Banshee, 200k…" aria-label="Search finds, vehicles and weapons, or ask a question" aria-controls="fs-panel" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120" />
+    <input class="fs__input" data-fs-input type="search" name="q" placeholder="Ask Leonida: guns, UFOs, old money fits…" aria-label="Search finds, vehicles, weapons and fits, or ask a question" aria-controls="fs-panel" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120" />
     <kbd class="fs__kbd" aria-hidden="true">/</kbd>
     <button class="fs__go" type="submit" aria-label="Show on the map" set:html={iconSvg('arrow-right' as never, { size: 20 })} />
   </form>
@@ -47,6 +49,7 @@ const scopes = [
   import { setSearchCorpus, searchRank, describeSearch, queryWords } from '../map/search.ts';
   import { passes, defaultFilters, type MapFind } from '../map/types.ts';
   import { readChapter } from '../../lib/chapter.ts';
+  import { searchFits, asksForFits, styleOf, type FitEntry } from './fitSearch.ts';
 
   type Item = MapFind & { hasClip: boolean; added: string | null; pin: true | null };
   const root = document.querySelector<HTMLElement>('[data-fs]');
@@ -58,10 +61,14 @@ const scopes = [
     const scrim = root.querySelector<HTMLElement>('[data-fs-scrim]')!;
     const examples: string[] = JSON.parse(root.querySelector('template[data-fs-examples]')?.innerHTML || '[]');
     let items: Item[] | null = null;
+    let fitList: FitEntry[] | null = null;
     let loading: Promise<void> | null = null;
     let scope = 'all';
 
-    const load = () => (loading ??= fetch('/search.json').then((r) => r.json()).then((d: Item[]) => { items = d; setSearchCorpus(d); render(); }).catch(() => { loading = null; }));
+    const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+    const load = () => (loading ??= Promise.all([get('/search.json'), get('/fits-search.json').catch(() => [])])
+      .then(([d, f]: [Item[], FitEntry[]]) => { items = d; fitList = f; setSearchCorpus(d); render(); })
+      .catch(() => { loading = null; body.replaceChildren(el('p', 'fs__note', 'The guide did not load. Check your connection and try again.')); }));
 
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
       const n = document.createElement(tag);
@@ -92,6 +99,32 @@ const scopes = [
       a.setAttribute('aria-label', `${f.title}, ${f.categoryLabel} in ${f.area || f.regionLabel}. Open on the map`);
       li.append(a);
       return li;
+    };
+    const fitCard = (f: FitEntry) => {
+      const li = el('li', 'fs__item');
+      const a = el('a', 'fs__card');
+      a.href = `/fits/${encodeURIComponent(f.id)}`;
+      const img = el('span', 'fs__img fs__img--fit');
+      const i = el('img');
+      i.src = f.photo; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+      img.append(i);
+      a.append(img, el('span', 'fs__name', f.name), el('span', 'fs__meta', `by ${f.player} · ${f.pieces.length} ${f.pieces.length === 1 ? 'piece' : 'pieces'}`));
+      a.setAttribute('aria-label', `${f.name}, a fit by ${f.player}. Open the fit`);
+      li.append(a);
+      return li;
+    };
+    const fitRow = (title: string, list: FitEntry[], href: string, linkText: string) => {
+      const g = el('section', 'fs__group');
+      const h = el('div', 'fs__ghead');
+      const t = el('h3', 'fs__gtitle', title);
+      t.append(el('span', 'fs__gcount', String(list.length)));
+      const m = el('a', 'fs__gall', linkText); m.href = href;
+      h.append(t, m);
+      const ul = el('ul', 'fs__row');
+      ul.setAttribute('role', 'list');
+      list.slice(0, 12).forEach((f) => ul.append(fitCard(f)));
+      g.append(h, ul);
+      return g;
     };
     const row = (title: string, list: Item[], href?: string, count = list.length) => {
       const g = el('section', 'fs__group');
@@ -124,27 +157,47 @@ const scopes = [
           }
           body.append(wrap);
         }
+        const popular = scope === 'all' || scope === 'fits' ? [...(fitList ?? [])].sort((a, b) => b.likes - a.likes) : [];
+        if (scope === 'fits') { if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits')); return; }
         const latest = visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
         if (latest.length) body.append(row('Latest', latest, '/map'));
+        if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits'));
         return;
       }
-      const list = visible(q).sort((a, b) => searchRank(b, q) - searchRank(a, q));
+      // Finds (vehicles, weapons, the rest), unless the Fits tab is on.
+      const list = scope === 'fits' ? [] : visible(q).sort((a, b) => searchRank(b, q) - searchRank(a, q));
+      const findsLeftOut = list.length ? describeSearch(q).ignored : [];
+      // Fits, on All and on the Fits tab.
+      const clothes = asksForFits(q);
+      const fit = scope === 'all' || scope === 'fits' ? searchFits(fitList ?? [], q) : { list: [] as FitEntry[], ignored: [] as string[], strong: false };
+      const fitsWhole = fit.strong;
+      const findsWhole = list.length > 0 && findsLeftOut.length === 0;
+      // A clothing question that fits answer in full: fits first, and finds only when they matched every word too.
+      const fitsFirst = fit.list.length > 0 && (scope === 'fits' || clothes || (fitsWhole && !findsWhole));
+      const showFinds = list.length > 0 && !(clothes && fitsWhole && !findsWhole);
+      const showFits = fit.list.length > 0 && (scope === 'fits' || clothes || fitsWhole || !list.length);
       const mapHref = `/map?${new URLSearchParams({ q })}`;
-      if (!list.length) {
-        const p = el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`);
-        body.append(p);
+      if (!showFinds && !showFits) {
+        body.append(el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`));
         return;
       }
-      const { ignored } = describeSearch(q);
-      if (ignored.length) body.append(el('p', 'fs__note fs__note--s', `Left out: ${ignored.join(', ')}`));
-      const order = ['vehicles', 'weapons', 'finds'];
-      for (const g of order) {
-        const inG = list.filter((f) => groupOf(f) === g);
-        if (inG.length) body.append(row(groupLabel[g], inG.slice(0, 12), g === 'finds' ? mapHref : `${mapHref}&category=${g === 'vehicles' ? 'vehicle' : 'weapon'}`, inG.length));
+      const leftOut = fitsFirst ? fit.ignored : findsLeftOut;
+      if (leftOut.length) body.append(el('p', 'fs__note fs__note--s', `Closest matches. Left out: ${leftOut.join(', ')}`));
+      const st = styleOf(fitList ?? [], q);
+      const addFits = () => { if (showFits) body.append(fitRow('Fits', fit.list, st ? `/fits?style=${encodeURIComponent(st.id)}` : '/fits', st ? `All ${st.label} fits` : 'All fits')); };
+      if (fitsFirst) addFits();
+      if (showFinds) {
+        for (const g of ['vehicles', 'weapons', 'finds']) {
+          const inG = list.filter((f) => groupOf(f) === g);
+          if (inG.length) body.append(row(groupLabel[g], inG.slice(0, 12), g === 'finds' ? mapHref : `${mapHref}&category=${g === 'vehicles' ? 'vehicle' : 'weapon'}`, inG.length));
+        }
       }
-      const all = el('a', 'fs__more', `See all ${list.length} on the map`);
-      all.href = mapHref;
-      body.append(all);
+      if (!fitsFirst) addFits();
+      if (showFinds) {
+        const all = el('a', 'fs__more', `See all ${list.length} on the map`);
+        all.href = mapHref;
+        body.append(all);
+      }
     }
 
     const open = () => {
@@ -170,7 +223,12 @@ const scopes = [
       root.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       render();
     }));
-    form.addEventListener('submit', (e) => { if (!input.value.trim()) { e.preventDefault(); input.focus(); } });
+    // Enter: the map, as before, unless the panel lists fits first; then the top fit opens.
+    form.addEventListener('submit', (e) => {
+      if (!input.value.trim()) { e.preventDefault(); input.focus(); return; }
+      const first = body.querySelector<HTMLAnchorElement>('.fs__group:first-of-type .fs__card');
+      if (first && first.pathname.startsWith('/fits/')) { e.preventDefault(); location.href = first.href; }
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !panel.hidden) { close(); input.blur(); return; }
       const t = e.target as HTMLElement;
@@ -238,11 +296,9 @@ const scopes = [
   .fs__scope { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 34px; padding: 0 12px; border-radius: var(--radius-full); border: var(--border-w) solid var(--glass-border); color: var(--text-2); font-size: var(--text-body-s); font-weight: 600; cursor: pointer; }
   .fs__scope span { display: grid; }
   .fs__scope[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .fs__scope:disabled { opacity: 0.55; cursor: default; }
-  .fs__soon { margin-left: 2px; padding: 1px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-radius: var(--radius-full); background: var(--accent-tint); color: var(--accent-text); }
   .fs__close { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-left: auto; border-radius: var(--radius-full); color: var(--text-2); }
   @media (hover: hover) and (pointer: fine) {
-    .fs__scope:not(:disabled):not([aria-pressed='true']):hover, .fs__close:hover { background: var(--glass-hover); color: var(--text-1); }
+    .fs__scope:not([aria-pressed='true']):hover, .fs__close:hover { background: var(--glass-hover); color: var(--text-1); }
   }
   .fs__body { overflow-y: auto; padding: 14px 0 16px; overscroll-behavior: contain; }
 
@@ -264,6 +320,9 @@ const scopes = [
   .fs__card { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
   .fs__img { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--surface-2, var(--surface-1)); }
   .fs__img img { width: 100%; height: 100%; object-fit: cover; }
+  /* Fit photos are portraits: a taller card, framed on the upper body. */
+  .fs__img--fit { aspect-ratio: 4 / 5; }
+  .fs__img--fit img { object-position: 50% 20%; }
   .fs__glow { display: grid; place-items: center; width: 100%; height: 100%; padding: 8px; text-align: center; background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
   .fs__play { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: var(--radius-full); background: rgb(0 0 0 / 0.6); color: #fff; font-size: 11px; font-weight: 600; }
   .fs__name { margin-top: 4px; font-size: var(--text-body-s); font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

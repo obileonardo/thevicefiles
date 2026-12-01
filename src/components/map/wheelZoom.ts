@@ -16,7 +16,9 @@ type Internal = Leaflet.Map & {
   _limitZoom: (zoom: number) => number;
 };
 
-export function enableWheelZoom(lib: typeof Leaflet, map: Leaflet.Map) {
+/** `pinchOnly`: a map inside a page (the fit page's Where to buy) zooms on a pinch or Ctrl + wheel only, so the plain
+ * wheel keeps scrolling the page. */
+export function enableWheelZoom(lib: typeof Leaflet, map: Leaflet.Map, opts: { pinchOnly?: boolean } = {}) {
   const m = map as Internal;
   const box = map.getContainer();
   let active = false;
@@ -68,6 +70,7 @@ export function enableWheelZoom(lib: typeof Leaflet, map: Leaflet.Map) {
 
   box.addEventListener('wheel', (e) => {
     if ((e.target as HTMLElement).closest('.leaflet-control, .gb-pop, [data-no-map-wheel]')) return;
+    if (opts.pinchOnly && !e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
     e.stopPropagation();
     // Lines and pages (some mice) to pixels.

@@ -30,11 +30,11 @@ const Map3D = lazy(() => import('./three/Map3D'));
 type Props = { finds: MapFind[]; categories: MapCategory[]; regions: MapRegion[]; meta: MapMeta; layers: MapLayer[]; collectiblesUrl: string; ownMapUrl?: string };
 type View = { basemap: 'own' | 'official' | 'muted'; grid: boolean; layers: string[] };
 type Sort = 'newest' | 'az';
-const defaultView: View = { basemap: 'own', grid: false, layers: [] }; // GTA Base: no grid over the map
+const defaultView: View = { basemap: 'official', grid: false, layers: [] }; // GTA Base: no grid over the map
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view-4'; // -4: our own vector map, every layer on and no grid, for everyone once (1 Dec 2026)
+const VIEW_STORE = 'vf-map-view-5'; // -5: back to the poster by default (Chime: the traced map is not good enough), every layer on, no grid
 // Words for the sidebar search: lower case, no accents.
 const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")

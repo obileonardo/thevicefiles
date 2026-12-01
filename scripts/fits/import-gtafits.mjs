@@ -15,6 +15,15 @@ const M = JSON.parse(readFileSync(affinePath, 'utf8')); // [[a,b],[c,d],[e,f]]: 
 const place = (lng, lat) => ({ x: Math.round(M[0][0] * lng + M[1][0] * lat + M[2][0]), y: Math.round(M[0][1] * lng + M[1][1] * lat + M[2][1]) });
 const inside = (p) => p.x >= 0 && p.x < 5775 && p.y >= 0 && p.y < 7900;
 
+// Styles (Chime, 1 Dec 2026: "the filter like GTA fits … style, body, casual, heist, streetwear"): their 17 outfit
+// styles, read from their style pages' lists (styles.json: { slug: [outfit ids] }), when the dump has it.
+const STYLES = { 'all-black': 'All Black', 'alt-goth': 'Alt & Goth', baddie: 'Baddie', beachwear: 'Beachwear', 'biker-racing': 'Biker & Racing', casual: 'Casual', cosplay: 'Cosplay', couple: 'Couple', formal: 'Formal', heist: 'Heist', luxury: 'Luxury', nightlife: 'Nightlife', sportswear: 'Sportswear', streetwear: 'Streetwear', vintage: 'Vintage', western: 'Western', y2k: 'Y2K' };
+const stylesOf = new Map();
+try {
+  const lists = JSON.parse(readFileSync(join(dir, 'styles.json'), 'utf8'));
+  for (const [slug, ids] of Object.entries(lists)) if (slug in STYLES) for (const id of ids) { const k = String(id); if (!stylesOf.has(k)) stylesOf.set(k, []); stylesOf.get(k).push(slug); }
+} catch { /* no styles in this dump */ }
+
 const CDN = 'https://cdn.gtafits.com/';
 const comps = read('comps.json');
 const stores = read('stores.json');
@@ -47,6 +56,7 @@ const outfits = comps
       description: c.description?.trim() || null,
       likes: (c.upvotes ?? 0) - (c.downvotes ?? 0),
       posted: (c.created_at ?? '').slice(0, 10) || null,
+      styles: (stylesOf.get(String(c.id)) ?? []).sort(),
       items,
     };
   })
@@ -55,6 +65,7 @@ const outfits = comps
 const doc = {
   about: "Outfits from GTA 6 Fits (gtafits.com), copied by the owners' decision (docs/DECISIONS.md FT1). Every outfit credits its player and links to its page on GTA 6 Fits; photos load from GTA 6 Fits. Store positions are their map's, moved onto ours (scripts/fits/import-gtafits.mjs).",
   source: { name: 'GTA 6 Fits', url: 'https://gtafits.com', copied: new Date().toISOString().slice(0, 10) },
+  styles: Object.entries(STYLES).map(([id, label]) => ({ id, label })),
   outfits,
   stores: storeList.filter((s) => usedStores.has(s.id)),
 };

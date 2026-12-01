@@ -5,12 +5,21 @@
 // themselves and Clear all, and a live count. It filters the [data-item] rows of the nearest [data-rides] by their
 // data-* attributes (data-name for the search, data-<key> for each filter, data-sortname and data-added for sorting).
 // Without JavaScript every item shows and the bar is hidden.
+// `pills`: one filter shown as a row of pills over the bar instead of a dropdown, after GTA 6 Fits' style row (Chime,
+// 1 Dec 2026). Its choice is kept in the address (?style=heist), so a link opens on it. An item may carry several
+// values in one attribute, separated by spaces (data-style="heist all-black").
 interface Option { value: string; label: string; count: number }
-interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number }
-const { search, filters, sorts, noun, total } = Astro.props;
+interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number; pills?: { key: string; label: string; options: Option[] } }
+const { search, filters, sorts, noun, total, pills } = Astro.props;
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
 ---
 <div class="fb" data-fb hidden>
+  {pills && (
+    <div class="fb__pills" role="group" aria-label={pills.label} data-fb-pills={pills.key}>
+      <button type="button" class="fb__pill" aria-pressed="true" data-value="">All<span class="fb__n tabular">{total}</span></button>
+      {pills.options.map((o) => <button type="button" class="fb__pill" aria-pressed="false" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+    </div>
+  )}
   <div class="fb__row">
     <label class="fb__search">
       <span class="sr-only">{search}</span>
@@ -57,11 +66,20 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     const state: Record<string, string> = { sort: dds.find((d) => d.dataset.fbDd === 'sort')?.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.value ?? '' };
     const label = (dd: HTMLElement, v: string) => [...dd.querySelectorAll<HTMLElement>('.fb__opt')].find((o) => o.dataset.value === v)?.firstChild?.textContent ?? v;
     const close = (except?: HTMLElement) => dds.forEach((d) => { if (d === except) return; d.querySelector('.fb__pop')!.toggleAttribute('hidden', true); d.querySelector('[data-fb-open]')!.setAttribute('aria-expanded', 'false'); });
+    const pillRow = bar.querySelector<HTMLElement>('[data-fb-pills]');
+    const pillKey = pillRow?.dataset.fbPills ?? '';
+    const pills = pillRow ? [...pillRow.querySelectorAll<HTMLElement>('.fb__pill')] : [];
+    const pillLabel = (v: string) => pills.find((p) => p.dataset.value === v)?.firstChild?.textContent ?? v;
+    if (pillKey) {
+      const asked = new URLSearchParams(location.search).get(pillKey) ?? '';
+      state[pillKey] = pills.some((p) => p.dataset.value === asked) ? asked : '';
+    }
+    const has = (it: HTMLElement, k: string, v: string) => { const d = it.dataset[k] ?? ''; return d === v || d.split(' ').includes(v); };
     const apply = () => {
       const text = q.value.trim().toLowerCase();
       let n = 0;
       for (const it of items) {
-        const ok = (!text || (it.dataset.name ?? '').includes(text)) && Object.entries(state).every(([k, v]) => k === 'sort' || !v || it.dataset[k] === v);
+        const ok = (!text || (it.dataset.name ?? '').includes(text)) && Object.entries(state).every(([k, v]) => k === 'sort' || !v || has(it, k, v));
         it.hidden = !ok; if (ok) n++;
       }
       const sort = state.sort;
@@ -84,6 +102,20 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
           b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>');
           b.addEventListener('click', () => { state[k] = ''; apply(); });
           li.append(b); tags.append(li);
+        }
+      }
+      if (pillKey) {
+        const v = state[pillKey] ?? '';
+        pills.forEach((p) => p.setAttribute('aria-pressed', String((p.dataset.value ?? '') === v)));
+        const u = new URL(location.href);
+        if (v) u.searchParams.set(pillKey, v); else u.searchParams.delete(pillKey);
+        if (u.href !== location.href) history.replaceState(history.state, '', u);
+        if (v) {
+          const li = document.createElement('li'); const b = document.createElement('button');
+          b.type = 'button'; b.className = 'fb__tag'; b.textContent = pillLabel(v); b.setAttribute('aria-label', `Remove ${pillLabel(v)}`);
+          b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>');
+          b.addEventListener('click', () => { state[pillKey] = ''; apply(); });
+          li.append(b); tags.prepend(li);
         }
       }
       if (text) {
@@ -113,6 +145,11 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
       });
     });
+    pills.forEach((p) => p.addEventListener('click', () => {
+      const v = p.dataset.value ?? '';
+      state[pillKey] = state[pillKey] === v ? '' : v; // pressing the chosen style again shows all
+      apply();
+    }));
     document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('[data-fb-dd]')) close(); });
     q.addEventListener('input', apply);
     root.querySelectorAll<HTMLElement>('[data-clear]').forEach((c) => c.addEventListener('click', () => { q.value = ''; Object.keys(state).forEach((k) => { if (k !== 'sort') state[k] = ''; }); apply(); }));
@@ -121,6 +158,14 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 </script>
 
 <style>
+  .fb__pills { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+  .fb__pills::-webkit-scrollbar { display: none; }
+  .fb__pill { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; scroll-snap-align: start; transition: background var(--dur-colour) var(--ease-out), color var(--dur-colour) var(--ease-out); }
+  .fb__pill .fb__n { margin-left: 0; }
+  .fb__pill[aria-pressed='true'] { background: var(--text-1); border-color: var(--text-1); color: var(--bg); }
+  .fb__pill[aria-pressed='true'] .fb__n { color: inherit; opacity: 0.7; }
+  .fb__pill:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .fb__pill[aria-pressed='false']:hover { background: var(--surface-2); } }
   .fb__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: var(--border-w) solid var(--border-1); }
   .fb__search { position: relative; display: flex; align-items: center; flex: 1 1 260px; max-width: 380px; height: 44px; padding: 0 16px 0 42px; border-radius: var(--radius-full); background: var(--surface-1); border: var(--border-w) solid var(--border-2); color: var(--text-2); }
   .fb__search svg { position: absolute; left: 16px; }

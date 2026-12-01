@@ -99,17 +99,29 @@ def main():
     pos -= pos.min(0)
     P = np.round(pos).astype(int)
     W_, H_ = int(P[:, 0].max() + w), int(P[:, 1].max() + h)
-    stack = []
-    for (x, y), img in zip(P, imgs):
-        layer = np.full((H_, W_, 3), -1, np.int16)
-        part = img.astype(np.int16).copy(); part[~mask] = -1
-        layer[y:y + h, x:x + w] = part
-        stack.append(layer)
-    st = np.stack(stack).astype(np.float32); st[st < 0] = np.nan
-    med = np.nanmedian(st, axis=0)
-    hole = np.isnan(med).any(2)
-    med[np.isnan(med)] = 0
-    cv2.imwrite(out, med.astype(np.uint8))
+    # Built in bands of rows, so a batch of 4K shots never needs every shot as a full-size mosaic layer at once.
+    med = np.zeros((H_, W_, 3), np.uint8)
+    hole = np.zeros((H_, W_), bool)
+    band = 256
+    for y0 in range(0, H_, band):
+        y1 = min(H_, y0 + band)
+        layers = []
+        for (x, y), img in zip(P, imgs):
+            a, b = max(y0, y), min(y1, y + h)
+            if a >= b:
+                continue
+            layer = np.full((y1 - y0, W_, 3), np.nan, np.float32)
+            part = img[a - y:b - y].astype(np.float32); part[~mask[a - y:b - y]] = np.nan
+            layer[a - y0:b - y0, x:x + w] = part
+            layers.append(layer)
+        if not layers:
+            hole[y0:y1] = True
+            continue
+        with np.errstate(all="ignore"):
+            m = np.nanmedian(np.stack(layers), axis=0) if len(layers) > 1 else layers[0]
+        hole[y0:y1] = np.isnan(m).any(2)
+        med[y0:y1] = np.nan_to_num(m, nan=0).astype(np.uint8)
+    cv2.imwrite(out, med)
     rep = {"shots": n, "shot_size": [w, h], "links": len(links), "unplaced": unplaced, "max_residual_px": max(resid) if resid else None,
            "mosaic_size": [W_, H_], "holes_share": float(hole.mean()), "masked_share_per_shot": float((~mask).mean()),
            "positions": {os.path.basename(f): [int(x), int(y)] for f, (x, y) in zip(files, P)}}

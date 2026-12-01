@@ -27,7 +27,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
     <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
       <h1 class="fd__name">{fit.name}</h1>
-      <p class="fd__by">Made by <span class="fd__player">{fit.player}</span>{fit.likes > 0 && <span> · {fit.likes} {fit.likes === 1 ? 'like' : 'likes'}</span>}</p>
+      <p class="fd__by">Made by <span class="fd__player">{fit.player}</span></p>
       {fit.styles.length > 0 && <ul class="fd__styles" role="list" aria-label="Styles">{fitStyles.filter((s) => fit.styles.includes(s.id)).map((s) => <li><a href={`/fits?style=${s.id}`}>{s.label}</a></li>)}</ul>}
       {fit.description && <p class="fd__desc">{fit.description}</p>}
 

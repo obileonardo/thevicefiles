@@ -3,7 +3,7 @@
 // sell it) and "Where to buy" (the stores numbered on a window of our map). Credited to the player by name, as plain
 // text that links nowhere (Chime, 1 Dec 2026). Nothing on the page links away from the site.
 import Base from '../../layouts/Base.astro';
-import StoresMap from '../../components/rides/StoresMap.astro';
+import FitStoresMap from '../../components/fits/FitStoresMap';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { fits, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
@@ -13,7 +13,9 @@ export function getStaticPaths() {
 }
 const { fit } = Astro.props as { fit: Fit };
 const shops = storesOfFit(fit);
-const spots = shops.map((s, i) => ({ x: s.store.x, y: s.store.y, n: i + 1, label: s.store.name }));
+// The live Where to buy map (FitStoresMap): the stores numbered as the list, each with the pieces it sells.
+const pins = shops.map((s, i) => ({ n: i + 1, name: s.store.name, kind: s.store.kind ?? 'Store', x: s.store.x, y: s.store.y, pieces: s.items }));
+const pieces = fit.items.map((it, i) => ({ n: i + 1, name: it.name, img: it.img }));
 const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slice(0, 4);
 ---
 <Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
@@ -33,7 +35,7 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
       {fit.items.length === 0 ? <p class="fd__none">No pieces tagged yet.</p> : (
         <ol class="fd__items">
           {fit.items.map((it, i) => (
-            <li class="fd__item">
+            <li class="fd__item" data-piece={i + 1} role={it.stores.length ? 'button' : undefined} tabindex={it.stores.length ? 0 : undefined} aria-label={it.stores.length ? `${it.name}: show where to buy it on the map` : undefined}>
               <span class="fd__num">{i + 1}</span>
               {it.img ? <img class="fd__thumb" src={it.img} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="fd__thumb" />}
               <span class="fd__itxt">
@@ -48,9 +50,9 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
       {shops.length > 0 && (
         <>
           <h2 class="fd__h">Where to buy</h2>
-          <StoresMap spots={spots} href={`/map?fit=${fit.id}`} />
+          <div id="fd-where"><FitStoresMap client:visible stores={pins} pieces={pieces} openMapUrl="/open-map.json" fullMapHref={`/map?fit=${fit.id}`} /></div>
           <ol class="fd__shops">
-            {shops.map((s, i) => <li><span class="fd__pin">{i + 1}</span><span class="fd__sname">{s.store.name}<small>{s.store.kind ?? 'Store'}</small></span><span class="fd__snums">{s.items.map((n) => <span>{n}</span>)}</span></li>)}
+            {shops.map((s, i) => <li data-store={i + 1} role="button" tabindex="0" aria-label={`${s.store.name}: show it on the map`}><span class="fd__pin">{i + 1}</span><span class="fd__sname">{s.store.name}<small>{s.store.kind ?? 'Store'}</small></span><span class="fd__snums">{s.items.map((n) => <span>{n}</span>)}</span></li>)}
           </ol>
         </>
       )}
@@ -65,6 +67,25 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
     </section>
   )}
 </Base>
+
+
+<script>
+  // Shop the look and the store list drive the Where to buy map (FitStoresMap): a piece lights up its stores, a store
+  // row opens that store. The map is brought into view first.
+  const send = (type: string, n: number) => {
+    const where = document.getElementById('fd-where');
+    const r = where?.getBoundingClientRect();
+    if (where && r && (r.top < 0 || r.bottom > innerHeight)) where.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    dispatchEvent(new CustomEvent(type, { detail: n }));
+  };
+  const wire = (sel: string, attr: string, type: string) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+    const go = () => send(type, Number(el.getAttribute(attr)));
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  wire('.fd__item[role="button"]', 'data-piece', 'vf:fit-piece');
+  wire('.fd__shops li[data-store]', 'data-store', 'vf:fit-store');
+</script>
 
 <style>
   .fd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
@@ -92,6 +113,9 @@ const more = fits.filter((f) => f.player === fit.player && f.id !== fit.id).slic
   .fd__iname { font-weight: 700; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fd__sold { font-size: 13px; color: var(--text-3); }
   .fd__shops { display: grid; gap: 2px; margin-top: var(--space-3); }
+  .fd__item[role='button'], .fd__shops li[data-store] { cursor: pointer; transition: background 160ms; }
+  @media (hover: hover) and (pointer: fine) { .fd__item[role='button']:hover, .fd__shops li[data-store]:hover { background: var(--surface-2); } }
+  .fd__item[role='button']:focus-visible, .fd__shops li[data-store]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   .fd__shops li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: var(--border-w) solid var(--border-1); }
   .fd__sname { display: grid; font-weight: 600; }
   .fd__sname small { font-size: 12px; font-weight: 400; color: var(--text-3); }

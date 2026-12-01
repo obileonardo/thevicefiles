@@ -115,9 +115,12 @@
       "kelly-county"
     ],
     "location_description": "Rural dirt road east of Port Gellhorn, a short drive west of the Chapter 2 motel (Starlet Motel area). Go after about 2:00 AM and look for an abandoned car with flickering lights; follow the track into the woods.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the find's sources place it in Port Gellhorn, not at an exact spot",
     "summary": "A UFO abducts a woman in the woods; helping her and returning to her car gets you abducted too, with a blackout of several in-game days. Completing it unlocks the trophy 'The Truth Is Out There' and starts the alien questline.",
     "crossover_games": [],
     "related_connections": [
@@ -425,9 +428,12 @@
       "gambit-bay"
     ],
     "location_description": "Get stranded in open water (swimming, diving or after losing your boat), most often around Gambit Bay in the Keys. A goggled dog on a jet ski pulls up and offers a ride.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3193,
+      "y": 6155
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Gambit Bay, from Open GTA 6 Map's place label; the find's sources place it in Gambit Bay, not at an exact spot",
     "summary": "The dog ferries you to 'Dog Island' where other dogs gather and he digs up roughly $1,200 in cash. A news account claims the gag references Loosy, a real jet-skiing dog from Fort Lauderdale.",
     "crossover_games": [],
     "related_connections": [
@@ -925,9 +931,12 @@
       "hamlet"
     ],
     "location_description": "The columbarium wall at the Deep Roots Memorial Sanctuary, just north of Hamlet.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's place label; the find's sources place it in Hamlet, not at an exact spot",
     "summary": "Rockstar QA developer Matt Green revealed on Instagram that a plaque reading 'BEV GREEN, 30-MAR-2026' honours his late mother. Production designer Terrance Radcliff said his father and daughter (Elhuntry and Jade Radcliff) are on the same wall.",
     "crossover_games": [],
     "related_connections": [
@@ -1194,9 +1203,12 @@
       "port-gellhorn"
     ],
     "location_description": "Between 12 AM and 4 AM, find the open garage of the 'Circles of Hell House' in northern Port Gellhorn where metalheads Beelzebub and Dave are listening to music. Answer 'Rock On', follow them into the van, then stare into the ritual fire.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the find's sources place it in Port Gellhorn, not at an exact spot",
     "summary": "You are transported to Hell to fight demons and Satan (videos call the boss 'the Pretender'). The Hellspawn Comshot 12 shotgun waits under the throne, and guides report a permanent max-Health boost.",
     "crossover_games": [],
     "related_connections": [],
@@ -1379,9 +1391,12 @@
       "crosstown"
     ],
     "location_description": "The boarded-up Marbelle Hotel in southern Crosstown. A door that opens by itself starts the sequence; a safe code is on a note on the roof.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4007,
+      "y": 3715
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Crosstown, from Open GTA 6 Map's place label; the find's sources place it in Crosstown, not at an exact spot",
     "summary": "A horror set piece with red symbols and whispers, ending with fog rolling over Vice City in the style of Silent Hill. The safe holds a secret watch per video guides.",
     "crossover_games": [],
     "related_connections": [
@@ -1769,9 +1784,12 @@
       "key-lento"
     ],
     "location_description": "At night, from the radio tower near Jason's house in Key Lento where the Shrewsbury SM-69 sniper rifle sits, shoot NPCs below.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "Reddit user seepa-man filmed an NPC that survives sniper fire, makes a throat-slitting gesture, teleports behind Jason and kills him instantly. It does not happen every time and Rockstar has not said whether it is a scare or a bug.",
     "crossover_games": [],
     "related_connections": [],
@@ -1861,9 +1879,12 @@
       "decor-district"
     ],
     "location_description": "Garage on NE 17th Street in the Decor District, near an ATM and bus stop. Only at night, only as Jason, when the shutter is slightly open.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4134,
+      "y": 3373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Decor District, from Open GTA 6 Map's place label; the find's sources place it in Decor District, not at an exact spot",
     "summary": "Malfunctioning AI sex dolls attack in button-mash quick-time events that can kill you. A collectible card (America's Next Top Hooker) is on the desk.",
     "crossover_games": [],
     "related_connections": [],
@@ -1918,9 +1939,12 @@
       "leonard-county"
     ],
     "location_description": "Frontier Adventure Golf on the south side of Waning Sands. Hop over the ticket booth and look for the roaming dog before the first hole.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4131,
+      "y": 2693
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Waning Sands, from Open GTA 6 Map's place label; the find's sources place it in Waning Sands, not at an exact spot",
     "summary": "The 'Ride 'Em Chihuahua' carries a tiny toy cowboy that matches Red Dead Redemption 2's Arthur Morgan. You can pet or scold the dog but cannot take the doll.",
     "crossover_games": [
       "Red Dead Redemption 2"
@@ -1976,9 +2000,12 @@
       "port-gellhorn"
     ],
     "location_description": "A yard sale on Orchard Avenue in southern Port Gellhorn. Dexerto reports it only appears from Chapter 2 once Lucia is unlocked.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the find's sources place it in Port Gellhorn, not at an exact spot",
     "summary": "A 'Genuine Cowboy Hat' for sale that is a near-copy of Arthur Morgan's hat from Red Dead Redemption 2.",
     "crossover_games": [
       "Red Dead Redemption 2"
@@ -2045,9 +2072,12 @@
       "key-lento"
     ],
     "location_description": "The boat moored outside Jason's safehouse in Key Lento. Check the GPS screen.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "A Marquis-type boat like Michael De Santa's in GTA V; its GPS reportedly shows south Los Santos. The same boat model appeared in Trailer 2.",
     "crossover_games": [
       "GTA V"
@@ -2342,9 +2372,12 @@
       "key-lento"
     ],
     "location_description": "Small table by the back door of Jason's house during Chapter 1.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "A readable memoir by a former Liberty City crime figure referencing events of 2008, the year GTA IV is set.",
     "crossover_games": [
       "GTA IV"
@@ -2710,9 +2743,12 @@
       "port-gellhorn"
     ],
     "location_description": "A monument near Manifest Canyon, north of Port Gellhorn.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 2361,
+      "y": 2265
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Manifest Canyon, from Open GTA 6 Map's place label; the find's sources place it in Manifest Canyon, not at an exact spot",
     "summary": "A 1982 statue of four stallions on podiums, each with different symbols (one wears a traffic cone), plus a pillar and globe. The finder's controller vibrated and the statue beeped, possibly Morse; the wiki suspects the WAiNK scanner alert. No reward found yet.",
     "crossover_games": [],
     "related_connections": [
@@ -2853,9 +2889,12 @@
       "vice-city"
     ],
     "location_description": "Story appearance near the airport.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4141,
+      "y": 3921
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice City, from Open GTA 6 Map's place label; the find's sources place it in Vice City, not at an exact spot",
     "summary": "A GTA Online character returns in a bigger role.",
     "crossover_games": [
       "GTA Online"
@@ -3110,9 +3149,12 @@
       "ocean-beach"
     ],
     "location_description": "Official Vintage Vice City Pack screenshot shows Jason and Lucia under the Ocean View sign; the pack's weapons carry the shirt pattern.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; the find's sources place it in Ocean Beach, not at an exact spot",
     "summary": "Pre-launch official material: the Ocean View Hotel (Tommy Vercetti's first safehouse in Vice City, 2002) returns, and Vintage Vice City Pack weapons use a palm print based on Tommy's shirt. Whether the hotel is usable is unconfirmed.",
     "crossover_games": [
       "GTA Vice City"
@@ -3262,9 +3304,12 @@
       "mount-kalaga"
     ],
     "location_description": "Guides disagree: the summit beside standing stones and a camp, or Hillside Campsite south-west of Dawson Dam on the eastern side of Mount Kalaga. Walk to the glowing crater and use the prompt.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 2947,
+      "y": 1798
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Mount Kalaga National Park, from Open GTA 6 Map's place label; the find's sources place it in Mount Kalaga National Park, not at an exact spot",
     "summary": "A glowing meteorite you can pick up. Its use is unclear; some guides say it can be sold at a pawn shop.",
     "crossover_games": [],
     "related_connections": [],
@@ -3484,9 +3529,12 @@
       "port-gellhorn"
     ],
     "location_description": "Read the three missing-tourist posters on the Starlet Motel wall; they lead to an abandoned warehouse in Port Gellhorn. No map icon.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the find's sources place it in Port Gellhorn, not at an exact spot",
     "summary": "A hidden murder mystery with three photo clues, three bodies and a killer to confront, with two endings (together or alone) per video guides.",
     "crossover_games": [],
     "related_connections": [],
@@ -3563,9 +3611,12 @@
       "capri"
     ],
     "location_description": "An abandoned building in Capri with a bloody pentagram on the floor.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; the find's sources place it in Capri, not at an exact spot",
     "summary": "Place an unconscious person on the pentagram to trigger a supernatural encounter.",
     "crossover_games": [],
     "related_connections": [],
@@ -3699,9 +3750,12 @@
       "vice-beach"
     ],
     "location_description": "Trigger unknown; a man in a dark suit gets into Jason's car.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4799,
+      "y": 3869
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice Beach, from Open GTA 6 Map's place label; the find's sources place it in Vice Beach, not at an exact spot",
     "summary": "He forces you to drive to Harborside Park, sounds like Tom Cruise's Vincent from Collateral, and shoots two men. A nearby stash house can then be raided for a two-star wanted level.",
     "crossover_games": [],
     "related_connections": [],
@@ -3872,9 +3926,12 @@
       "key-lento"
     ],
     "location_description": "Behind Three Sheets Liquor in Key Lento; part of the optional 'Strange Noises' activity.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "Parrots heckle you during a fight with guards; once cleared, a parrot tells you where cash is hidden near a generator.",
     "crossover_games": [],
     "related_connections": [],
@@ -3928,9 +3985,12 @@
       "key-lento"
     ],
     "location_description": "Random encounter in Key Lento.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "A drunk old sea captain tries to mug you with a speargun; playing along earns the Arras Bullhead speargun.",
     "crossover_games": [],
     "related_connections": [],
@@ -3975,9 +4035,12 @@
       "vice-city"
     ],
     "location_description": "Random street encounter.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4141,
+      "y": 3921
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice City, from Open GTA 6 Map's place label; the find's sources place it in Vice City, not at an exact spot",
     "summary": "A truck driver who has just crashed burns his own legs on purpose so he can sue Sahara, then wants you as his witness and pays you through BuckMe.",
     "crossover_games": [],
     "related_connections": [],
@@ -4532,9 +4595,12 @@
       "lummox-county"
     ],
     "location_description": "A keypad shed at the foot of a tower in Mount Kalaga National Park.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 2947,
+      "y": 1798
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Mount Kalaga National Park, from Open GTA 6 Map's place label; the find's sources place it in Mount Kalaga National Park, not at an exact spot",
     "summary": "Inside is a logbook with a figure sketch; no item reported. Vice City DB lists related 'Gliding Man' fire-tower logbooks.",
     "crossover_games": [],
     "related_connections": [
@@ -4591,9 +4657,12 @@
       "lake-tallaloko"
     ],
     "location_description": "Ruins with a bell tower and a carved rune just west of Lake Tallaloko.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3591,
+      "y": 1516
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Lake Tallaloko, from Open GTA 6 Map's place label; the find's sources place it in Lake Tallaloko, not at an exact spot",
     "summary": "A video guide frames it as a ritual site with a 'black bell' clue; purpose unconfirmed.",
     "crossover_games": [],
     "related_connections": [],
@@ -5004,9 +5073,12 @@
       "lummox-county"
     ],
     "location_description": "Driving alone at night on rural roads.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 2726,
+      "y": 3594
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Emerald Springs, from Open GTA 6 Map's place label; the find's sources place it in Emerald Springs, not at an exact spot",
     "summary": "A pale woman appears under a streetlight or at the roadside, then wails from your passenger seat. YouTuber Punish filmed one version.",
     "crossover_games": [],
     "related_connections": [
@@ -5099,9 +5171,12 @@
       "hamlet"
     ],
     "location_description": "The red Imponte Phoenix Jason recovers from the Hamlet police impound.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's place label; the find's sources place it in Hamlet, not at an exact spot",
     "summary": "A Leonida plate reading 'ASS MAN' with a flamingo between the words, read as a Seinfeld nod.",
     "crossover_games": [],
     "related_connections": [],
@@ -5182,9 +5257,12 @@
       "key-lento"
     ],
     "location_description": "Magazine rack at the 24/7 store in Key Lento.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the find's sources place it in Key Lento, not at an exact spot",
     "summary": "An X-Men parody mocking the drug industry, with villain Dr. Placebo.",
     "crossover_games": [],
     "related_connections": [],
@@ -5229,9 +5307,12 @@
       "hamlet"
     ],
     "location_description": "Waterside bar in southern Hamlet.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's place label; the find's sources place it in Hamlet, not at an exact spot",
     "summary": "Shares its name with the South Park bar; may be coincidence.",
     "crossover_games": [],
     "related_connections": [],
@@ -5340,9 +5421,12 @@
       "vice-city"
     ],
     "location_description": "Scan all 10 blue 'No Flusher' toilet graffiti tags around Vice Beach with the phone's scanner. The tags lead to the group's hideout in Ocean Beach (the door code is on the back of the note by the entrance), and a map inside points to Andrew Node's mansion on Starfish Island. Deal with the guards out front and open the garage.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4141,
+      "y": 3921
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice City, from Open GTA 6 Map's place label; the find's sources place it in Vice City, not at an exact spot",
     "summary": "A one-off blue and black Truffade Thrax, the game's Bugatti Divo, which both videos call the fastest car in the game before upgrades. It has no tracker and needs no cloned key, but registering it costs $70,000.",
     "crossover_games": [],
     "related_connections": [],
@@ -5456,9 +5540,12 @@
       "vice-city"
     ],
     "location_description": "At Chatfield Storage and Logistics on Waxman Island, east of central Vice City, a criminal-activity location. AlibiGator finds it inside a shipping container; dkdynamite drives it out of the yard.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
+    "pin": {
+      "x": 4141,
+      "y": 3921
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice City, from Open GTA 6 Map's place label; the find's sources place it in Vice City, not at an exact spot",
     "summary": "A custom purple Progen Emerus with a pearlescent paint job and its own mods, stashed by car thieves. It has no tracker, and dkdynamite says you can take it from the start of the game.",
     "crossover_games": [],
     "related_connections": [],

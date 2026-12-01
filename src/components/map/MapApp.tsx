@@ -17,7 +17,7 @@ import { BasemapMenu, FilterMenu, menuAt, type MenuAt } from './Menus';
 import { Button, Icon, Tabs, Verification } from './ui';
 import { Blip } from './blip';
 import { RollNumber, listFlip, usePresence } from './motion';
-import { activeFilterCount, defaultFilters, findUrl, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
+import { activeFilterCount, defaultFilters, findUrl, hasSavedFilters, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
 import { onChapterChange, readChapter, type ChapterSetting } from '../../lib/chapter';
 import { groupLayers, layerColour, useFoundCollectibles } from './groups';
 import { writeFound } from '../../lib/found-store';
@@ -35,11 +35,11 @@ const defaultView: View = { basemap: 'own', grid: false, layers: [] }; // GTA Ba
 type Toast = { id: number; icon: 'hand' | 'link' | 'check'; text: string; persist?: boolean; action?: { label: string; run: () => void } } | null;
 
 const PHONE = '(max-width: 767px)';
-const VIEW_STORE = 'vf-map-view-6'; // -6: the Leonida map (Open GTA 6 Map data) by default; -5 was the poster, after the traced map
+const VIEW_STORE = 'vf-map-view-7'; // -7: no collectible layer on at first; -6 the Leonida map by default; -5 the poster
 // Words for the sidebar search: lower case, no accents.
 const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const RESULTS = 8; // the search dropdown's rows (GTA Base shows a few, then "N more, type a bit more")
-const HINT_STORE = 'vf-map-hint';
+const HINT_STORE = 'vf-map-hint-2'; // -2: the hint about the map starting clear
 const NONE_SHOWN = '__none'; // the Legend's "None": a type list no find matches
 const readJson = <T,>(key: string, fallback: T): T => { try { const v = localStorage.getItem(key); return v ? { ...fallback, ...JSON.parse(v) } : fallback; } catch { return fallback; } };
 const writeJson = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage blocked: lasts for this page only */ } };
@@ -176,14 +176,14 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     // otherwise the filters saved on this device apply (url.ts). ?layer turns those collectible layers on.
     const known = new Set(layers.map((l) => l.id));
     const url = readUrl({ categories: new Set(categories.map((c) => c.id)), regions: new Set(regions.map((r) => r.id)), finds: new Set(finds.map((f) => f.slug)), layers: known });
+    // Everything starts hidden (Chime, 1 Dec 2026: "everything just showing at once is overwhelming"): on a first
+    // visit no find type and no collectible layer is on; the visitor turns on what they want, and this device keeps
+    // that choice. A link to one find shows its type.
+    const linked = url.find ? finds.find((f) => f.slug === url.find) : undefined;
     if (url.hasFilters) { setFiltersState({ ...defaultFilters, categories: url.categories, region: url.region }); setSearch(url.q); }
-    else {
-      // A saved "hide every type" from an older version left the map empty on a later visit (Chime's recording,
-      // 1 Dec 2026): types hidden with Hide all last for the visit only.
-      const saved = loadFilters();
-      setFiltersState({ ...saved, categories: saved.categories.filter((c) => c !== NONE_SHOWN) });
-    }
-    const v = readJson(VIEW_STORE, { ...defaultView, layers: layers.map((l) => l.id) });
+    else if (hasSavedFilters()) setFiltersState(loadFilters());
+    else setFiltersState({ ...defaultFilters, categories: linked ? [linked.category] : [NONE_SHOWN] });
+    const v = readJson(VIEW_STORE, { ...defaultView, layers: [] });
     const saved = Array.isArray(v.layers) ? v.layers.filter((id) => known.has(id)) : [];
     setView({ ...v, layers: url.hasLayers ? url.layers : saved });
     if (url.find) { setSelected(url.find); setFindSnap('full'); }
@@ -251,6 +251,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     if (!id || !collectibles.length) return;
     pendingC.current = null;
     const c = collectibles.find((x) => x.id === id);
+    if (c && !view.layers.includes(c.layer)) setLayersOnRef.current([...view.layers, c.layer]); // a shared collectible shows its layer
     if (c) requestAnimationFrame(() => pickItem(c, true));
   }, [collectibles]);
   // ?c= follows the open collectible, so the address bar can be shared as it is.
@@ -325,9 +326,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     let seen = false;
     try { seen = localStorage.getItem(HINT_STORE) === '1'; } catch { /* no storage: show it this visit */ }
     if (seen) return;
-    const t = window.setTimeout(() => showToast(pinnedTotal
-      ? { id: 1, icon: 'hand', text: 'Tap a pin to open a find, or pick one from the list.', persist: true }
-      : { id: 1, icon: 'hand', text: 'Collectibles, activities, jobs and shops are on the map. Our finds get their pins by hand from each clip; until then they open from the List.', persist: true }), 900);
+    const t = window.setTimeout(() => showToast({ id: 1, icon: 'hand', text: 'The map starts clear. Turn on finds, collectibles, activities or shops in the list, or press Show all.', persist: true }), 900);
     return () => clearTimeout(t);
   }, []);
   const setLayersOnRef = useRef(setLayersOn);
@@ -341,7 +340,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const urlReady = useRef(false);
   useEffect(() => {
     if (!urlReady.current) { urlReady.current = true; return; }
-    writeUrl({ q: search, categories: filters.categories.filter((c) => c !== NONE_SHOWN), region: filters.region, view: mode, find: selected, layers: view.layers.length === layers.length ? [] : view.layers }); // every layer on is the default: no ?layer
+    writeUrl({ q: search, categories: filters.categories.filter((c) => c !== NONE_SHOWN), region: filters.region, view: mode, find: selected, layers: view.layers }); // no layer on is the default: ?layer lists the ones that are
   }, [search, filters.categories, filters.region, mode, selected, view.layers]);
 
   // 2D and 3D: 3D opens on the spot and scale the 2D map shows, and hands its spot back when it closes.

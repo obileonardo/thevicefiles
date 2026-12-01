@@ -57,7 +57,10 @@ export type Filters = {
 
 export const defaultFilters: Filters = { categories: [], region: 'all', verification: 'all', hasClip: false, spoilers: false, mature: false, hideFound: false };
 
-const STORE = 'vf-map-filters';
+// -2: everything starts hidden (Chime, 1 Dec 2026), so choices saved before that are not carried over.
+const STORE = 'vf-map-filters-2';
+/** Whether this device has saved its own filters yet (a first visit has not). */
+export const hasSavedFilters = () => { try { return localStorage.getItem(STORE) !== null; } catch { return false; } };
 export const loadFilters = (): Filters => {
   try {
     const raw = localStorage.getItem(STORE);

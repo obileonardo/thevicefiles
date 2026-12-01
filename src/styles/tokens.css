@@ -216,6 +216,8 @@
   --spring-travel: 0.3;      /* one element travelling between targets: peek frame, menu hover pill */
   --spring-lead: 0.2;        /* the edge of an indicator facing the move */
   --spring-trail: 0.34;      /* the edge that lags: this makes the stretch */
+  /* Springs as "stiffness damping" (src/lib/springs.ts; Design Bookmark's motion studies, 1 Dec 2026) */
+  --spring-map-zoom: 260 24; /* the home map zooming onto a region's pins and back: a large, soft move */
 
   /* ---------- Z layers ---------- */
   --z-header: 50;

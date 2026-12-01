@@ -5890,5 +5890,69 @@
     "notes": null,
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "clunker-556-boat-works",
+    "slug": "clunker-556-boat-works",
+    "title": "Clunker 556 at Brooks Boat Works, Port Gellhorn",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": "Chapter 2",
+    "area": "Port Gellhorn (Brooks Boat Works, by the bridge)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "Brooks Boat Works, a guarded illegal operation on the north side of Port Gellhorn next to the bridge. The rifle is in a gun case in a small building on the north-east side of the compound. Arekkz Gaming gets in without a fight over the blue-tarped fence and through a gap in the next one.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's district label",
+    "summary": "A unique 556 carbine rifle with mods already fitted: better handling than the standard 556, a little less accuracy and range.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=NsJ4RIdL0x8",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NsJ4RIdL0x8",
+        "creator": "Arekkz Gaming",
+        "published": "2026-11-20",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-legacy-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+        "creator": "Legacy Gaming",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

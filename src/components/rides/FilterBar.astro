@@ -1,0 +1,160 @@
+---
+// The filter bar for the rides lists (/vehicles, /weapons), after Mobbin's catalog pages (Urban Outfitters, Shop,
+// Klarna; Chime's review, 1 Dec 2026): a search field, one dropdown chip per filter that opens a short list of options
+// with counts (one choice per filter), the sort at the right end, then the filters in use as chips that remove
+// themselves and Clear all, and a live count. It filters the [data-item] rows of the nearest [data-rides] by their
+// data-* attributes (data-name for the search, data-<key> for each filter, data-sortname and data-added for sorting).
+// Without JavaScript every item shows and the bar is hidden.
+interface Option { value: string; label: string; count: number }
+interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number }
+const { search, filters, sorts, noun, total } = Astro.props;
+const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
+---
+<div class="fb" data-fb hidden>
+  <div class="fb__row">
+    <label class="fb__search">
+      <span class="sr-only">{search}</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" placeholder={search} autocomplete="off" data-fb-q />
+    </label>
+    <div class="fb__chips">
+      {filters.filter((f) => f.options.length > 1).map((f) => (
+        <div class="fb__dd" data-fb-dd={f.key}>
+          <button type="button" class="fb__chip" aria-haspopup="true" aria-expanded="false" data-fb-open>
+            <span class="fb__chiplabel">{f.label}</span><span class="fb__chipval" data-fb-val></span><span class="fb__chev" set:html={chev} />
+          </button>
+          <div class="fb__pop" role="menu" aria-label={f.label} hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" class="fb__opt" data-value="">All<span class="fb__n tabular">{total}</span></button>
+            {f.options.map((o) => <button type="button" role="menuitemradio" aria-checked="false" class="fb__opt" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="fb__dd fb__dd--sort" data-fb-dd="sort">
+      <button type="button" class="fb__chip fb__chip--quiet" aria-haspopup="true" aria-expanded="false" data-fb-open>
+        <span class="fb__chiplabel">Sort</span><span class="fb__chipval" data-fb-val>{sorts[0].label}</span><span class="fb__chev" set:html={chev} />
+      </button>
+      <div class="fb__pop fb__pop--right" role="menu" aria-label="Sort" hidden>
+        {sorts.map((s, i) => <button type="button" role="menuitemradio" aria-checked={i === 0 ? 'true' : 'false'} class="fb__opt" data-value={s.value}>{s.label}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="fb__applied">
+    <p class="fb__count" aria-live="polite"><span data-fb-count>{total}</span> {noun}</p>
+    <ul class="fb__tags" role="list" data-fb-tags></ul>
+    <button type="button" class="fb__clear" data-clear hidden>Clear all</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fb]').forEach((bar) => {
+    const root = bar.closest<HTMLElement>('[data-rides]') ?? document.body;
+    bar.hidden = false;
+    const grid = root.querySelector<HTMLElement>('[data-grid]');
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const q = bar.querySelector<HTMLInputElement>('[data-fb-q]')!;
+    const dds = [...bar.querySelectorAll<HTMLElement>('[data-fb-dd]')];
+    const state: Record<string, string> = { sort: dds.find((d) => d.dataset.fbDd === 'sort')?.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.value ?? '' };
+    const label = (dd: HTMLElement, v: string) => [...dd.querySelectorAll<HTMLElement>('.fb__opt')].find((o) => o.dataset.value === v)?.firstChild?.textContent ?? v;
+    const close = (except?: HTMLElement) => dds.forEach((d) => { if (d === except) return; d.querySelector('.fb__pop')!.toggleAttribute('hidden', true); d.querySelector('[data-fb-open]')!.setAttribute('aria-expanded', 'false'); });
+    const apply = () => {
+      const text = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const it of items) {
+        const ok = (!text || (it.dataset.name ?? '').includes(text)) && Object.entries(state).every(([k, v]) => k === 'sort' || !v || it.dataset[k] === v);
+        it.hidden = !ok; if (ok) n++;
+      }
+      const sort = state.sort;
+      const key = (it: HTMLElement) => (sort === 'maker' ? `${it.dataset.maker || '~'} ${it.dataset.sortname}` : it.dataset.sortname ?? '');
+      if (grid) grid.append(...[...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b)))));
+      bar.querySelector('[data-fb-count]')!.textContent = String(n);
+      root.querySelector<HTMLElement>('[data-none]')?.toggleAttribute('hidden', n > 0);
+      // Chips in use, and each dropdown's own value.
+      const tags = bar.querySelector<HTMLElement>('[data-fb-tags]')!;
+      tags.replaceChildren();
+      for (const dd of dds) {
+        const k = dd.dataset.fbDd!, v = state[k] ?? '';
+        dd.querySelector('[data-fb-val]')!.textContent = v ? (k === 'sort' ? label(dd, v) : `: ${label(dd, v)}`) : '';
+        dd.querySelector('[data-fb-open]')!.classList.toggle('is-on', !!v && k !== 'sort');
+        dd.querySelectorAll<HTMLElement>('.fb__opt').forEach((o) => o.setAttribute('aria-checked', String((o.dataset.value ?? '') === v)));
+        if (v && k !== 'sort') {
+          const li = document.createElement('li');
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'fb__tag'; b.textContent = label(dd, v); b.setAttribute('aria-label', `Remove ${label(dd, v)}`);
+          b.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>');
+          b.addEventListener('click', () => { state[k] = ''; apply(); });
+          li.append(b); tags.append(li);
+        }
+      }
+      if (text) {
+        const li = document.createElement('li'); const b = document.createElement('button');
+        b.type = 'button'; b.className = 'fb__tag'; b.textContent = `“${q.value.trim()}”`;
+        b.addEventListener('click', () => { q.value = ''; apply(); });
+        li.append(b); tags.append(li);
+      }
+      const any = text || Object.entries(state).some(([k, v]) => k !== 'sort' && v);
+      root.querySelectorAll<HTMLElement>('[data-clear]').forEach((c) => { if (c.closest('[data-fb]')) c.hidden = !any; });
+    };
+    dds.forEach((dd) => {
+      const btn = dd.querySelector<HTMLButtonElement>('[data-fb-open]')!;
+      const pop = dd.querySelector<HTMLElement>('.fb__pop')!;
+      btn.addEventListener('click', () => { const open = pop.hidden; close(dd); pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) pop.querySelector<HTMLElement>('[aria-checked="true"]')?.focus(); });
+      pop.addEventListener('click', (e) => {
+        const o = (e.target as HTMLElement).closest<HTMLElement>('.fb__opt');
+        if (!o) return;
+        state[dd.dataset.fbDd!] = o.dataset.value ?? '';
+        close(); btn.focus(); apply();
+      });
+      pop.addEventListener('keydown', (e) => {
+        const opts = [...pop.querySelectorAll<HTMLElement>('.fb__opt')];
+        const i = opts.indexOf(document.activeElement as HTMLElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)]?.focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)]?.focus(); }
+        if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
+      });
+    });
+    document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('[data-fb-dd]')) close(); });
+    q.addEventListener('input', apply);
+    root.querySelectorAll<HTMLElement>('[data-clear]').forEach((c) => c.addEventListener('click', () => { q.value = ''; Object.keys(state).forEach((k) => { if (k !== 'sort') state[k] = ''; }); apply(); }));
+    apply();
+  });
+</script>
+
+<style>
+  .fb__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: var(--border-w) solid var(--border-1); }
+  .fb__search { position: relative; display: flex; align-items: center; flex: 1 1 260px; max-width: 380px; height: 44px; padding: 0 16px 0 42px; border-radius: var(--radius-full); background: var(--surface-1); border: var(--border-w) solid var(--border-2); color: var(--text-2); }
+  .fb__search svg { position: absolute; left: 16px; }
+  .fb__search input { width: 100%; height: 100%; border: 0; background: none; color: var(--text-1); font: inherit; font-size: 15px; outline: none; }
+  .fb__search:focus-within { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .fb__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .fb__dd { position: relative; }
+  .fb__dd--sort { margin-left: auto; }
+  .fb__chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 18px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .fb__chip.is-on { background: var(--text-1); border-color: var(--text-1); color: var(--bg); }
+  .fb__chip--quiet { border-color: transparent; background: none; }
+  .fb__chip--quiet .fb__chiplabel { color: var(--text-3); font-weight: 400; }
+  .fb__chip--quiet .fb__chipval { margin-left: 2px; }
+  .fb__chev { display: grid; margin-left: 2px; transition: rotate var(--dur-colour) var(--ease-out); }
+  .fb__chip[aria-expanded='true'] .fb__chev { rotate: 180deg; }
+  @media (hover: hover) and (pointer: fine) { .fb__chip:not(.is-on):hover { background: var(--surface-2); } }
+  .fb__pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; display: grid; min-width: 240px; padding: 6px; border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+  .fb__pop[hidden], .fb[hidden] { display: none; }
+  .fb__pop--right { left: auto; right: 0; }
+  .fb__opt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 40px; padding: 0 12px; border-radius: var(--radius-s); color: var(--text-1); font: inherit; font-size: 14px; text-align: left; }
+  .fb__opt[aria-checked='true'] { background: var(--surface-2); font-weight: 600; }
+  .fb__opt[aria-checked='true']::after { content: '✓'; margin-left: auto; color: var(--accent-text); }
+  .fb__opt[aria-checked='true'] .fb__n { margin-left: 0; }
+  @media (hover: hover) and (pointer: fine) { .fb__opt:hover { background: var(--surface-2); } }
+  .fb__opt:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+  .fb__n { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+  .fb__applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 44px; margin-top: var(--space-3); }
+  .fb__count { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
+  .fb__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .fb__tag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border-radius: var(--radius-full); background: var(--surface-2); color: var(--text-1); font: inherit; font-size: 13px; font-weight: 600; }
+  .fb__clear { font-size: 13px; font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 767px) {
+    .fb__search { max-width: none; flex-basis: 100%; }
+    .fb__dd--sort { margin-left: 0; }
+    .fb__pop--right { left: 0; right: auto; }
+  }
+</style>

@@ -1,9 +1,9 @@
-// Fits from GTA 6 Fits (gtafits.com), copied by the owners' decision (Chime, 1 Dec 2026: "copy them anyway … we'll
-// be crediting both GTA 6 Fits and the user that posted it"). Reads the raw API dumps saved from the site in a
-// browser (comps.json: every outfit; stores.json: every store with the items it sells; areas.json: their place names)
-// and writes content/fits.json: each outfit with its player, photos, items and where each item is sold, every store
-// placed on our map. Their map and the official poster differ by an affine transform, fitted on 15 place names both
-// show (median error 67 map px, max 149), so store pins are area-accurate.
+// Fits: players' GTA VI outfits, imported from raw API dumps saved in a browser (comps.json: every outfit;
+// stores.json: every store with the items it sells; areas.json: place names; styles.json: outfit ids per style) into
+// content/fits.json. Each outfit keeps its player's name (credited as plain text on the site, no link: Chime, 1 Dec
+// 2026), its photos, its pieces and where each piece is sold, every store placed on our map. No links to the source
+// site are kept; the photo addresses are only for scripts/media/fetch-fits.mjs, which copies them onto our site.
+// Store positions use an affine transform fitted on 15 place names both maps show (median error 67 map px).
 //   node scripts/fits/import-gtafits.mjs <dump folder> <affine.json>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,14 +44,12 @@ const outfits = comps
     const items = (c.units ?? []).filter((u) => u.type === 'items').map((u) => {
       const sold = sellers.get(String(u.id)) ?? [];
       sold.forEach((id) => usedStores.add(id));
-      return { name: u.name, img: u.img ?? null, url: `https://gtafits.com/items/${u.slug}`, stores: sold };
+      return { name: u.name, img: u.img ?? null, stores: sold };
     });
     return {
       id: String(c.id),
       name: (c.name ?? '').trim() || 'Untitled fit',
       player: c.user.username,
-      player_url: `https://gtafits.com/@${encodeURIComponent(c.user.username)}`,
-      url: `https://gtafits.com/outfit/${c.id}`,
       photos: c.imgs.map((p) => (p.startsWith('http') ? p : CDN + p)),
       description: c.description?.trim() || null,
       likes: (c.upvotes ?? 0) - (c.downvotes ?? 0),
@@ -63,8 +61,8 @@ const outfits = comps
   .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || b.likes - a.likes);
 
 const doc = {
-  about: "Outfits from GTA 6 Fits (gtafits.com), copied by the owners' decision (docs/DECISIONS.md FT1). Every outfit credits its player and links to its page on GTA 6 Fits; photos load from GTA 6 Fits. Store positions are their map's, moved onto ours (scripts/fits/import-gtafits.mjs).",
-  source: { name: 'GTA 6 Fits', url: 'https://gtafits.com', copied: new Date().toISOString().slice(0, 10) },
+  about: "Players' GTA VI outfits, each credited by name to the player who made it. Photos and piece pictures are copied onto our site at deploy (scripts/media/fetch-fits.mjs).",
+  imported: new Date().toISOString().slice(0, 10),
   styles: Object.entries(STYLES).map(([id, label]) => ({ id, label })),
   outfits,
   stores: storeList.filter((s) => usedStores.has(s.id)),

@@ -1,5 +1,5 @@
 ---
-// Several numbered spots on one window of the map (gtafits' "Where to buy", Chime's reference, 1 Dec 2026): the
+// Several numbered spots on one window of the map ("Where to buy", Chime's review, 1 Dec 2026): the
 // window zooms to fit every spot, each pin carries a number the list beside it repeats. Map pixels are the official
 // poster's; the window is the map's own preview image, zoomed in CSS (as LocationMap).
 interface Spot { x: number; y: number; n: number; label: string }
@@ -23,7 +23,7 @@ const style = `--mx:${((cx / W) * 100).toFixed(3)};--my:${((cy / H) * 100).toFix
     <span class="sm__img" aria-hidden="true">
       {spots.map((s) => <span class="sm__pin" style={`left:${((s.x / W) * 100).toFixed(3)}%;top:${((s.y / H) * 100).toFixed(3)}%`} title={s.label}>{s.n}</span>)}
     </span>
-    <span class="sm__credit">Map © Rockstar Games · stores via GTA 6 Fits</span>
+    <span class="sm__credit">Map © Rockstar Games</span>
   </a>
 )}
 

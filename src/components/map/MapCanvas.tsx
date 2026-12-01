@@ -26,7 +26,7 @@ export type MapApi = {
   /** The current zoom, for the HUD's zoom level readout. */
   zoom: () => number | null;
   /** Fly to a point in map pixels (a collectible), zooming in to at least `minZoom` levels under full detail. */
-  flyToPoint?: (x: number, y: number, opts?: { offsetX?: number; offsetY?: number; instant?: boolean; zoomIn?: boolean }) => void;
+  flyToPoint?: (x: number, y: number, opts?: { offsetX?: number; offsetY?: number; instant?: boolean; zoomIn?: boolean; closer?: boolean }) => void;
 };
 
 type Props = {
@@ -185,7 +185,8 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
     flyToPoint: (x, y, opts = {}) => {
       const m = map.current;
       if (!m) return;
-      const zoom = opts.zoomIn ? Math.min(Math.max(m.getZoom() + 1, props.meta.maxZoom - 1.5), m.getMaxZoom()) : Math.min(Math.max(m.getZoom(), props.meta.maxZoom - 2), m.getMaxZoom());
+      // zoomIn: a close street-level view (never zooming out); closer: one level in from wherever the map is.
+      const zoom = Math.min(opts.closer ? m.getZoom() + 1 : Math.max(m.getZoom(), props.meta.maxZoom - (opts.zoomIn ? 1 : 2)), m.getMaxZoom());
       const target = m.project(toLatLng(x, y), zoom).add([opts.offsetX ?? 0, opts.offsetY ?? 0]);
       const centre = m.unproject(target, zoom);
       if (reduced() || opts.instant) m.setView(centre, zoom, { animate: false });

@@ -7,6 +7,7 @@ import type * as Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { blipSvg, glyphOf } from './blip';
 import { createBlipCanvas } from './blipCanvas';
+import { createOwnMap, type OwnMapData } from './ownMap';
 import type { MapCollectible, MapFind, MapMeta } from './types';
 
 type Padding = { top: number; right: number; bottom: number; left: number };
@@ -35,7 +36,9 @@ type Props = {
   selected: string | null;
   hovered: string | null;
   found: Set<string>;
-  basemap: 'official' | 'muted';
+  basemap: 'own' | 'official' | 'muted';
+  /** Our own vector map (ownMap.ts), fetched the first time the 'own' basemap shows. */
+  ownMapUrl?: string;
   grid: boolean;
   fitPadding: Padding;
   /** Room the floating panels take (right: the detail panel when open), so tags flip before they slide under it. */
@@ -119,6 +122,9 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
   const ccanvas = useRef<ReturnType<typeof createBlipCanvas> | null>(null); // the collectible canvas layer
   const lastSig = useRef(''); // the grouping on screen (draw)
   const clusters = useRef(new Map<string, { members: { f: MapFind; p: Leaflet.Point }[] }[]>()); // per zoom, cached
+  const own = useRef<ReturnType<typeof createOwnMap> | null>(null);
+  const ownState = useRef<'idle' | 'loading' | 'ready' | 'failed'>('idle');
+  const sharpMax = useRef(0);
   const live = useRef(props);
   live.current = props;
 
@@ -285,8 +291,10 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
       m.on('move zoom', () => live.current.onMove());
       m.on('mousemove', (e: Leaflet.LeafletMouseEvent) => { const p = m.project(e.latlng, meta.maxZoom); live.current.onCursor?.({ x: Math.round(p.x), y: Math.round(p.y) }); });
       m.on('mouseout', () => live.current.onCursor?.(null));
+      sharpMax.current = sharp.maxZoom;
       drawGrid();
       draw(false);
+      applyBasemap();
       drawCollectibles();
       gridLabels();
       live.current.onReady();
@@ -486,6 +494,29 @@ export const MapCanvas = forwardRef<MapApi, Props>(function MapCanvas(props, ref
     for (const c of meta.columns) layer.addLayer(label(c.id, (c.x0 + c.x1) / 2, f.y0 + 60));
   };
 
+  // The basemap: our own vector map draws over the hidden poster tiles; vectors stay sharp, so it zooms two levels
+  // deeper than the tiles allow.
+  const applyBasemap = () => {
+    const lib = L.current, m = map.current;
+    if (!lib || !m) return;
+    const wantOwn = live.current.basemap === 'own' && !!live.current.ownMapUrl;
+    if (!wantOwn) { own.current?.hide(); m.setMaxZoom(sharpMax.current); return; }
+    m.setMaxZoom(live.current.meta.maxZoom + 2);
+    if (own.current) { own.current.show(); return; }
+    if (ownState.current !== 'idle') return;
+    ownState.current = 'loading';
+    fetch(live.current.ownMapUrl!)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<OwnMapData>; })
+      .then((data) => {
+        if (!map.current) return;
+        own.current = createOwnMap(lib, map.current, data, toLatLng);
+        ownState.current = 'ready';
+        if (live.current.basemap === 'own') own.current.show();
+        box.current?.setAttribute('data-own', 'ready');
+      })
+      .catch(() => { ownState.current = 'failed'; box.current?.setAttribute('data-own', 'failed'); });
+  };
+  useEffect(() => { applyBasemap(); }, [props.basemap]);
   useEffect(() => { clusters.current.clear(); }, [props.finds]);
   useEffect(() => { draw(false); }, [props.finds, props.selected, props.found]);
   useEffect(() => { placeTags(); }, [props.covered.right]);

@@ -115,9 +115,10 @@ export function LayerRows({ layers, on, setOn }: { layers: MapLayer[]; on: strin
   );
 }
 
-export function BasemapMenu({ open, onClose, at, basemap, setBasemap, grid, setGrid, layers, layersOn, setLayersOn }: { open: boolean; onClose: (restore: boolean) => void; at: MenuAt | null; basemap: 'official' | 'muted'; setBasemap: (b: 'official' | 'muted') => void; grid: boolean; setGrid: (g: boolean) => void; layers: MapLayer[]; layersOn: string[]; setLayersOn: (ids: string[]) => void }) {
-  const options: { id: 'official' | 'muted'; label: string }[] = [
-    { id: 'official', label: 'Official' },
+export function BasemapMenu({ open, onClose, at, basemap, setBasemap, grid, setGrid, layers, layersOn, setLayersOn }: { open: boolean; onClose: (restore: boolean) => void; at: MenuAt | null; basemap: 'own' | 'official' | 'muted'; setBasemap: (b: 'own' | 'official' | 'muted') => void; grid: boolean; setGrid: (g: boolean) => void; layers: MapLayer[]; layersOn: string[]; setLayersOn: (ids: string[]) => void }) {
+  const options: { id: 'own' | 'official' | 'muted'; label: string }[] = [
+    { id: 'own', label: 'Leonida' },
+    { id: 'official', label: 'Poster' },
     { id: 'muted', label: 'Muted' },
   ];
   return (

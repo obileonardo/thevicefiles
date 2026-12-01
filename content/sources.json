@@ -1278,5 +1278,35 @@
     "url": "https://www.youtube.com/@Maka91Productions",
     "status": "active",
     "notes": "Added 1 Dec 2026 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-legacy-gaming",
+    "name": "Legacy Gaming",
+    "handle": "@LegacyGamingUS",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@LegacyGamingUS",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-caspahz",
+    "name": "Caspahz",
+    "handle": "@Caspahz",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Caspahz",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-lucky-ghost",
+    "name": "Lucky Ghost",
+    "handle": "@LuckyGhost",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@LuckyGhost",
+    "status": "active",
+    "notes": "Added 1 Dec 2026 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

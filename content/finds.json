@@ -5709,5 +5709,66 @@
     "notes": "Not pinned: our map has no Grayson label yet.",
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01"
+  },
+  {
+    "id": "assassin-nipper-spy-boat",
+    "slug": "assassin-nipper-spy-boat",
+    "title": "Assassin Nipper .38 under a hatch on a derelict boat",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Southern Leonida, near Southwind (a derelict boat on a beach)",
+    "region_ids": [
+      "southwind"
+    ],
+    "location_description": "A derelict boat beached on a small shore in southern Leonida, near Southwind on Legacy Gaming's map; the phone's scanner identifies it as a spy vessel. Climb aboard and open the hatch in the middle of the deck.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A unique Nipper .38 compact pistol with a built-in suppressor, the quiet sidearm all three videos rate highly. Once picked up it stays in your weapon locker for good, for Jason and Lucia.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+      "creator": "Legacy Gaming",
+      "source_id": "yt-legacy-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-legacy-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NP02EJWbOn8",
+        "creator": "Legacy Gaming",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=bs6VF8ZnKb4",
+        "creator": "Caspahz",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lucky-ghost",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=9QT0iokTZe0",
+        "creator": "Lucky Ghost",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Southwind label yet.",
+    "added_at": "2026-12-01",
+    "updated_at": "2026-12-01"
   }
 ]

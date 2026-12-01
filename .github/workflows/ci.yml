@@ -34,7 +34,7 @@ jobs:
           # The favicon and app icons of the Case File logo: owner decision of 24 Nov 2026 (docs/DECISIONS.md LG6).
           # Drawn by `pnpm brand:icons` from src/brand/logo.ts, so they only change with the logo.
           # The car stills on /vehicles, one frame from each credited creator's video:
-          # maintainer approval (Chime), 1 Dec 2026.
+          # maintainer approval (Chime), 1 Dec 2026. The weapon stills on /weapons likewise (Chime, 1 Dec 2026).
           ALLOWLIST='public/favicon.svg
           public/favicon-32.png
           public/apple-touch-icon.png
@@ -62,7 +62,9 @@ jobs:
           public/vehicles/vanessas-growler-la-perle.jpg
           public/vehicles/vanessas-growler-la-perle-640.jpg
           public/vehicles/driveshaft-gauntlet-grayson.jpg
-          public/vehicles/driveshaft-gauntlet-grayson-640.jpg'
+          public/vehicles/driveshaft-gauntlet-grayson-640.jpg
+          public/weapons/assassin-nipper-spy-boat.jpg
+          public/weapons/assassin-nipper-spy-boat-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

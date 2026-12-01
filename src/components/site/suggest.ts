@@ -8,7 +8,7 @@
 //   alone ("best" is not a typo of "bet"), as is a word the guide has the start of ("hello" is not "hell").
 import { normalise, queryWords } from '../map/search.ts';
 
-export type Suggestion = { kind: 'find' | 'fit' | 'style' | 'place' | 'type' | 'question'; label: string; href?: string; query?: string };
+export type Suggestion = { kind: 'find' | 'fit' | 'style' | 'place' | 'type' | 'question' | 'vehicle' | 'weapon' | 'page'; label: string; href?: string; query?: string };
 
 const split = (s: string) => normalise(s).replace(/'/g, '').split(/\s+/).filter(Boolean);
 
@@ -29,7 +29,7 @@ export function suggest(cands: Suggestion[], q: string, max = 6) {
     if (seen.has(key)) continue;
     seen.add(key);
     const starts = ws[0].startsWith(want[0]) ? 0 : 1;
-    const order = ['question', 'style', 'place', 'type', 'find', 'fit'].indexOf(s.kind);
+    const order = ['question', 'style', 'place', 'type', 'vehicle', 'weapon', 'page', 'find', 'fit'].indexOf(s.kind);
     out.push({ s, score: starts * 1000 + order * 100 + Math.min(ws.length, 99) });
   }
   return out.sort((a, b) => a.score - b.score).slice(0, max).map((x) => x.s);

@@ -5,6 +5,8 @@
 // Astro understands (import.meta.glob, plain JSON imports).
 import regionsRaw from '../../content/regions.json' with { type: 'json' };
 import categoriesRaw from '../../content/categories.json' with { type: 'json' };
+import vehiclesRaw from '../../content/vehicles.json' with { type: 'json' };
+import weaponsRaw from '../../content/weapons.json' with { type: 'json' };
 import type { Find, Region, Category } from './content';
 
 const regions = regionsRaw as Region[];
@@ -74,6 +76,47 @@ export const mapFinder = (f: Find) => {
   return ff ? { handle: ff.handle, platform: ff.platform, url: ff.url ?? null } : null;
 };
 
+// Search words for the cars and weapons beyond their find's own text (Chime, 2 Dec 2026: "I searched Banshee …
+// smart search … where can I find luxury cars"): the make, model, class, the real car it is based on, the in-game name,
+// the weapon's kind and maker, and plain words for the class ("luxury", "supercar", "handgun").
+type RideRaw = { find: string; manufacturer?: string | null; model?: string | null; year?: string | number | null; class?: string | null; real_life?: string | null; in_game_name?: string | null; name?: string | null; kind?: string | null; maker?: string | null };
+const LUXURY_BRANDS = /\b(lamborghini|bugatti|mclaren|rolls|porsche|ferrari|bentley|aston|maserati|mercedes|bmw|audi|lexus|range rover)\b/i;
+const classWords: Record<string, string> = {
+  super: 'supercar exotic luxury expensive fast sports',
+  hypercar: 'hypercar supercar exotic luxury expensive fast',
+  luxury: 'luxury expensive classy limo',
+  sports: 'sports fast',
+  muscle: 'muscle american classic',
+  suv: 'suv 4x4 offroad',
+  tuner: 'tuner jdm import',
+};
+const kindWords: [RegExp, string][] = [
+  [/smg|submachine/i, 'smg submachine automatic'],
+  [/pistol|revolver|magnum/i, 'pistol handgun sidearm'],
+  [/rifle|carbine/i, 'rifle'],
+  [/sniper|marksman/i, 'sniper long range scope'],
+  [/shotgun/i, 'shotgun'],
+  [/automatic|machine/i, 'automatic full auto'],
+];
+const rideWords = new Map<string, { words: string; name: string; href: string }>();
+for (const v of (vehiclesRaw as { vehicles: RideRaw[] }).vehicles) {
+  const cls = (v.class ?? '').toLowerCase();
+  const lux = cls === 'luxury' || cls === 'super' || cls === 'hypercar' || LUXURY_BRANDS.test(v.real_life ?? '');
+  rideWords.set(v.find, {
+    words: [v.manufacturer, v.model, v.year, v.class, v.real_life, v.in_game_name, classWords[cls], lux ? 'luxury expensive' : ''].filter(Boolean).join(' '),
+    name: [v.year, v.manufacturer, v.model].filter(Boolean).join(' '),
+    href: `/vehicles/${v.find}`,
+  });
+}
+for (const w of (weaponsRaw as { weapons: RideRaw[] }).weapons) {
+  const kind = w.kind ?? '';
+  rideWords.set(w.find, {
+    words: [w.name, w.kind, w.in_game_name, w.maker, ...kindWords.filter(([re]) => re.test(kind)).map(([, x]) => x)].filter(Boolean).join(' '),
+    name: w.name ?? '',
+    href: `/weapons/${w.find}`,
+  });
+}
+
 /**
  * What search and the filter read. map.astro spreads this and adds the rest (icon, still, pin, related finds), and
  * replaces `clip` with the player's data (mapClip), whose `creator` is the same value.
@@ -96,4 +139,8 @@ export const searchFields = (f: Find) => ({
   sourceCount: f.sources.length, // the number the map shows, true even when a mature find's sources stay on its page
   finder: mapFinder(f),
   chapterGate: f.chapter_gate ?? null,
+  // Cars and weapons: their extra search words, short name and own page (null for other finds).
+  keywords: rideWords.get(f.slug)?.words ?? null,
+  rideName: rideWords.get(f.slug)?.name ?? null,
+  href: rideWords.get(f.slug)?.href ?? null,
 });

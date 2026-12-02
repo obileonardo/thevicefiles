@@ -6541,5 +6541,67 @@
     "notes": "Swifterrs says the same warehouse holds a GRX 556 rifle, a rocket launcher and a safe.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "driveshaft-youga-north-leonard",
+    "slug": "driveshaft-youga-north-leonard",
+    "title": "Driveshaft Youga, the brown van in a North Leonard County back garden",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "North Leonard County (back garden of a house near Millport)",
+    "region_ids": [
+      "leonard-county",
+      "millport"
+    ],
+    "location_description": "In the back garden of a house in North Leonard County, near Millport. Play With Muteeb's card says it has no advanced security.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A brown Bravado Youga van with an orange stripe, one of the Driveshaft series of famous cars. Vans like this hold ten stash bags, so Play With Muteeb suggests parking one near your jobs and selling a full load to the fence in one trip.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=7EZdxDUvblE",
+      "creator": "Gamer Guru",
+      "source_id": "yt-gamer-guru"
+    },
+    "sources": [
+      {
+        "source_id": "yt-gamer-guru",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=7EZdxDUvblE",
+        "creator": "Gamer Guru",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=w5o7nw7CUuM",
+        "creator": "Skura",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Gamer Guru lists it as Driveshaft Famous number 6 of 8.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

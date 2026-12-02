@@ -62,7 +62,7 @@ const scopes = [
   import { readChapter } from '../../lib/chapter.ts';
   import { searchFits, asksForFits, styleOf, type FitEntry } from './fitSearch.ts';
   import { suggest, didYouMean, vocabulary, type Suggestion } from './suggest.ts';
-  import { searchPages, type PageEntry } from './pageSearch.ts';
+  import { searchPages, titleHoldsAll, type PageEntry } from './pageSearch.ts';
 
   type Item = MapFind & { hasClip: boolean; added: string | null; pin: true | null };
   const root = document.querySelector<HTMLElement>('[data-fs]');
@@ -367,6 +367,9 @@ const scopes = [
       }
       const st = styleOf(fitList ?? [], q);
       const addFits = () => { if (showFits) body.append(fitRow('Fits', fit.list, st ? `/fits?style=${encodeURIComponent(st.id)}` : '/fits', st ? `All ${st.label} fits` : 'All fits')); };
+      // A page named by what was typed ("lucia hair") leads; otherwise the pages come after the finds and fits.
+      const pagesFirst = pages.length > 0 && titleHoldsAll(pages[0], q);
+      if (pagesFirst) body.append(pageRows(pages));
       if (fitsFirst) addFits();
       if (showFinds) {
         for (const g of ['vehicles', 'weapons', 'finds']) {
@@ -375,7 +378,7 @@ const scopes = [
         }
       }
       if (!fitsFirst) addFits();
-      if (pages.length) body.append(pageRows(pages));
+      if (pages.length && !pagesFirst) body.append(pageRows(pages));
       if (showFinds) spoilerNote();
       const mapCount = list.filter(onMap).length;
       if (showFinds && mapCount) {

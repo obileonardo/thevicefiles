@@ -5,7 +5,7 @@
 // deploys only fetch what is new. It writes public/media/fits/manifest.json, the files that exist, which
 // src/lib/fits.ts reads so a photo that could not be fetched is left out rather than shown broken.
 //   node scripts/media/fetch-fits.mjs
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
 
@@ -55,6 +55,15 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     } catch { failed++; }
   }
 }));
+
+// Pictures of fits that left the list (the daily import keeps the 1,000 most liked) are deleted, or the cached folder,
+// and the files on our hosting with it, would grow every day.
+const wanted = new Set(jobs.map((j) => j.out));
+let pruned = 0;
+for (const [d, skip] of [[dir, new Set(['items', 'manifest.json'])], [itemsDir, new Set()]]) {
+  for (const f of readdirSync(d)) { const p = join(d, f); if (!skip.has(f) && !wanted.has(p)) { rmSync(p, { force: true }); pruned++; } }
+}
+if (pruned) console.log(`fits media: ${pruned} pictures of fits no longer listed removed`);
 
 writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ made: new Date().toISOString(), files: [...have].sort() }));
 console.log(`fits media: ${have.size} of ${jobs.length} on hand (${fetched} fetched now, ${failed} failed)`);

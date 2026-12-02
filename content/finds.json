@@ -6731,5 +6731,66 @@
     "notes": "Gamer Guru found it there at 4:00 p.m. in-game time.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "cotton-candy-devanity-leonard",
+    "slug": "cotton-candy-devanity-leonard",
+    "title": "Cotton Candy Devanity, the pink classic in a Leonard County garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Leonard County (a pink garage)",
+    "region_ids": [
+      "leonard-county"
+    ],
+    "location_description": "In a pink-painted garage at a house in Leonard County. Mr Only SideQuests hops a gate and goes past the basketball court to reach it.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A pink and purple Albany Devanity, a big finned classic, parked in a garage painted to match, flamingos on the wall included.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=YDXsD4IyqFc",
+      "creator": "Mr Only SideQuests",
+      "source_id": "yt-mr-only-sidequests"
+    },
+    "sources": [
+      {
+        "source_id": "yt-mr-only-sidequests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=YDXsD4IyqFc",
+        "creator": "Mr Only SideQuests",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-6ixcl1ps",
+        "type": "x",
+        "url": "https://x.com/6ixCL1PS/status/2127810108558303531",
+        "creator": "SIX CLIPS",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-bone-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=LJ-lpkQXhxw",
+        "creator": "BoNe",
+        "published": "2026-11-28",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

@@ -529,6 +529,32 @@
     "creator": "Gamer Guru",
     "url": "https://www.youtube.com/watch?v=jTyOucBxcKI"
    }
+  },
+  {
+   "find": "cotton-candy-devanity-leonard",
+   "manufacturer": "Albany",
+   "model": "Cotton Candy Devanity",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Albany Cotton Candy Devanity",
+   "still": {
+    "src": "/vehicles/cotton-candy-devanity-leonard.jpg",
+    "thumb": "/vehicles/cotton-candy-devanity-leonard-640.jpg",
+    "creator": "Mr Only SideQuests",
+    "video": "https://www.youtube.com/watch?v=YDXsD4IyqFc",
+    "at": "0:36"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Mr Only SideQuests",
+    "url": "https://www.youtube.com/watch?v=YDXsD4IyqFc"
+   }
   }
  ]
 }

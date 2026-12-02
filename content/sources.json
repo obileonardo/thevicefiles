@@ -1378,5 +1378,25 @@
     "url": "https://www.youtube.com/@Skura_12",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-100-guides",
+    "name": "100% Guides",
+    "handle": "@100Guides",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@100Guides",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-superalfie64",
+    "name": "SuperAlfie64",
+    "handle": "@SuperAlfie64",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@SuperAlfie64",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

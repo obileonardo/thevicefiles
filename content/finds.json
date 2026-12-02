@@ -7108,5 +7108,79 @@
     "notes": "Not the same gun as La Polilla Negra KZ-59, the other gold KZ-59 on this site.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "guardian-es18-saber-shipping-yard",
+    "slug": "guardian-es18-saber-shipping-yard",
+    "title": "The Guardian ES18 at Saber Shipping Yard in Little Cuba",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Little Cuba, Vice City (Saber Shipping Yard)",
+    "region_ids": [
+      "little-cuba",
+      "vice-city"
+    ],
+    "location_description": "Saber Shipping Yard, the Guardia Brothers' boatyard in Little Cuba: a warehouse under a huge Cuban flag, with boats on stands in the yard and a SABER sign on the wall. Sneak in from the street side, go through the warehouse to the back room, and open the case on the table: the pistol, body armor and pistol ammo.",
+    "pin": {
+      "x": 3788,
+      "y": 4193
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Little Cuba, from Open GTA 6 Map's place label; the sources name Saber Shipping Yard in Little Cuba, not an exact spot",
+    "summary": "A burst-fire pistol with an engraved gold and silver finish; the game's own description says it was taken from the Guardia Brothers at a boatyard in Little Cuba. A red Dundreary Cherry Bomb Chino convertible waits in the same yard.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=946LoLlVUJM",
+      "creator": "WoW Quests",
+      "source_id": "yt-wow-quests"
+    },
+    "sources": [
+      {
+        "source_id": "yt-wow-quests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=946LoLlVUJM",
+        "creator": "WoW Quests",
+        "published": "2026-11-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-ghosts-of-reykjavik",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=qdwzmJT95yU",
+        "creator": "Ghosts of Reykjavik",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=N62csACUcy8",
+        "creator": "Mic Fury",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The picture is the game's weapon screen from WoW Quests' video, because the pistol is hard to see in the dark back room.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

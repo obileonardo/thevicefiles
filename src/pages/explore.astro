@@ -16,6 +16,7 @@ import { vehicles as garage, classOf } from '../lib/vehicles';
 import { weapons as armory, kindOf } from '../lib/weapons';
 import RideCard from '../components/rides/RideCard.astro';
 import { fits } from '../lib/fits';
+import { animals, animalPhoto } from '../lib/animals';
 const topFits = [...fits].sort((a, b) => b.likes - a.likes).slice(0, 16);
 // Vehicles and weapons show as the same card as /vehicles and /weapons (Chime, 1 Dec 2026): the picture, the maker
 // or kind in script and the name. No Watch button on any card: the video plays on the item's own page.
@@ -56,6 +57,8 @@ const tabs: Tab[] = [
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: vehicles.length, shelves: [{ title: 'Rare vehicles', note: 'Rare, beautiful rides worth hunting, and where to take them', href: '/vehicles', items: vehicles }] },
   { id: 'weapons', label: 'Weapons', icon: 'weapon', count: weapons.length, shelves: [{ title: 'Unique weapons', note: 'One-off guns and where they are hidden', href: '/weapons', items: weapons }] },
   { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length, shelves: [] },
+  // The legendary animals (Chime, 2 Dec 2026: "an animal section"): their own shelf, on All too.
+  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, shelves: [] },
 ];
 const total = safe.length;
 ---
@@ -135,6 +138,22 @@ const total = safe.length;
             </ul>
           </div>
         ))}
+        {(t.id === 'animals' || t.id === 'all') && (
+          <div class="ex__shelf" data-shelf>
+            <div class="ex__shead">
+              <h3 class="ex__stitle">Legendary animals<span class="ex__scount">{animals.length}</span></h3>
+              <p class="ex__snote">Where each one is and what it pays</p>
+              <div class="ex__sctl">
+                <a class="ex__all" href="/animals">See all</a>
+                <button class="ex__arrow" type="button" data-prev aria-label="Scroll animals back" set:html={iconSvg('chevron-left', { size: 20 })} />
+                <button class="ex__arrow" type="button" data-next aria-label="Scroll animals on" set:html={iconSvg('chevron-right', { size: 20 })} />
+              </div>
+            </div>
+            <ul class="ex__row" role="list" data-row>
+              {animals.map((a) => <li class="ex__item ex__item--fit"><a class="ex__fit" href={a.href}><img src={animalPhoto(a, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{a.name}</span><span class="ex__fitby">{a.place}</span></a></li>)}
+            </ul>
+          </div>
+        )}
       </section>
     ))}
   </div>

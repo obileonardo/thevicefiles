@@ -50,7 +50,7 @@ for n in ("easter-egg", "weapon", "vehicle", "collectible", "npc", "memorial", "
           "paranormal", "glitch", "secret-location", "activity"):
     BLIP[n] = ("square", "find")
 for n in ("card-sets", "cocaine-flamingo", "drone-time-trial", "fishing", "kitty-litter-lab", "magazine", "meditation",
-          "meteorite", "payday-loan-job", "shop", "stunt", "tattoo-studio"):
+          "meteorite", "payday-loan-job", "paw", "shop", "stunt", "tattoo-studio"):
     BLIP[n] = ("square", "layer")
 BLIP.update({"star": ("halo", "star"), "star-filled": ("halo", "star"), "star-flash": ("halo", "star"),
              "heat": ("circle", "alert"), "cops-responding": ("circle", "alert"), "suspect-unknown": ("circle", "alert"),
@@ -263,6 +263,12 @@ def drawings():
                             ("w", rrect(1.75, 6.75, 14.25, 10.5, 1.6)), ("k", ellipse(8.9, 12, 2.9)), ("w", ellipse(8.9, 12, 1.4))]
     l["payday-loan-job"] = sl(P((5, 5), (5, 4.5), (17.25, 4.5), (17.25, 12.25), (16.25, 12.25)),
                               rrect(2.75, 7.25, 12.75, 9.5, 1.5), ellipse(9.1, 12, 2.1))
+
+    # paw: an animal's print, four toes over the pad (the legendary animals, Chime 2 Dec 2026)
+    s["paw"] = [("w", ellipse(4.5, 8.6, 1.7, 2.1)), ("w", ellipse(7.9, 4.9, 1.8, 2.2)), ("w", ellipse(12.1, 4.9, 1.8, 2.2)),
+                ("w", ellipse(15.5, 8.6, 1.7, 2.1)), ("w", ellipse(10, 13.9, 4.6, 3.75))]
+    l["paw"] = sl(ellipse(4.5, 8.6, 1.2, 1.6), ellipse(7.9, 4.9, 1.3, 1.7), ellipse(12.1, 4.9, 1.3, 1.7),
+                  ellipse(15.5, 8.6, 1.2, 1.6), ellipse(10, 13.9, 3.9, 3.1))
 
     # shop: a shopping bag, the handle cut through
     s["shop"] = [("w", rpoly([(3.5, 6.75), (16.5, 6.75), (17.4, 18), (2.6, 18)], [1, 1, 1.75, 1.75])),

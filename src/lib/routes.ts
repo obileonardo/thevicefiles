@@ -11,6 +11,7 @@ import { weapons, kindOf } from './weapons';
 import type { RideStill } from './vehicles';
 import { fits } from './fits';
 import { hairPeople } from './hair';
+import { animals } from './animals';
 
 export type RouteKind = 'home' | 'section' | 'page' | 'find' | 'explainer' | 'connection' | 'region' | 'category' | 'game' | 'vehicle' | 'weapon';
 export type Route = {
@@ -48,6 +49,8 @@ export const staticRoutes: Route[] = [
   { path: '/weapons', kind: 'section', kicker: 'Unique weapons', title: 'Unique weapons', meta: plural(weapons.length, 'weapon'), description: `One-off guns in Leonida and where they are hidden: ${weapons.length} unique weapons, each with its place on the map and the video that shows it.` },
   { path: '/fits', kind: 'section', kicker: 'Fits', title: 'Fits', meta: plural(fits.length, 'outfit'), description: `${fits.length} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.` },
   ...hairPeople.map((h): Route => ({ path: h.href, kind: 'page', kicker: 'Fits · Hair', title: `${h.character}'s hair`, meta: plural(h.salons.length, 'salon'), description: `Every hairstyle seen on ${h.character} in GTA VI so far, at ${h.salons.length} salons, and where each salon is on the map.` })),
+  { path: '/animals', kind: 'section', kicker: 'Animals', title: 'Legendary animals', meta: plural(animals.length, 'animal'), description: `All ${animals.length} legendary animals in GTA VI: where each one is, how the hunts unlock and what each pays.` },
+  ...animals.map((a): Route => ({ path: a.href, kind: 'page', kicker: `Legendary animal${a.secret ? " · Secret" : ""}`, title: a.name, meta: a.place, description: `The ${a.name} in GTA VI: ${a.place}. Pays ${a.reward}.` })),
   { path: '/data', kind: 'page', kicker: 'Open data', title: 'Open data', description: 'Download The Vice Files finds, GTAverse connections and collectible locations as JSON, under CC BY-NC 4.0.' },
   { path: '/finders', kind: 'page', kicker: 'Credits', title: 'The finders', description: 'Every fan, creator and outlet whose find, clip or write up is in The Vice Files, with what they found and where to see it.' },
   { path: '/about', kind: 'page', kicker: 'About', title: 'About The Vice Files', description: 'What The Vice Files is, who it is for, how it is made and what it will never do.' },

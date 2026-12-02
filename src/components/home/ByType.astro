@@ -11,6 +11,7 @@ import { findStill } from '../../lib/media';
 import { blipSvg } from '../../icons/render';
 import { categoryGlyphs } from '../../icons/family';
 import { fits } from '../../lib/fits';
+import { animals, animalPhoto } from '../../lib/animals';
 
 interface Props { types: TypeEntry[]; index: number }
 const { types, index } = Astro.props;
@@ -20,18 +21,20 @@ const blip = (id: string, size: number) => blipSvg(categoryGlyphs[id as keyof ty
 const shown = types.filter((t) => t.id !== 'memorial');
 const fitsAt = Math.min(Math.max(0, types.findIndex((t) => t.id === 'memorial')), shown.length - 1);
 const topFit = [...fits].sort((a, b) => b.likes - a.likes)[0];
+// The legendary animals (Chime, 2 Dec 2026: "an animal section"): a wide tile closing the grid, the buck in front.
+const leadAnimal = animals[0];
 const total = shown.reduce((n, t) => n + t.count, 0);
 // One line under the name: the first sentence of the type's description, kept short.
 const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.length > 90 ? `${s.slice(0, 88).trimEnd()}…` : s; };
 ---
 <section class="bt" aria-labelledby="bt-label">
   <div class="container">
-    <ChapterHead index={index} label="By type" count={shown.length + 1} id="bt-label">
+    <ChapterHead index={index} label="By type" count={shown.length + 2} id="bt-label">
       <a slot="end" class="bt__headlink" href="/explore">Open Explore<span aria-hidden="true"> &rarr;</span></a>
     </ChapterHead>
     <div class="bt__intro">
       <h3 class="bt__title">What are you hunting?</h3>
-      <p class="bt__lede">{total} finds across {shown.length} kinds of secret, plus {fits.length} fits. Pick one, or open Explore for finds, rare vehicles and unique weapons in one place.</p>
+      <p class="bt__lede">{total} finds across {shown.length} kinds of secret, plus {fits.length} fits and {animals.length} legendary animals. Pick one, or open Explore for finds, rare vehicles and unique weapons in one place.</p>
     </div>
     <ul class="bt__grid" role="list">
       {shown.map((t, i) => {
@@ -66,6 +69,18 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
           </li>
         </>);
       })}
+      <li class="bt__wide">
+        <a class="bt__tile" href="/animals">
+          {leadAnimal && <img class="bt__art bt__art--animal" src={animalPhoto(leadAnimal, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+          <span class="bt__shade" aria-hidden="true"></span>
+          <span class="bt__blip" set:html={blipSvg('paw', { size: 36 })} />
+          <span class="bt__count tabular">{animals.length}</span>
+          <span class="bt__text">
+            <span class="bt__name">Legendary animals</span>
+            <span class="bt__desc">Where each one is, how the hunt unlocks and what it pays.</span>
+          </span>
+        </a>
+      </li>
     </ul>
     <div class="bt__cta">
       <div>
@@ -104,6 +119,10 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
   .bt__text { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); display: grid; gap: 4px; }
   .bt__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
   .bt__desc { font-size: 13px; line-height: 1.35; color: rgb(255 255 255 / 0.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* The animals tile spans the row under the grid, whatever the column count. */
+  .bt__wide { grid-column: 1 / -1; }
+  .bt__wide .bt__tile { aspect-ratio: auto; height: 180px; }
+  .bt__art--animal { object-position: 50% 12%; }
   .bt__tile:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) {
     .bt__tile:hover { border-color: var(--accent); translate: 0 -2px; }
@@ -120,6 +139,7 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
     .bt__lede { justify-self: start; }
     .bt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
     .bt__tile { aspect-ratio: 1; }
+    .bt__wide .bt__tile { aspect-ratio: auto; height: 150px; }
     .bt__name { font-size: 18px; }
     .bt__desc { display: none; }
     .bt__cta { flex-direction: column; align-items: stretch; padding: var(--space-5, 20px); }

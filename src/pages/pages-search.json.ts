@@ -6,6 +6,7 @@ import { regionHubs, categoryHubs } from '../lib/hubs';
 import { moments } from '../lib/lore';
 import { games } from '../lib/games';
 import { hairPeople } from '../lib/hair';
+import { animals } from '../lib/animals';
 
 type Page = { title: string; kind: string; href: string; text: string };
 
@@ -31,6 +32,9 @@ export function GET() {
     ...sections,
     // Each character's hair page, Lucia's first (it was first, and a plain "haircut" search keeps leading with it).
     ...hairPeople.map((h) => ({ title: `${h.character}'s hair`, kind: 'Fits', href: h.href, text: [h.slug, 'hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop', h.slug === 'lucia' ? 'braids curls ponytail bob' : 'fade buzzcut undercut mullet slicked back', ...h.salons.map((s) => s.name)].join(' ') })),
+    // The legendary animals: the list, then each animal with its kind, species, place and what people call the hunt.
+    { title: 'Legendary animals', kind: 'Section', href: '/animals', text: 'animals animal legendary hunting hunt hunter snapmatic bret wildlife pelt' },
+    ...animals.map((a) => ({ title: a.name, kind: 'Animal', href: a.href, text: [a.species, a.place, a.kind, 'legendary animal hunt', a.secret ? 'secret' : 'snapmatic bret'].join(' ') })),
     ...explainers.map((e) => {
       const fm = e.frontmatter as { title: string; slug: string; spoiler?: boolean };
       const heads = fm.spoiler ? [] : (e as unknown as { getHeadings: () => { text: string }[] }).getHeadings().map((h) => h.text);

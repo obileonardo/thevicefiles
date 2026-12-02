@@ -6667,5 +6667,69 @@
     "notes": "SuperAlfie64 calls it the fastest bike in the game.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "splattered-vitello-capri",
+    "slug": "splattered-vitello-capri",
+    "title": "Splattered Vitello, the paint-splashed supercar in Capri",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Capri (a house driveway)",
+    "region_ids": [
+      "capri"
+    ],
+    "location_description": "Parked on the brick driveway of a house in Capri. You need the Key Cloner from Chapter 3 to take it.",
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; the find's sources place it in Capri, not at an exact spot",
+    "summary": "A Pegassi Vitello covered in pink and yellow paint splashes, one of the game's fine art standout cars. Taking it unlocks its livery for purchase at Vice Vinyl.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=jTyOucBxcKI",
+      "creator": "Gamer Guru",
+      "source_id": "yt-gamer-guru"
+    },
+    "sources": [
+      {
+        "source_id": "yt-gamer-guru",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=jTyOucBxcKI",
+        "creator": "Gamer Guru",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-6ixcl1ps",
+        "type": "x",
+        "url": "https://x.com/6ixCL1PS/status/2127810108558303531",
+        "creator": "SIX CLIPS",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-game-guides-channel",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=oVD9tscTbwA",
+        "creator": "Game Guides Channel",
+        "published": "2026-11-26",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Gamer Guru found it there at 4:00 p.m. in-game time.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

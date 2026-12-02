@@ -503,6 +503,32 @@
     "creator": "100% Guides",
     "url": "https://www.youtube.com/watch?v=NylHbG3bDJU"
    }
+  },
+  {
+   "find": "splattered-vitello-capri",
+   "manufacturer": "Pegassi",
+   "model": "Splattered Vitello",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pegassi Splattered Vitello",
+   "still": {
+    "src": "/vehicles/splattered-vitello-capri.jpg",
+    "thumb": "/vehicles/splattered-vitello-capri-640.jpg",
+    "creator": "Gamer Guru",
+    "video": "https://www.youtube.com/watch?v=jTyOucBxcKI",
+    "at": "0:30"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Gamer Guru",
+    "url": "https://www.youtube.com/watch?v=jTyOucBxcKI"
+   }
   }
  ]
 }

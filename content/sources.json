@@ -1398,5 +1398,25 @@
     "url": "https://www.youtube.com/@SuperAlfie64",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "x-6ixcl1ps",
+    "name": "SIX CLIPS",
+    "handle": "@6ixCL1PS",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/6ixCL1PS",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-game-guides-channel",
+    "name": "Game Guides Channel",
+    "handle": "@GGChannelX",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@GGChannelX",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

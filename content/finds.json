@@ -5400,11 +5400,20 @@
         "published": "2026-11-23",
         "embeddable": true,
         "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
       }
     ],
     "notes": "dkdynamite says it registers for about $14,000; the scan panel in Arekkz Gaming's video is too small to read the fee.",
     "added_at": "2026-12-01",
-    "updated_at": "2026-12-01"
+    "updated_at": "2026-12-02"
   },
   {
     "id": "andrew-node-thrax-starfish",
@@ -5519,11 +5528,20 @@
         "published": "2026-11-24",
         "embeddable": true,
         "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
       }
     ],
     "notes": "AlibiGator also points to the Kingpin Heathen rifle on the mansion's armory wall.",
     "added_at": "2026-12-01",
-    "updated_at": "2026-12-01"
+    "updated_at": "2026-12-02"
   },
   {
     "id": "purple-drank-emerus-waxman",

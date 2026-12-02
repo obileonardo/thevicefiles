@@ -168,7 +168,7 @@ export default function FitStoresMap({ stores, pieces, openMapUrl, fullMapHref, 
       )}
       <p className="fsm-hint">Pinch or use + and − to zoom · tap a pin</p>
       <style>{`
-        .fsm { container-type: inline-size; position: relative; margin-top: var(--space-4); border-radius: var(--radius-m); overflow: hidden; border: var(--border-w) solid var(--border-1); background: ${OPEN.sea}; }
+        .fsm { container-type: inline-size; position: relative; isolation: isolate; margin-top: var(--space-4); border-radius: var(--radius-m); overflow: hidden; border: var(--border-w) solid var(--border-1); background: ${OPEN.sea}; }
         .fsm-map { height: clamp(320px, 52vh, 520px); background: ${OPEN.sea}; outline-offset: -3px; }
         .fsm-map.leaflet-container { font: inherit; }
         .fsm-marker { background: none; border: 0; }

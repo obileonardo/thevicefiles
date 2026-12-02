@@ -106,7 +106,7 @@ export default function RideLocationMap({ name, kind, place, x = null, y = null,
       )}
       <p className="rlm-hint">{pinned ? 'Pinch or use + and − to zoom · tap the pin' : 'Pinch or use + and − to zoom'}</p>
       <style>{`
-        .rlm { container-type: inline-size; position: relative; border-radius: var(--radius-m); overflow: hidden; border: var(--border-w) solid var(--border-1); background: ${OPEN.sea}; }
+        .rlm { container-type: inline-size; position: relative; isolation: isolate; border-radius: var(--radius-m); overflow: hidden; border: var(--border-w) solid var(--border-1); background: ${OPEN.sea}; }
         .rlm-map { height: clamp(300px, 48vh, 460px); background: ${OPEN.sea}; outline-offset: -3px; }
         .rlm-map.leaflet-container { font: inherit; }
         .rlm-marker { background: none; border: 0; }

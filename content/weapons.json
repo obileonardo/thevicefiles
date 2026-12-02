@@ -198,6 +198,20 @@
     "video": "https://www.youtube.com/watch?v=TW12FgbrGVo",
     "at": "0:42"
    }
+  },
+  {
+   "find": "chronic-vatra-industrial-weed-grow",
+   "name": "Chronic Vatra",
+   "kind": "SMG",
+   "in_game_name": "Chronic Vatra SMG",
+   "maker": null,
+   "still": {
+    "src": "/weapons/chronic-vatra-industrial-weed-grow.jpg",
+    "thumb": "/weapons/chronic-vatra-industrial-weed-grow-640.jpg",
+    "creator": "WoW Quests",
+    "video": "https://www.youtube.com/watch?v=4wrFTM5W6dc",
+    "at": "1:02"
+   }
   }
  ]
 }

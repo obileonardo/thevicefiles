@@ -544,4 +544,6 @@ const scopes = [
 <style is:global>
   /* Room under the footer so the floating bar never covers its last line. */
   body.has-fs .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  /* The open menu has its own search: the bar steps aside so it doesn't sit on the menu's last links (mobile audit, 2 Dec 2026). */
+  body:has(.site-header[data-menu]) .fs { display: none; }
 </style>

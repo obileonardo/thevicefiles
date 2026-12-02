@@ -6904,5 +6904,61 @@
     "notes": "Trophy Tom's card: access Key Cloner (Chapter 3), security alarmed, tracker advanced.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "skyliner-gtr-drifter-kelly-county",
+    "slug": "skyliner-gtr-drifter-kelly-county",
+    "title": "Skyliner GTR Drifter Edition behind a shutter at the Kelly County race arena",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Kelly County (Gellhorn Raceway garage)",
+    "region_ids": [
+      "kelly-county",
+      "port-gellhorn"
+    ],
+    "location_description": "Behind a shutter in a garage at the race arena in Kelly County; Ghosts of Reykjavik's minimap reads Gellhorn Raceway. Open the shutter to reveal it.",
+    "pin": {
+      "x": 1705,
+      "y": 3315
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Gellhorn International Raceway, from Open GTA 6 Map's label; the minimap in https://www.youtube.com/watch?v=PoChfXIJra4 reads Gellhorn Raceway",
+    "summary": "A black drift car with Terada Tires livery, nitrous and green underglow, free to take. Ghosts of Reykjavik calls its drifting crazy; the catch is that it only seats one person.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=PoChfXIJra4",
+      "creator": "Ghosts of Reykjavik",
+      "source_id": "yt-ghosts-of-reykjavik"
+    },
+    "sources": [
+      {
+        "source_id": "yt-ghosts-of-reykjavik",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=PoChfXIJra4",
+        "creator": "Ghosts of Reykjavik",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-6ixcl1ps",
+        "type": "x",
+        "url": "https://x.com/6ixCL1PS/status/2127810108558303531",
+        "creator": "SIX CLIPS",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

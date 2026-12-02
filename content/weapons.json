@@ -156,6 +156,20 @@
     "video": "https://www.youtube.com/watch?v=9QT0iokTZe0",
     "at": "21:12"
    }
+  },
+  {
+   "find": "marabunta-grande-kz59-nova-junkyard",
+   "name": "Marabunta Grande KZ-59",
+   "kind": "Assault rifle",
+   "in_game_name": "Marabunta Grande KZ-59 Assault Rifle",
+   "maker": null,
+   "still": {
+    "src": "/weapons/marabunta-grande-kz59-nova-junkyard.jpg",
+    "thumb": "/weapons/marabunta-grande-kz59-nova-junkyard-640.jpg",
+    "creator": "Schrawgs",
+    "video": "https://www.youtube.com/watch?v=_hG6gis4J48",
+    "at": "3:54"
+   }
   }
  ]
 }

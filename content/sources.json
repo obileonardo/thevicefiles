@@ -1468,5 +1468,35 @@
     "url": "https://www.instagram.com/shooteverytok/",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-schrawgs",
+    "name": "Schrawgs",
+    "handle": "@Schrawgs",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Schrawgs",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-rclamador",
+    "name": "Rclamador",
+    "handle": "@RclamadorOfficial",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@RclamadorOfficial",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "x-its-faid",
+    "name": "Wonderkid",
+    "handle": "@Its_Faid",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Its_Faid",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

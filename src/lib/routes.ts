@@ -6,8 +6,13 @@ import { regionHubs, categoryHubs, findsInRegion, findsInCategory, regionTypeLab
 import { categoryLabel, regionLabel, pageDescription } from './media';
 import { verificationLabel } from './finds';
 import { games, connectionsForGame, findsForGame } from './games';
+import { vehicles, classOf } from './vehicles';
+import { weapons, kindOf } from './weapons';
+import type { RideStill } from './vehicles';
+import { fits } from './fits';
+import { hairPeople } from './hair';
 
-export type RouteKind = 'home' | 'section' | 'page' | 'find' | 'explainer' | 'connection' | 'region' | 'category' | 'game';
+export type RouteKind = 'home' | 'section' | 'page' | 'find' | 'explainer' | 'connection' | 'region' | 'category' | 'game' | 'vehicle' | 'weapon';
 export type Route = {
   path: string;
   title: string;
@@ -18,7 +23,14 @@ export type Route = {
   meta?: string;
   kind: RouteKind;
   lastmod?: string;
+  /** The item's picture for its share card (Chime, 2 Dec 2026: "the preview link should show the picture of the car"):
+   * a still from a creator's video in public/, credited on the card. Pages with one get a photo card (.jpg). */
+  image?: { file: string; credit: string };
 };
+
+/** A ride's still as a share-card picture, credited to the creator's video. */
+const stillImage = (s: RideStill | null | undefined) => (s ? { file: s.src, credit: `Still: ${s.creator}'s video` } : undefined);
+const stillByFind = new Map<string, RideStill>([...vehicles, ...weapons].flatMap((x) => (x.still ? [[x.slug, x.still] as [string, RideStill]] : [])));
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const newest = (dates: (string | undefined)[]) => dates.filter(Boolean).sort().at(-1);
@@ -31,6 +43,11 @@ export const staticRoutes: Route[] = [
   { path: '/explainers', kind: 'section', kicker: 'Explainers', title: 'Explainers', meta: plural(explainers.length, 'guide'), description: "How GTA VI's systems work, from wanted levels to relationships, written from sources and labelled when unreviewed." },
   { path: '/gtaverse', kind: 'section', kicker: 'GTAverse', title: 'The GTAverse', meta: plural(moments.length, 'connection'), description: 'The shared universe across GTA I to VI, Red Dead, Bully and L.A. Noire: every link to GTA VI, placed on one timeline.' },
   { path: '/gtaverse/games', kind: 'section', kicker: 'GTAverse', title: 'Games of the GTAverse', meta: plural(games.length, 'game'), description: `The ${games.length} Rockstar games the GTAverse links to GTA VI, each with its connections and finds.` },
+  { path: '/explore', kind: 'section', kicker: 'Explore', title: 'Explore', description: 'Everything in the guide in one place: finds, rare vehicles, unique weapons and fits.' },
+  { path: '/vehicles', kind: 'section', kicker: 'Rare vehicles', title: 'Rare vehicles', meta: plural(vehicles.length, 'vehicle'), description: `Rare, beautiful rides in Leonida worth hunting for: ${vehicles.length} vehicles, where to find them and what it takes to drive away.` },
+  { path: '/weapons', kind: 'section', kicker: 'Unique weapons', title: 'Unique weapons', meta: plural(weapons.length, 'weapon'), description: `One-off guns in Leonida and where they are hidden: ${weapons.length} unique weapons, each with its place on the map and the video that shows it.` },
+  { path: '/fits', kind: 'section', kicker: 'Fits', title: 'Fits', meta: plural(fits.length, 'outfit'), description: `${fits.length} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.` },
+  ...hairPeople.map((h): Route => ({ path: h.href, kind: 'page', kicker: 'Fits · Hair', title: `${h.character}'s hair`, meta: plural(h.salons.length, 'salon'), description: `Every hairstyle seen on ${h.character} in GTA VI so far, at ${h.salons.length} salons, and where each salon is on the map.` })),
   { path: '/data', kind: 'page', kicker: 'Open data', title: 'Open data', description: 'Download The Vice Files finds, GTAverse connections and collectible locations as JSON, under CC BY-NC 4.0.' },
   { path: '/finders', kind: 'page', kicker: 'Credits', title: 'The finders', description: 'Every fan, creator and outlet whose find, clip or write up is in The Vice Files, with what they found and where to see it.' },
   { path: '/about', kind: 'page', kicker: 'About', title: 'About The Vice Files', description: 'What The Vice Files is, who it is for, how it is made and what it will never do.' },
@@ -47,6 +64,32 @@ export const findRoutes: Route[] = finds.map((f) => ({
   meta: `${regionLabel(f)} · ${verificationLabel[f.verification] ?? f.verification}${f.spoiler ? ' · Spoiler' : ''}`,
   description: pageDescription(f),
   lastmod: f.updated_at,
+  // A vehicle or weapon find shares with the ride's still; a mature find never shows a picture.
+  image: f.mature ? undefined : stillImage(stillByFind.get(f.slug)),
+}));
+
+// Each rare vehicle and unique weapon has its own page and share card with its still (Chime, 2 Dec 2026). A spoiler's
+// card leaves its place out, as the page does.
+export const vehicleRoutes: Route[] = vehicles.map((v) => ({
+  path: `/vehicles/${v.slug}`,
+  kind: 'vehicle',
+  kicker: `Rare vehicle · ${classOf(v)}`,
+  title: v.name,
+  meta: v.f.spoiler ? `Location is a spoiler${v.f.chapter_gate ? ` · ${v.f.chapter_gate}` : ''}` : regionLabel(v.f),
+  description: `${v.name}: ${v.f.summary}`,
+  lastmod: v.f.updated_at,
+  image: stillImage(v.still),
+}));
+
+export const weaponRoutes: Route[] = weapons.map((w) => ({
+  path: `/weapons/${w.slug}`,
+  kind: 'weapon',
+  kicker: `Unique weapon · ${kindOf(w)}`,
+  title: w.name,
+  meta: w.f.spoiler ? `Spoiler${w.f.chapter_gate ? ` · ${w.f.chapter_gate}` : ''}` : regionLabel(w.f),
+  description: `${w.name}: ${w.f.summary}`,
+  lastmod: w.f.updated_at,
+  image: stillImage(w.still),
 }));
 
 export const explainerRoutes: Route[] = explainers.map((e) => ({
@@ -108,12 +151,13 @@ export const gameRoutes: Route[] = games.map((g) => {
   };
 });
 
-export const routes: Route[] = [...staticRoutes, ...findRoutes, ...explainerRoutes, ...connectionRoutes, ...gameRoutes, ...regionRoutes, ...categoryRoutes];
+export const routes: Route[] = [...staticRoutes, ...findRoutes, ...vehicleRoutes, ...weaponRoutes, ...explainerRoutes, ...connectionRoutes, ...gameRoutes, ...regionRoutes, ...categoryRoutes];
 
 /** Normalizes a request path the way the site serves it: no .html, no trailing slash, "/" for the home page. */
 export const normalizePath = (p: string) => p.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 
 export const routeFor = (path: string) => routes.find((r) => r.path === normalizePath(path));
 
-/** Where a page's Open Graph card is served (built by src/pages/og/[...path].png.ts). */
-export const ogPath = (path: string) => `/og/${normalizePath(path) === '/' ? 'index' : normalizePath(path).slice(1)}.png`;
+/** Where a page's Open Graph card is served: a photo card (.jpg, src/pages/og/[...path].jpg.ts) when the page has a
+ * picture, otherwise the text card (.png, src/pages/og/[...path].png.ts). */
+export const ogPath = (path: string) => `/og/${normalizePath(path) === '/' ? 'index' : normalizePath(path).slice(1)}.${routeFor(path)?.image ? 'jpg' : 'png'}`;

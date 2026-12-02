@@ -8,7 +8,8 @@
 //   breadcrumbs  the trail to this page, printed as a BreadcrumbList (not drawn; pages draw their own)
 //   ogType       'website' (default) or 'article'
 //   noindex      keeps this page out of search even after launch (the 404 page)
-// Every page gets a canonical URL, Open Graph and Twitter tags, and its own text-only card (src/lib/routes.ts).
+// Every page gets a canonical URL, Open Graph and Twitter tags, and its own card (src/lib/routes.ts): the photo card
+// for a vehicle or weapon, the text card for the rest.
 // Whether search engines may index anything is one switch: site.indexable in src/lib/site.ts.
 import { Font } from 'astro:assets';
 import '../styles/base.css';
@@ -56,7 +57,7 @@ const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content={ogImage.endsWith('.jpg') ? 'image/jpeg' : 'image/png'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${title}, on a ${site.name} card`} />

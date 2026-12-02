@@ -72,7 +72,8 @@ for (const file of pages) {
   else {
     const local = join(dist, new URL(ogImage[0]).pathname);
     if (!existsSync(local)) fail(where, `og:image ${ogImage[0]} was not built`);
-    else if (!is404 && !ogImage[0].endsWith(path === '/' ? '/og/index.png' : `/og${path}.png`)) fail(where, `og:image ${ogImage[0]} is not this page's own card`);
+    else if (!is404 && !/\.(png|jpg)$/.test(ogImage[0])) fail(where, `og:image ${ogImage[0]} is not a card`);
+    else if (!is404 && ogImage[0].replace(/\.(png|jpg)$/, '') !== origin + (path === '/' ? '/og/index' : `/og${path}`)) fail(where, `og:image ${ogImage[0]} is not this page's own card`);
   }
   if (!/<meta name="twitter:card" content="summary_large_image"/.test(html)) fail(where, 'missing twitter:card');
 

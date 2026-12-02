@@ -260,7 +260,7 @@ The map is a React island, and Astro components cannot render inside it. `ui.tsx
 - `layout="bare"`: full width (heroes, the map). Add your own `.container` for content that should line up.
 
 ### Search and sharing (`Base.astro`, `src/lib/seo.ts`, `src/lib/routes.ts`)
-- Every page gets a canonical URL, Open Graph and Twitter tags and its own Open Graph card: a 1200 x 630 PNG drawn at build time (`src/lib/og.ts`) on the night navy ground with the sunrise glow, the kicker in pink caps, the title in Big Shoulders 900, one meta line in Inter and the logo (the one-line lockup, LG5). Text only: never Rockstar art or a YouTube still.
+- Every page gets a canonical URL, Open Graph and Twitter tags and its own Open Graph card: a 1200 x 630 PNG drawn at build time (`src/lib/og.ts`) on the night navy ground with the sunrise glow, the kicker in pink caps, the title in Big Shoulders 900, one meta line in Inter and the logo (the one-line lockup, LG5). A vehicle or weapon page (and the find of one) gets the photo card instead (SH1): its still full bleed under a navy fade, the logo on a navy tab top left, the kicker, the name, a meta line and the still's credit, as a JPEG. Never a YouTube thumbnail or Rockstar's own art.
 - `src/lib/routes.ts` lists every public page; the sitemap, `llms.txt` and the cards are built from it. A new page type goes there.
 - Search engines are kept out by one switch, `site.indexable` in `src/lib/site.ts` (robots meta, `X-Robots-Tag` in `dist/_headers`, `robots.txt`).
 

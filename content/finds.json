@@ -7182,5 +7182,78 @@
     "notes": "The picture is the game's weapon screen from WoW Quests' video, because the pistol is hard to see in the dark back room.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "kingpin-heathen-vespucci-mansion",
+    "slug": "kingpin-heathen-vespucci-mansion",
+    "title": "Kingpin Heathen on the gun wall at Vespucci Mansion",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Vespucci Island, Vice City (Vespucci Mansion)",
+    "region_ids": [
+      "vespucci-island"
+    ],
+    "location_description": "Vespucci Mansion, the guarded drug lord's house on Vespucci Island that also holds the Royal Ruby Emerus. Keep away from the front, walk round the side along the stone wall and climb the spiral stairs at the back to the balcony. The rifle hangs on the wall of the gun room on the top floor, next to body armor and two safes.",
+    "pin": {
+      "x": 4428,
+      "y": 3850
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vespucci Island, the same area pin as the Royal Ruby Emerus in the same house; the in-game map in 100% Guides' video marks Vespucci Mansion on the island",
+    "summary": "A drug lord's custom bullpup assault rifle in white and gold. Ghosts of Reykjavik reads its weapon wheel stats as damage 5.0, accuracy 6.9, handling 5.1, range 6.6.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=TW12FgbrGVo",
+      "creator": "100% Guides",
+      "source_id": "yt-100-guides"
+    },
+    "sources": [
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=TW12FgbrGVo",
+        "creator": "100% Guides",
+        "published": "2026-11-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-wow-quests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=xmaGa82PMmY",
+        "creator": "WoW Quests",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-ghosts-of-reykjavik",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=eohnfBlYRmY",
+        "creator": "Ghosts of Reykjavik",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The game's own description places the house in the Rialto Islands; the in-game map labels it Vespucci Mansion.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

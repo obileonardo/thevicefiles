@@ -184,6 +184,20 @@
     "video": "https://www.youtube.com/watch?v=946LoLlVUJM",
     "at": "0:50"
    }
+  },
+  {
+   "find": "kingpin-heathen-vespucci-mansion",
+   "name": "Kingpin Heathen",
+   "kind": "Assault rifle",
+   "in_game_name": "Kingpin Heathen Assault Rifle",
+   "maker": null,
+   "still": {
+    "src": "/weapons/kingpin-heathen-vespucci-mansion.jpg",
+    "thumb": "/weapons/kingpin-heathen-vespucci-mansion-640.jpg",
+    "creator": "100% Guides",
+    "video": "https://www.youtube.com/watch?v=TW12FgbrGVo",
+    "at": "0:42"
+   }
   }
  ]
 }

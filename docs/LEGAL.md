@@ -28,7 +28,7 @@ Short summary of [research/legal-fan-site.md](../research/legal-fan-site.md) (re
 | HUD and blip icons | Original icons, never copied files. |
 | YouTube, X, TikTok, Reddit clips | Official embeds only. Do not crop out creator names or platform chrome. Honour disabled embedding. |
 | Spoiler clips, isolated cutscenes, isolated in-game TV | Never embedded. Spoiler finds are hidden by default. |
-| Players' pictures from an X post (Lucia's hair, `content/hair.json`) | Shown uncropped straight from X's image server (pbs.twimg.com), never downloaded or copied onto our site. The page names the creator and handle and links the post. Removed within 48 hours if the creator asks. |
+| Players' pictures from an X post (Lucia's and Jason's hair, `content/hair.json`) | Shown uncropped straight from X's image server (pbs.twimg.com), never downloaded or copied onto our site. The page names the creator and handle and links the post. Removed within 48 hours if the creator asks. |
 | Leaks, pre-release material, archive maps | Never, in any form. |
 | Money glitches and exploits | Never featured. |
 | "Grand Theft Auto VI" and "Rockstar Games" in plain text | Fine to describe what the site covers. |

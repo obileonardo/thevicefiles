@@ -98,7 +98,9 @@ jobs:
           public/vehicles/cotton-candy-devanity-leonard.jpg
           public/vehicles/cotton-candy-devanity-leonard-640.jpg
           public/vehicles/verdant-buccaneer-m7-weed-grow.jpg
-          public/vehicles/verdant-buccaneer-m7-weed-grow-640.jpg'
+          public/vehicles/verdant-buccaneer-m7-weed-grow-640.jpg
+          public/vehicles/gold-rope-infernus-ambrosia.jpg
+          public/vehicles/gold-rope-infernus-ambrosia-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

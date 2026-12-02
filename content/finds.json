@@ -6978,5 +6978,70 @@
     "notes": null,
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "valiant-tempesta-washington-beach",
+    "slug": "valiant-tempesta-washington-beach",
+    "title": "Valiant Tempesta, the police Lamborghini at a VCPD park event in Washington Beach",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Washington Beach, Vice Beach (a VCPD event in a park)",
+    "region_ids": [
+      "washington-beach",
+      "vice-beach"
+    ],
+    "location_description": "In the daytime, parked on the plaza of a park in Washington Beach where the VCPD runs an event with tents, balloons and a recruiting sign, with officers standing around. Walk up, clone the key and drive off; expect the police to react.",
+    "pin": {
+      "x": 4940,
+      "y": 3509
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Washington Beach, from Open GTA 6 Map's place label; Perfect Score places it in Washington Beach, not at an exact spot",
+    "summary": "A one-off black and white VCPD Pegassi Valiant Tempesta, the game's police Lamborghini Huracán. With the sirens on, traffic moves out of your way. You can register it and keep it, but you need the Key Cloner and the upgrade that removes advanced trackers.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=HyYxvRFVct0",
+      "creator": "Perfect Score",
+      "source_id": "yt-perfect-score"
+    },
+    "sources": [
+      {
+        "source_id": "yt-perfect-score",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=HyYxvRFVct0",
+        "creator": "Perfect Score",
+        "published": "2026-11-26",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "ig-shooteverytok",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgY2gYrNtpk/",
+        "creator": "Shooteverytok",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=uxZTi9pJLgM",
+        "creator": "100% Guides",
+        "published": "2026-11-21",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Shooteverytok says it has an advanced tracker that you must remove before you can keep it. Perfect Score says it spawns there in the daytime.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

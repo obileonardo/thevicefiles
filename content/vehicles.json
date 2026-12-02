@@ -633,6 +633,32 @@
     "creator": "Ghosts of Reykjavik",
     "url": "https://www.youtube.com/watch?v=PoChfXIJra4"
    }
+  },
+  {
+   "find": "valiant-tempesta-washington-beach",
+   "manufacturer": "Pegassi",
+   "model": "Valiant Tempesta",
+   "year": null,
+   "class": null,
+   "real_life": "Lamborghini Huracán",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": "Creators call it the Police Lambo; the in-game name is Pegassi Valiant Tempesta.",
+   "in_game_name": "Pegassi Valiant Tempesta",
+   "still": {
+    "src": "/vehicles/valiant-tempesta-washington-beach.jpg",
+    "thumb": "/vehicles/valiant-tempesta-washington-beach-640.jpg",
+    "creator": "Perfect Score",
+    "video": "https://www.youtube.com/watch?v=HyYxvRFVct0",
+    "at": "0:30"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Perfect Score",
+    "url": "https://www.youtube.com/watch?v=HyYxvRFVct0"
+   }
   }
  ]
 }

@@ -6,7 +6,7 @@ import PageHead from '../../components/site/PageHead.astro';
 import FilterBar from '../../components/rides/FilterBar.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { fits, fitStyles } from '../../lib/fits';
-import { salons, hairPhotos, hairCharacter, xPhoto } from '../../lib/hair';
+import { hairPeople, xPhoto } from '../../lib/hair';
 
 const withShops = (f: (typeof fits)[number]) => (f.items.some((i) => i.stores.length) ? 'yes' : 'no');
 const filters = [
@@ -20,12 +20,16 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
   <PageHead title="Fits" count={fits.length}>
     <p>Outfits players put together in GTA VI, every piece tagged and every store on the map. Each one credited to the player who made it.</p>
   </PageHead>
-  {/* Lucia's hair (Chime, 2 Dec 2026): her hairstyles salon by salon, on its own page. */}
-  <a class="ft-hair" href="/fits/hair">
-    <span class="ft-hair__pics" aria-hidden="true">{hairPhotos.slice(0, 3).map((p) => <img src={xPhoto(p.id, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="680" height="680" />)}</span>
-    <span class="ft-hair__txt"><span class="ft-hair__kicker">New</span><span class="ft-hair__name">{hairCharacter}'s hair</span><span class="ft-hair__sub">Every hairstyle seen on {hairCharacter} so far, at {salons.length} salons, each on the map.</span></span>
-    <Icon name="arrow-right" class="ft-hair__go" />
-  </a>
+  {/* Lucia's and Jason's hair (Chime, 2 Dec 2026): each one's hairstyles salon by salon, on their own page. */}
+  <div class="ft-hairs">
+    {hairPeople.map((h) => (
+      <a class="ft-hair" href={h.href}>
+        <span class="ft-hair__pics" aria-hidden="true">{h.photos.slice(0, 3).map((p) => <img src={xPhoto(p.id, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="680" height="680" />)}</span>
+        <span class="ft-hair__txt"><span class="ft-hair__kicker">New</span><span class="ft-hair__name">{h.character}'s hair</span><span class="ft-hair__sub">Every hairstyle seen on {h.character} so far, at {h.salons.length} salons, each on the map.</span></span>
+        <Icon name="arrow-right" class="ft-hair__go" />
+      </a>
+    ))}
+  </div>
   <section class="ft" aria-label="All fits" data-rides>
     <FilterBar search="Search fits and players" filters={filters} sorts={sorts} noun="fits" total={fits.length} pills={styles} />
     <ul class="ft-grid" role="list" data-grid>
@@ -45,7 +49,8 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
 
 <style>
   .ft { margin-top: var(--space-8); }
-  .ft-hair { display: flex; align-items: center; gap: var(--space-4); max-width: 820px; margin-top: var(--space-6); padding: 12px 18px 12px 12px; border-radius: var(--radius-l); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: inherit; text-decoration: none; transition: background 160ms; }
+  .ft-hairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-3); max-width: 1040px; margin-top: var(--space-6); }
+  .ft-hair { display: flex; align-items: center; gap: var(--space-4); padding: 12px 18px 12px 12px; border-radius: var(--radius-l); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: inherit; text-decoration: none; transition: background 160ms; }
   @media (hover: hover) and (pointer: fine) { .ft-hair:hover { background: var(--surface-2); } }
   .ft-hair:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   .ft-hair__pics { flex: none; display: flex; }

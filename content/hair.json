@@ -1,27 +1,61 @@
 {
-  "about": "Lucia's hairstyles in GTA VI, salon by salon (Chime, 2 Dec 2026). Each salon is a store in content/fits.json (store id), so it sits on our map. The pictures are Sri Harsha's (@HxA_RSHA31) from the X post in source: shown straight from X's own image server, never copied onto our site, credited on the page and linked to the post (docs/LEGAL.md: embed, never re-host). note is our own words, from the salon's in-game card. style is the card's style label (null where the picture crops it). place is the named area our map puts the salon in, or null.",
-  "character": "Lucia",
-  "source": {
-    "creator": "Sri Harsha",
-    "handle": "HxA_RSHA31",
-    "url": "https://x.com/HxA_RSHA31/status/2127775885755613529",
-    "posted": "2026-12-01",
-    "title": "Every Hairstyle We've Seen for Lucia in GTA 6."
-  },
-  "salons": [
-    { "store": "2093155398", "style": "Unisex", "place": "Peacock Bay, Vice City", "note": "A trendy salon that keeps up with the newest looks.", "photos": ["HYdgwZ9asAAnzWW"] },
-    { "store": "289767197", "style": "Barber", "place": "Stockyard, Vice City", "note": "Stockyard's barber with a beauty-salon twist: photo-ready styles and a cocktail while you wait.", "photos": ["HYdgw8YbEAAvtYH"] },
-    { "store": "1227172340", "style": "Unisex", "place": "Watson Bay", "note": "Simple styles for every day.", "photos": ["HYdgxgXbAAADVb3"] },
-    { "store": "1749748516", "style": "Beauty salon", "place": "Capri", "note": "An upmarket salon for classic cuts and polished styling.", "photos": ["HYdgyBia8AEQGZm"] },
-    { "store": "196761220", "style": "Unisex", "place": "Balsero, Vice City", "note": "A small salon for quick trims and basic cuts.", "photos": ["HYdgyrYbEAElQvm"] },
-    { "store": "32061617", "style": "Beauty salon", "place": "Washington Beach, Vice Beach", "note": "High-end styles for high-end people.", "photos": ["HYdgzKuasAA79Tu"] },
-    { "store": "1490710757", "style": "Unisex", "place": "Port Gellhorn", "note": "Port Gellhorn's best, for no-fuss choppy cuts and bold colours.", "photos": ["HYdgzsIa0AA5nDy", "HYdg2jtbgAAr25M"] },
-    { "store": "459832822", "style": "Unisex", "place": "Ambrosia", "note": "An old-school barbershop popular with bikers.", "photos": ["HYdg0TTb0AA3DLo"] },
-    { "store": "717504222", "style": "Beauty salon", "place": "Hamlet", "note": "A hidden gem for edgy styles and creative buzzcuts. Its in-game card says it is part of the Ultimate Edition.", "photos": ["HYdg06Aa0AAhyHT", "HYdg4IqbgAAdQ3S"] },
-    { "store": "798845167", "style": "Beauty salon", "place": "Decor District, Vice City", "note": "An award-winning salon with the latest techniques and trends.", "photos": ["HYdg1fcbkAAo_zY"] },
-    { "store": "1312780184", "style": "Barber", "place": "Downtown, Vice City", "note": "A relaxed local favourite for classic styles.", "photos": ["HYdg2BWbsAAAU3E"] },
-    { "store": "540235623", "style": null, "place": "Bayside, Vice City", "note": "A barbershop and hangout known for fades and tapers.", "photos": ["HYdg3HOagAAgrgD"] },
-    { "store": "2000511885", "style": "Unisex", "place": null, "note": "A laid-back salon with a beachy feel.", "photos": ["HYdg3meaQAAAbpQ"] },
-    { "store": "968298611", "style": null, "place": "Hamlet", "note": "A basic barbershop for a tidy-up.", "photos": ["HYdg4sLbwAApdFD"] }
+  "about": "Lucia's and Jason's hairstyles in GTA VI, salon by salon (Chime, 2 Dec 2026). Lucia's page is /fits/hair, Jason's /fits/hair/jason. Each salon is a store in content/fits.json (store id), so it sits on our map. Each one's pictures are Sri Harsha's (@HxA_RSHA31) from the X post in their source: shown straight from X's own image server, never copied onto our site, credited on the page and linked to the post (docs/LEGAL.md: embed, never re-host). note is our own words, from the salon's in-game card. style is the card's style label (null where the picture crops it). place is the named area our map puts the salon in, or null. Jason's post also shows Gabriel Mexler, which is not a store in content/fits.json yet, so it is left out.",
+  "people": [
+    {
+      "character": "Lucia",
+      "slug": "lucia",
+      "source": {
+        "creator": "Sri Harsha",
+        "handle": "HxA_RSHA31",
+        "url": "https://x.com/HxA_RSHA31/status/2127775885755613529",
+        "posted": "2026-12-01",
+        "title": "Every Hairstyle We've Seen for Lucia in GTA 6."
+      },
+      "salons": [
+        { "store": "2093155398", "style": "Unisex", "place": "Peacock Bay, Vice City", "note": "A trendy salon that keeps up with the newest looks.", "photos": ["HYdgwZ9asAAnzWW"] },
+        { "store": "289767197", "style": "Barber", "place": "Stockyard, Vice City", "note": "Stockyard's barber with a beauty-salon twist: photo-ready styles and a cocktail while you wait.", "photos": ["HYdgw8YbEAAvtYH"] },
+        { "store": "1227172340", "style": "Unisex", "place": "Watson Bay", "note": "Simple styles for every day.", "photos": ["HYdgxgXbAAADVb3"] },
+        { "store": "1749748516", "style": "Beauty salon", "place": "Capri", "note": "An upmarket salon for classic cuts and polished styling.", "photos": ["HYdgyBia8AEQGZm"] },
+        { "store": "196761220", "style": "Unisex", "place": "Balsero, Vice City", "note": "A small salon for quick trims and basic cuts.", "photos": ["HYdgyrYbEAElQvm"] },
+        { "store": "32061617", "style": "Beauty salon", "place": "Washington Beach, Vice Beach", "note": "High-end styles for high-end people.", "photos": ["HYdgzKuasAA79Tu"] },
+        { "store": "1490710757", "style": "Unisex", "place": "Port Gellhorn", "note": "Port Gellhorn's best, for no-fuss choppy cuts and bold colours.", "photos": ["HYdgzsIa0AA5nDy", "HYdg2jtbgAAr25M"] },
+        { "store": "459832822", "style": "Unisex", "place": "Ambrosia", "note": "An old-school barbershop popular with bikers.", "photos": ["HYdg0TTb0AA3DLo"] },
+        { "store": "717504222", "style": "Beauty salon", "place": "Hamlet", "note": "A hidden gem for edgy styles and creative buzzcuts. Its in-game card says it is part of the Ultimate Edition.", "photos": ["HYdg06Aa0AAhyHT", "HYdg4IqbgAAdQ3S"] },
+        { "store": "798845167", "style": "Beauty salon", "place": "Decor District, Vice City", "note": "An award-winning salon with the latest techniques and trends.", "photos": ["HYdg1fcbkAAo_zY"] },
+        { "store": "1312780184", "style": "Barber", "place": "Downtown, Vice City", "note": "A relaxed local favourite for classic styles.", "photos": ["HYdg2BWbsAAAU3E"] },
+        { "store": "540235623", "style": null, "place": "Bayside, Vice City", "note": "A barbershop and hangout known for fades and tapers.", "photos": ["HYdg3HOagAAgrgD"] },
+        { "store": "2000511885", "style": "Unisex", "place": null, "note": "A laid-back salon with a beachy feel.", "photos": ["HYdg3meaQAAAbpQ"] },
+        { "store": "968298611", "style": null, "place": "Hamlet", "note": "A basic barbershop for a tidy-up.", "photos": ["HYdg4sLbwAApdFD"] }
+      ]
+    },
+    {
+      "character": "Jason",
+      "slug": "jason",
+      "source": {
+        "creator": "Sri Harsha",
+        "handle": "HxA_RSHA31",
+        "url": "https://x.com/HxA_RSHA31/status/2128107200296206478",
+        "posted": "2026-12-02",
+        "title": "Every Hairstyle We've Seen for Jason in GTA 6."
+      },
+      "salons": [
+        { "store": "2000511885", "style": "Unisex", "place": null, "note": "A laid-back salon with a beachy feel.", "photos": ["HYiOAJPaoAEuxp1"] },
+        { "store": "2093155398", "style": "Unisex", "place": "Peacock Bay, Vice City", "note": "A trendy salon that keeps up with the newest looks.", "photos": ["HYiOAp6bcAAg6Rn"] },
+        { "store": "1834054619", "style": "Beauty salon", "place": null, "note": "A boutique salon for distinctive styles that are easy to wear.", "photos": ["HYiOBMQakAAhXrL"] },
+        { "store": "1227172340", "style": "Unisex", "place": "Watson Bay", "note": "Simple styles for every day.", "photos": ["HYiOFrNbsAEUJaV"] },
+        { "store": "289767197", "style": "Barber", "place": "Stockyard, Vice City", "note": "Stockyard's barber with a beauty-salon twist: photo-ready styles and a cocktail while you wait.", "photos": ["HYiOGbMaUAAZG0W"] },
+        { "store": "968298611", "style": "Barber", "place": "Hamlet", "note": "A basic barbershop for a tidy-up.", "photos": ["HYiOHA5bYAE_-sc"] },
+        { "store": "196761220", "style": "Unisex", "place": "Balsero, Vice City", "note": "A small salon for quick trims and basic cuts. Jason's post shows its card twice; both sets are here.", "photos": ["HYiOHlzbkAIUSPT", "HYiONK4aAAASRGZ"] },
+        { "store": "717504222", "style": "Beauty salon", "place": "Hamlet", "note": "A hidden gem for edgy styles and creative buzzcuts. Its in-game card says it is part of the Ultimate Edition.", "photos": ["HYiOILpaUAA4E2h"] },
+        { "store": "1312780184", "style": "Barber", "place": "Downtown, Vice City", "note": "A relaxed local favourite for classic styles.", "photos": ["HYiOIxMaUAApAOr"] },
+        { "store": "1490710757", "style": "Unisex", "place": "Port Gellhorn", "note": "Port Gellhorn's best, for no-fuss choppy cuts and bold colours.", "photos": ["HYiOJbWbIAALtlS"] },
+        { "store": "1062023218", "style": "Beauty salon", "place": "Rockridge, Vice City", "note": "A beauty salon known for on-trend braids and curls.", "photos": ["HYiOJ-VaMAAJbr1"] },
+        { "store": "798845167", "style": "Beauty salon", "place": "Decor District, Vice City", "note": "An award-winning salon with the latest techniques and trends.", "photos": ["HYiOKg4bkAAQ2Tb"] },
+        { "store": "459832822", "style": "Unisex", "place": "Ambrosia", "note": "An old-school barbershop popular with bikers.", "photos": ["HYiOLEGaMAA2CAb"] },
+        { "store": "540235623", "style": "Barber", "place": "Bayside, Vice City", "note": "A barbershop and hangout known for fades and tapers.", "photos": ["HYiOLkta8AABhSC"] },
+        { "store": "1749748516", "style": "Beauty salon", "place": "Capri", "note": "An upmarket salon for classic cuts and polished styling.", "photos": ["HYiOMq-aUAAx5p6"] },
+        { "store": "32061617", "style": "Beauty salon", "place": "Washington Beach, Vice Beach", "note": "High-end styles for high-end people.", "photos": ["HYiONxJa0AAYd-Z"] }
+      ]
+    }
   ]
 }

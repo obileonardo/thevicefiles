@@ -5,7 +5,7 @@ import { explainers, regions } from '../lib/content';
 import { regionHubs, categoryHubs } from '../lib/hubs';
 import { moments } from '../lib/lore';
 import { games } from '../lib/games';
-import { salons, hairCharacter } from '../lib/hair';
+import { hairPeople } from '../lib/hair';
 
 type Page = { title: string; kind: string; href: string; text: string };
 
@@ -29,7 +29,8 @@ export function GET() {
   const regionName = (id: string | null) => (id ? regions.find((r) => r.id === id)?.name ?? '' : '');
   const pages: Page[] = [
     ...sections,
-    { title: `${hairCharacter}'s hair`, kind: 'Fits', href: '/fits/hair', text: ['lucia hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop braids curls ponytail bob', ...salons.map((s) => s.name)].join(' ') },
+    // Each character's hair page, Lucia's first (it was first, and a plain "haircut" search keeps leading with it).
+    ...hairPeople.map((h) => ({ title: `${h.character}'s hair`, kind: 'Fits', href: h.href, text: [h.slug, 'hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop', h.slug === 'lucia' ? 'braids curls ponytail bob' : 'fade buzzcut undercut mullet slicked back', ...h.salons.map((s) => s.name)].join(' ') })),
     ...explainers.map((e) => {
       const fm = e.frontmatter as { title: string; slug: string; spoiler?: boolean };
       const heads = fm.spoiler ? [] : (e as unknown as { getHeadings: () => { text: string }[] }).getHeadings().map((h) => h.text);

@@ -43,9 +43,37 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
         </li>
       ))}
     </ul>
+    <div class="ft-more" data-more hidden><button type="button" class="ft-more__btn" data-more-btn>Show more fits</button></div>
     <p class="ft-none" data-none hidden>No fit matches. <button type="button" class="ft-none__btn" data-clear>Clear the filters</button></p>
   </section>
 </Base>
+
+<script>
+  // Phones (mobile audit, 2 Dec 2026): all 1,000 fits in one column made the page over half a million pixels long.
+  // Two columns, and the fits come 40 at a time behind "Show more". The filter bar hides what doesn't match; this
+  // only holds back the rest of what matches, and starts again at 40 when the filters or the order change.
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const more = document.querySelector<HTMLElement>('[data-more]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-more-btn]');
+  if (grid && more && btn) {
+    const STEP = 40, phone = matchMedia('(max-width: 520px)');
+    let limit = STEP, queued = false;
+    const page = () => {
+      queued = false;
+      const items = [...grid.children] as HTMLElement[];
+      let shown = 0;
+      for (const li of items) { const past = phone.matches && !li.hidden && shown >= limit; li.toggleAttribute('data-past', past); if (!li.hidden) shown++; }
+      const left = phone.matches ? shown - limit : 0;
+      more.hidden = left <= 0;
+      btn.textContent = `Show ${Math.min(STEP, left)} more of ${left}`;
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(page); } };
+    new MutationObserver(() => { limit = STEP; queue(); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    phone.addEventListener('change', queue);
+    btn.addEventListener('click', () => { limit += STEP; page(); });
+    page();
+  }
+</script>
 
 <style>
   .ft { margin-top: var(--space-8); }
@@ -71,6 +99,15 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
   .ft-card__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 18px; line-height: 1.05; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ft-card__by { font-size: 13px; color: var(--text-3); }
   @media (hover: hover) and (pointer: fine) { .ft-card:hover .ft-card__img img { scale: 1.04; } }
+  .ft-more { display: flex; justify-content: center; margin-top: var(--space-8); }
+  .ft-more[hidden] { display: none; }
+  .ft-more__btn { height: 48px; padding: 0 24px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font-weight: 600; cursor: pointer; }
+  @media (max-width: 520px) {
+    .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
+    .ft-grid > li[data-past] { display: none; }
+    .ft-card__name { font-size: 16px; }
+    .ft-card__by { font-size: 12px; }
+  }
   .ft-none { margin-top: var(--space-6); color: var(--text-2); }
   .ft-none__btn { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
 </style>

@@ -6792,5 +6792,61 @@
     "notes": null,
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "verdant-buccaneer-m7-weed-grow",
+    "slug": "verdant-buccaneer-m7-weed-grow",
+    "title": "Verdant Buccaneer, the green lowrider at the M7 weed grow",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Lake Tallaloko, East Lummox County (M7 Weed Grow)",
+    "region_ids": [
+      "lummox-county",
+      "lake-tallaloko"
+    ],
+    "location_description": "At the M7 Weed Grow by Lake Tallaloko in East Lummox County. Enter the compound and look outside the biggest warehouse.",
+    "pin": {
+      "x": 3591,
+      "y": 1516
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Lake Tallaloko, from Open GTA 6 Map's place label; the find's sources place it in Lake Tallaloko, not at an exact spot",
+    "summary": "A dark green Albany Buccaneer lowrider with gold pinstripes and an exposed engine, parked among the M7 gang's trucks at their weed farm. You just get in and drive it away.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=g5OtaNudOnI",
+      "creator": "Slizzy",
+      "source_id": "yt-slizzy"
+    },
+    "sources": [
+      {
+        "source_id": "yt-slizzy",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=g5OtaNudOnI",
+        "creator": "Slizzy",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-6ixcl1ps",
+        "type": "x",
+        "url": "https://x.com/6ixCL1PS/status/2127810108558303531",
+        "creator": "SIX CLIPS",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Slizzy says no alarm or tracker is listed for it.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

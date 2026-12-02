@@ -555,6 +555,32 @@
     "creator": "Mr Only SideQuests",
     "url": "https://www.youtube.com/watch?v=YDXsD4IyqFc"
    }
+  },
+  {
+   "find": "verdant-buccaneer-m7-weed-grow",
+   "manufacturer": "Albany",
+   "model": "Verdant Buccaneer",
+   "year": null,
+   "class": "Lowrider",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Albany Verdant Buccaneer",
+   "still": {
+    "src": "/vehicles/verdant-buccaneer-m7-weed-grow.jpg",
+    "thumb": "/vehicles/verdant-buccaneer-m7-weed-grow-640.jpg",
+    "creator": "Slizzy",
+    "video": "https://www.youtube.com/watch?v=g5OtaNudOnI",
+    "at": "0:28"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Slizzy",
+    "url": "https://www.youtube.com/watch?v=g5OtaNudOnI"
+   }
   }
  ]
 }

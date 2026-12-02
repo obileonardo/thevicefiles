@@ -34,7 +34,7 @@ export function GET() {
     ...hairPeople.map((h) => ({ title: `${h.character}'s hair`, kind: 'Fits', href: h.href, text: [h.slug, 'hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop', h.slug === 'lucia' ? 'braids curls ponytail bob' : 'fade buzzcut undercut mullet slicked back', ...h.salons.map((s) => s.name)].join(' ') })),
     // The legendary animals: the list, then each animal with its kind, species, place and what people call the hunt.
     { title: 'Legendary animals', kind: 'Section', href: '/animals', text: 'animals animal legendary hunting hunt hunter snapmatic bret wildlife pelt' },
-    ...animals.map((a) => ({ title: a.name, kind: 'Animal', href: a.href, text: [a.species, a.place, a.kind, 'legendary animal hunt', a.secret ? 'secret' : 'snapmatic bret'].join(' ') })),
+    ...animals.map((a) => ({ title: a.name, kind: 'Animal', href: a.spot, text: [a.species, a.place, a.kind, 'legendary animal hunt', a.secret ? 'secret' : 'snapmatic bret'].join(' ') })),
     ...explainers.map((e) => {
       const fm = e.frontmatter as { title: string; slug: string; spoiler?: boolean };
       const heads = fm.spoiler ? [] : (e as unknown as { getHeadings: () => { text: string }[] }).getHeadings().map((h) => h.text);

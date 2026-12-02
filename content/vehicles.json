@@ -425,6 +425,32 @@
     "creator": "Trophy Tom",
     "url": "https://www.youtube.com/watch?v=Ut8ywDl05_Q"
    }
+  },
+  {
+   "find": "gunrunner-kamacho-airport-warehouse",
+   "manufacturer": "Canis",
+   "model": "Gunrunner Kamacho",
+   "year": null,
+   "class": "All-terrain",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Canis Gunrunner Kamacho",
+   "still": {
+    "src": "/vehicles/gunrunner-kamacho-airport-warehouse.jpg",
+    "thumb": "/vehicles/gunrunner-kamacho-airport-warehouse-640.jpg",
+    "creator": "WoW Quests",
+    "video": "https://www.youtube.com/watch?v=rgecDBdCqsM",
+    "at": "1:28"
+   },
+   "stats": null,
+   "video": {
+    "creator": "WoW Quests",
+    "url": "https://www.youtube.com/watch?v=rgecDBdCqsM"
+   }
   }
  ]
 }

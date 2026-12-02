@@ -6480,5 +6480,66 @@
     "notes": "Trophy Tom's card lists access as unlocked; the security and tracker fields show a dash.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "gunrunner-kamacho-airport-warehouse",
+    "slug": "gunrunner-kamacho-airport-warehouse",
+    "title": "Gunrunner Kamacho in a guarded warehouse near the airport",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "West Vice-Dale County (a guarded warehouse near the airport)",
+    "region_ids": [
+      "vice-dale-county"
+    ],
+    "location_description": "Inside a guarded warehouse in West Vice-Dale County, near the airport. WoW Quests climbs in over the roof; the camouflaged truck is parked among the crates.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A camouflaged Canis Kamacho off-roader that comes with its winch already fitted, ready to pull ATMs off walls. It holds six stash bags. Swifterrs registers it as a personal vehicle and calls it the best robbery vehicle in the game.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=rgecDBdCqsM",
+      "creator": "WoW Quests",
+      "source_id": "yt-wow-quests"
+    },
+    "sources": [
+      {
+        "source_id": "yt-wow-quests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=rgecDBdCqsM",
+        "creator": "WoW Quests",
+        "published": "2026-11-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-swifterrs",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=S2gM_MxDrGE",
+        "creator": "Swifterrs",
+        "published": "2026-11-27",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Swifterrs says the same warehouse holds a GRX 556 rifle, a rocket launcher and a safe.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

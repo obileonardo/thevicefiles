@@ -90,7 +90,7 @@
             "required": ["source_id", "type", "url", "creator", "published", "embeddable", "fetched"],
             "properties": {
               "source_id": { "$ref": "#/$defs/id", "description": "Id from content/sources.json." },
-              "type": { "enum": ["youtube", "x", "reddit", "tiktok", "article", "wiki", "official"] },
+              "type": { "enum": ["youtube", "x", "reddit", "tiktok", "instagram", "article", "wiki", "official"] },
               "url": { "type": "string", "format": "uri" },
               "creator": { "type": "string", "minLength": 1 },
               "published": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },

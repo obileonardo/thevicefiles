@@ -2,7 +2,7 @@
 import { finds, youtubeId, connectionById, regionById, type Find, type Source } from './content';
 import { showcaseable, findStill } from './media';
 
-export const platformName = (p: string) => ({ youtube: 'YouTube', x: 'X', reddit: 'Reddit', tiktok: 'TikTok', discord: 'Discord', wiki: 'Wiki', article: 'Article' } as Record<string, string>)[p] ?? p;
+export const platformName = (p: string) => ({ youtube: 'YouTube', x: 'X', reddit: 'Reddit', tiktok: 'TikTok', instagram: 'Instagram', discord: 'Discord', wiki: 'Wiki', article: 'Article' } as Record<string, string>)[p] ?? p;
 
 export const verificationLabel: Record<string, string> = {
   'multi-source': 'Multi-source',

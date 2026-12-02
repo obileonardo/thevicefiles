@@ -359,7 +359,10 @@ const scopes = [
         if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits'));
         return;
       }
-      const leftOut = fitsFirst ? fit.ignored : findsLeftOut;
+      // A page named by what was typed ("lucia hair") leads; otherwise the pages come after the finds and fits. It
+      // answers every word, so no "Left out" note for the finds below it.
+      const pagesFirst = pages.length > 0 && titleHoldsAll(pages[0], q);
+      const leftOut = pagesFirst ? [] : fitsFirst ? fit.ignored : findsLeftOut;
       if (leftOut.length) {
         body.append(el('p', 'fs__note fs__note--s', `Closest matches. Left out: ${leftOut.join(', ')}`));
         const dm = meant(q);
@@ -367,8 +370,6 @@ const scopes = [
       }
       const st = styleOf(fitList ?? [], q);
       const addFits = () => { if (showFits) body.append(fitRow('Fits', fit.list, st ? `/fits?style=${encodeURIComponent(st.id)}` : '/fits', st ? `All ${st.label} fits` : 'All fits')); };
-      // A page named by what was typed ("lucia hair") leads; otherwise the pages come after the finds and fits.
-      const pagesFirst = pages.length > 0 && titleHoldsAll(pages[0], q);
       if (pagesFirst) body.append(pageRows(pages));
       if (fitsFirst) addFits();
       if (showFinds) {

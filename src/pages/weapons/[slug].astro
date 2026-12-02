@@ -151,4 +151,5 @@ const facts: [string, string][] = [
   .wd-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); margin-top: var(--space-5, 20px); }
   @media (max-width: 1023px) { .wd-about { grid-template-columns: 1fr; } }
   @media (max-width: 767px) { .wd-hero { border-radius: var(--radius-m); } .wd-hero__in { padding: 0 var(--space-5, 20px); } }
+  .wd-crumbs a { padding-block: 13px; margin-block: -13px; } /* a 44px tap area without moving anything (mobile audit, 2 Dec 2026) */
 </style>

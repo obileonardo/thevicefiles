@@ -174,7 +174,7 @@ const total = safe.length;
   .ex__scount { font-size: var(--text-body-s); font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
   .ex__snote { grid-column: 1; margin-top: 4px; font-size: var(--text-body-s); color: var(--text-2); }
   .ex__sctl { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--space-2); }
-  .ex__all { margin-right: var(--space-2); font-size: var(--text-body-s); font-weight: 600; color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; }
+  .ex__all { margin-right: var(--space-2); font-size: var(--text-body-s); font-weight: 600; color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; padding-block: 11px; margin-block: -11px; } /* a 44px tap area without moving anything (mobile audit, 2 Dec 2026) */
   .ex__arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-1); background: var(--surface-1); color: var(--text-1); cursor: pointer; }
   .ex__arrow:disabled { opacity: 0.35; cursor: default; }
   .ex__row { display: grid; grid-auto-flow: column; grid-auto-columns: min(320px, 72vw); gap: var(--space-4); margin-top: var(--space-5); padding-bottom: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; overscroll-behavior-x: contain; }

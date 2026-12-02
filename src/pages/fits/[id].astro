@@ -140,7 +140,7 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
 
 <style>
   .fd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
-  .fd-crumbs a { color: var(--accent-text); }
+  .fd-crumbs a { color: var(--accent-text); padding-block: 13px; margin-block: -13px; } /* a 44px tap area without moving anything (mobile audit, 2 Dec 2026) */
   .fd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-10); margin-top: var(--space-6); align-items: start; }
   /* The photos are one swipe deck (SwipeDeck.astro), held in view while the side column scrolls. */
   .fd__photos { position: sticky; top: 96px; display: grid; justify-items: center; }

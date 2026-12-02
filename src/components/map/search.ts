@@ -70,6 +70,9 @@ function haystack(f: MapFind) {
 // Texts are padded with spaces, so " word" matches at the start of a word.
 const hits = (text: string, alts: string[]) => alts.some((a) => text.includes(` ${a}`));
 
+// Words that name a type of find ("gun", "car"), from search-terms.json: see searchRank.
+const typeWords = new Set<string>(Object.values(catTerms).flat().map((w) => normalise(w).trim()));
+
 // Our own words (type, place, topic): a query word that is one of these is never left out by step 5.
 const known = new Set<string>([...topicOf.keys(), ...Object.values(catTerms).flat(), ...Object.values(regTerms).flat()].map((w) => normalise(w).trim()));
 
@@ -158,14 +161,17 @@ export function searchRank(f: MapFind, query: string) {
   // Money questions: the biggest dollar amount first, whatever the tier; finds that only say "cash" or "loot" follow.
   const bonus = money ? 10 * Math.log10(1 + moneyAmount(f)) : 0;
   const title = ` ${normalise(`${f.title} ${f.rideName ?? ''}`).replace(/'/g, '')} `;
-  if (words.every((alts) => hits(title, alts))) return 3 + bonus;
-  const own = ` ${normalise([f.title, f.keywords ?? '', f.summary, f.where ?? '', f.area ?? '', f.regionLabel, f.categoryLabel, f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? '')].join(' ')).replace(/['@]/g, '')} `;
   const type = ` ${normalise([f.categoryLabel, f.category.replace(/-/g, ' '), ...(catTerms[f.category] ?? [])].join(' '))} `;
+  // Whole words only here, so "cars" is not a "carbine".
+  const whole = (text: string, alts: string[]) => alts.some((a) => text.includes(` ${a} `) || text.includes(` ${a}s `));
+  // A type word ("gun", "car") in the title of a find of another type counts only as a whole word, so the
+  // Gunrunner Kamacho (a vehicle) is not a title match for "guns" and the weapons still come first.
+  const inTitle = (alts: string[]) => (typeWords.has(alts[0]) || typeWords.has(alts[1] ?? '')) && !hits(type, alts) ? whole(title, alts) : hits(title, alts);
+  if (words.every(inTitle)) return 3 + bonus;
+  const own = ` ${normalise([f.title, f.keywords ?? '', f.summary, f.where ?? '', f.area ?? '', f.regionLabel, f.categoryLabel, f.finder?.handle ?? '', f.clip?.creator ?? '', ...f.sources.map((s) => s.creator ?? '')].join(' ')).replace(/['@]/g, '')} `;
   // A car's or weapon's own words (make, model, class, kind) answer it more exactly than its type: "pistol" puts the
   // pistols above the other weapons, "luxury cars" the luxury cars above the other cars.
   const spec = f.keywords ? ` ${normalise(f.keywords).replace(/'/g, '')} ` : '';
-  // Whole words only here, so "cars" is not a "carbine".
-  const whole = (text: string, alts: string[]) => alts.some((a) => text.includes(` ${a} `) || text.includes(` ${a}s `));
   if (spec && words.some((alts) => whole(spec, alts)) && words.every((alts) => whole(spec, alts) || hits(title, alts) || hits(type, alts))) return 2.75 + bonus;
   if (words.every((alts) => hits(type, alts))) return 2.5 + bonus;
   return (words.every((alts) => hits(own, alts)) ? 2 : 1) + bonus;

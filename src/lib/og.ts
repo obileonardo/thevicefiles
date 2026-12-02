@@ -84,8 +84,9 @@ export async function ogCard({ kicker, title, meta }: { kicker: string; title: s
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }
 
-/** Title size on the photo card: the name sits in the lower half, so it stays to two or three lines. */
-const photoTitleSize = (t: string) => (t.length <= 20 ? 104 : t.length <= 36 ? 88 : t.length <= 60 ? 72 : 60);
+/** Title size on the photo card: a quarter smaller than it first shipped (Chime, 2 Dec 2026: "the text kind of covers
+ * the car"), so the item shows; it sits low and stays to two lines. */
+const photoTitleSize = (t: string) => (t.length <= 20 ? 78 : t.length <= 36 ? 66 : t.length <= 60 ? 54 : 46);
 
 /** The photo card: the still (a file in public/) cropped to 1200 x 630, a navy fade from the bottom, the top and the
  * left so the text reads on any picture (and the game's own captions in a still sit back), the logo top left on a navy tab, and the kicker, name, meta and credit at the
@@ -95,17 +96,17 @@ export async function ogPhotoCard({ kicker, title, meta, image, credit }: { kick
   const abs = { position: 'absolute', top: 0, left: 0, width: 1200, height: 630 } as const;
   const tree = el('div', { position: 'relative', display: 'flex', width: 1200, height: 630, backgroundColor: C.bg, fontFamily: 'Inter' }, [
     { type: 'img', props: { src: `data:image/jpeg;base64,${photo.toString('base64')}`, width: 1200, height: 630, style: { ...abs } } },
-    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(0deg, rgba(13,12,26,0.96) 0%, rgba(13,12,26,0.82) 30%, rgba(13,12,26,0.25) 62%, rgba(13,12,26,0) 80%)' }),
+    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(0deg, rgba(13,12,26,0.94) 0%, rgba(13,12,26,0.7) 22%, rgba(13,12,26,0.15) 44%, rgba(13,12,26,0) 58%)' }),
     el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(180deg, rgba(13,12,26,0.88) 0%, rgba(13,12,26,0.5) 18%, rgba(13,12,26,0) 36%)' }),
-    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(90deg, rgba(13,12,26,0.55) 0%, rgba(13,12,26,0) 60%)' }),
+    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(90deg, rgba(13,12,26,0.4) 0%, rgba(13,12,26,0) 45%)' }),
     // The logo on a navy tab, top left.
     el('div', { position: 'absolute', top: 40, left: 56, display: 'flex', alignItems: 'center', paddingTop: 14, paddingRight: 20, paddingBottom: 14, paddingLeft: 18, borderRadius: 16, backgroundColor: 'rgba(13,12,26,0.88)' }, logoImg),
     // Kicker, name, meta; credit and host on the bottom line.
-    el('div', { position: 'absolute', left: 56, right: 56, bottom: 44, display: 'flex', flexDirection: 'column', gap: 14 }, [
-      el('div', { display: 'flex', fontSize: 26, fontWeight: 600, letterSpacing: 3, textTransform: 'uppercase', color: C.accent }, kicker),
+    el('div', { position: 'absolute', left: 56, right: 56, bottom: 40, display: 'flex', flexDirection: 'column', gap: 10 }, [
+      el('div', { display: 'flex', fontSize: 22, fontWeight: 600, letterSpacing: 3, textTransform: 'uppercase', color: C.accent }, kicker),
       el('div', { display: 'flex', fontFamily: 'Big Shoulders', fontWeight: 900, fontSize: photoTitleSize(title), lineHeight: 0.92, letterSpacing: -1, textTransform: 'uppercase', color: '#FFFFFF', maxWidth: 1000, lineClamp: 3 }, title),
       el('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, marginTop: 6 }, [
-        el('div', { display: 'flex', fontSize: 28, fontWeight: 500, color: C.text1 }, meta ?? ''),
+        el('div', { display: 'flex', fontSize: 24, fontWeight: 500, color: C.text1 }, meta ?? ''),
         el('div', { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, fontSize: 20, fontWeight: 500, color: C.text2 }, [
           el('div', { display: 'flex' }, credit),
           el('div', { display: 'flex', color: C.text3 }, new URL(site.url).host),

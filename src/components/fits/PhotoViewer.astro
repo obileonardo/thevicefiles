@@ -8,10 +8,11 @@
 // a new tab to save from there.
 import Icon from '../ui/Icon.astro';
 
-interface Props { photos: string[]; name: string; player: string }
-const { photos, name, player } = Astro.props;
+// share: the line a share sends, when the photos are not a fit (Lucia's hair).
+interface Props { photos: string[]; name: string; player: string; share?: string }
+const { photos, name, player, share } = Astro.props;
 ---
-<dialog class="pv" data-pv aria-label={`Photos of ${name}`} data-name={name} data-player={player}>
+<dialog class="pv" data-pv aria-label={`Photos of ${name}`} data-name={name} data-player={player} data-share={share}>
   <div class="pv__top">
     <span class="pv__count tabular" data-pv-count aria-live="polite">1 / {photos.length}</span>
     <div class="pv__acts">
@@ -198,7 +199,7 @@ const { photos, name, player } = Astro.props;
     };
     dlg.querySelector('[data-pv-copy]')!.addEventListener('click', () => copy());
     dlg.querySelector('[data-pv-share]')!.addEventListener('click', async () => {
-      const data = { title: `${name} by ${player}`, text: `${name}, a GTA VI fit by ${player}, on The Vice Files`, url: linkTo(i) };
+      const data = { title: `${name} by ${player}`, text: dlg.dataset.share || `${name}, a GTA VI fit by ${player}, on The Vice Files`, url: linkTo(i) };
       if (navigator.share) { try { await navigator.share(data); } catch { /* closed the share sheet */ } return; }
       copy();
     });

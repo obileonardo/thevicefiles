@@ -30,3 +30,10 @@ export function searchPages(all: PageEntry[], q: string) {
     // One line per title: a section and a type page can share one ("Unique weapons").
     .filter((p, i, list) => list.findIndex((o) => o.title === p.title) === i);
 }
+
+/** The page's title holds every word asked ("lucia hair" and Lucia's hair): the search lists pages first. */
+export function titleHoldsAll(p: PageEntry, q: string) {
+  const ws = [...new Set(queryWords(q))];
+  const title = pad(p.title);
+  return ws.length > 0 && ws.every((w) => hit(title, w));
+}

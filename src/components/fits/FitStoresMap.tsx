@@ -10,9 +10,10 @@ import 'leaflet/dist/leaflet.css';
 import { createOpenMap, loadOpenShapes, OPEN } from '../map/openMap';
 import { enableWheelZoom } from '../map/wheelZoom';
 
-export type FitStorePin = { n: number; name: string; kind: string; x: number; y: number; pieces: number[] };
+// note and href serve other pages that show stores (Lucia's hair: a line about the salon and a link to its looks).
+export type FitStorePin = { n: number; name: string; kind: string; x: number; y: number; pieces: number[]; note?: string; href?: string; linkText?: string };
 export type FitPiece = { n: number; name: string; img: string | null };
-type Props = { stores: FitStorePin[]; pieces: FitPiece[]; openMapUrl: string; fullMapHref: string; maxZoom?: number };
+type Props = { stores: FitStorePin[]; pieces: FitPiece[]; openMapUrl: string; fullMapHref: string; maxZoom?: number; label?: string; allLabel?: string };
 
 // A piece's colour is the bracket at the end of its name: "Horsebit Loafers (Brown Suede)" (2,386 of 2,891 pieces).
 const splitName = (name: string) => {
@@ -29,7 +30,7 @@ const swatch = (colour: string | null) => {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export default function FitStoresMap({ stores, pieces, openMapUrl, fullMapHref, maxZoom = 5 }: Props) {
+export default function FitStoresMap({ stores, pieces, openMapUrl, fullMapHref, maxZoom = 5, label, allLabel = 'All stores' }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<Leaflet.Map | null>(null);
   const markers = useRef<Leaflet.Marker[]>([]);
@@ -124,29 +125,30 @@ export default function FitStoresMap({ stores, pieces, openMapUrl, fullMapHref, 
 
   return (
     <div className="fsm" data-ready={ready ? '' : undefined}>
-      <div ref={box} className="fsm-map" role="application" aria-label={`Map of the ${stores.length} stores that sell this fit's pieces. Drag to move, pinch or use the buttons to zoom.`} />
+      <div ref={box} className="fsm-map" role="application" aria-label={`${label ?? `Map of the ${stores.length} stores that sell this fit's pieces.`} Drag to move, pinch or use the buttons to zoom.`} />
       <div className="fsm-ctl">
         <button type="button" className="fsm-btn" aria-label="Zoom in" onClick={() => map.current?.zoomIn(0.75)}>+</button>
         <button type="button" className="fsm-btn" aria-label="Zoom out" onClick={() => map.current?.zoomOut(0.75)}>−</button>
-        <button type="button" className="fsm-btn fsm-btn--txt" onClick={() => { setStore(null); setPiece(null); frame(stores.map((_, i) => i), true, false); }}>All stores</button>
+        <button type="button" className="fsm-btn fsm-btn--txt" onClick={() => { setStore(null); setPiece(null); frame(stores.map((_, i) => i), true, false); }}>{allLabel}</button>
       </div>
       <a className="fsm-full" href={fullMapHref}>Full map</a>
 
       {(s || p) && (
-        <div className="fsm-card" role="dialog" aria-label={s ? s.name : p!.name}>
+        <div className={s && !s.pieces.length ? 'fsm-card fsm-card--short' : 'fsm-card'} role="dialog" aria-label={s ? s.name : p!.name}>
           <button type="button" className="fsm-x" aria-label="Close" onClick={() => { setStore(null); setPiece(null); }}>×</button>
           {s && (
             <>
               <p className="fsm-kicker"><span className="fsm-num">{s.n}</span>{s.kind}</p>
               <h3 className="fsm-title">{s.name}</h3>
-              <p className="fsm-sub">Sells {s.pieces.length} {s.pieces.length === 1 ? 'piece' : 'pieces'} of this fit</p>
-              <ul className="fsm-list" role="list">
+              {s.note ? <p className="fsm-sub">{s.note}</p> : <p className="fsm-sub">Sells {s.pieces.length} {s.pieces.length === 1 ? 'piece' : 'pieces'} of this fit</p>}
+              {s.href && <a className="fsm-go" href={s.href} onClick={() => setStore(null)}>{s.linkText ?? 'See more'} <span aria-hidden="true">↓</span></a>}
+              {s.pieces.length > 0 && <ul className="fsm-list" role="list">
                 {s.pieces.map((n) => { const q = pieceBy.get(n); return (
                   <li key={n}><button type="button" className="fsm-row" onClick={() => { setStore(null); setPiece(n); frame(stores.flatMap((x, i) => (x.pieces.includes(n) ? [i] : []))); }}>
                     {thumb(q)}<span className="fsm-pn">{n}</span>{named(q, n)}
                   </button></li>
                 ); })}
-              </ul>
+              </ul>}
             </>
           )}
           {p && (
@@ -181,12 +183,14 @@ export default function FitStoresMap({ stores, pieces, openMapUrl, fullMapHref, 
         .fsm-full { position: absolute; left: 10px; top: 10px; z-index: 500; padding: 7px 12px; border-radius: 999px; background: rgb(13 12 26 / 0.82); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
         .fsm-hint { position: absolute; left: 10px; bottom: 8px; z-index: 400; margin: 0; padding: 3px 8px; border-radius: 6px; background: rgb(255 255 255 / 0.85); color: #1d2621; font-size: 11px; pointer-events: none; }
         .fsm-card { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 600; max-height: 62%; overflow: auto; padding: 14px 14px 10px; border-radius: 14px; background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); color: var(--text-1); }
-        @container (min-width: 560px) { .fsm-card { left: auto; width: 320px; top: 56px; bottom: 10px; max-height: none; } }
+        @container (min-width: 560px) { .fsm-card { left: auto; width: 320px; top: 56px; bottom: 10px; max-height: none; } .fsm-card--short { bottom: auto; } }
         .fsm-x { position: absolute; right: 8px; top: 6px; width: 32px; height: 32px; border-radius: 50%; font-size: 22px; line-height: 1; color: var(--text-2); }
         .fsm-kicker { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; }
         .fsm-num { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: var(--accent, #f976b0); color: var(--on-accent, #0d0c1a); font-size: 11px; font-weight: 800; letter-spacing: 0; }
         .fsm-title { margin: 6px 32px 0 0; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 20px; line-height: 1.05; text-transform: uppercase; }
         .fsm-sub { margin: 4px 0 8px; font-size: 13px; color: var(--text-2); }
+        .fsm-go { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--accent, #f976b0); color: var(--on-accent, #0d0c1a); font-size: 14px; font-weight: 700; text-decoration: none; }
+        .fsm-go:focus-visible { outline: 2px solid var(--accent-ink, #fff); outline-offset: 2px; }
         .fsm-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
         .fsm-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border-radius: 10px; text-align: left; color: var(--text-1); font-size: 14px; }
         @media (hover: hover) and (pointer: fine) { .fsm-row:hover { background: var(--surface-2); } }

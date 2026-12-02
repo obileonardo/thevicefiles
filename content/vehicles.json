@@ -607,6 +607,32 @@
     "creator": "Trophy Tom",
     "url": "https://www.youtube.com/watch?v=CFKKzDZjb6g"
    }
+  },
+  {
+   "find": "skyliner-gtr-drifter-kelly-county",
+   "manufacturer": null,
+   "model": "Skyliner GTR Drifter Edition",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": 1,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Name from Ghosts of Reykjavik's video title; SIX CLIPS's post does not name it.",
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/skyliner-gtr-drifter-kelly-county.jpg",
+    "thumb": "/vehicles/skyliner-gtr-drifter-kelly-county-640.jpg",
+    "creator": "Ghosts of Reykjavik",
+    "video": "https://www.youtube.com/watch?v=PoChfXIJra4",
+    "at": "2:36"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Ghosts of Reykjavik",
+    "url": "https://www.youtube.com/watch?v=PoChfXIJra4"
+   }
   }
  ]
 }

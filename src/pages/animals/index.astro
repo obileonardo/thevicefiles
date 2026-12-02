@@ -1,0 +1,101 @@
+---
+// Animals: GTA VI's 11 legendary animals (Chime, 2 Dec 2026: "add this to the app, an animal section"), from Sourabh's
+// (@xzx_slipknot) X post: a picture of each with its spot, credited and loaded from X (docs/LEGAL.md). The ones whose
+// spot matches a named place on our map are pinned on a window of the map, numbered as the cards; each card opens the
+// animal's own page (/animals/<slug>). How the hunts unlock and what each pays come from two guides (lib/animals.ts).
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/site/PageHead.astro';
+import FitStoresMap from '../../components/fits/FitStoresMap';
+import Icon from '../../components/ui/Icon.astro';
+import { animals, animalSource, animalGuides, animalUnlock, animalPhoto, animalPosted } from '../../lib/animals';
+
+const pinned = animals.filter((a) => a.pin);
+const pins = pinned.map((a) => ({ n: a.n, name: a.name, kind: `${a.kind} · ${a.place}`, x: a.pin!.x, y: a.pin!.y, pieces: [], note: `Pays ${a.reward}.`, href: a.href, linkText: `Open the ${a.name}` }));
+const secret = animals.filter((a) => a.secret).length;
+const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of them secret: where each one is, how the hunts unlock and what each pays.`;
+---
+<Base title="Legendary animals" description={desc} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Animals', href: '/animals' }]}>
+  <PageHead title="Animals" count={animals.length} trail={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }]}>
+    <p>GTA VI's legendary animals: {animals.length - secret} that Bret texts you about and {secret} secret ones. Where each one is, and what it pays.</p>
+  </PageHead>
+  <p class="an-credit"><Icon name="info" size="s" /><span>Pictures and spots by {animalSource.creator}, <a href={animalSource.url} rel="noopener" target="_blank">@{animalSource.handle} on X</a>, posted {animalPosted}. They load from X and stay theirs. Clues and rewards: {animalGuides.map((g, i) => <>{i > 0 && ' and '}<a href={g.url} rel="noopener" target="_blank">{g.name}</a></>)}.</span></p>
+
+  <section class="an-how" aria-labelledby="an-how">
+    <h2 id="an-how" class="an-how__h">How the hunts unlock</h2>
+    <p>{animalUnlock}</p>
+  </section>
+
+  <section class="an-sec" aria-labelledby="an-where">
+    <h2 id="an-where" class="an-h2">Where they are</h2>
+    <p class="an-sub">{pinned.length} of {animals.length} sit on a named place of our map. The rest have directions on their card.</p>
+    <div id="an-map"><FitStoresMap client:visible stores={pins} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of ${pinned.length} legendary animals.`} allLabel="All animals" /></div>
+  </section>
+
+  <section class="an-sec" aria-labelledby="an-all">
+    <h2 id="an-all" class="an-h2">All {animals.length}</h2>
+    <ol class="an-grid" role="list">
+      {animals.map((a) => (
+        <li class="an-card" id={`animal-${a.n}`}>
+          <a class="an-link" href={a.href}>
+            <span class="an-img"><img src={animalPhoto(a, 'small')} width="563" height="680" alt={`The ${a.name} in GTA VI, and its spot on the in-game map`} loading={a.n <= 4 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />{a.secret && <span class="an-secret">Secret</span>}</span>
+            <span class="an-kicker"><span class="an-num">{a.n}</span>{a.kind}</span>
+            <span class="an-name">{a.name}</span>
+            <span class="an-place"><Icon name="pin" size={14} />{a.place}</span>
+            <span class="an-pay">Pays {a.reward}</span>
+          </a>
+          {a.pin ? <button type="button" class="an-show" data-animal={a.n}><Icon name="pin" size="s" />Show on map</button> : <span class="an-nomap">Not on our map yet</span>}
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<script>
+  // "Show on map": bring the map into view, then open the animal there (FitStoresMap listens for vf:fit-store). The map
+  // loads when it first comes into view, so the animal is sent again once it is up.
+  document.querySelectorAll<HTMLElement>('.an-show[data-animal]').forEach((b) => b.addEventListener('click', () => {
+    const n = Number(b.dataset.animal);
+    const where = document.getElementById('an-map');
+    where?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    const send = () => dispatchEvent(new CustomEvent('vf:fit-store', { detail: n }));
+    if (where?.querySelector('.fsm[data-ready]')) { send(); return; }
+    let tries = 0;
+    const wait = setInterval(() => { if (where?.querySelector('.fsm[data-ready]') || ++tries > 40) { clearInterval(wait); send(); } }, 100);
+  }));
+</script>
+
+<style>
+  .an-credit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; max-width: 820px; margin-top: var(--space-4); font-size: var(--text-body-s); color: var(--text-2); }
+  .an-credit :global(.icon) { flex: none; margin-top: 2px; color: var(--text-3); }
+  .an-credit a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+  .an-how { max-width: 820px; margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius-l); border: var(--border-w) solid var(--border-2); background: var(--surface-1); }
+  .an-how__h { margin: 0 0 6px; font-size: var(--text-body); font-weight: 700; }
+  .an-how p { margin: 0; color: var(--text-2); }
+  .an-sec { margin-top: var(--space-10); }
+  .an-h2 { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1; text-transform: uppercase; }
+  .an-sub { margin: var(--space-2) 0 var(--space-4); color: var(--text-2); font-size: var(--text-body-s); }
+  .an-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-8) var(--space-5); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+  .an-card { display: grid; gap: var(--space-2); align-content: start; justify-items: start; scroll-margin-top: 96px; }
+  .an-link { display: grid; gap: 4px; width: 100%; color: inherit; text-decoration: none; }
+  .an-link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: var(--radius-l); }
+  .an-img { position: relative; display: block; aspect-ratio: 848 / 1024; margin-bottom: 6px; border-radius: var(--radius-l); overflow: hidden; background: var(--surface-2); }
+  .an-img img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .an-link:hover .an-img img { scale: 1.03; } .an-link:hover .an-name { color: var(--accent-text); } }
+  .an-secret { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .an-kicker { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .an-num { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; letter-spacing: 0; }
+  .an-name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
+  .an-place { display: flex; align-items: flex-start; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .an-place :global(.icon) { flex: none; margin-top: 2px; color: var(--text-3); }
+  .an-pay { font-size: 13px; color: var(--text-3); }
+  .an-show { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); color: var(--text-1); font-size: 14px; font-weight: 600; cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) { .an-show:hover { background: var(--surface-2); } }
+  .an-show:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .an-nomap { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; color: var(--text-3); }
+  @media (max-width: 520px) {
+    .an-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
+    .an-name { font-size: 18px; }
+    .an-show { padding: 0 12px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .an-img img { transition: none; } }
+</style>

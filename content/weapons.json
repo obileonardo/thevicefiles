@@ -170,6 +170,20 @@
     "video": "https://www.youtube.com/watch?v=_hG6gis4J48",
     "at": "3:54"
    }
+  },
+  {
+   "find": "guardian-es18-saber-shipping-yard",
+   "name": "The Guardian ES18",
+   "kind": "Pistol",
+   "in_game_name": "The Guardian ES18 Pistol",
+   "maker": null,
+   "still": {
+    "src": "/weapons/guardian-es18-saber-shipping-yard.jpg",
+    "thumb": "/weapons/guardian-es18-saber-shipping-yard-640.jpg",
+    "creator": "WoW Quests",
+    "video": "https://www.youtube.com/watch?v=946LoLlVUJM",
+    "at": "0:50"
+   }
   }
  ]
 }

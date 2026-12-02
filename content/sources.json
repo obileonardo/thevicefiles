@@ -1438,5 +1438,15 @@
     "url": "https://www.youtube.com/@BoNeGaming7",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-slizzy",
+    "name": "Slizzy",
+    "handle": "@SlizzyYourBoy",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@SlizzyYourBoy",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

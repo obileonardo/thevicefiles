@@ -6603,5 +6603,69 @@
     "notes": "Gamer Guru lists it as Driveshaft Famous number 6 of 8.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "burnished-alvino-starfish-island",
+    "slug": "burnished-alvino-starfish-island",
+    "title": "Burnished Alvino, the purple superbike in a Starfish Island mansion",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Starfish Island, Vice City (a mansion garage)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "On Starfish Island, just west of Vice Beach. Go through the big brown gates, deal with the two guards, and it is in the garage on the left.",
+    "pin": {
+      "x": 4141,
+      "y": 3921
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vice City, from Open GTA 6 Map's place label; the find's sources place it on Starfish Island in Vice City, not at an exact spot",
+    "summary": "A one-off Principe Alvino superbike in burnished purple. Play With Muteeb picks it for jewellery stores and small jobs: you weave through traffic and leave the search area before the police arrive. Turn on auto helmet in the settings, because you will come off.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=NylHbG3bDJU",
+      "creator": "100% Guides",
+      "source_id": "yt-100-guides"
+    },
+    "sources": [
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NylHbG3bDJU",
+        "creator": "100% Guides",
+        "published": "2026-11-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-superalfie64",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=RALt4HcbvIk",
+        "creator": "SuperAlfie64",
+        "published": "2026-11-27",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "SuperAlfie64 calls it the fastest bike in the game.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

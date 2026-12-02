@@ -477,6 +477,32 @@
     "creator": "Gamer Guru",
     "url": "https://www.youtube.com/watch?v=7EZdxDUvblE"
    }
+  },
+  {
+   "find": "burnished-alvino-starfish-island",
+   "manufacturer": "Principe",
+   "model": "Burnished Alvino",
+   "year": null,
+   "class": "Motorcycle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Principe Burnished Alvino",
+   "still": {
+    "src": "/vehicles/burnished-alvino-starfish-island.jpg",
+    "thumb": "/vehicles/burnished-alvino-starfish-island-640.jpg",
+    "creator": "100% Guides",
+    "video": "https://www.youtube.com/watch?v=NylHbG3bDJU",
+    "at": "0:36"
+   },
+   "stats": null,
+   "video": {
+    "creator": "100% Guides",
+    "url": "https://www.youtube.com/watch?v=NylHbG3bDJU"
+   }
   }
  ]
 }

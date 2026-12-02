@@ -6,6 +6,7 @@
 // video, credited with its time; the car's picture is not a spoiler, so it always shows. Where it is stays behind the
 // spoiler block until the visitor's chapter setting reaches it.
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/ui/Icon.astro';
 import Clip from '../../components/Clip.astro';
 import Spoiler from '../../components/Spoiler.astro';
 import Verification from '../../components/Verification.astro';
@@ -63,9 +64,11 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
       <div class="vd-actions">
         {video && <a class="vd-btn vd-btn--fill" href="#video">Watch the video</a>}
         <a class="vd-btn" href="#location">Where to find it</a>
+        <button type="button" class="vd-btn vd-btn--share" data-share aria-label="Share this vehicle"><Icon name="share" size={18} /><span data-share-label aria-hidden="true">Share</span></button>
       </div>
     </div>
   </header>
+  <p class="sr-only" aria-live="polite" data-share-status></p>
 
   <nav class="vd-tabs" aria-label="On this page"><a href="#facts">Facts</a><a href="#description">Description</a><a href="#location">Location</a>{video && <a href="#video">Video</a>}</nav>
 
@@ -148,6 +151,11 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
   )}
 </Base>
 
+<script>
+  import { initShare } from '../../scripts/share';
+  initShare();
+</script>
+
 <style>
   .vd-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--space-6)); padding: var(--space-16, 64px) 0 var(--space-10); min-height: 520px; display: flex; align-items: flex-end; border-radius: var(--radius-l, 20px); overflow: hidden; background: var(--surface-1); }
   .vd-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9); }
@@ -168,6 +176,8 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
   .vd-real span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
   .vd-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
   .vd-btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid rgb(255 255 255 / 0.85); font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-decoration: none; }
+  .vd-btn--share { background: none; cursor: pointer; }
+  .vd-btn--share:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   .vd-btn--fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
   .vd-tabs { display: flex; gap: var(--space-2); margin-top: var(--space-8); padding: 6px; width: fit-content; border-radius: var(--radius-full); background: var(--glass-fill-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: var(--border-w) solid var(--glass-border); }

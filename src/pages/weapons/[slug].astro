@@ -4,6 +4,7 @@
 // map (behind the spoiler block for spoilers), and the creator's video with their credit. Nothing here is a stat the
 // game has not shown.
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/ui/Icon.astro';
 import Clip from '../../components/Clip.astro';
 import Spoiler from '../../components/Spoiler.astro';
 import Verification from '../../components/Verification.astro';
@@ -45,9 +46,11 @@ const facts: [string, string][] = [
       <div class="wd-actions">
         {f.clip && <a class="wd-btn wd-btn--fill" href="#video">Watch the video</a>}
         <a class="wd-btn" href="#location">Where to get it</a>
+        <button type="button" class="wd-btn wd-btn--share" data-share aria-label="Share this weapon"><Icon name="share" size={18} /><span data-share-label aria-hidden="true">Share</span></button>
       </div>
     </div>
   </header>
+  <p class="sr-only" aria-live="polite" data-share-status></p>
 
   <section class="wd-sec" aria-labelledby="about-h">
     <h2 class="wd-script" id="about-h">About it</h2>
@@ -103,6 +106,11 @@ const facts: [string, string][] = [
   )}
 </Base>
 
+<script>
+  import { initShare } from '../../scripts/share';
+  initShare();
+</script>
+
 <style>
   .wd-credit { grid-column: 1 / -1; margin-top: 8px; font-size: 12px; color: var(--text-3); }
   .wd-credit a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
@@ -121,6 +129,8 @@ const facts: [string, string][] = [
   .wd-where { margin-top: var(--space-3); padding-left: 12px; border-left: 3px solid var(--accent); font-weight: 600; }
   .wd-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
   .wd-btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid rgb(255 255 255 / 0.85); font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-decoration: none; }
+  .wd-btn--share { background: none; cursor: pointer; }
+  .wd-btn--share:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   .wd-btn--fill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .wd-sec { margin-top: var(--space-12); scroll-margin-top: 120px; }
   .wd-script { font-family: var(--font-serif, var(--font-body)); font-style: italic; font-weight: 400; font-size: 34px; color: var(--accent-text); }

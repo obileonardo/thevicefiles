@@ -6377,5 +6377,43 @@
     "notes": "Gamer Guru's video title names it the Ocelot Bloodless Jugular. Kibbles Gaming's scan shows a standard tracker; Play With Muteeb says it has no advanced tracker.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "karin-contender-south-island-garage",
+    "slug": "karin-contender-south-island-garage",
+    "title": "Karin Contender in the guarded South Island Garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Vice-Dale County (South Island Garage)",
+    "region_ids": [
+      "vice-dale-county"
+    ],
+    "location_description": "Inside a guarded garage on a small island off the south end of Vice-Dale County; Play With Muteeb's map card names it South Island Garage. You need the Key Cloner to take it. Plenty of other Contenders sit around the mud racing track if you just want any one.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A Karin Contender pickup, a little slower than a Toros but, says Play With Muteeb, more than twice as strong, which shows when the police start ramming you. It takes a winch and a snorkel, and repairs are cheap.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": null,
+    "sources": [
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Only Play With Muteeb's reel shows this garage so far. It says the Contender has a standard tracker.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

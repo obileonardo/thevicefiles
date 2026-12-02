@@ -376,6 +376,29 @@
     "creator": "Gamer Guru",
     "url": "https://www.youtube.com/watch?v=F6Bqz5NHfFM"
    }
+  },
+  {
+   "find": "karin-contender-south-island-garage",
+   "manufacturer": "Karin",
+   "model": "Contender",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/karin-contender-south-island-garage.jpg",
+    "thumb": "/vehicles/karin-contender-south-island-garage-640.jpg",
+    "creator": "Play With Muteeb",
+    "video": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+    "at": "1:14"
+   },
+   "stats": null,
+   "video": null
   }
  ]
 }

@@ -399,6 +399,32 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "truth-justice-caracara-june-warehouse",
+   "manufacturer": "Vapid",
+   "model": "Truth & Justice Caracara",
+   "year": null,
+   "class": "All-terrain",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Truth & Justice Caracara",
+   "still": {
+    "src": "/vehicles/truth-justice-caracara-june-warehouse.jpg",
+    "thumb": "/vehicles/truth-justice-caracara-june-warehouse-640.jpg",
+    "creator": "Trophy Tom",
+    "video": "https://www.youtube.com/watch?v=Ut8ywDl05_Q",
+    "at": "0:50"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Trophy Tom",
+    "url": "https://www.youtube.com/watch?v=Ut8ywDl05_Q"
+   }
   }
  ]
 }

@@ -7043,5 +7043,70 @@
     "notes": "Shooteverytok says it has an advanced tracker that you must remove before you can keep it. Perfect Score says it spawns there in the daytime.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "marabunta-grande-kz59-nova-junkyard",
+    "slug": "marabunta-grande-kz59-nova-junkyard",
+    "title": "Marabunta Grande KZ-59, the gold rifle at Nova Auto Junkyard",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Hamlet, Mariana County (Nova Auto Junkyard)",
+    "region_ids": [
+      "hamlet",
+      "mariana-county"
+    ],
+    "location_description": "Nova Auto Junkyard in Hamlet, an M7 gang yard behind Sara's Unisex Salon and Maximo Grill (Rclamador). It opens as the Nova Auto Junkyard illegal operation, which Schrawgs shows how to unlock. Inside, find the metal canopy by a big blue shipping container: the rifle is in a case on the workbench.",
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's district; the sources name Nova Auto Junkyard in Hamlet, not an exact spot",
+    "summary": "A gold-finished KZ-59 assault rifle that the game counts as a weapon variant (82 of 130 in Schrawgs' save). The same raid has a safe and a standout lowrider, the Teniente Manana.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=_hG6gis4J48",
+      "creator": "Schrawgs",
+      "source_id": "yt-schrawgs"
+    },
+    "sources": [
+      {
+        "source_id": "yt-schrawgs",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=_hG6gis4J48",
+        "creator": "Schrawgs",
+        "published": "2026-11-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-rclamador",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=fqZfesz_fqc",
+        "creator": "Rclamador",
+        "published": "2026-11-29",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Not the same gun as La Polilla Negra KZ-59, the other gold KZ-59 on this site.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

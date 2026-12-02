@@ -440,7 +440,8 @@
     "notes": "Its own label on the official map, with its own police department (Vice Beach PD per GTABase). Treated by research as part of Vice City.",
     "evidence_finds": [
       "dexter-trinity-apartments",
-      "collateral-hitman"
+      "collateral-hitman",
+      "valiant-tempesta-washington-beach"
     ],
     "updated_at": "2026-11-23"
   },
@@ -523,7 +524,9 @@
     ],
     "research_ref": "research/gta6-world.md section 4",
     "notes": null,
-    "evidence_finds": [],
+    "evidence_finds": [
+      "valiant-tempesta-washington-beach"
+    ],
     "updated_at": "2026-11-23"
   },
   {

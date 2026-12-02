@@ -4,11 +4,14 @@
 // 2026), its photos, its pieces and where each piece is sold, every store placed on our map. No links to the source
 // site are kept; the photo addresses are only for scripts/media/fetch-fits.mjs, which copies them onto our site.
 // Store positions use an affine transform fitted on 15 place names both maps show (median error 67 map px).
-//   node scripts/fits/import-gtafits.mjs <dump folder> <affine.json>
+// Only the most-liked fits are kept (Chime, 2 Dec 2026: "Best 1,000"; about 700 are posted a day and every photo is
+// a file on our hosting), ties going to the newer one. A third argument changes how many.
+//   node scripts/fits/import-gtafits.mjs <dump folder> <affine.json> [how many, default 1000]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [dir, affinePath] = process.argv.slice(2);
+const [dir, affinePath, topArg] = process.argv.slice(2);
+const TOP = Number(topArg) || 1000;
 if (!dir || !affinePath) { console.error('usage: node scripts/fits/import-gtafits.mjs <dump folder> <affine.json>'); process.exit(1); }
 const read = (f) => { const j = JSON.parse(readFileSync(join(dir, f), 'utf8')); return Array.isArray(j) ? j : j.data; };
 const M = JSON.parse(readFileSync(affinePath, 'utf8')); // [[a,b],[c,d],[e,f]]: x' = a*lng + c*lat + e, y' = b*lng + d*lat + f
@@ -43,7 +46,6 @@ const outfits = comps
   .map((c) => {
     const items = (c.units ?? []).filter((u) => u.type === 'items').map((u) => {
       const sold = sellers.get(String(u.id)) ?? [];
-      sold.forEach((id) => usedStores.add(id));
       return { name: u.name, img: u.img ?? null, stores: sold };
     });
     return {
@@ -58,7 +60,10 @@ const outfits = comps
       items,
     };
   })
+  .sort((a, b) => b.likes - a.likes || (b.posted ?? '').localeCompare(a.posted ?? ''))
+  .slice(0, TOP)
   .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || b.likes - a.likes);
+for (const o of outfits) for (const it of o.items) it.stores.forEach((id) => usedStores.add(id));
 
 // Stores other pages use keep their place even when no fit piece is sold there (Lucia's hair: content/hair.json).
 try { for (const s of JSON.parse(readFileSync('content/hair.json', 'utf8')).salons) usedStores.add(String(s.store)); } catch { /* no hair page */ }

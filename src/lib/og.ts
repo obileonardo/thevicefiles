@@ -1,6 +1,8 @@
-// Open Graph cards: one 1200 x 630 PNG per page, text only, drawn at build time in our type and colours.
-// No Rockstar art and no YouTube thumbnails, ever: the card is the night navy ground, the sunrise glow, the
-// page's kicker, title and one meta line, and the logo (Case File, decision LG5).
+// Open Graph cards: one 1200 x 630 card per page, drawn at build time in our type and colours. Most pages get the text
+// card (PNG): the night navy ground, the sunrise glow, the page's kicker, title and one meta line, and the logo (Case
+// File, decision LG5). A page about one vehicle or weapon gets the photo card (JPEG, SH1, Chime 2 Dec 2026): the
+// ride's still from a creator's video, already on the page and credited there, full bleed under a navy fade, with the
+// logo, the kicker, the name and the credit. Never a YouTube thumbnail or Rockstar's own art.
 // Type: Big Shoulders (Display cut, opsz 72, weight 900) and Inter, the site's own faces (SIL Open Font License).
 // They are fetched once from Google Fonts as static TrueType instances (satori cannot read WOFF2) and cached in
 // node_modules/.cache, the same way Astro fetches the site's fonts at build time. Nothing is committed.
@@ -80,4 +82,37 @@ export async function ogCard({ kicker, title, meta }: { kicker: string; title: s
   );
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts: await fonts() });
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+}
+
+/** Title size on the photo card: the name sits in the lower half, so it stays to two or three lines. */
+const photoTitleSize = (t: string) => (t.length <= 20 ? 104 : t.length <= 36 ? 88 : t.length <= 60 ? 72 : 60);
+
+/** The photo card: the still (a file in public/) cropped to 1200 x 630, a navy fade from the bottom, the top and the
+ * left so the text reads on any picture (and the game's own captions in a still sit back), the logo top left on a navy tab, and the kicker, name, meta and credit at the
+ * bottom. JPEG, so it stays small enough for WhatsApp's previews. */
+export async function ogPhotoCard({ kicker, title, meta, image, credit }: { kicker: string; title: string; meta?: string; image: string; credit: string }) {
+  const photo = await sharp(join(process.cwd(), 'public', image)).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toBuffer();
+  const abs = { position: 'absolute', top: 0, left: 0, width: 1200, height: 630 } as const;
+  const tree = el('div', { position: 'relative', display: 'flex', width: 1200, height: 630, backgroundColor: C.bg, fontFamily: 'Inter' }, [
+    { type: 'img', props: { src: `data:image/jpeg;base64,${photo.toString('base64')}`, width: 1200, height: 630, style: { ...abs } } },
+    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(0deg, rgba(13,12,26,0.96) 0%, rgba(13,12,26,0.82) 30%, rgba(13,12,26,0.25) 62%, rgba(13,12,26,0) 80%)' }),
+    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(180deg, rgba(13,12,26,0.88) 0%, rgba(13,12,26,0.5) 18%, rgba(13,12,26,0) 36%)' }),
+    el('div', { ...abs, display: 'flex', backgroundImage: 'linear-gradient(90deg, rgba(13,12,26,0.55) 0%, rgba(13,12,26,0) 60%)' }),
+    // The logo on a navy tab, top left.
+    el('div', { position: 'absolute', top: 40, left: 56, display: 'flex', alignItems: 'center', paddingTop: 14, paddingRight: 20, paddingBottom: 14, paddingLeft: 18, borderRadius: 16, backgroundColor: 'rgba(13,12,26,0.88)' }, logoImg),
+    // Kicker, name, meta; credit and host on the bottom line.
+    el('div', { position: 'absolute', left: 56, right: 56, bottom: 44, display: 'flex', flexDirection: 'column', gap: 14 }, [
+      el('div', { display: 'flex', fontSize: 26, fontWeight: 600, letterSpacing: 3, textTransform: 'uppercase', color: C.accent }, kicker),
+      el('div', { display: 'flex', fontFamily: 'Big Shoulders', fontWeight: 900, fontSize: photoTitleSize(title), lineHeight: 0.92, letterSpacing: -1, textTransform: 'uppercase', color: '#FFFFFF', maxWidth: 1000, lineClamp: 3 }, title),
+      el('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, marginTop: 6 }, [
+        el('div', { display: 'flex', fontSize: 28, fontWeight: 500, color: C.text1 }, meta ?? ''),
+        el('div', { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, fontSize: 20, fontWeight: 500, color: C.text2 }, [
+          el('div', { display: 'flex' }, credit),
+          el('div', { display: 'flex', color: C.text3 }, new URL(site.url).host),
+        ]),
+      ]),
+    ]),
+  ]);
+  const svg = await satori(tree as unknown as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts: await fonts() });
+  return sharp(Buffer.from(svg)).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
 }

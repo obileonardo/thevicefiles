@@ -22,7 +22,7 @@ export type Person = {
   posts: Post[];
 };
 
-const CREATOR_TYPES = new Set(['youtube', 'x', 'reddit', 'tiktok']);
+const CREATOR_TYPES = new Set(['youtube', 'x', 'reddit', 'tiktok', 'instagram']);
 /** A person's post: a platform post whose registry entry is not an official account (Rockstar's own posts are outlets). */
 const isPersonPost = (s: { type: string; source_id?: string }) => CREATOR_TYPES.has(s.type) && registry.get(s.source_id ?? '')?.role !== 'official';
 const norm = (h: string) => h.toLowerCase().replace(/^(@|u\/)/, '');

@@ -1,0 +1,137 @@
+---
+// One legendary animal (Chime, 2 Dec 2026: an animal section, and every item shareable on its own): the post's picture
+// of it with its spot on the in-game map (tap to zoom), where it is in words, a window of our map when its spot matches
+// a named place, how the hunts unlock, what it pays, the sources, a Share button and the other animals.
+import Base from '../../layouts/Base.astro';
+import FitStoresMap from '../../components/fits/FitStoresMap';
+import PhotoViewer from '../../components/fits/PhotoViewer.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { animals, animalSource, animalGuides, animalUnlock, animalPhoto, animalPosted, type Animal } from '../../lib/animals';
+
+export function getStaticPaths() {
+  return animals.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: Animal };
+const others = animals.filter((x) => x.slug !== a.slug);
+const pin = a.pin ? [{ n: a.n, name: a.name, kind: a.place, x: a.pin.x, y: a.pin.y, pieces: [], note: `Pays ${a.reward}.` }] : [];
+const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal' : 'A Snapmatic animal'} that pays ${a.reward}. Where it is and how to unlock it.`;
+---
+<Base title={`${a.name}, legendary animal`} description={desc} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Animals', href: '/animals' }, { name: a.name, href: a.href }]} ogType="article">
+  <article class="ad">
+    <div class="ad-top">
+      <button type="button" class="ad-pic" data-pv-open="0" aria-label={`The ${a.name} and its spot on the map: open full screen to zoom`}>
+        <img src={animalPhoto(a, 'small')} srcset={`${animalPhoto(a, 'small')} 563w, ${animalPhoto(a, 'large')} 848w`} sizes="(min-width: 900px) 420px, 92vw" width="563" height="680" alt={`The ${a.name} in GTA VI, and its spot on the in-game map`} decoding="async" referrerpolicy="no-referrer" />
+        <span class="ad-zoom" aria-hidden="true"><Icon name="plus" size="s" />Tap to zoom</span>
+      </button>
+      <div class="ad-head">
+        <nav class="ad-crumbs" aria-label="Breadcrumb"><a href="/animals">Animals</a><span aria-hidden="true">/</span><span>{a.name}</span></nav>
+        <p class="ad-badges"><span class="ad-badge">{a.kind}</span>{a.secret && <span class="ad-badge ad-badge--hot">No clue, find it yourself</span>}</p>
+        <h1 class="ad-name">{a.name}</h1>
+        <p class="ad-species">{a.species}</p>
+        <p class="ad-place"><Icon name="pin" size={16} />{a.place}</p>
+        <p class="ad-note">{a.note}</p>
+        <dl class="ad-facts">
+          <div><dt>Pays</dt><dd>{a.reward}</dd></div>
+          <div><dt>Who</dt><dd>Jason, from Chapter 2</dd></div>
+          <div><dt>Clue</dt><dd>{a.secret ? 'None' : "Bret's text"}</dd></div>
+        </dl>
+        <div class="ad-actions">
+          <a class="ad-btn ad-btn--fill" href="#where">Where to find it</a>
+          <button type="button" class="ad-btn" data-share aria-label="Share this animal"><Icon name="share" size={18} /><span data-share-label aria-hidden="true">Share</span></button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-share-status></p>
+      </div>
+    </div>
+
+    <section class="ad-sec" id="where" aria-labelledby="where-h">
+      <h2 class="ad-h2" id="where-h">Where to find it</h2>
+      <p class="ad-prose">{a.where}</p>
+      {a.pin
+        ? <div class="ad-map"><FitStoresMap client:visible stores={pin} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of where the ${a.name} is.`} allLabel="Show it" /></div>
+        : <p class="ad-nomap"><Icon name="info" size="s" /><span>Not on our map yet: there's no named place on it for this spot. The picture above shows it on the in-game map.</span></p>}
+    </section>
+
+    <section class="ad-sec" aria-labelledby="how-h">
+      <h2 class="ad-h2" id="how-h">How to unlock it</h2>
+      <p class="ad-prose">{animalUnlock}</p>
+      {a.secret && <p class="ad-prose">The {a.name} is one of the two secret animals: no text from Bret leads to it, so go to its spot.</p>}
+      <p class="ad-small">The rewards are ranges: the top of each is for a clean, pristine kill.</p>
+    </section>
+
+    <section class="ad-sec" aria-labelledby="src-h">
+      <h2 class="ad-h2" id="src-h">Sources</h2>
+      <ul class="ad-src" role="list">
+        <li><a href={animalSource.url} rel="noopener" target="_blank">{animalSource.creator} (@{animalSource.handle}) on X</a><span>The picture and the spot, posted {animalPosted}. The picture loads from X and stays theirs.</span></li>
+        {animalGuides.map((g) => <li><a href={g.url} rel="noopener" target="_blank">{g.name}</a><span>The clue, the unlock and the reward.</span></li>)}
+      </ul>
+    </section>
+
+    <section class="ad-sec" aria-labelledby="more-h">
+      <h2 class="ad-h2" id="more-h">More animals</h2>
+      <ul class="ad-more" role="list">
+        {others.map((o) => (
+          <li><a class="ad-mcard" href={o.href}><span class="ad-mimg"><img src={animalPhoto(o, 'small')} width="563" height="680" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></span><span class="ad-mname">{o.name}</span><span class="ad-mplace">{o.place}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <PhotoViewer photos={[animalPhoto(a)]} name={a.name} player={animalSource.creator} share={`The ${a.name} in GTA VI and where to find it, on The Vice Files`} />
+</Base>
+
+<script>
+  import { initShare } from '../../scripts/share';
+  initShare();
+</script>
+
+<style>
+  .ad-top { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-8); align-items: start; margin-top: var(--space-4); }
+  .ad-pic { position: relative; display: block; padding: 0; border: 0; border-radius: var(--radius-l); overflow: hidden; background: var(--surface-2); aspect-ratio: 848 / 1024; cursor: zoom-in; }
+  .ad-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ad-pic:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .ad-zoom { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px 5px 9px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.72); color: #fff; font-size: 12px; font-weight: 600; }
+  .ad-head { display: grid; gap: var(--space-3); justify-items: start; }
+  .ad-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .ad-crumbs a { color: var(--accent-text); padding-block: 13px; margin-block: -13px; }
+  .ad-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+  .ad-badge { padding: 4px 10px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .ad-badge--hot { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .ad-name { margin: 0; font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; text-transform: uppercase; }
+  .ad-species { margin: 0; font-family: var(--font-script, serif); font-style: italic; font-size: 20px; color: var(--accent-text); }
+  .ad-place { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-weight: 600; }
+  .ad-place :global(.icon) { flex: none; margin-top: 3px; color: var(--text-3); }
+  .ad-note { margin: 0; color: var(--text-2); max-width: 60ch; }
+  .ad-facts { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-2) var(--space-6); margin: var(--space-2) 0 0; }
+  .ad-facts div { display: grid; gap: 2px; }
+  .ad-facts dt { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+  .ad-facts dd { margin: 0; font-weight: 700; }
+  .ad-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+  .ad-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: none; color: var(--text-1); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .ad-btn--fill { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .ad-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .ad-btn:not(.ad-btn--fill):hover { background: var(--surface-2); } }
+  .ad-sec { margin-top: var(--space-12, 48px); max-width: 900px; scroll-margin-top: 96px; }
+  .ad-h2 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1; text-transform: uppercase; }
+  .ad-prose { margin: 0 0 var(--space-3); color: var(--text-2); font-size: 17px; max-width: 65ch; }
+  .ad-small { margin: 0; font-size: var(--text-body-s); color: var(--text-3); }
+  .ad-map { margin-top: var(--space-4); }
+  .ad-nomap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); border: var(--border-w) dashed var(--border-2); color: var(--text-2); font-size: var(--text-body-s); }
+  .ad-nomap :global(.icon) { margin-top: 2px; color: var(--text-3); }
+  .ad-src { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .ad-src li { display: grid; gap: 2px; }
+  .ad-src a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+  .ad-src span { color: var(--text-3); font-size: var(--text-body-s); }
+  .ad-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-5) var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+  .ad-mcard { display: grid; gap: 4px; color: inherit; text-decoration: none; }
+  .ad-mimg { display: block; aspect-ratio: 848 / 1024; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-2); margin-bottom: 4px; }
+  .ad-mimg img { width: 100%; height: 100%; object-fit: cover; }
+  .ad-mname { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 17px; line-height: 1.05; text-transform: uppercase; }
+  .ad-mplace { font-size: 12px; color: var(--text-3); }
+  .ad-mcard:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: var(--radius-m); }
+  @media (hover: hover) and (pointer: fine) { .ad-mcard:hover .ad-mname { color: var(--accent-text); } }
+  @media (max-width: 767px) {
+    .ad-top { grid-template-columns: 1fr; gap: var(--space-5); }
+    .ad-pic { max-width: 420px; width: 100%; }
+    .ad-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); width: 100%; }
+    .ad-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

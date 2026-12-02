@@ -10,7 +10,7 @@ import Icon from '../../components/ui/Icon.astro';
 import { animals, animalSource, animalGuides, animalUnlock, animalPhoto, animalPosted } from '../../lib/animals';
 
 const pinned = animals.filter((a) => a.pin);
-const pins = pinned.map((a) => ({ n: a.n, name: a.name, kind: `${a.kind} · ${a.place}`, x: a.pin!.x, y: a.pin!.y, pieces: [], note: `Pays ${a.reward}.`, href: a.href, linkText: `Open the ${a.name}` }));
+const pins = pinned.map((a) => ({ n: a.n, name: a.name, kind: `${a.kind} · ${a.place}`, x: a.pin!.x, y: a.pin!.y, pieces: [], note: `Pays ${a.reward}.` }));
 const secret = animals.filter((a) => a.secret).length;
 const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of them secret: where each one is, how the hunts unlock and what each pays.`;
 ---
@@ -30,13 +30,14 @@ const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of th
     <ol class="an-grid" role="list">
       {animals.map((a) => (
         <li class="an-card" id={`animal-${a.n}`}>
-          <a class="an-link" href={a.href}>
+          <div class="an-link">
             <span class="an-img"><img src={animalPhoto(a, 'small')} width="563" height="680" alt={`The ${a.name} in GTA VI, and its spot on the in-game map`} loading={a.n <= 4 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />{a.secret && <span class="an-secret">Secret</span>}</span>
             <span class="an-kicker"><span class="an-num">{a.n}</span>{a.kind}</span>
             <span class="an-name">{a.name}</span>
             <span class="an-place"><Icon name="pin" size={14} />{a.place}</span>
             <span class="an-pay">Pays {a.reward}</span>
-          </a>
+            <span class="an-where">{a.where}</span>
+          </div>
           {a.pin ? <button type="button" class="an-show" data-animal={a.n}><Icon name="pin" size="s" />Show on map</button> : <span class="an-nomap">Not on our map yet</span>}
         </li>
       ))}
@@ -84,10 +85,8 @@ const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of th
   .an-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-8) var(--space-5); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
   .an-card { display: grid; gap: var(--space-2); align-content: start; justify-items: start; scroll-margin-top: 96px; }
   .an-link { display: grid; gap: 4px; width: 100%; color: inherit; text-decoration: none; }
-  .an-link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: var(--radius-l); }
   .an-img { position: relative; display: block; aspect-ratio: 848 / 1024; margin-bottom: 6px; border-radius: var(--radius-l); overflow: hidden; background: var(--surface-2); }
-  .an-img img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .an-link:hover .an-img img { scale: 1.03; } .an-link:hover .an-name { color: var(--accent-text); } }
+  .an-img img { width: 100%; height: 100%; object-fit: cover; }
   .an-secret { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .an-kicker { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
   .an-num { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; letter-spacing: 0; }
@@ -95,6 +94,8 @@ const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of th
   .an-place { display: flex; align-items: flex-start; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-2); }
   .an-place :global(.icon) { flex: none; margin-top: 2px; color: var(--text-3); }
   .an-pay { font-size: 13px; color: var(--text-3); }
+  .an-where { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+  .an-card:target .an-img { outline: 2px solid var(--accent); outline-offset: 3px; }
   .an-show { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); color: var(--text-1); font-size: 14px; font-weight: 600; cursor: pointer; }
   @media (hover: hover) and (pointer: fine) { .an-show:hover { background: var(--surface-2); } }
   .an-show:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
@@ -104,5 +105,4 @@ const desc = `All ${animals.length} legendary animals in GTA VI, ${secret} of th
     .an-name { font-size: 18px; }
     .an-show { padding: 0 12px; font-size: 13px; }
   }
-  @media (prefers-reduced-motion: reduce) { .an-img img { transition: none; } }
 </style>

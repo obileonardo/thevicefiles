@@ -50,7 +50,7 @@ const scopes = [
 
   <form class="fs__bar" action="/map" method="get" role="search" data-fs-form>
     <span class="fs__icon" set:html={iconSvg('search' as never, { size: 20 })} />
-    <input class="fs__input" data-fs-input type="search" name="q" placeholder="Ask Leonida: guns, UFOs, old money fits…" aria-label="Search finds, vehicles, weapons and fits, or ask a question" aria-controls="fs-panel" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120" />
+    <input class="fs__input" data-fs-input type="search" name="q" placeholder="Ask Leonida: guns, UFOs, old money fits…" data-short="Ask Leonida anything…" aria-label="Search finds, vehicles, weapons and fits, or ask a question" aria-controls="fs-panel" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120" />
     <kbd class="fs__kbd" aria-hidden="true">/</kbd>
     <button class="fs__go" type="submit" aria-label="Show on the map" set:html={iconSvg('arrow-right' as never, { size: 20 })} />
   </form>
@@ -73,6 +73,10 @@ const scopes = [
     const body = root.querySelector<HTMLElement>('[data-fs-body]')!;
     const scrim = root.querySelector<HTMLElement>('[data-fs-scrim]')!;
     const examples: string[] = JSON.parse(root.querySelector('template[data-fs-examples]')?.innerHTML || '[]');
+    // A phone cuts the long placeholder mid-word ("old m"): the short one there (mobile audit, 2 Dec 2026).
+    const longPh = input.placeholder, narrow = matchMedia('(max-width: 480px)');
+    const fitPh = () => { input.placeholder = narrow.matches ? input.dataset.short || longPh : longPh; };
+    fitPh(); narrow.addEventListener('change', fitPh);
     let items: Item[] | null = null;
     let fitList: FitEntry[] | null = null;
     let pageList: PageEntry[] = [];

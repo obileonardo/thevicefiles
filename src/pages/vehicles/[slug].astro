@@ -1,7 +1,7 @@
 ---
 // One rare vehicle, after gtaviper's vehicle page (Chime's references and review, 1 Dec 2026):
 // a hero over the car's picture with the maker, the name, the game's own label and the real car behind it; then
-// Stats (the game's 0 to 10 bars when a video shows them, and the facts), Description, Location (the spot pinned on a
+// Facts (Chime, 2 Dec 2026: no stat bars, since only one car had a video showing its stat panel), Description, Location (the spot pinned on a
 // window of the map) and the Video, credited to its creator. The picture is a still from a creator's
 // video, credited with its time; the car's picture is not a spoiler, so it always shows. Where it is stays behind the
 // spoiler block until the visitor's chapter setting reaches it.
@@ -21,13 +21,6 @@ const { v } = Astro.props as { v: Vehicle };
 const f = v.f;
 const more = vehicles.filter((x) => x.slug !== v.slug);
 const pic = v.still ?? (cardImage(f) ? { src: cardImage(f)!.src, thumb: cardImage(f)!.thumb } : null);
-const bars: [string, number | null][] = [
-  ['Speed', v.stats?.speed ?? null],
-  ['Acceleration', v.stats?.acceleration ?? null],
-  ['Handling', v.stats?.handling ?? null],
-  ['Off-road handling', v.stats?.offroad ?? null],
-  ['Strength', v.stats?.strength ?? null],
-];
 const facts: [string, string][] = [
   ['Class', classOf(v)],
   ['Manufacturer', v.manufacturer ?? '—'],
@@ -64,26 +57,16 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
     </div>
   </header>
 
-  <nav class="vd-tabs" aria-label="On this page"><a href="#stats">Stats</a><a href="#description">Description</a><a href="#location">Location</a>{video && <a href="#video">Video</a>}</nav>
+  <nav class="vd-tabs" aria-label="On this page"><a href="#facts">Facts</a><a href="#description">Description</a><a href="#location">Location</a>{video && <a href="#video">Video</a>}</nav>
 
-  <section class="vd-sec" id="stats" aria-labelledby="stats-h">
+  <section class="vd-sec" id="facts" aria-labelledby="facts-h">
     <div class="vd-statgrid">
       <figure class="vd-shot">
         {pic ? <img src={pic.src} alt={`${v.name}, from the creator's video`} width="1280" height="720" loading="lazy" decoding="async" /> : <span class="vd-glow">No picture yet</span>}
         {v.still && <figcaption>Still: <a href={`${v.still.video}${v.still.video.includes('?') ? '&' : '?'}t=${v.still.at.split(':').reduce((a, b) => a * 60 + Number(b), 0)}`} target="_blank" rel="noopener">{v.still.creator}'s video, {v.still.at}</a></figcaption>}
       </figure>
       <div>
-        <h2 class="vd-script" id="stats-h">Stats</h2>
-        <ul class="vd-bars" role="list">
-          {bars.map(([k, val]) => (
-            <li class:list={{ 'is-empty': val === null }}>
-              <span class="vd-bars__k">{k}</span>
-              <span class="vd-bars__v tabular">{val === null ? '—' : val.toFixed(1)}</span>
-              <span class="vd-bars__track" aria-hidden="true"><span style={`width:${val === null ? 0 : val * 10}%`}></span></span>
-            </li>
-          ))}
-        </ul>
-        <p class="vd-small">{v.stats ? <>The game's own bars, out of 10, from {v.stats.source.what} in <a href={v.stats.source.video} target="_blank" rel="noopener">{v.stats.source.creator}'s video</a> at {v.stats.source.at}.</> : <>Not measured yet: no video we have shows this car's stat panel. Seen it at a Pay 'n' Spray? <a href="/corrections">Tell us</a>.</>}</p>
+        <h2 class="vd-script" id="facts-h">Facts</h2>
         <dl class="vd-facts">
           {facts.map(([k, val]) => <div class:list={{ 'is-empty': val === '—' }}><dt>{k}</dt><dd>{val}</dd></div>)}
         </dl>
@@ -178,13 +161,6 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
   .vd-shot figcaption { margin-top: 8px; font-size: 12px; color: var(--text-3); }
   .vd-shot figcaption a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
   .vd-glow { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--radius-m); background: var(--glow-hero), var(--surface-2); color: var(--text-2); }
-  .vd-bars { display: grid; gap: var(--space-4); margin-top: var(--space-5, 20px); }
-  .vd-bars li { display: grid; grid-template-columns: 1fr auto; row-gap: 8px; }
-  .vd-bars__k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
-  .vd-bars__v { font-weight: 700; color: var(--text-1); }
-  .vd-bars__track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--surface-3, var(--surface-2)); overflow: hidden; }
-  .vd-bars__track span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #fff)); }
-  .vd-bars .is-empty .vd-bars__v { color: var(--text-3); }
   .vd-small { margin-top: var(--space-3); font-size: 13px; line-height: 1.45; color: var(--text-3); }
   .vd-small a, .vd-creditbox a, .vd-credit a { color: var(--accent-text); }
   .vd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: var(--space-6); border-radius: var(--radius-m); overflow: hidden; background: var(--border-1); border: var(--border-w) solid var(--border-1); }

@@ -6848,5 +6848,61 @@
     "notes": "Slizzy says no alarm or tracker is listed for it.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "gold-rope-infernus-ambrosia",
+    "slug": "gold-rope-infernus-ambrosia",
+    "title": "Gold Rope Infernus under a carport in Ambrosia",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Ambrosia, Kelly County (a house carport)",
+    "region_ids": [
+      "ambrosia",
+      "kelly-county"
+    ],
+    "location_description": "Under the carport of a wooden house on a waterside street in Ambrosia, with people sitting out front. It needs the Key Cloner from Chapter 3, it is alarmed and it has an advanced tracker.",
+    "pin": {
+      "x": 3208,
+      "y": 2823
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ambrosia, matched to the in-game map in https://www.youtube.com/watch?v=CFKKzDZjb6g at 0:04",
+    "summary": "A black Pegassi Infernus wrapped in gold rope chains, with dollar-sign wheels. Trophy Tom lists it as number 8 of 15 in the game's Blinged Up set.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=CFKKzDZjb6g",
+      "creator": "Trophy Tom",
+      "source_id": "yt-trophy-tom"
+    },
+    "sources": [
+      {
+        "source_id": "yt-trophy-tom",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=CFKKzDZjb6g",
+        "creator": "Trophy Tom",
+        "published": "2026-11-20",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-6ixcl1ps",
+        "type": "x",
+        "url": "https://x.com/6ixCL1PS/status/2127810108558303531",
+        "creator": "SIX CLIPS",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Trophy Tom's card: access Key Cloner (Chapter 3), security alarmed, tracker advanced.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

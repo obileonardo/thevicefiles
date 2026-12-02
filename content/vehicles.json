@@ -581,6 +581,32 @@
     "creator": "Slizzy",
     "url": "https://www.youtube.com/watch?v=g5OtaNudOnI"
    }
+  },
+  {
+   "find": "gold-rope-infernus-ambrosia",
+   "manufacturer": "Pegassi",
+   "model": "Gold Rope Infernus",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pegassi Gold Rope Infernus",
+   "still": {
+    "src": "/vehicles/gold-rope-infernus-ambrosia.jpg",
+    "thumb": "/vehicles/gold-rope-infernus-ambrosia-640.jpg",
+    "creator": "Trophy Tom",
+    "video": "https://www.youtube.com/watch?v=CFKKzDZjb6g",
+    "at": "0:48"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Trophy Tom",
+    "url": "https://www.youtube.com/watch?v=CFKKzDZjb6g"
+   }
   }
  ]
 }

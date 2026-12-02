@@ -111,7 +111,8 @@
     "notes": "One of the five counties shown on the in-game and official map. GTA6Info gives no region-to-county mapping.",
     "evidence_finds": [
       "ufo-abduction-port-gellhorn",
-      "truth-justice-caracara-june-warehouse"
+      "truth-justice-caracara-june-warehouse",
+      "gold-rope-infernus-ambrosia"
     ],
     "updated_at": "2026-11-23"
   },
@@ -369,7 +370,8 @@
     "research_ref": "research/gta6-world.md sections 3 and 5",
     "notes": "Conflict: GTABase (fetched 2026-11-23) gives Final Chapter MC territory as \"Ambrosia County, Leonida\" and one fan site lists Ambrosia as a county, but Wikipedia, GTA6Info and the official map show only five counties without Ambrosia. A Lake Okeechobee sugar-country analogue is a research inference, not sourced, so real_world_analogue is null.",
     "evidence_finds": [
-      "gauntlet-hellfire-hamlet"
+      "gauntlet-hellfire-hamlet",
+      "gold-rope-infernus-ambrosia"
     ],
     "updated_at": "2026-11-23"
   },

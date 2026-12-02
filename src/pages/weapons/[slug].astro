@@ -88,14 +88,6 @@ const facts: [string, string][] = [
     </section>
   )}
 
-  <section class="wd-sec" aria-labelledby="src-h">
-    <h2 class="wd-script" id="src-h">Sources</h2>
-    <div class="wd-creditbox">
-      <p><Verification level={f.verification} /> <span class="wd-small">{verificationNote[f.verification] ?? ''}</span></p>
-      {credits.length > 0 && <p>From {credits.join(', ')}. All {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${w.slug}`}>find page</a>.</p>}
-    </div>
-  </section>
-
   {more.length > 0 && (
     <section class="wd-sec" aria-labelledby="more-h">
       <h2 class="wd-h2" id="more-h">More unique weapons</h2>
@@ -104,6 +96,14 @@ const facts: [string, string][] = [
       </ul>
     </section>
   )}
+
+  <section class="wd-sec" aria-labelledby="src-h">
+    <h2 class="wd-h3" id="src-h">Sources</h2>
+    <div class="wd-creditbox">
+      <p><Verification level={f.verification} /> <span class="wd-small">{verificationNote[f.verification] ?? ''}</span></p>
+      {credits.length > 0 && <p>From {credits.join(', ')}. All {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${w.slug}`}>find page</a>.</p>}
+    </div>
+  </section>
 </Base>
 
 <script>
@@ -152,4 +152,6 @@ const facts: [string, string][] = [
   @media (max-width: 1023px) { .wd-about { grid-template-columns: 1fr; } }
   @media (max-width: 767px) { .wd-hero { border-radius: var(--radius-m); } .wd-hero__in { padding: 0 var(--space-5, 20px); } }
   .wd-crumbs a { padding-block: 13px; margin-block: -13px; } /* a 44px tap area without moving anything (mobile audit, 2 Dec 2026) */
+  /* Sources close the page, quietly (Chime, 2 Dec 2026: "Sources should always be under ... Let it not be the main thing"). */
+  .wd-h3 { margin: 0 0 var(--space-3); font-size: var(--text-body); font-weight: 700; color: var(--text-2); }
 </style>

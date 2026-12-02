@@ -133,14 +133,6 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
     </section>
   )}
 
-  <section class="vd-sec" aria-labelledby="credit-h">
-    <h2 class="vd-script" id="credit-h">Sources</h2>
-    <div class="vd-creditbox">
-      <p><Verification level={f.verification} /> <span class="vd-small">{verificationNote[f.verification] ?? ''}</span></p>
-      {credits.length > 0 && <p>From {credits.join(', ')}. All {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${v.slug}`}>find page</a>.</p>}
-    </div>
-  </section>
-
   {more.length > 0 && (
     <section class="vd-sec" aria-labelledby="more-h">
       <h2 class="vd-h2" id="more-h">More rare rides</h2>
@@ -149,6 +141,14 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
       </ul>
     </section>
   )}
+
+  <section class="vd-sec" aria-labelledby="credit-h">
+    <h2 class="vd-h3" id="credit-h">Sources</h2>
+    <div class="vd-creditbox">
+      <p><Verification level={f.verification} /> <span class="vd-small">{verificationNote[f.verification] ?? ''}</span></p>
+      {credits.length > 0 && <p>From {credits.join(', ')}. All {f.sources.length} {f.sources.length === 1 ? 'source' : 'sources'} on the <a href={`/finds/${v.slug}`}>find page</a>.</p>}
+    </div>
+  </section>
 </Base>
 
 <script>
@@ -233,4 +233,6 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
     .vd-tabs { overflow-x: auto; max-width: 100%; }
   }
   .vd-crumbs a { padding-block: 13px; margin-block: -13px; } /* a 44px tap area without moving anything (mobile audit, 2 Dec 2026) */
+  /* Sources close the page, quietly (Chime, 2 Dec 2026: "Sources should always be under ... Let it not be the main thing"). */
+  .vd-h3 { margin: 0 0 var(--space-3); font-size: var(--text-body); font-weight: 700; color: var(--text-2); }
 </style>

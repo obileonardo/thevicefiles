@@ -7316,5 +7316,70 @@
     "notes": "Not pinned: our map has no label for the Industrial Weed Grow yet. The picture is the game's weapon screen from WoW Quests' video. A different gun from the Double Cross Vatra.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "marabunta-grande-type9-m7-weed-grow",
+    "slug": "marabunta-grande-type9-m7-weed-grow",
+    "title": "Marabunta Grande Type 9, the gold SMG at the M7 weed grow",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Lake Tallaloko, East Lummox County (M7 Weed Grow)",
+    "region_ids": [
+      "lummox-county",
+      "lake-tallaloko"
+    ],
+    "location_description": "The M7 Weed Grow, a robbery opportunity on the north-east shore of Lake Tallaloko in East Lummox County. Get into the compound and work through to the back room of the main building: the SMG is on the workbench.",
+    "pin": {
+      "x": 3591,
+      "y": 1516
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Lake Tallaloko, from Open GTA 6 Map's place label; the sources place it on the lake's north-east shore, not at an exact spot",
+    "summary": "A gold-plated machine pistol; the game's own description says it was stolen from M7 at a large weed farm near Lake Tallaloko. The Verdant Buccaneer lowrider is parked in the same compound.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=gbZOf1X4ixc",
+      "creator": "100% Guides",
+      "source_id": "yt-100-guides"
+    },
+    "sources": [
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=gbZOf1X4ixc",
+        "creator": "100% Guides",
+        "published": "2026-11-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-wow-quests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=eZOeYT7YJH8",
+        "creator": "WoW Quests",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

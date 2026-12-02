@@ -150,7 +150,7 @@ const total = safe.length;
               </div>
             </div>
             <ul class="ex__row" role="list" data-row>
-              {animals.map((a) => <li class="ex__item ex__item--fit"><a class="ex__fit" href={a.href}><img src={animalPhoto(a, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{a.name}</span><span class="ex__fitby">{a.place}</span></a></li>)}
+              {animals.map((a) => <li class="ex__item ex__item--fit"><a class="ex__fit" href={a.spot}><img src={animalPhoto(a, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{a.name}</span><span class="ex__fitby">{a.place}</span></a></li>)}
             </ul>
           </div>
         )}

@@ -449,7 +449,8 @@ const scopes = [
     gap: var(--space-2);
     width: min(640px, calc(100% - 32px));
     height: var(--btn-h-xl);
-    margin: 0 auto max(16px, env(safe-area-inset-bottom, 0px));
+    /* The same gap under the bar as over the header island (Chime, 2 Dec 2026: "the same space of the navbar"). */
+    margin: 0 auto calc(var(--island-top) + env(safe-area-inset-bottom, 0px));
     padding: 0 6px 0 18px;
     border-radius: var(--radius-full);
     background: var(--glass-fill-strong);
@@ -539,7 +540,7 @@ const scopes = [
   .fs__note--s { font-size: 12px; color: var(--text-3); padding-top: 0; }
 
   @media (max-width: 767px) {
-    .fs__bar { width: calc(100% - 24px); margin-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+    .fs__bar { width: calc(100% - 24px); }
     .fs__kbd { display: none; }
     .fs__panel { width: calc(100% - 16px); max-height: 70vh; }
     .fs__item { width: 150px; }
@@ -547,7 +548,7 @@ const scopes = [
 </style>
 <style is:global>
   /* Room under the footer so the floating bar never covers its last line. */
-  body.has-fs .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-fs .site-footer { padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 24px + env(safe-area-inset-bottom, 0px)); }
   /* The open menu has its own search: the bar steps aside so it doesn't sit on the menu's last links (mobile audit, 2 Dec 2026). */
   body:has(.site-header[data-menu]) .fs { display: none; }
 </style>

@@ -5,7 +5,7 @@
 // server and are credited and linked to the post (docs/LEGAL.md: embed, never re-host). Tapping a picture opens it full
 // screen to zoom (PhotoViewer); "Show on map" opens the salon on the map, and the salon's card on the map links back to
 // its looks. A row of links in the tab style switches between the characters' pages (pages/fits/hair.astro is Lucia's,
-// pages/fits/hair/jason.astro Jason's).
+// pages/fits/hair/jason.astro Jason's). Order (Chime, 2 Dec 2026, as on /animals): the salons, the map, then the sources.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../site/PageHead.astro';
 import FitStoresMap from './FitStoresMap';
@@ -32,12 +32,6 @@ const cards = salons.map((s) => ({ ...s, pics: s.photos.map((id) => ({ id, i: k+
   <nav class="tabs__list lh-who" aria-label="Whose hair">
     {hairPeople.map((p) => <a class="tabs__tab" href={p.href} aria-current={p.slug === person.slug ? 'page' : undefined}>{p.character}</a>)}
   </nav>
-  <p class="lh-credit"><Icon name="info" size="s" /><span>Pictures by {hairSource.creator}, <a href={hairSource.url} rel="noopener" target="_blank">@{hairSource.handle} on X</a>, posted {posted}. They load from X and stay theirs.</span></p>
-
-  <section class="lh-sec" aria-labelledby="lh-where">
-    <h2 id="lh-where" class="lh-h2">Where the salons are</h2>
-    <div id="lh-map"><FitStoresMap client:visible stores={pins} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of the ${salons.length} salons where ${who}'s hairstyles were seen.`} allLabel="All salons" /></div>
-  </section>
 
   <section class="lh-sec" aria-labelledby="lh-salons">
     <h2 id="lh-salons" class="lh-h2">The salons</h2>
@@ -63,6 +57,16 @@ const cards = salons.map((s) => ({ ...s, pics: s.photos.map((id) => ({ id, i: k+
       ))}
     </ol>
   </section>
+
+  <section class="lh-sec" aria-labelledby="lh-where">
+    <h2 id="lh-where" class="lh-h2">Where the salons are</h2>
+    <div id="lh-map"><FitStoresMap client:visible stores={pins} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of the ${salons.length} salons where ${who}'s hairstyles were seen.`} allLabel="All salons" /></div>
+  </section>
+
+  <section class="lh-sec lh-src" aria-labelledby="lh-src">
+    <h2 id="lh-src" class="lh-h3">Sources</h2>
+    <p>Pictures by {hairSource.creator}, <a href={hairSource.url} rel="noopener" target="_blank">@{hairSource.handle} on X</a>, posted {posted}. They load from X and stay theirs.</p>
+  </section>
   <PhotoViewer photos={hairPhotos.map((p) => xPhoto(p.id))} name={`${who}'s hair`} player={hairSource.creator} share={`${who}'s hairstyles in GTA VI, salon by salon, on The Vice Files`} />
 </Base>
 
@@ -87,9 +91,11 @@ const cards = salons.map((s) => ({ ...s, pics: s.photos.map((id) => ({ id, i: k+
   .lh-who .tabs__tab[aria-current='page'] { color: var(--text-1); }
   .lh-who .tabs__tab[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--tab-underline); border-radius: var(--radius-full); background: var(--accent-ink); }
   .lh-who .tabs__tab:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-  .lh-credit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; max-width: 820px; margin-top: var(--space-4); font-size: var(--text-body-s); color: var(--text-2); }
-  .lh-credit :global(.icon) { flex: none; margin-top: 2px; color: var(--text-3); }
-  .lh-credit a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+  /* Sources close the page (Chime, 2 Dec 2026: "Sources should always be under"). */
+  .lh-src { max-width: 820px; color: var(--text-3); font-size: var(--text-body-s); }
+  .lh-src p { margin: var(--space-2) 0 0; }
+  .lh-src a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+  .lh-h3 { font-size: var(--text-body); font-weight: 700; color: var(--text-2); }
   .lh-sec { margin-top: var(--space-10); }
   .lh-h2 { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1; text-transform: uppercase; }
   .lh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--space-8) var(--space-6); margin: var(--space-6) 0 0; padding: 0; list-style: none; }

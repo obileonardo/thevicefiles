@@ -350,6 +350,32 @@
     "creator": "HarryNinetyFour",
     "url": "https://www.youtube.com/watch?v=_3HEth1ZsJM"
    }
+  },
+  {
+   "find": "bloodless-jugular-belleville",
+   "manufacturer": "Ocelot",
+   "model": "Jugular",
+   "year": null,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": "Gamer Guru calls this one the Bloodless Jugular; Play With Muteeb and Kibbles Gaming just say Ocelot Jugular.",
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/bloodless-jugular-belleville.jpg",
+    "thumb": "/vehicles/bloodless-jugular-belleville-640.jpg",
+    "creator": "Gamer Guru",
+    "video": "https://www.youtube.com/watch?v=F6Bqz5NHfFM",
+    "at": "0:51"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Gamer Guru",
+    "url": "https://www.youtube.com/watch?v=F6Bqz5NHfFM"
+   }
   }
  ]
 }

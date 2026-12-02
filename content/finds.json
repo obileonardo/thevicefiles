@@ -7381,5 +7381,79 @@
     "notes": null,
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "little-friend-w10-sunlite-motel",
+    "slug": "little-friend-w10-sunlite-motel",
+    "title": "Little Friend W-10, the Scarface SMG at the Sunlite Motel",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ocean Beach, Vice Beach (Sunlite Motel)",
+    "region_ids": [
+      "ocean-beach",
+      "vice-beach"
+    ],
+    "location_description": "The Sunlite Motel on the Ocean Beach seafront, next to the Atlantis Hotel. Between 12:00 and 1:00 PM game time, try the locked upstairs room door, then take the far stairs back down to the street to trigger a short scene. The door is then open, and the SMG lies inside the room. It is free.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; the sources name the Sunlite Motel in Ocean Beach, next to the Atlantis Hotel, not an exact spot",
+    "summary": "A suppressed micro SMG named after Tony Montana's \"say hello to my little friend\", in a recreation of the chainsaw-scene motel room from Scarface (1983).",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=kAg2NUZ8aiU",
+      "creator": "What the Vice?",
+      "source_id": "yt-what-the-vice"
+    },
+    "sources": [
+      {
+        "source_id": "yt-what-the-vice",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=kAg2NUZ8aiU",
+        "creator": "What the Vice?",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=hLwhi1rG6O4",
+        "creator": "100% Guides",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-xgarbett",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=K5lJgzuGQZ4",
+        "creator": "xGarbett",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The game's location label reads Sunlite Motel; one guide calls it Bobby Hurricane's.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

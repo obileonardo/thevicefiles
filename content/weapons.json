@@ -226,6 +226,20 @@
     "video": "https://www.youtube.com/watch?v=gbZOf1X4ixc",
     "at": "0:28"
    }
+  },
+  {
+   "find": "little-friend-w10-sunlite-motel",
+   "name": "Little Friend W-10",
+   "kind": "Micro SMG",
+   "in_game_name": "Little Friend W-10 SMG",
+   "maker": null,
+   "still": {
+    "src": "/weapons/little-friend-w10-sunlite-motel.jpg",
+    "thumb": "/weapons/little-friend-w10-sunlite-motel-640.jpg",
+    "creator": "What the Vice?",
+    "video": "https://www.youtube.com/watch?v=kAg2NUZ8aiU",
+    "at": "1:28"
+   }
   }
  ]
 }

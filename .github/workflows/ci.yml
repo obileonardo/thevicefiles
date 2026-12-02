@@ -92,7 +92,9 @@ jobs:
           public/vehicles/driveshaft-youga-north-leonard.jpg
           public/vehicles/driveshaft-youga-north-leonard-640.jpg
           public/vehicles/burnished-alvino-starfish-island.jpg
-          public/vehicles/burnished-alvino-starfish-island-640.jpg'
+          public/vehicles/burnished-alvino-starfish-island-640.jpg
+          public/vehicles/splattered-vitello-capri.jpg
+          public/vehicles/splattered-vitello-capri-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

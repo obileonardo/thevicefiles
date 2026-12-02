@@ -11,7 +11,7 @@ import Spoiler from '../../components/Spoiler.astro';
 import Verification from '../../components/Verification.astro';
 import RideCard from '../../components/rides/RideCard.astro';
 import RideLocationMap from '../../components/rides/RideLocationMap';
-import { vehicles, classOf, yesNo, type Vehicle } from '../../lib/vehicles';
+import { vehicles, classOf, type Vehicle } from '../../lib/vehicles';
 import { cardImage, verificationNote } from '../../lib/finds';
 
 export function getStaticPaths() {
@@ -21,16 +21,26 @@ const { v } = Astro.props as { v: Vehicle };
 const f = v.f;
 const more = vehicles.filter((x) => x.slug !== v.slug);
 const pic = v.still ?? (cardImage(f) ? { src: cardImage(f)!.src, thumb: cardImage(f)!.thumb } : null);
-const facts: [string, string][] = [
-  ['Class', classOf(v)],
-  ['Manufacturer', v.manufacturer ?? '—'],
-  ['Model year', v.year ?? '—'],
-  ['Seats', v.seats !== null ? String(v.seats) : '—'],
-  ['Tracker', yesNo(v.tracker)],
-  ['Key Cloner needed', yesNo(v.key_cloner)],
+// The vehicle file (Chime, 2 Dec 2026: the old grid of boxes was too generic). Only facts a source gives are rows;
+// the rest are named once under "Not on file yet".
+const fileNo = String(vehicles.indexOf(v) + 1).padStart(2, '0');
+const fileOf = String(vehicles.length).padStart(2, '0');
+const rows: [string, string | null][] = [
+  ['Manufacturer', v.manufacturer ?? null],
+  ['Model', v.model],
+  ['Model year', v.year ?? null],
+  ['Class', v.class ?? null],
+  ['Seats', v.seats != null ? String(v.seats) : null],
   ['Edition', v.edition ?? 'Every edition'],
   ['Available from', f.chapter_gate ?? 'The start'],
 ];
+const known = rows.filter((r): r is [string, string] => r[1] !== null);
+const checks: { label: string; good: boolean }[] = [
+  ...(v.tracker === null ? [] : [{ label: v.tracker ? 'Has a tracker' : 'No tracker', good: !v.tracker }]),
+  ...(v.key_cloner === null ? [] : [{ label: v.key_cloner ? 'Key Cloner needed' : 'No Key Cloner needed', good: !v.key_cloner }]),
+];
+const missing = [...rows.filter((r) => r[1] === null).map((r) => r[0]), ...(v.tracker === null ? ['Tracker'] : []), ...(v.key_cloner === null ? ['Key Cloner'] : [])];
+const stamp = f.verification === 'multi-source' ? 'Confirmed' : f.verification === 'single-source' ? 'One source' : f.verification === 'rumor' ? 'Unconfirmed' : null;
 const video = v.video ?? (f.clip ? { creator: f.clip.creator ?? 'the creator', url: f.clip.url } : null);
 const credits = [...new Set([f.clip?.creator, ...f.sources.map((s) => s.creator)].filter(Boolean))] as string[];
 const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
@@ -66,10 +76,21 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
         {v.still && <figcaption>Still: <a href={`${v.still.video}${v.still.video.includes('?') ? '&' : '?'}t=${v.still.at.split(':').reduce((a, b) => a * 60 + Number(b), 0)}`} target="_blank" rel="noopener">{v.still.creator}'s video, {v.still.at}</a></figcaption>}
       </figure>
       <div>
-        <h2 class="vd-script" id="facts-h">Facts</h2>
-        <dl class="vd-facts">
-          {facts.map(([k, val]) => <div class:list={{ 'is-empty': val === '—' }}><dt>{k}</dt><dd>{val}</dd></div>)}
-        </dl>
+        <article class="vd-file" aria-labelledby="facts-h">
+          <h2 class="vd-file__tab" id="facts-h"><span>Vehicle file</span><span class="tabular">No. {fileNo} / {fileOf}</span></h2>
+          <div class="vd-file__body">
+            {stamp && <p class="vd-file__stamp" title={verificationNote[f.verification] ?? ''}>{stamp}</p>}
+            <dl class="vd-file__rows">
+              {known.map(([k, val]) => <div><dt>{k}</dt><span class="vd-file__lead" aria-hidden="true"></span><dd>{val}</dd></div>)}
+            </dl>
+            {checks.length > 0 && (
+              <ul class="vd-file__checks" role="list">
+                {checks.map((c) => <li class:list={{ 'is-good': c.good }}><span aria-hidden="true"></span>{c.label}</li>)}
+              </ul>
+            )}
+            {missing.length > 0 && <p class="vd-file__missing">Not on file yet: {missing.join(', ')}. Know it? <a href="/corrections">Tell us</a>.</p>}
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -163,11 +184,26 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
   .vd-glow { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--radius-m); background: var(--glow-hero), var(--surface-2); color: var(--text-2); }
   .vd-small { margin-top: var(--space-3); font-size: 13px; line-height: 1.45; color: var(--text-3); }
   .vd-small a, .vd-creditbox a, .vd-credit a { color: var(--accent-text); }
-  .vd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: var(--space-6); border-radius: var(--radius-m); overflow: hidden; background: var(--border-1); border: var(--border-w) solid var(--border-1); }
-  .vd-facts div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--surface-1); }
-  .vd-facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
-  .vd-facts dd { font-weight: 700; font-size: 16px; color: var(--text-1); }
-  .vd-facts .is-empty dd { color: var(--text-3); }
+
+  /* The vehicle file: a case-file folder like our logo (Case File, LG5). A pink tab with the file number, a dotted
+     leader to each known fact, the source stamp tilted at --tilt, and the yes/no checks as tags. */
+  .vd-file { margin: 0; }
+  .vd-file__tab { display: inline-flex; gap: 14px; align-items: center; height: 30px; padding: 0 16px; border-radius: var(--radius-s) var(--radius-s) 0 0; background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+  .vd-file__tab span + span { opacity: 0.7; }
+  .vd-file__body { position: relative; padding: var(--space-6) var(--space-6) var(--space-5, 20px); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); background: var(--surface-1); border: var(--border-w) solid var(--border-1); border-top: 3px solid var(--accent); }
+  .vd-file__stamp { position: absolute; top: -17px; right: 24px; background: var(--surface-1); padding: 4px 10px; border: 2px solid var(--accent-text); border-radius: var(--radius-xs); color: var(--accent-text); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; transform: rotate(calc(-1 * var(--tilt))); opacity: 0.9; }
+  .vd-file__rows { display: grid; gap: 14px; }
+  .vd-file__rows div { display: flex; align-items: baseline; gap: 10px; }
+  .vd-file__lead { flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--border-1); transform: translateY(-4px); }
+  .vd-file__rows dt { flex: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .vd-file__rows dd { flex: none; max-width: 60%; margin: 0; font-weight: 700; font-size: 16px; text-align: right; color: var(--text-1); }
+  .vd-file__checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-6); padding-top: var(--space-5, 20px); border-top: var(--border-w) solid var(--rule-soft); }
+  .vd-file__checks li { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: var(--radius-full); background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--text-1); }
+  .vd-file__checks li span { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+  .vd-file__checks li.is-good { background: var(--accent-tint); }
+  .vd-file__checks li.is-good span { background: var(--accent); }
+  .vd-file__missing { margin-top: var(--space-4); font-size: 13px; line-height: 1.45; color: var(--text-3); }
+  .vd-file__missing a { color: var(--accent-text); }
 
   .vd-prose { max-width: 70ch; margin-top: var(--space-4); display: grid; gap: var(--space-3); font-size: var(--text-body-l); line-height: var(--leading-body); color: var(--text-2); }
   .vd-note { font-size: 14px; color: var(--text-3); }
@@ -180,6 +216,8 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
 
   @media (max-width: 1023px) { .vd-statgrid { grid-template-columns: 1fr; } }
   @media (max-width: 767px) {
+    .vd-file__body { padding: var(--space-5, 20px) var(--space-4); }
+    .vd-file__stamp { position: static; display: inline-block; margin-bottom: var(--space-4); }
     .vd-hero { min-height: 460px; border-radius: var(--radius-m); }
     .vd-hero__in { padding: 0 var(--space-5, 20px); }
     .vd-tabs { overflow-x: auto; max-width: 100%; }

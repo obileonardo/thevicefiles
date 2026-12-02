@@ -188,6 +188,9 @@ Filter chip, 34 high (40 with `touch`). `selected` turns it into the white pill 
 ### Card (`ui/Card.astro`)
 One card style: 16:9 media (radius 12, 1px edge), then pink caps kicker, title (17/600, two lines max) and meta (one line). `framed` puts it on `--surface-1` with a border and 16 padding. `line` gives Unseen Studio's caption (home Selected finds): no kicker line, the title (20/600) and meta (20/400, `--text-2`) on one line each with an ellipsis, an arrow at the right and a `--rule-soft` rule 8px under; hover lifts the media 4px and nudges the arrow. Without an image the media shows the sunrise glow with the kicker in display caps. `href` makes the whole card one link; `srcset` and `sizes` pass to the image.
 
+### Vehicle file (`pages/vehicles/[slug].astro`)
+Chime, 2 Dec 2026, replacing the grid of fact boxes ("too generic"): the facts of a rare vehicle as a case file, after our Case File logo (LG5). A pink folder tab (`--accent`, mono caps, `--tracking-wide`) reads "Vehicle file" and the number in the list; the body is `--surface-1` with a 3px pink top edge and radius 16 (square under the tab). Each known fact is a row: mono caps label, a dotted leader in `--border-1`, the value (16/700) at the right. The source level is a stamp (2px `--accent-text` outline, tilted `-var(--tilt)`) on the top edge, or above the rows on the phone. Yes/no facts (tracker, Key Cloner) are pill tags, pink-tinted when they help the player. Unknown facts are never shown as dashes: they are named once in a "Not on file yet" line with a link to corrections. No stat bars (only one car had a source for them).
+
 ### Tabs (`ui/Tabs.astro`)
 Underline tabs: caps labels with 0.1em tracking, active at full text colour with a 3px pink underline that moves to the new tab, a hairline under the row. Panels are named slots; keyboard arrows, Home and End work. Content swaps without sliding.
 ```astro

@@ -1,7 +1,8 @@
 ---
 // One legendary animal (Chime, 2 Dec 2026: an animal section, and every item shareable on its own): the post's picture
 // of it with its spot on the in-game map (tap to zoom), where it is in words, a window of our map when its spot matches
-// a named place, how the hunts unlock, what it pays, the sources, a Share button and the other animals.
+// a named place, how the hunts unlock, what it pays, the sources, a Share button and the other animals. Order (Chime, 2
+// Dec 2026): the animal, how to unlock it, more animals, then where it is with the map, and the sources last.
 import Base from '../../layouts/Base.astro';
 import FitStoresMap from '../../components/fits/FitStoresMap';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
@@ -43,13 +44,8 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
       </div>
     </div>
 
-    <section class="ad-sec" id="where" aria-labelledby="where-h">
-      <h2 class="ad-h2" id="where-h">Where to find it</h2>
-      <p class="ad-prose">{a.where}</p>
-      {a.pin
-        ? <div class="ad-map"><FitStoresMap client:visible stores={pin} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of where the ${a.name} is.`} allLabel="Show it" /></div>
-        : <p class="ad-nomap"><Icon name="info" size="s" /><span>Not on our map yet: there's no named place on it for this spot. The picture above shows it on the in-game map.</span></p>}
-    </section>
+
+
 
     <section class="ad-sec" aria-labelledby="how-h">
       <h2 class="ad-h2" id="how-h">How to unlock it</h2>
@@ -58,20 +54,28 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
       <p class="ad-small">The rewards are ranges: the top of each is for a clean, pristine kill.</p>
     </section>
 
-    <section class="ad-sec" aria-labelledby="src-h">
-      <h2 class="ad-h2" id="src-h">Sources</h2>
-      <ul class="ad-src" role="list">
-        <li><a href={animalSource.url} rel="noopener" target="_blank">{animalSource.creator} (@{animalSource.handle}) on X</a><span>The picture and the spot, posted {animalPosted}. The picture loads from X and stays theirs.</span></li>
-        {animalGuides.map((g) => <li><a href={g.url} rel="noopener" target="_blank">{g.name}</a><span>The clue, the unlock and the reward.</span></li>)}
-      </ul>
-    </section>
-
     <section class="ad-sec" aria-labelledby="more-h">
       <h2 class="ad-h2" id="more-h">More animals</h2>
       <ul class="ad-more" role="list">
         {others.map((o) => (
           <li><a class="ad-mcard" href={o.href}><span class="ad-mimg"><img src={animalPhoto(o, 'small')} width="563" height="680" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></span><span class="ad-mname">{o.name}</span><span class="ad-mplace">{o.place}</span></a></li>
         ))}
+      </ul>
+    </section>
+
+    <section class="ad-sec" id="where" aria-labelledby="where-h">
+      <h2 class="ad-h2" id="where-h">Where to find it</h2>
+      <p class="ad-prose">{a.where}</p>
+      {a.pin
+        ? <div class="ad-map"><FitStoresMap client:visible stores={pin} pieces={[]} openMapUrl="/open-map.json" fullMapHref="/map" label={`Map of where the ${a.name} is.`} allLabel="Show it" /></div>
+        : <p class="ad-nomap"><Icon name="info" size="s" /><span>Not on our map yet: there's no named place on it for this spot. The picture above shows it on the in-game map.</span></p>}
+    </section>
+
+    <section class="ad-sec" aria-labelledby="src-h">
+      <h2 class="ad-h3" id="src-h">Sources</h2>
+      <ul class="ad-src" role="list">
+        <li><a href={animalSource.url} rel="noopener" target="_blank">{animalSource.creator} (@{animalSource.handle}) on X</a><span>The picture and the spot, posted {animalPosted}. The picture loads from X and stays theirs.</span></li>
+        {animalGuides.map((g) => <li><a href={g.url} rel="noopener" target="_blank">{g.name}</a><span>The clue, the unlock and the reward.</span></li>)}
       </ul>
     </section>
   </article>
@@ -111,6 +115,8 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
   @media (hover: hover) and (pointer: fine) { .ad-btn:not(.ad-btn--fill):hover { background: var(--surface-2); } }
   .ad-sec { margin-top: var(--space-12, 48px); max-width: 900px; scroll-margin-top: 96px; }
   .ad-h2 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1; text-transform: uppercase; }
+  /* Sources close the page, quietly (Chime, 2 Dec 2026: "Nobody cares about sources"). */
+  .ad-h3 { margin: 0 0 var(--space-2); font-size: var(--text-body); font-weight: 700; color: var(--text-2); }
   .ad-prose { margin: 0 0 var(--space-3); color: var(--text-2); font-size: 17px; max-width: 65ch; }
   .ad-small { margin: 0; font-size: var(--text-body-s); color: var(--text-3); }
   .ad-map { margin-top: var(--space-4); }

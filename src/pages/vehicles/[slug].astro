@@ -162,7 +162,7 @@ const mapHref = `/map?find=${encodeURIComponent(v.slug)}`;
   .vd-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 12 26 / 0.96) 0%, rgb(13 12 26 / 0.75) 40%, rgb(13 12 26 / 0.2) 100%), linear-gradient(to right, rgb(13 12 26 / 0.7), transparent 70%); }
   .vd-hero__in { padding: 0 var(--space-10); max-width: 760px; color: #fff; }
   .vd-crumbs { display: flex; gap: 8px; font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
-  .vd-crumbs a { color: var(--accent-text); }
+  .vd-crumbs a { color: var(--accent); } /* the hero is always dark: the light theme's deep pink read at 2.4:1 there (mobile audit, 2 Dec 2026) */
   .vd-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-6); }
   .vd-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-full); background: rgb(255 255 255 / 0.14); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .vd-badge--accent { background: var(--accent); color: var(--on-accent); }

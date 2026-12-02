@@ -75,5 +75,7 @@ const doc = {
   outfits,
   stores: storeList.filter((s) => usedStores.has(s.id)),
 };
-writeFileSync('content/fits.json', JSON.stringify(doc) + '\n');
+// Players' names and descriptions can hold em dashes, which the site's style rules forbid (scripts/validate.mjs):
+// write them as a comma.
+writeFileSync('content/fits.json', JSON.stringify(doc).replace(/\s*\u2014\s*/g, ', ') + '\n');
 console.log(`content/fits.json: ${outfits.length} outfits, ${outfits.reduce((n, o) => n + o.items.length, 0)} item tags, ${doc.stores.length} stores, ${(JSON.stringify(doc).length / 1024).toFixed(0)} KiB`);

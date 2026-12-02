@@ -451,6 +451,32 @@
     "creator": "WoW Quests",
     "url": "https://www.youtube.com/watch?v=rgecDBdCqsM"
    }
+  },
+  {
+   "find": "driveshaft-youga-north-leonard",
+   "manufacturer": "Bravado",
+   "model": "Driveshaft Youga",
+   "year": null,
+   "class": "Van",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Play With Muteeb's caption spells it Yuga; Gamer Guru and Skura write Youga.",
+   "in_game_name": "Bravado Driveshaft Youga",
+   "still": {
+    "src": "/vehicles/driveshaft-youga-north-leonard.jpg",
+    "thumb": "/vehicles/driveshaft-youga-north-leonard-640.jpg",
+    "creator": "Gamer Guru",
+    "video": "https://www.youtube.com/watch?v=7EZdxDUvblE",
+    "at": "4:16"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Gamer Guru",
+    "url": "https://www.youtube.com/watch?v=7EZdxDUvblE"
+   }
   }
  ]
 }

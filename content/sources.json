@@ -1368,5 +1368,15 @@
     "url": "https://www.youtube.com/@Swifterrs",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-skura",
+    "name": "Skura",
+    "handle": "@Skura_12",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Skura_12",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

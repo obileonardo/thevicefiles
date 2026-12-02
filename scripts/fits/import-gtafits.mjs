@@ -60,6 +60,9 @@ const outfits = comps
   })
   .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || b.likes - a.likes);
 
+// Stores other pages use keep their place even when no fit piece is sold there (Lucia's hair: content/hair.json).
+try { for (const s of JSON.parse(readFileSync('content/hair.json', 'utf8')).salons) usedStores.add(String(s.store)); } catch { /* no hair page */ }
+
 const doc = {
   about: "Players' GTA VI outfits, each credited by name to the player who made it. Photos and piece pictures are copied onto our site at deploy (scripts/media/fetch-fits.mjs).",
   imported: new Date().toISOString().slice(0, 10),

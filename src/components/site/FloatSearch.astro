@@ -111,6 +111,8 @@ const scopes = [
       return (items ?? []).filter((f) => passes(isRide(f) || all ? { ...f, spoiler: false } : f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
     };
     const locked = (f: Item) => f.spoiler && !isRide(f) && !passes(f, defaultFilters, '', null, undefined, readChapter());
+    // What the map itself will show: it keeps every locked spoiler hidden, cars and weapons included.
+    const onMap = (f: Item) => !f.spoiler || passes(f, defaultFilters, '', null, undefined, readChapter());
 
     // PamPam's picture card: the still (or a tinted tile with the type), the name, then place and type.
     const card = (f: Item) => {
@@ -369,14 +371,15 @@ const scopes = [
       if (showFinds) {
         for (const g of ['vehicles', 'weapons', 'finds']) {
           const inG = list.filter((f) => groupOf(f) === g);
-          if (inG.length) body.append(row(groupLabel[g], inG.slice(0, 12), g === 'finds' ? mapHref : `${mapHref}&category=${g === 'vehicles' ? 'vehicle' : 'weapon'}`, inG.length));
+          if (inG.length) body.append(row(groupLabel[g], inG.slice(0, 12), inG.some(onMap) ? (g === 'finds' ? mapHref : `${mapHref}&category=${g === 'vehicles' ? 'vehicle' : 'weapon'}`) : undefined, inG.length));
         }
       }
       if (!fitsFirst) addFits();
       if (pages.length) body.append(pageRows(pages));
       if (showFinds) spoilerNote();
-      if (showFinds) {
-        const all = el('a', 'fs__more', `See all ${list.length} on the map`);
+      const mapCount = list.filter(onMap).length;
+      if (showFinds && mapCount) {
+        const all = el('a', 'fs__more', `See ${mapCount === 1 ? 'it' : `all ${mapCount}`} on the map`);
         all.href = mapHref;
         body.append(all);
       }

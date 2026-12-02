@@ -762,7 +762,7 @@
   :where(.vf-map) .mpill[aria-pressed='true'] { background: var(--inverse-fill); color: var(--inverse-text); }
   :where(.vf-map) .mpills__fit { margin-left: auto; }
   /* Corner's category rail: edge to edge, no container, room above and below so nothing is cut */
-  :where(.vf-map) .mrail { display: flex; gap: 2px; overflow-x: auto; margin-block: -8px; padding: 8px var(--map-inset); scroll-snap-type: x proximity; scroll-padding-inline: var(--map-inset); scrollbar-width: none; overscroll-behavior-x: contain; transition: opacity 160ms var(--ease-out), translate 160ms var(--ease-out); }
+  :where(.vf-map) .mrail { display: flex; gap: 8px; /* was 2px: long labels (Weapons, Crossovers, Characters) ran into each other (mobile audit, 2 Dec 2026) */ overflow-x: auto; margin-block: -8px; padding: 8px var(--map-inset); scroll-snap-type: x proximity; scroll-padding-inline: var(--map-inset); scrollbar-width: none; overscroll-behavior-x: contain; transition: opacity 160ms var(--ease-out), translate 160ms var(--ease-out); }
   :where(.vf-map) .mrail::-webkit-scrollbar { display: none; }
   :where(.vf-map) .mrail__item { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; min-width: 64px; padding: 2px 4px; border-radius: var(--radius-m); scroll-snap-align: start; color: var(--text-1); transition: scale var(--dur-press) var(--ease-out); -webkit-user-select: none; user-select: none; }
   :where(.vf-map) .mrail__item:active { scale: 0.95; }

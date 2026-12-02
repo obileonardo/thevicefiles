@@ -1328,5 +1328,25 @@
     "url": "https://www.youtube.com/@VideoGameDataBank",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-trophy-tom",
+    "name": "Trophy Tom",
+    "handle": "@TrophyTom",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@TrophyTom",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-joe-iz-gaming",
+    "name": "Joe Iz Gaming",
+    "handle": "@JoeIzGaming",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@JoeIzGaming",
+    "status": "active",
+    "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

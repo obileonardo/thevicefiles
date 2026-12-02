@@ -84,7 +84,9 @@ jobs:
           public/vehicles/bloodless-jugular-belleville.jpg
           public/vehicles/bloodless-jugular-belleville-640.jpg
           public/vehicles/karin-contender-south-island-garage.jpg
-          public/vehicles/karin-contender-south-island-garage-640.jpg'
+          public/vehicles/karin-contender-south-island-garage-640.jpg
+          public/vehicles/truth-justice-caracara-june-warehouse.jpg
+          public/vehicles/truth-justice-caracara-june-warehouse-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

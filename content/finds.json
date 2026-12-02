@@ -6415,5 +6415,70 @@
     "notes": "Only Play With Muteeb's reel shows this garage so far. It says the Contender has a standard tracker.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "truth-justice-caracara-june-warehouse",
+    "slug": "truth-justice-caracara-june-warehouse",
+    "title": "Truth & Justice Caracara at the June Warehouse in Port Gellhorn",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn, Kelly County (June Warehouse)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "At the June Warehouse in Port Gellhorn, a Kolt & Associates hideout. Trophy Tom walks in from the road to the black pickup parked in the yard.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the find's sources place it in Port Gellhorn, not at an exact spot",
+    "summary": "A black Vapid Caracara pickup with a star livery, made for the swamps. It holds six stash bags, takes a winch for ATM robberies and is the one of the two swamp trucks that also takes a snorkel. Play With Muteeb puts its strength at 7.5 fully upgraded.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Ut8ywDl05_Q",
+      "creator": "Trophy Tom",
+      "source_id": "yt-trophy-tom"
+    },
+    "sources": [
+      {
+        "source_id": "yt-trophy-tom",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Ut8ywDl05_Q",
+        "creator": "Trophy Tom",
+        "published": "2026-11-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "ig-playwithmuteeb",
+        "type": "instagram",
+        "url": "https://www.instagram.com/reel/DgcRYkDtZcF/",
+        "creator": "Play With Muteeb",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-joe-iz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1CI9kTy-72U",
+        "creator": "Joe Iz Gaming",
+        "published": "2026-11-27",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Trophy Tom's card lists access as unlocked; the security and tracker fields show a dash.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

@@ -345,6 +345,7 @@ CATALOGUE = [
     ("meditation", "Meditation", "layer", ["focus", "calm"]),
     ("meteorite", "Meteorite", "layer", ["space", "rock"]),
     ("payday-loan-job", "Payday loan job", "layer", ["money", "cash", "note"]),
+    ("paw", "Animals", "layer", ["animal", "animals", "hunting", "wildlife"]),
     ("shop", "Shop", "layer", ["store", "bag"]),
     ("stunt", "Stunt", "layer", ["jump", "ramp"]),
     ("tattoo-studio", "Tattoo studio", "layer", ["tattoo", "ink"]),

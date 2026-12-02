@@ -155,7 +155,8 @@ const nearLabel = (h: (typeof near)[number]) => h.reason === 'distance' ? `${reg
         <!-- Phone: Disney icon actions -->
         <ul class="find__icons">
           <li><a href="#tabs" data-open-tab="related"><Icon name="finds" size={24} /><span>Related</span></a></li>
-          <li><a href="#tabs" data-open-tab="details"><Icon name="link" size={24} /><span>Sources</span></a></li>
+          {/* Details, not Sources (Chime, 2 Dec 2026: "Nobody cares about sources"): the sources stay at the end of Details. */}
+          <li><a href="#tabs" data-open-tab="details"><Icon name="info" size={24} /><span>Details</span></a></li>
           <li>
             <button type="button" class="copy" data-share>
               <span class="copy__icons" aria-hidden="true"><Icon name="share" size={24} class="copy__from" /><Icon name="check" size={24} class="copy__to" /></span>

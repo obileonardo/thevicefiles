@@ -7255,5 +7255,66 @@
     "notes": "The game's own description places the house in the Rialto Islands; the in-game map labels it Vespucci Mansion.",
     "added_at": "2026-12-02",
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "chronic-vatra-industrial-weed-grow",
+    "slug": "chronic-vatra-industrial-weed-grow",
+    "title": "Chronic Vatra in the armory of the Industrial Weed Grow",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "North Mariana County (Industrial Weed Grow)",
+    "region_ids": [
+      "mariana-county"
+    ],
+    "location_description": "The Industrial Weed Grow, a heavily armed group's weed factory in North Mariana County, marked on the in-game map. Get inside the main building and head for the armory among the shipping containers: the SMG is in a case on the table.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A Vatra SMG in a neon green and purple finish with skeleton hands on the body and a WASTED magazine. The game's own description calls it a heavily customized SMG from a massive weed operation in North Mariana County.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=6RNrE7RsKPo",
+      "creator": "100% Guides",
+      "source_id": "yt-100-guides"
+    },
+    "sources": [
+      {
+        "source_id": "yt-100-guides",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=6RNrE7RsKPo",
+        "creator": "100% Guides",
+        "published": "2026-11-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-wow-quests",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=4wrFTM5W6dc",
+        "creator": "WoW Quests",
+        "published": "2026-11-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-its-faid",
+        "type": "x",
+        "url": "https://x.com/Its_Faid/status/2128027777278337119",
+        "creator": "Wonderkid",
+        "published": "2026-12-02",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no label for the Industrial Weed Grow yet. The picture is the game's weapon screen from WoW Quests' video. A different gun from the Double Cross Vatra.",
+    "added_at": "2026-12-02",
+    "updated_at": "2026-12-02"
   }
 ]

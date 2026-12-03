@@ -498,38 +498,40 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .island__explore:active { transform: scale(0.96); }
   .island__explore:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .island__explore:hover { filter: brightness(1.08); } }
-  /* The island grows a second row on hover: Explore's six tabs, in the island's own glass. Pointer devices only (a
-     phone has no hover; a tap on Explore opens the page). It closes a beat after the pointer leaves, so the pointer can
-     cross the island's lower edge to reach it. Hidden while the menu is open. */
+  /* Hovering Explore, the island itself grows: its frame slides down to hold Explore's six tabs (Chime, 3 Dec 2026:
+     "the navbar itself should slide down and expand … it's the whole navbar frame that should expand"). The row sits
+     flush under the island in the same glass and edge, the island's bottom edge and corners give way, and the row is
+     revealed top to bottom, so the two read as one frame. Pointer devices only (a tap on a phone opens Explore). It
+     folds back a beat after the pointer leaves, so the pointer can cross into it. Hidden while the menu is open. */
   .navx { display: none; }
   @media (hover: hover) and (pointer: fine) {
+    .island { transition: border-radius 200ms var(--ease-out) 140ms, border-bottom-color 120ms var(--ease-colour) 140ms; }
     .navx {
       position: absolute;
       left: 0;
       right: 0;
-      top: calc(var(--island-h) + var(--island-gap));
+      top: var(--island-h);
       z-index: 3;
       display: block;
-      padding: 6px;
-      border-radius: var(--radius-xs);
+      padding: 2px 6px 6px;
       border: var(--border-w) solid var(--glass-border);
-      background: var(--glass-fill-strong);
+      border-top: 0;
+      border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+      background: var(--glass-fill);
       -webkit-backdrop-filter: var(--glass-blur);
       backdrop-filter: var(--glass-blur);
-      opacity: 0;
       visibility: hidden;
-      translate: 0 -6px;
-      transition: opacity 140ms var(--ease-colour) 140ms, translate 180ms var(--ease-out) 140ms, visibility 0s linear 320ms;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 220ms var(--ease-out) 140ms, visibility 0s linear 360ms;
     }
-    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .navx {
-      opacity: 1;
-      visibility: visible;
-      translate: 0 0;
-      transition: opacity 160ms var(--ease-colour), translate 200ms var(--ease-out), visibility 0s;
-    }
-    :global(.site-header[data-menu]) .navx { display: none; }
-    /* The hero's sub bar sits where the row opens: it steps aside while the row is up. */
+    .navx__list { opacity: 0; translate: 0 -10px; transition: opacity 120ms var(--ease-colour) 140ms, translate 220ms var(--ease-out) 140ms; }
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .island { border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; transition-delay: 0s; }
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .island::before { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .navx { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path 300ms var(--ease-out), visibility 0s; }
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .navx__list { opacity: 1; translate: 0 0; transition: opacity 200ms var(--ease-colour) 60ms, translate 300ms var(--ease-out); }
+    /* The hero's sub bar sits where the frame grows: it steps aside while the frame is down. */
     .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .subbar { opacity: 0; visibility: hidden; }
+    :global(.site-header[data-menu]) .navx { display: none; }
   }
   .navx__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
   .navx__item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 9px; border-radius: var(--radius-s, 8px); color: var(--text-1); font-size: 12px; font-weight: 600; text-decoration: none; transition: background var(--dur-colour) var(--ease-colour), color var(--dur-colour) var(--ease-colour); }
@@ -538,7 +540,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .navx__icon { display: flex; line-height: 0; }
   .navx__label { white-space: nowrap; }
   .navx__n { margin-left: 2px; font-size: 0.75em; font-weight: 500; color: var(--text-3); }
-  @media (prefers-reduced-motion: reduce) { .navx { translate: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .navx { clip-path: none !important; } .navx__list { translate: none !important; } }
   @media (max-width: 480px) { .island__theme { display: none; } .island__explore { gap: 4px; margin-right: 2px; padding: 0 10px 0 8px; font-size: 13px; } }
   @media (max-width: 380px) { .island .island__mark :global(.island__logo) { height: 15px; } }
   @media (max-width: 370px) { .island__explore { padding: 0 9px; } .island__explore span { display: none; } }

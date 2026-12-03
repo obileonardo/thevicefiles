@@ -1,9 +1,10 @@
 ---
-// Home chapter 003, By type, reworked after Chime's review (1 Dec 2026: "this section is not really nice … I like the
-// icons, rework it and keep the icons"; "we need a way on the homepage to take the user to the explore"). One grid of
-// type tiles, each with its blip, name, count and one line of what it is, over the type's lead still (a spoiler-safe
-// still, or the sunrise glow). Every tile opens its type page. The head row and a closing band both lead to Explore,
-// where everything lives. No script: hover and focus are CSS only.
+// Home chapter 003, By type. Reworked after Chime's reviews: one grid of type tiles over each type's lead still, each
+// tile opening its page (1 Dec 2026: "rework it and keep the icons"), and then eight tiles in two rows, not thirteen
+// (3 Dec 2026: "it's a long scroll on the mobile screen … animals, fits, weapons, vehicles … paranormal, secret spots,
+// characters and crossovers"). The other kinds of find stay on Explore, /finds and their type pages. On phones the
+// eight sit four to a row with no description, so the section is two short rows. The head row and the closing band
+// lead to Explore, where everything lives. No script: hover and focus are CSS only.
 import ChapterHead from './ChapterHead.astro';
 import Button from '../ui/Button.astro';
 import { type TypeEntry } from '../../lib/home';
@@ -15,72 +16,45 @@ import { animals, animalPhoto } from '../../lib/animals';
 
 interface Props { types: TypeEntry[]; index: number }
 const { types, index } = Astro.props;
-const blip = (id: string, size: number) => blipSvg(categoryGlyphs[id as keyof typeof categoryGlyphs] ?? 'pin', { size });
-// Chime, 1 Dec 2026: Fits takes Memorials' place in the grid ("many people always look for fits"). Memorial
-// finds stay on /finds, Explore and their type page.
-const shown = types.filter((t) => t.id !== 'memorial');
-const fitsAt = Math.min(Math.max(0, types.findIndex((t) => t.id === 'memorial')), shown.length - 1);
-const topFit = [...fits].sort((a, b) => b.likes - a.likes)[0];
-// The legendary animals (Chime, 2 Dec 2026: "an animal section"): a wide tile closing the grid, the buck in front.
-const leadAnimal = animals[0];
-const total = shown.reduce((n, t) => n + t.count, 0);
-// One line under the name: the first sentence of the type's description, kept short.
+type Tile = { href: string; name: string; count: number; desc: string; glyph: string; img?: { src: string; srcset?: string; pos?: string; remote?: boolean } };
 const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.length > 90 ? `${s.slice(0, 88).trimEnd()}…` : s; };
+const fromType = (id: string): Tile | null => {
+  const t = types.find((x) => x.id === id);
+  if (!t) return null;
+  const s = t.leads[0] ? findStill(t.leads[0]) : null;
+  return { href: `/categories/${t.id}`, name: t.name, count: t.count, desc: line(t.description), glyph: categoryGlyphs[id as keyof typeof categoryGlyphs] ?? 'pin', img: s ? { src: s.thumb, srcset: `${s.thumb} 320w, ${s.src} 1280w` } : undefined };
+};
+const topFit = [...fits].sort((a, b) => b.likes - a.likes)[0];
+const tiles: Tile[] = [
+  { href: '/animals', name: 'Animals', count: animals.length, desc: 'Where each legendary animal is, and what it pays.', glyph: 'paw', img: animals[0] ? { src: animalPhoto(animals[0], 'small'), pos: '50% 12%', remote: true } : undefined },
+  { href: '/fits', name: 'Fits', count: fits.length, desc: "Players' outfits, with where to buy each piece.", glyph: 'shop', img: topFit?.photos[0] ? { src: topFit.photos[0], remote: true } : undefined },
+  ...['weapon', 'vehicle', 'paranormal', 'secret-location', 'npc', 'rockstar-crossover'].map(fromType).filter((t): t is Tile => t !== null),
+];
 ---
 <section class="bt" aria-labelledby="bt-label">
   <div class="container">
-    <ChapterHead index={index} label="By type" count={shown.length + 2} id="bt-label">
+    <ChapterHead index={index} label="By type" count={tiles.length} id="bt-label">
       <a slot="end" class="bt__headlink" href="/explore">Open Explore<span aria-hidden="true"> &rarr;</span></a>
     </ChapterHead>
     <div class="bt__intro">
       <h3 class="bt__title">What are you hunting?</h3>
-      <p class="bt__lede">{total} finds across {shown.length} kinds of secret, plus {fits.length} fits and {animals.length} legendary animals. Pick one, or open Explore for finds, rare vehicles and unique weapons in one place.</p>
+      <p class="bt__lede">Pick one, or open Explore for everything in one place.</p>
     </div>
     <ul class="bt__grid" role="list">
-      {shown.map((t, i) => {
-        const lead = t.leads[0];
-        const s = lead ? findStill(lead) : null;
-        return (<>
-          {i === fitsAt && (
-            <li>
-              <a class="bt__tile" href="/fits">
-                {topFit?.photos[0] ? <img class="bt__art" src={topFit.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
-                <span class="bt__shade" aria-hidden="true"></span>
-                <span class="bt__blip" set:html={blipSvg('shop', { size: 36 })} />
-                <span class="bt__count tabular">{fits.length}</span>
-                <span class="bt__text">
-                  <span class="bt__name">Fits</span>
-                  <span class="bt__desc">Players' outfits, with where to buy each piece.</span>
-                </span>
-              </a>
-            </li>
-          )}
-          <li>
-            <a class="bt__tile" href={`/categories/${t.id}`}>
-              {s ? <img class="bt__art" src={s.thumb} srcset={`${s.thumb} 320w, ${s.src} 1280w`} sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async" /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
-              <span class="bt__shade" aria-hidden="true"></span>
-              <span class="bt__blip" set:html={blip(t.id, 36)} />
-              <span class="bt__count tabular">{t.count}</span>
-              <span class="bt__text">
-                <span class="bt__name">{t.name}</span>
-                <span class="bt__desc">{line(t.description)}</span>
-              </span>
-            </a>
-          </li>
-        </>);
-      })}
-      <li class="bt__wide">
-        <a class="bt__tile" href="/animals">
-          {leadAnimal && <img class="bt__art bt__art--animal" src={animalPhoto(leadAnimal, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
-          <span class="bt__shade" aria-hidden="true"></span>
-          <span class="bt__blip" set:html={blipSvg('paw', { size: 36 })} />
-          <span class="bt__count tabular">{animals.length}</span>
-          <span class="bt__text">
-            <span class="bt__name">Legendary animals</span>
-            <span class="bt__desc">Where each one is, how the hunt unlocks and what it pays.</span>
-          </span>
-        </a>
-      </li>
+      {tiles.map((t) => (
+        <li>
+          <a class="bt__tile" href={t.href}>
+            {t.img ? <img class="bt__art" src={t.img.src} srcset={t.img.srcset} sizes={t.img.srcset ? '(max-width: 767px) 24vw, 300px' : undefined} style={t.img.pos ? `object-position: ${t.img.pos}` : undefined} alt="" loading="lazy" decoding="async" referrerpolicy={t.img.remote ? 'no-referrer' : undefined} /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
+            <span class="bt__shade" aria-hidden="true"></span>
+            <span class="bt__blip" set:html={blipSvg(t.glyph as Parameters<typeof blipSvg>[0], { size: 36 })} />
+            <span class="bt__count tabular">{t.count}</span>
+            <span class="bt__text">
+              <span class="bt__name">{t.name}</span>
+              <span class="bt__desc">{t.desc}</span>
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
     <div class="bt__cta">
       <div>
@@ -119,10 +93,6 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
   .bt__text { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); display: grid; gap: 4px; }
   .bt__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
   .bt__desc { font-size: 13px; line-height: 1.35; color: rgb(255 255 255 / 0.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  /* The animals tile spans the row under the grid, whatever the column count. */
-  .bt__wide { grid-column: 1 / -1; }
-  .bt__wide .bt__tile { aspect-ratio: auto; height: 180px; }
-  .bt__art--animal { object-position: 50% 12%; }
   .bt__tile:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) {
     .bt__tile:hover { border-color: var(--accent); translate: 0 -2px; }
@@ -133,16 +103,20 @@ const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.l
   .bt__ctatitle { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; text-transform: uppercase; color: var(--text-1); }
   .bt__ctatext { margin-top: 4px; color: var(--text-2); font-size: var(--text-body-s); max-width: 60ch; }
 
-  @media (max-width: 1023px) { .bt__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 767px) {
-    .bt__intro { grid-template-columns: 1fr; gap: var(--space-3); }
+    .bt__intro { grid-template-columns: 1fr; gap: var(--space-2); margin-top: var(--space-6); }
     .bt__lede { justify-self: start; }
-    .bt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-    .bt__tile { aspect-ratio: 1; }
-    .bt__wide .bt__tile { aspect-ratio: auto; height: 150px; }
-    .bt__name { font-size: 18px; }
+    /* Phones: four to a row, two rows. The icon, the count and the name; no description. */
+    .bt__grid { gap: var(--space-2); margin-top: var(--space-5); }
+    .bt__tile { aspect-ratio: 4 / 5; border-radius: var(--radius-m, 12px); }
+    .bt__blip { left: 6px; top: 6px; }
+    .bt__blip :global(svg) { width: 26px; height: 26px; }
+    .bt__count { right: 6px; top: 8px; min-width: 0; padding: 1px 6px; font-size: 10px; }
+    .bt__text { left: 6px; right: 6px; bottom: 7px; }
+    .bt__name { font-size: 13px; line-height: 1; overflow-wrap: anywhere; }
     .bt__desc { display: none; }
-    .bt__cta { flex-direction: column; align-items: stretch; padding: var(--space-5, 20px); }
+    .bt__cta { flex-direction: column; align-items: stretch; gap: var(--space-4); margin-top: var(--space-5); padding: var(--space-5, 20px); }
+    .bt__ctatext { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .bt__tile, .bt__art { transition: none; } }
 </style>

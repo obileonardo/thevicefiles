@@ -23,10 +23,25 @@ import { gameArt, linkArt, type MenuArt } from '../../lib/menu';
 import { byNewest } from '../../lib/feed';
 import { categoryLabel, regionLabel } from '../../lib/media';
 import { submitFindLink } from '../../lib/issues';
+import { finds } from '../../lib/content';
+import { fits } from '../../lib/fits';
+import { animals } from '../../lib/animals';
+import { iconSvg } from '../../icons/render';
 /** openTab: on a find page, the tab the bar opens in place (the page's [data-open-tab] handler). Without JavaScript the find page shows every tab stacked (Tabs.astro), so the link lands on the first of them. */
 export interface SubBar { href: string; label: string; image?: string | null; openTab?: string }
 interface Props { sub?: SubBar }
 const { sub } = Astro.props;
+// Explore's six tabs, shown when the island's Explore button is hovered (Chime, 3 Dec 2026: "when you hover it, the
+// navbar kind of expand a little that shows the six things"). Same ids, icons and counts as the tabs on /explore.
+const safeFinds = finds.filter((f) => !f.mature);
+const exploreTabs = [
+  { id: 'all', label: 'All', icon: 'grid', count: safeFinds.length },
+  { id: 'finds', label: 'Finds', icon: 'finds', count: safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon').length },
+  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: safeFinds.filter((f) => f.category === 'vehicle').length },
+  { id: 'weapons', label: 'Weapons', icon: 'weapon', count: safeFinds.filter((f) => f.category === 'weapon').length },
+  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length },
+  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length },
+];
 const path = Astro.url.pathname;
 // Switcher order, then the games outside it: a move between hubs slides the way this list runs (site-motion.ts).
 const switcherIds = switcherGroups.flatMap((g) => g.games.map((x) => x.id));
@@ -182,6 +197,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </button>
       </div>
     </nav>
+    <div class="navx" aria-label="Explore sections">
+      <ul class="navx__list" role="list">
+        {exploreTabs.map((t) => (
+          <li><a class="navx__item" href={t.id === 'all' ? '/explore' : `/explore?tab=${t.id}`}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n">{t.count}</sup></span></a></li>
+        ))}
+      </ul>
+    </div>
 
     {sub && (
       <a class="subbar" href={sub.href} data-subbar data-open-tab={sub.openTab}>
@@ -476,6 +498,47 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .island__explore:active { transform: scale(0.96); }
   .island__explore:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .island__explore:hover { filter: brightness(1.08); } }
+  /* The island grows a second row on hover: Explore's six tabs, in the island's own glass. Pointer devices only (a
+     phone has no hover; a tap on Explore opens the page). It closes a beat after the pointer leaves, so the pointer can
+     cross the island's lower edge to reach it. Hidden while the menu is open. */
+  .navx { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .navx {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--island-h) + var(--island-gap));
+      z-index: 3;
+      display: block;
+      padding: 6px;
+      border-radius: var(--radius-xs);
+      border: var(--border-w) solid var(--glass-border);
+      background: var(--glass-fill-strong);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -6px;
+      transition: opacity 140ms var(--ease-colour) 140ms, translate 180ms var(--ease-out) 140ms, visibility 0s linear 320ms;
+    }
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .navx {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      transition: opacity 160ms var(--ease-colour), translate 200ms var(--ease-out), visibility 0s;
+    }
+    :global(.site-header[data-menu]) .navx { display: none; }
+    /* The hero's sub bar sits where the row opens: it steps aside while the row is up. */
+    .island-wrap:has(.island__explore:hover, .island__explore:focus-visible, .navx:hover, .navx:focus-within) .subbar { opacity: 0; visibility: hidden; }
+  }
+  .navx__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .navx__item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 9px; border-radius: var(--radius-s, 8px); color: var(--text-1); font-size: 12px; font-weight: 600; text-decoration: none; transition: background var(--dur-colour) var(--ease-colour), color var(--dur-colour) var(--ease-colour); }
+  .navx__item:hover, .navx__item:focus-visible { background: var(--glass-hover); color: var(--accent-text); }
+  .navx__item:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+  .navx__icon { display: flex; line-height: 0; }
+  .navx__label { white-space: nowrap; }
+  .navx__n { margin-left: 2px; font-size: 0.75em; font-weight: 500; color: var(--text-3); }
+  @media (prefers-reduced-motion: reduce) { .navx { translate: none !important; } }
   @media (max-width: 480px) { .island__theme { display: none; } .island__explore { gap: 4px; margin-right: 2px; padding: 0 10px 0 8px; font-size: 13px; } }
   @media (max-width: 380px) { .island .island__mark :global(.island__logo) { height: 15px; } }
   @media (max-width: 370px) { .island__explore { padding: 0 9px; } .island__explore span { display: none; } }

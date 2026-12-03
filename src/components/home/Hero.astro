@@ -153,9 +153,6 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
         <img class="peek__img" data-peek-img="0" alt="" decoding="async" />
         <img class="peek__img" data-peek-img="1" alt="" decoding="async" />
       </div>
-      <a class="a24__down" href="#more" aria-label="More finds below">
-        <Icon name="arrow-down" size={20} />
-      </a>
     </div>
   </div>
 
@@ -428,9 +425,12 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
 
   /* ---------- Desktop: A24 ---------- */
   .a24 { position: relative; height: 100svh; min-height: 640px; }
-  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: 52px; }
-  .a24__list { --a24-size: clamp(40px, 3.5vw, 72px); /* 3.5vw: every featured title (47 characters at most) fits between the 128px gutters */ --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; max-width: calc(100% - 56px); }
+  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 40px); }
+  /* Centred, with no down arrow beside it (Chime, 3 Dec 2026: "this arrow is a gimmick … center this whole text"). The
+     list ends above the floating search bar, so its last line is never under it. */
+  .a24__list { --a24-size: clamp(40px, 3.5vw, 72px); /* 3.5vw: every featured title (47 characters at most) fits between the 128px gutters */ --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; text-align: center; }
   .a24__item {
+    position: relative;
     display: inline-flex;
     align-items: flex-start;
     gap: 14px;
@@ -460,7 +460,8 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
     padding-inline-end: 0.05em;
     margin-inline-end: -0.05em;
   }
-  .a24__sup { margin-top: 0.2em; flex: none; color: #ffffff; font-size: 13px; }
+  /* The label hangs off the title's right edge, so the title itself sits on the centre line. */
+  .a24__sup { position: absolute; left: calc(100% + 14px); top: 0.2em; white-space: nowrap; color: #ffffff; font-size: 13px; }
   .a24__list:not([data-hot]) li:first-child .a24__item { opacity: 0.55; }
   /* While one line is hot (the peek frame beside it), the others step back. */
   .a24__list[data-hot] .a24__item { opacity: 0.45; transition-duration: var(--dur-colour); }
@@ -479,30 +480,11 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
   /* The label is small: it starts a whole title line lower, so it rises with its line, not inside it. */
   html.js:not(.nav-back) .a24__sup { animation-name: hero-line-sup; }
   @keyframes hero-line-sup { from { translate: 0 calc(var(--a24-size) * 1.45); } }
-  html.js:not(.nav-back) :is(.hero__controls, .a24__down, .atv__dots) { animation: hero-fade 400ms var(--ease-colour) 300ms both; }
+  html.js:not(.nav-back) :is(.hero__controls, .atv__dots) { animation: hero-fade 400ms var(--ease-colour) 300ms both; }
   @keyframes hero-line { from { translate: 0 calc(105% + var(--a24-room, 0px)); } }
   @keyframes hero-fade { from { opacity: 0; } }
   @keyframes hero-rise { from { opacity: 0; translate: 0 8px; } }
 
-  /* Small and quiet (owner, 24 Nov 2026): a 20px icon in a 44px hit area, its glyph's right edge on the gutter and
-     its bottom on the list's last line. */
-  .a24__down {
-    position: absolute;
-    z-index: 1;
-    right: var(--page-pad);
-    bottom: calc(52px - 12px);
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-right: -12px;
-    border-radius: var(--radius-full);
-    color: var(--text-2);
-    transition: transform var(--dur-colour) var(--ease-out), color var(--dur-colour) var(--ease-colour);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .a24__down:hover { transform: translateY(3px); color: var(--text-1); }
-  }
 
   /* The peek frame: the hovered find's clip, tilted, over the list beside its line. */
   .peek {
@@ -656,7 +638,7 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
 
   @media (prefers-reduced-motion: reduce) {
     /* The entrance is one 200ms fade of everything together. */
-    html.js:not(.nav-back) :is(.a24__title, .a24__sup, .hero__intro, .hero__controls, .a24__down, .atv__dots, .atv__slide:first-child :is(.atv__title-in, .atv__kicker, .atv__meta, .atv__actions)) {
+    html.js:not(.nav-back) :is(.a24__title, .a24__sup, .hero__intro, .hero__controls, .atv__dots, .atv__slide:first-child :is(.atv__title-in, .atv__kicker, .atv__meta, .atv__actions)) {
       animation: hero-fade 200ms var(--ease-colour) both;
     }
     .stage__art.is-active img { animation: none; }

@@ -23,10 +23,10 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
   {/* Lucia's and Jason's hair (Chime, 2 Dec 2026): each one's hairstyles salon by salon, on their own page. */}
   <div class="ft-hairs">
     {hairPeople.map((h) => (
-      <a class="ft-hair" href={h.href}>
+      <a class="ft-hair vf-panel" href={h.href}>
         <span class="ft-hair__pics" aria-hidden="true">{h.photos.slice(0, 3).map((p) => <img src={xPhoto(p.id, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="680" height="680" />)}</span>
         <span class="ft-hair__txt"><span class="ft-hair__kicker">New</span><span class="ft-hair__name">{h.character}'s hair</span><span class="ft-hair__sub">Every hairstyle seen on {h.character} so far, at {h.salons.length} salons, each on the map.</span></span>
-        <Icon name="arrow-right" class="ft-hair__go" />
+        <span class="ft-hair__go" aria-hidden="true"><Icon name="arrow-right" /></span>
       </a>
     ))}
   </div>
@@ -77,18 +77,19 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
 
 <style>
   .ft { margin-top: var(--space-8); }
-  .ft-hairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-3); max-width: 1040px; margin-top: var(--space-6); }
-  .ft-hair { display: flex; align-items: center; gap: var(--space-4); padding: 12px 18px 12px 12px; border-radius: var(--radius-l); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: inherit; text-decoration: none; transition: background 160ms; }
-  @media (hover: hover) and (pointer: fine) { .ft-hair:hover { background: var(--surface-2); } }
+  /* Full width like the grid under them, in the shared panel frame (Chime, 3 Dec 2026). */
+  .ft-hairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-3); margin-top: var(--space-6); }
+  .ft-hair { display: flex; align-items: center; gap: var(--space-4); padding: 14px 16px 14px 14px; color: inherit; text-decoration: none; transition: border-color var(--dur-colour) var(--ease-colour); }
+  @media (hover: hover) and (pointer: fine) { .ft-hair:hover { border-color: var(--accent); } .ft-hair:hover .ft-hair__go { background: var(--accent); color: var(--on-accent); } }
   .ft-hair:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   .ft-hair__pics { flex: none; display: flex; }
-  .ft-hair__pics img { width: 64px; height: 64px; border-radius: var(--radius-m); object-fit: cover; border: 2px solid var(--surface-1); background: var(--surface-2); }
+  .ft-hair__pics img { width: 76px; height: 76px; border-radius: var(--radius-m); object-fit: cover; border: 2px solid var(--surface-1); background: var(--surface-2); }
   .ft-hair__pics img + img { margin-left: -22px; }
   .ft-hair__txt { display: grid; gap: 2px; min-width: 0; flex: 1; }
   .ft-hair__kicker { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
-  .ft-hair__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 20px; line-height: 1.05; text-transform: uppercase; }
+  .ft-hair__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; line-height: 1.05; text-transform: uppercase; }
   .ft-hair__sub { font-size: 14px; color: var(--text-2); }
-  .ft-hair :global(.ft-hair__go) { flex: none; color: var(--text-2); }
+  .ft-hair__go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); color: var(--text-1); transition: background var(--dur-colour) var(--ease-colour), color var(--dur-colour) var(--ease-colour); }
   @media (max-width: 520px) { .ft-hair__pics img:nth-child(n + 2) { display: none; } }
   .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-6) var(--space-4); margin-top: var(--space-6); }
   .ft-grid > li[hidden] { display: none; }

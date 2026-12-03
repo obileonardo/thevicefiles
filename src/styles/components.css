@@ -361,3 +361,17 @@
     mask-composite: intersect;
   }
 
+
+/* ---------- Panel (.vf-panel) ----------
+   The frame for a block of guidance or a lead to another page (how the hunts unlock, Lucia's and Jason's hair on
+   /fits), in place of a plain grey box (Chime, 3 Dec 2026: "the frame looks generic"). The pink of the Open Explore
+   band, from the top left corner, over the card surface; an accent-tinted edge. It spans the content width, like the
+   grids around it. */
+  .vf-panel {
+    position: relative;
+    border-radius: var(--radius-l);
+    border: var(--border-w) solid color-mix(in srgb, var(--accent) 30%, var(--border-1));
+    background:
+      radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 58%),
+      var(--surface-1);
+  }

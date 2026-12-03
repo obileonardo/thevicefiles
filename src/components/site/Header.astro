@@ -514,7 +514,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding-inline: 12px;
     color: var(--text-1);
     background: var(--glass-fill);
-    border: var(--border-w) solid var(--glass-border);
+    border: var(--border-w) solid transparent; /* no stroke (Chime, 3 Dec): the glass alone draws the frame */
     border-radius: var(--radius-xs);
     isolation: isolate;
   }

@@ -536,9 +536,11 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
 
     .a24 { display: none; }
     .atv { display: block; position: relative; padding-bottom: 28px; }
+    /* Sideways only (Chime, 3 Dec 2026): overflow-x: auto alone let the slides' few px of overflow scroll up and down. */
     .atv__track {
       display: flex;
       overflow-x: auto;
+      overflow-y: hidden;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       scrollbar-width: none;

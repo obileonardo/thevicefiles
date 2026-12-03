@@ -251,8 +251,8 @@
 
 /* The gutter steps down with the window (desktop at 1440 and up keeps 128px). */
 @media (max-width: 1439px) { :root { --gutter: 96px; } }
-@media (max-width: 1279px) { :root { --gutter: 64px; --island-w: 400px; } }
-@media (max-width: 1023px) { :root { --gutter: 40px; --island-w: 336px; } }
+@media (max-width: 1279px) { :root { --gutter: 64px; --island-w: 440px; } } /* 400 and 336 before Explore joined the island (3 Dec 2026) */
+@media (max-width: 1023px) { :root { --gutter: 40px; --island-w: 420px; } }
 
 /* Phone sizes: only where the Loves differ */
 @media (max-width: 767px) {

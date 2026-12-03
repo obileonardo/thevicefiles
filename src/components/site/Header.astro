@@ -172,10 +172,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </button>
       <a class="island__mark" href="/" aria-label="The Vice Files, home"><Logo height={18} class="island__logo" /></a>
       <div class="island__actions">
+        <a class="island__explore" href="/explore" aria-current={isCurrent(path, '/explore') ? 'page' : undefined}><Icon name="grid" size={16} /><span>Explore</span></a>
         <a class="island__btn" href="/map" aria-label="Map" aria-current={isCurrent(path, '/map') ? 'page' : undefined}>
           <Icon name="map" size={20} solid={isCurrent(path, '/map')} />
         </a>
-        <button class="island__btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <button class="island__btn island__theme" type="button" data-theme-toggle aria-label="Switch to light theme">
           <span class="theme-icon theme-icon--sun"><Icon name="sun" size={20} /></span>
           <span class="theme-icon theme-icon--moon"><Icon name="moon" size={20} /></span>
         </button>
@@ -468,6 +469,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .island__btn:active { transform: scale(0.94); }
   .island__menu { width: 40px; }
+  /* Explore, on every page (Chime, 3 Dec 2026: "the user should be able to locate this Explore page easily … that's
+     where most users will need most of the things"). The one filled control in the island. On phones the theme
+     switch leaves the island for the menu (it is there already) to make room; on the narrowest, Explore is its icon. */
+  .island__explore { display: inline-flex; align-items: center; gap: 6px; height: 32px; margin-right: 4px; padding: 0 12px 0 10px; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; white-space: nowrap; transition: transform var(--dur-press) var(--ease-out), filter var(--dur-colour) var(--ease-colour); }
+  .island__explore:active { transform: scale(0.96); }
+  .island__explore:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .island__explore:hover { filter: brightness(1.08); } }
+  @media (max-width: 480px) { .island__theme { display: none; } .island__explore { gap: 4px; margin-right: 2px; padding: 0 10px 0 8px; font-size: 13px; } }
+  @media (max-width: 380px) { .island .island__mark :global(.island__logo) { height: 15px; } }
+  @media (max-width: 370px) { .island__explore { padding: 0 9px; } .island__explore span { display: none; } }
   /* Burger to cross: the lines meet in the middle, then turn (two steps, never together). Closing reverses at 0.75x. */
   .burger__l {
     transform-box: fill-box;

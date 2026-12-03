@@ -9,13 +9,16 @@ import { xPhoto } from './hair';
 type Source = { creator: string; handle: string; url: string; posted: string; title: string };
 type Guide = { name: string; url: string; published: string };
 type RawAnimal = { slug: string; name: string; species: string; secret: boolean; photo: string; place: string; region: string; where: string; note: string; reward: string; pin: { x: number; y: number } | null; pin_basis: string };
-const data = raw as { about: string; source: Source; guides: Guide[]; unlock: string; animals: RawAnimal[] };
+const data = raw as { about: string; source: Source; guides: Guide[]; unlock: string; unlock_steps: string[]; unlock_note: string; animals: RawAnimal[] };
 
 export type Animal = RawAnimal & { n: number; href: string; spot: string; kind: string };
 
 export const animalSource = data.source;
 export const animalGuides = data.guides;
 export const animalUnlock = data.unlock;
+// The same, as steps and a note, for the panel on /animals (Chime, 3 Dec 2026: "make the whole frame better").
+export const animalUnlockSteps = data.unlock_steps;
+export const animalUnlockNote = data.unlock_note;
 /** In the post's order, numbered as on the map. */
 export const animals: Animal[] = data.animals.map((a, i) => ({ ...a, n: i + 1, href: `/animals/${a.slug}`, spot: `/animals#animal-${i + 1}`, kind: a.secret ? 'Secret animal' : 'Snapmatic animal' }));
 export const animal = (slug: string) => animals.find((a) => a.slug === slug);

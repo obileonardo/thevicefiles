@@ -7,7 +7,7 @@
 // - Order: a word in the fit's name counts most, then its styles and creator, then its pieces; ties go to more likes.
 import { normalise, queryWords } from '../map/search.ts';
 
-export type FitEntry = { id: string; name: string; player: string; styles: string[]; styleIds: string[]; photo: string; likes: number; pieces: string[]; onlyAs?: 'jason' | 'lucia' | null };
+export type FitEntry = { id: string; name: string; player: string; styles: string[]; styleIds: string[]; photo: string; likes: number; pieces: string[]; onlyAs?: 'jason' | 'lucia' | 'both' | null };
 
 const FIT_WORDS = new Set([
   'outfit', 'outfits', 'fit', 'fits', 'clothes', 'clothing', 'cloth', 'clothe', 'wear', 'wears', 'wearing', 'worn', 'drip', 'style', 'styles',

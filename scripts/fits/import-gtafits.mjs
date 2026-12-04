@@ -28,19 +28,41 @@ try {
 } catch { /* no styles in this dump */ }
 // Who a fit is for (Chime, 4 Dec 2026: the Jason / Lucia switch): GTA 6 Fits tags pieces with a Character (Jason,
 // Lucia), and its jason and lucia lists (in styles.json) hold the fits with such a piece. A fit only on one list is
-// that character's (only_as); on both or neither, it stays shared.
+// that character's (only_as). A fit on both lists is settled by its pieces below; on neither, it stays shared.
 const onlyAsOf = new Map();
+let onBoth = [];
 try {
   const lists = JSON.parse(readFileSync(join(dir, 'styles.json'), 'utf8'));
   if (lists.jason && lists.lucia) {
     const j = new Set(lists.jason.map(String)), l = new Set(lists.lucia.map(String));
     for (const id of j) if (!l.has(id)) onlyAsOf.set(id, 'jason');
     for (const id of l) if (!j.has(id)) onlyAsOf.set(id, 'lucia');
+    onBoth = [...j].filter((id) => l.has(id));
   }
 } catch { /* no character lists in this dump */ }
 
 const CDN = 'https://cdn.gtafits.com/';
 const comps = read('comps.json');
+
+// Fits on both lists (Chime, 4 Dec 2026: "I'm on Jason mode, why am I seeing Lucia?"). The pieces decide: a piece seen
+// only in Jason's fits is his, only in Lucia's is hers (a piece both can wear puts a fit on both lists). Lucia's pieces
+// and none of his: Lucia's fit, and the other way round. Pieces of each, or none known: a look with both of them
+// ('both', mostly couple fits), which shows only when no character is picked.
+if (onBoth.length) {
+  const pieces = (c) => (c.units ?? []).filter((u) => u.type === 'items').map((u) => String(u.id));
+  const his = new Set(), hers = new Set();
+  for (const c of comps) {
+    const o = onlyAsOf.get(String(c.id));
+    if (o === 'jason') pieces(c).forEach((p) => his.add(p));
+    else if (o === 'lucia') pieces(c).forEach((p) => hers.add(p));
+  }
+  const byId = new Map(comps.map((c) => [String(c.id), c]));
+  for (const id of onBoth) {
+    const ps = byId.has(id) ? pieces(byId.get(id)) : [];
+    const j = ps.some((p) => his.has(p) && !hers.has(p)), l = ps.some((p) => hers.has(p) && !his.has(p));
+    onlyAsOf.set(id, j && !l ? 'jason' : l && !j ? 'lucia' : 'both');
+  }
+}
 const stores = read('stores.json');
 
 // Stores on our map, and which stores sell each item.

@@ -208,6 +208,7 @@ img[data-failed] { visibility: hidden; }
    shared content always shows. A list that would go empty says why instead. */
 html[data-as='lucia'] [data-only-as='jason'],
 html[data-as='jason'] [data-only-as='lucia'],
+html[data-as] [data-only-as='both'],
 html[data-as='lucia'] [data-as-none~='lucia'],
 html[data-as='jason'] [data-as-none~='jason'] { display: none !important; }
 html[data-as='lucia'] :not([data-as-fixed]) > [data-only-as='lucia'],

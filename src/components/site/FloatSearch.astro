@@ -21,6 +21,8 @@
 //   - A typo that finds nothing shows the corrected search straight away, and says so.
 // - Search is the map's own (components/map/search.ts) over /search.json, fetched on first focus: questions and
 //   keywords alike, our synonyms, money amounts. Locked spoilers and mature finds never show (types.ts, passes).
+// - Jason mode or Lucia mode (src/lib/character.ts): finds, fits and pages only the other character can get are left
+//   out; a line says how many and offers to show them for this search, as for spoilers.
 // - "/" or Cmd/Ctrl+K focuses the bar; Escape closes the panel. Hidden on /map, which has its own search.
 import { iconSvg } from '../../icons/render';
 import terms from '../../../content/search-terms.json';
@@ -60,6 +62,7 @@ const scopes = [
   import { setSearchCorpus, searchRank, describeSearch, queryWords, normalise } from '../map/search.ts';
   import { passes, defaultFilters, type MapFind } from '../map/types.ts';
   import { readChapter } from '../../lib/chapter.ts';
+  import { readAs, onAsChange, asShows, AS_NAMES } from '../../lib/character.ts';
   import { searchFits, asksForFits, styleOf, type FitEntry } from './fitSearch.ts';
   import { suggest, didYouMean, vocabulary, type Suggestion } from './suggest.ts';
   import { searchPages, titleHoldsAll, type PageEntry } from './pageSearch.ts';
@@ -81,6 +84,7 @@ const scopes = [
     let fitList: FitEntry[] | null = null;
     let pageList: PageEntry[] = [];
     let spoilersOn = false; // "Show them": locked spoilers listed for this search
+    let asAll = false; // "Show them": in Jason or Lucia mode, the other character's results listed for this search
     let loading: Promise<void> | null = null;
     let scope = 'all';
     let vocab = new Map<string, number>();
@@ -110,9 +114,13 @@ const scopes = [
     // The plain type words: "pistol" or "supercar" asks for some of them, "cars" or "guns" for all.
     const GENERIC = new Set(['car', 'cars', 'vehicle', 'vehicles', 'ride', 'rides', 'whip', 'whips', 'gun', 'guns', 'weapon', 'weapons']);
     const isRide = (f: Item) => f.category === 'vehicle' || f.category === 'weapon';
-    const visible = (q: string, all = spoilersOn) => {
+    // In Jason or Lucia mode: can this character get it (or did the visitor ask for everything)?
+    const mine = (x: { onlyAs?: string | null }, every = asAll) => every || asShows(x.onlyAs, readAs());
+    const fitsMine = (every = asAll) => (fitList ?? []).filter((f) => mine(f, every));
+    const pagesMine = (every = asAll) => pageList.filter((p) => mine(p, every));
+    const visible = (q: string, all = spoilersOn, every = asAll) => {
       const ch = readChapter();
-      return (items ?? []).filter((f) => passes(isRide(f) || all ? { ...f, spoiler: false } : f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
+      return (items ?? []).filter((f) => mine(f, every) && passes(isRide(f) || all ? { ...f, spoiler: false } : f, defaultFilters, q, null, undefined, ch) && (scope === 'all' || groupOf(f) === scope));
     };
     const locked = (f: Item) => f.spoiler && !isRide(f) && !passes(f, defaultFilters, '', null, undefined, readChapter());
     // What the map itself will show: it keeps every locked spoiler hidden, cars and weapons included.
@@ -186,8 +194,8 @@ const scopes = [
       const findsOn = scope !== 'fits', fitsOn = scope === 'all' || scope === 'fits';
       if (scope === 'all') for (const e of examples) out.push({ kind: 'question', label: e, query: e });
       if (fitsOn) {
-        for (const l of new Set((fitList ?? []).flatMap((f) => f.styles))) out.push({ kind: 'style', label: `${l} fits`, query: `${l} fits` });
-        for (const f of fitList ?? []) out.push({ kind: 'fit', label: f.name, href: `/fits/${encodeURIComponent(f.id)}` });
+        for (const l of new Set(fitsMine().flatMap((f) => f.styles))) out.push({ kind: 'style', label: `${l} fits`, query: `${l} fits` });
+        for (const f of fitsMine()) out.push({ kind: 'fit', label: f.name, href: `/fits/${encodeURIComponent(f.id)}` });
       }
       if (findsOn) {
         const seen = visible('');
@@ -200,7 +208,7 @@ const scopes = [
           for (const t of new Set(seen.map((f) => f.categoryLabel))) out.push({ kind: 'type', label: t, query: t });
         }
       }
-      if (scope === 'all') for (const p of pageList) out.push({ kind: 'page', label: p.title, href: p.href });
+      if (scope === 'all') for (const p of pagesMine()) out.push({ kind: 'page', label: p.title, href: p.href });
       return out;
     };
     const kindLabel: Record<Suggestion['kind'], string> = { find: 'Find', fit: 'Fit', style: 'Style', place: 'Place', type: 'Type', question: 'Question', vehicle: 'Vehicle', weapon: 'Weapon', page: 'Page' };
@@ -223,7 +231,7 @@ const scopes = [
       return ul;
     };
     const tryChips = (label: string) => {
-      const tryHere = examples.filter((e) => visible(e).length > 0 || searchFits(fitList ?? [], e).list.length > 0);
+      const tryHere = examples.filter((e) => visible(e).length > 0 || searchFits(fitsMine(), e).list.length > 0);
       if (!tryHere.length) return null;
       const wrap = el('div', 'fs__try');
       wrap.append(el('p', 'fs__label', label));
@@ -260,7 +268,7 @@ const scopes = [
       const dm = didYouMean(vocab, q);
       if (!dm) return null;
       const findsFull = scope !== 'fits' && visible(dm).length > 0 && describeSearch(dm).ignored.length === 0;
-      const fitsFull = (scope === 'all' || scope === 'fits') && searchFits(fitList ?? [], dm).strong;
+      const fitsFull = (scope === 'all' || scope === 'fits') && searchFits(fitsMine(), dm).strong;
       if (!findsFull && !fitsFull) return null;
       const p = el('p', 'fs__note fs__dym', 'Did you mean ');
       const b = el('button', 'fs__dymq', dm);
@@ -279,7 +287,7 @@ const scopes = [
         if (sugs) body.append(sugs);
         const chips = scope === 'all' ? tryChips('Try') : null;
         if (chips) body.append(chips);
-        const popular = scope === 'all' || scope === 'fits' ? [...(fitList ?? [])].sort((a, b) => b.likes - a.likes) : [];
+        const popular = scope === 'all' || scope === 'fits' ? [...fitsMine()].sort((a, b) => b.likes - a.likes) : [];
         if (scope === 'fits') { if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits')); return; }
         const latest = visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
         if (latest.length) body.append(row('Latest', latest, '/map'));
@@ -287,7 +295,7 @@ const scopes = [
         return;
       }
       // A typo that finds nothing at all: search the corrected words straight away, and say so.
-      const answers = (x: string) => (scope !== 'fits' && visible(x).length > 0) || ((scope === 'all' || scope === 'fits') && searchFits(fitList ?? [], x).list.length > 0) || (scope === 'all' && searchPages(pageList, x).length > 0);
+      const answers = (x: string) => (scope !== 'fits' && visible(x).length > 0) || ((scope === 'all' || scope === 'fits') && searchFits(fitsMine(), x).list.length > 0) || (scope === 'all' && searchPages(pagesMine(), x).length > 0);
       let corrected: string | null = null;
       if (!answers(q)) {
         const dm = didYouMean(vocab, q);
@@ -307,11 +315,11 @@ const scopes = [
         .filter((f) => !(wantsCars && !wantsGuns && f.category === 'weapon') && !(wantsGuns && !wantsCars && f.category === 'vehicle'))
         .filter((f) => !pureType || isRide(f) || saysWhole(f));
       const hiddenSpoilers = spoilersOn || scope === 'fits' ? 0 : visible(q, true).length - ranked.length;
-      const pages = scope === 'all' ? searchPages(pageList, q) : [];
+      const pages = scope === 'all' ? searchPages(pagesMine(), q) : [];
       const findsLeftOut = list.length ? describeSearch(q).ignored : [];
       // Fits, on All and on the Fits tab.
       const clothes = asksForFits(q);
-      const fit = scope === 'all' || scope === 'fits' ? searchFits(fitList ?? [], q) : { list: [] as FitEntry[], ignored: [] as string[], strong: false };
+      const fit = scope === 'all' || scope === 'fits' ? searchFits(fitsMine(), q) : { list: [] as FitEntry[], ignored: [] as string[], strong: false };
       const fitsWhole = fit.strong;
       const findsWhole = list.length > 0 && findsLeftOut.length === 0;
       // A clothing question that fits answer in full: fits first, and finds only when they matched every word too.
@@ -334,6 +342,22 @@ const scopes = [
         p.append(el('strong', undefined, q), '.');
         body.append(p);
       }
+      // Jason or Lucia mode: how many results only the other character can get were left out.
+      const me = readAs();
+      const asHidden = !me || asAll ? 0 : Math.max(0,
+        (scope === 'fits' ? 0 : visible(q, spoilersOn, true).length - ranked.length)
+        + (scope === 'all' || scope === 'fits' ? searchFits(fitsMine(true), q).list.length - fit.list.length : 0)
+        + (scope === 'all' ? searchPages(pagesMine(true), q).length - pages.length : 0));
+      const asNote = () => {
+        if (!asHidden || !me) return;
+        const other = me === 'jason' ? 'lucia' : 'jason';
+        const p = el('p', 'fs__note fs__note--s', `${asHidden} more ${asHidden === 1 ? 'result is' : 'results are'} only for ${AS_NAMES[other]}. You're playing as ${AS_NAMES[me]}. `);
+        const b = el('button', 'fs__dymq', 'Show them');
+        b.type = 'button';
+        b.addEventListener('click', () => { asAll = true; render(); input.focus(); });
+        p.append(b);
+        body.append(p);
+      };
       const spoilerNote = () => {
         if (!hiddenSpoilers) return;
         const p = el('p', 'fs__note fs__note--s', `${hiddenSpoilers} more ${hiddenSpoilers === 1 ? 'result is a story spoiler' : 'results are story spoilers'} for a chapter you haven't reached. `);
@@ -347,19 +371,21 @@ const scopes = [
         // Only pages answer it (a place, an explainer, a game): list them.
         body.append(pageRows(pages));
         spoilerNote();
+        asNote();
         return;
       }
       if (!showFinds && !showFits) {
         // Nothing answers it: a typo fix, example questions, and the newest finds and top fits to browse.
-        body.append(el('p', 'fs__note', `Nothing in the guide for “${q}” yet.`));
+        body.append(el('p', 'fs__note', asHidden && me ? `Nothing ${AS_NAMES[me]} can get for “${q}”.` : `Nothing in the guide for “${q}” yet.`));
         spoilerNote();
+        asNote();
         const dm = meant(q);
         if (dm) body.append(dm);
         const chips = tryChips('Try asking');
         if (chips) body.append(chips);
         const latest = scope === 'fits' ? [] : visible('').sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '')).filter((f) => f.still).slice(0, 10);
         if (latest.length) body.append(row('Latest', latest, '/map'));
-        const popular = scope === 'all' || scope === 'fits' ? [...(fitList ?? [])].sort((a, b) => b.likes - a.likes) : [];
+        const popular = scope === 'all' || scope === 'fits' ? [...fitsMine()].sort((a, b) => b.likes - a.likes) : [];
         if (popular.length) body.append(fitRow('Top fits', popular, '/fits', 'All fits'));
         return;
       }
@@ -372,7 +398,7 @@ const scopes = [
         const dm = meant(q);
         if (dm) body.append(dm);
       }
-      const st = styleOf(fitList ?? [], q);
+      const st = styleOf(fitsMine(), q);
       const addFits = () => { if (showFits) body.append(fitRow('Fits', fit.list, st ? `/fits?style=${encodeURIComponent(st.id)}` : '/fits', st ? `All ${st.label} fits` : 'All fits')); };
       if (pagesFirst) body.append(pageRows(pages));
       if (fitsFirst) addFits();
@@ -385,6 +411,7 @@ const scopes = [
       if (!fitsFirst) addFits();
       if (pages.length && !pagesFirst) body.append(pageRows(pages));
       if (showFinds) spoilerNote();
+      asNote();
       const mapCount = list.filter(onMap).length;
       if (showFinds && mapCount) {
         const all = el('a', 'fs__more', `See ${mapCount === 1 ? 'it' : `all ${mapCount}`} on the map`);
@@ -408,7 +435,9 @@ const scopes = [
     };
 
     input.addEventListener('focus', open);
-    input.addEventListener('input', () => { spoilersOn = false; open(); render(); });
+    input.addEventListener('input', () => { spoilersOn = false; asAll = false; open(); render(); });
+    // The mode changed (the homepage pictures, the menu, the chip, another tab): the open panel follows.
+    onAsChange(() => { asAll = false; if (!panel.hidden) render(); });
     scrim.addEventListener('click', close);
     root.querySelector('[data-fs-close]')?.addEventListener('click', () => { close(); input.blur(); });
     root.querySelectorAll<HTMLButtonElement>('[data-scope]').forEach((b) => b.addEventListener('click', () => {

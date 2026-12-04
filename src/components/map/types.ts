@@ -17,6 +17,7 @@ export type MapFind = {
   spoiler: boolean;
   chapterGate: string | null; // "Chapter 3": a spoiler opens by itself once the visitor's chapter setting reaches it
   mature: boolean;
+  onlyAs?: 'jason' | 'lucia' | null; // only this character can get it (src/lib/character.ts)
   pin: { x: number; y: number } | null;
   pinAccuracy: string | null;
   summary: string;
@@ -89,7 +90,9 @@ export const saveFilters = (f: Filters) => {
 type Skip = keyof Filters | 'search' | null;
 const NONE = new Set<string>();
 /** Does a find pass the filters? `skip` leaves one group out, for counts beside that group's options. `found` is the found set. */
-export const passes = (f: MapFind, flt: Filters, search: string, skip: Skip = null, found: Set<string> = NONE, chapter: ChapterSetting = 'none') => {
+// playingAs: Jason mode or Lucia mode (src/lib/character.ts) leaves out what only the other character can get.
+export const passes = (f: MapFind, flt: Filters, search: string, skip: Skip = null, found: Set<string> = NONE, chapter: ChapterSetting = 'none', playingAs: 'jason' | 'lucia' | null = null) => {
+  if (playingAs && f.onlyAs && f.onlyAs !== playingAs) return false;
   if (skip !== 'categories' && flt.categories.length && !flt.categories.includes(f.category)) return false;
   if (skip !== 'region' && flt.region !== 'all' && !f.regionIds.includes(flt.region)) return false;
   if (skip !== 'verification' && flt.verification !== 'all' && f.verification !== flt.verification) return false;

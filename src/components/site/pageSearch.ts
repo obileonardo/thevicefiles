@@ -4,7 +4,7 @@
 // whose title holds every word come first.
 import { normalise, queryWords } from '../map/search.ts';
 
-export type PageEntry = { title: string; kind: string; href: string; text: string };
+export type PageEntry = { title: string; kind: string; href: string; text: string; onlyAs?: 'jason' | 'lucia' | null };
 
 const singular = (w: string) => (w.length > 4 && w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 const pad = (s: string) => ` ${normalise(s).replace(/'/g, '')} `;

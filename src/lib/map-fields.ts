@@ -139,6 +139,8 @@ export const searchFields = (f: Find) => ({
   sourceCount: f.sources.length, // the number the map shows, true even when a mature find's sources stay on its page
   finder: mapFinder(f),
   chapterGate: f.chapter_gate ?? null,
+  // Only one character can get it (src/lib/character.ts): Jason mode or Lucia mode leaves it out for the other.
+  onlyAs: f.only_as ?? null,
   // Cars and weapons: their extra search words, short name and own page (null for other finds).
   keywords: rideWords.get(f.slug)?.words ?? null,
   rideName: rideWords.get(f.slug)?.name ?? null,

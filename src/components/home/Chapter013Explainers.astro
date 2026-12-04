@@ -24,6 +24,9 @@ const status = (s: string) => (s === 'draft' ? 'In review' : 'Reviewed');
 // Band 1: the bridge over the water (wallpaper 2); the card: Jason and Lucia on the car (wallpaper 0).
 const bandArt = wallpaper(2);
 const cardArt = wallpaper(0);
+// In Jason or Lucia mode the card can't show the two of them (Chime, 4 Dec 2026: in Jason mode nothing of Lucia's
+// shows): Real Dimez outside an Ocean Drive hotel (wallpaper 3) stands in.
+const soloArt = wallpaper(3);
 const standfirst = parts?.standfirst.replace(/<[^>]+>/g, '').replace(/\s*\d+\s*$/, '').trim();
 ---
 <section class="ch13" aria-labelledby="ch13-title">
@@ -44,10 +47,18 @@ const standfirst = parts?.standfirst.replace(/<[^>]+>/g, '').replace(/\s*\d+\s*$
       {lead && (
         <a class="ch13__card" data-scheme="dark" data-card-tilt href={`/explainers/${lead.frontmatter.slug}`}>
           {cardArt ? (
-            <picture class="ch13__card-art">
+            <>
+            <picture class:list={['ch13__card-art', { 'ch13__art--pair': soloArt }]}>
               {cardArt.sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 767px) 70vw, 1184px" />)}
               <img src={cardArt.src} alt={cardArt.alt} loading="lazy" decoding="async" style={`object-position: ${cardArt.position}`} />
             </picture>
+            {soloArt && (
+              <picture class="ch13__card-art ch13__art--solo">
+                {soloArt.sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 767px) 70vw, 1184px" />)}
+                <img src={soloArt.src} alt={soloArt.alt} loading="lazy" decoding="async" style={`object-position: ${soloArt.position}`} />
+              </picture>
+            )}
+            </>
           ) : <span class="ch13__card-glow" aria-hidden="true"></span>}
           <span class="ch13__card-body">
             <span class="ch13__tags">
@@ -71,10 +82,18 @@ const standfirst = parts?.standfirst.replace(/<[^>]+>/g, '').replace(/\s*\d+\s*$
           <li>
             <a class="ch13__tall" href={`/explainers/${e!.frontmatter.slug}`} aria-label={e!.frontmatter.title}>
               {art ? (
-                <picture>
-                  {art.sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="70vw" />)}
-                  <img src={art.src} alt="" loading="lazy" decoding="async" style={`object-position: ${art.position}`} />
-                </picture>
+                <>
+                  <picture class:list={{ 'ch13__art--pair': soloArt }}>
+                    {art.sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="70vw" />)}
+                    <img src={art.src} alt="" loading="lazy" decoding="async" style={`object-position: ${art.position}`} />
+                  </picture>
+                  {soloArt && (
+                    <picture class="ch13__art--solo">
+                      {soloArt.sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="70vw" />)}
+                      <img src={soloArt.src} alt="" loading="lazy" decoding="async" style={`object-position: ${soloArt.position}`} />
+                    </picture>
+                  )}
+                </>
               ) : <span class="ch13__card-glow"><span class="ch13__glow-label">{e!.frontmatter.title}</span></span>}
             </a>
           </li>
@@ -113,6 +132,10 @@ const standfirst = parts?.standfirst.replace(/<[^>]+>/g, '').replace(/\s*\d+\s*$
 </section>
 
 <style>
+  /* Jason or Lucia mode: the card's picture without the two of them (lazy, so only the shown one loads). */
+  .ch13__art--solo { display: none !important; }
+  :global(html[data-as]) .ch13__art--pair { display: none !important; }
+  :global(html[data-as]) .ch13__art--solo { display: block !important; }
   .ch13 { padding-top: var(--space-chapter); }
   .ch13__band { position: relative; isolation: isolate; color: var(--text-1); }
   /* The wallpaper as-is, dimmed by a scrim and faded into the ground at the bottom (Kacio's dimmed art band). */

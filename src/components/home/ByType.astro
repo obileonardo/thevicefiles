@@ -13,11 +13,13 @@ import { blipSvg } from '../../icons/render';
 import { categoryGlyphs } from '../../icons/family';
 import { fits } from '../../lib/fits';
 import { animals, animalPhoto } from '../../lib/animals';
-import { asCounts } from '../../lib/character';
+import { asCounts, asNone, type PlayAs } from '../../lib/character';
 
 interface Props { types: TypeEntry[]; index: number }
 const { types, index } = Astro.props;
-type Tile = { href: string; name: string; count: number; countAs?: Record<string, string>; desc: string; glyph: string; img?: { src: string; srcset?: string; pos?: string; remote?: boolean } };
+// imgAs: the picture in Jason or Lucia mode (Chime, 4 Dec 2026: in Jason mode nothing of Lucia's shows). none: the modes
+// in which the tile leaves (asNone, src/lib/character.ts).
+type Tile = { href: string; name: string; count: number; countAs?: Record<string, string>; desc: string; glyph: string; img?: { src: string; srcset?: string; pos?: string; remote?: boolean }; imgAs?: Partial<Record<PlayAs, string>>; none?: Record<string, string> };
 const line = (d: string) => { const s = d.split(/(?<=\.)\s/)[0] ?? d; return s.length > 90 ? `${s.slice(0, 88).trimEnd()}…` : s; };
 const fromType = (id: string): Tile | null => {
   const t = types.find((x) => x.id === id);
@@ -25,10 +27,11 @@ const fromType = (id: string): Tile | null => {
   const s = t.leads[0] ? findStill(t.leads[0]) : null;
   return { href: `/categories/${t.id}`, name: t.name, count: t.count, desc: line(t.description), glyph: categoryGlyphs[id as keyof typeof categoryGlyphs] ?? 'pin', img: s ? { src: s.thumb, srcset: `${s.thumb} 320w, ${s.src} 1280w` } : undefined };
 };
-const topFit = [...fits].sort((a, b) => b.likes - a.likes)[0];
+const topFit = (as?: PlayAs) => [...fits].filter((f) => !as || f.only_as === as).sort((a, b) => b.likes - a.likes)[0];
+const fitArt = { jason: topFit('jason')?.photos[0], lucia: topFit('lucia')?.photos[0] };
 const tiles: Tile[] = [
-  { href: '/animals', name: 'Animals', count: animals.length, countAs: asCounts(animals), desc: 'Where each legendary animal is, and what it pays.', glyph: 'paw', img: animals[0] ? { src: animalPhoto(animals[0], 'small'), pos: '50% 12%', remote: true } : undefined },
-  { href: '/fits', name: 'Fits', count: fits.length, countAs: asCounts(fits), desc: "Players' outfits, with where to buy each piece.", glyph: 'shop', img: topFit?.photos[0] ? { src: topFit.photos[0], remote: true } : undefined },
+  { href: '/animals', name: 'Animals', count: animals.length, countAs: asCounts(animals), desc: 'Where each legendary animal is, and what it pays.', glyph: 'paw', img: animals[0] ? { src: animalPhoto(animals[0], 'small'), pos: '50% 12%', remote: true } : undefined, none: asNone(animals) },
+  { href: '/fits', name: 'Fits', count: fits.length, countAs: asCounts(fits), desc: "Players' outfits, with where to buy each piece.", glyph: 'shop', img: topFit()?.photos[0] ? { src: topFit()!.photos[0], remote: true } : undefined, imgAs: fitArt },
   ...['weapon', 'vehicle', 'paranormal', 'secret-location', 'npc', 'rockstar-crossover'].map(fromType).filter((t): t is Tile => t !== null),
 ];
 ---
@@ -43,9 +46,10 @@ const tiles: Tile[] = [
     </div>
     <ul class="bt__grid" role="list">
       {tiles.map((t) => (
-        <li>
+        <li {...t.none}>
           <a class="bt__tile" href={t.href}>
-            {t.img ? <img class="bt__art" src={t.img.src} srcset={t.img.srcset} sizes={t.img.srcset ? '(max-width: 767px) 24vw, 300px' : undefined} style={t.img.pos ? `object-position: ${t.img.pos}` : undefined} alt="" loading="lazy" decoding="async" referrerpolicy={t.img.remote ? 'no-referrer' : undefined} /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
+            {t.img ? <img class="bt__art" data-as-img={t.imgAs ? 'none' : undefined} src={t.img.src} srcset={t.img.srcset} sizes={t.img.srcset ? '(max-width: 767px) 24vw, 300px' : undefined} style={t.img.pos ? `object-position: ${t.img.pos}` : undefined} alt="" loading="lazy" decoding="async" referrerpolicy={t.img.remote ? 'no-referrer' : undefined} /> : <span class="bt__art bt__art--glow" aria-hidden="true"></span>}
+            {t.imgAs && Object.entries(t.imgAs).map(([m, src]) => src && <img class="bt__art" data-as-img={m} src={src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />)}
             <span class="bt__shade" aria-hidden="true"></span>
             <span class="bt__blip" set:html={blipSvg(t.glyph as Parameters<typeof blipSvg>[0], { size: 36 })} />
             <span class="bt__count tabular" {...t.countAs}>{t.count}</span>
@@ -88,6 +92,10 @@ const tiles: Tile[] = [
   }
   .bt__art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; filter: saturate(0.85); transition: opacity 320ms var(--ease-out), scale 600ms var(--ease-out); }
   .bt__art--glow { background: var(--glow-hero), var(--surface-1); opacity: 0.7; }
+  /* One picture per mode: Jason's top fit in Jason mode, Lucia's in Lucia mode (lazy, so only the shown one loads). */
+  .bt__art[data-as-img='jason'], .bt__art[data-as-img='lucia'] { display: none; }
+  :global(html[data-as]) .bt__art[data-as-img='none'] { display: none; }
+  :global(html[data-as='jason']) .bt__art[data-as-img='jason'], :global(html[data-as='lucia']) .bt__art[data-as-img='lucia'] { display: block; }
   .bt__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 12 26 / 0.92) 0%, rgb(13 12 26 / 0.55) 45%, rgb(13 12 26 / 0.15) 100%); }
   /* One pin for every tile (Chime, 3 Dec 2026: "make everything white … let's be consistent"): the map's coral
      layer plate (Animals, Fits) means nothing here, so all eight take the finds' plate in both themes. */

@@ -4,6 +4,7 @@
 // motion, Save-Data and 2G keep the poster until the visitor chooses the trailer circle, which always plays it;
 // everything pauses when the tab is hidden or the hero has scrolled away. The line art module and the key art images load just before they are needed.
 import type { LineArt } from './line-art';
+import { readAs, onAsChange } from '../../lib/character';
 
 type Mode = 'trailer' | 'keyart' | 'line';
 type NetInfo = { saveData?: boolean; effectiveType?: string };
@@ -187,9 +188,20 @@ export function initStage(hero: HTMLElement) {
     const img = pic.querySelector<HTMLImageElement>('img[data-src]');
     if (img) img.src = img.dataset.src!;
   }
+  // Jason or Lucia mode (src/lib/character.ts): a key art with the other lead in it is skipped (Chime, 4 Dec 2026: in
+  // Jason mode nothing of Lucia's shows). data-shows names the leads in each one (Hero.astro).
+  const allowed = (i: number) => {
+    const mode = readAs();
+    const shows = (arts[i]?.dataset.shows ?? '').split(' ');
+    return !mode || !shows.includes(mode === 'jason' ? 'lucia' : 'jason');
+  };
+  const nextArt = (from: number) => {
+    for (let k = 1; k <= arts.length; k++) { const i = (from + k + arts.length) % arts.length; if (allowed(i)) return i; }
+    return (from + 1 + arts.length) % arts.length;
+  };
   function showArt(step: boolean) {
     if (!arts.length) return;
-    if (step || artIndex < 0) artIndex = (artIndex + 1) % arts.length;
+    if (step || artIndex < 0 || !allowed(artIndex)) artIndex = nextArt(artIndex);
     loadArt(artIndex);
     arts.forEach((a, k) => {
       a.classList.toggle('is-active', k === artIndex);
@@ -203,8 +215,10 @@ export function initStage(hero: HTMLElement) {
         }
       }
     });
-    loadArt((artIndex + 1) % arts.length);
+    loadArt(nextArt(artIndex));
   }
+  // The mode changed while a key art with the other lead is up: move on to one without.
+  onAsChange(() => { if (mode === 'keyart' && artIndex >= 0 && !allowed(artIndex)) showArt(true); });
 
   // ---------------------------------------------------------------- line art
   async function getLineArt() {
@@ -279,7 +293,7 @@ export function initStage(hero: HTMLElement) {
     // Get the next mode ready while this one plays.
     if (!pinned) {
       if (next() === 'line') void getLineArt();
-      if (next() === 'keyart') loadArt((artIndex + 1) % Math.max(arts.length, 1));
+      if (next() === 'keyart' && arts.length) loadArt(nextArt(artIndex));
     }
   }
 

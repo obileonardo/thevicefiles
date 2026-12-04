@@ -29,13 +29,14 @@ const leads = [
   <div class="container">
     <ChapterHead index={index} label="The two leads" heading={false} />
     <div class="ch14__stage">
-      <h2 class="ch14__title" id="ch14-title">Jason and Lucia</h2>
+      {/* Jason or Lucia mode: only that lead (Chime, 4 Dec 2026: in Jason mode nothing of Lucia's shows). */}
+      <h2 class="ch14__title" id="ch14-title"><span class="ch14__t ch14__t--both">Jason and Lucia</span><span class="ch14__t ch14__t--jason">Jason</span><span class="ch14__t ch14__t--lucia">Lucia</span></h2>
       {leads.map((l, i) => (
         <>
-          <div class:list={['ch14__fig', `ch14__fig--${i}`]} aria-hidden="true">
+          <div class:list={['ch14__fig', `ch14__fig--${i}`]} aria-hidden="true" data-only-as={l.key}>
             <canvas class="ch14__canvas" data-ch14-art={l.key}></canvas>
           </div>
-          <div class:list={['ch14__text', `ch14__text--${i}`]}>
+          <div class:list={['ch14__text', `ch14__text--${i}`]} data-only-as={l.key}>
             <h3 class="ch14__name">{l.name}</h3>
             <p class="ch14__p">{l.text}</p>
           </div>
@@ -48,6 +49,9 @@ const leads = [
 </section>
 
 <style>
+  .ch14__t--jason, .ch14__t--lucia { display: none; }
+  :global(html[data-as]) .ch14__t--both { display: none; }
+  :global(html[data-as='jason']) .ch14__t--jason, :global(html[data-as='lucia']) .ch14__t--lucia { display: inline; }
   .ch14 { padding-top: var(--space-chapter); }
   /* Dasha C08 measured on a 2000 x 1125 frame: figures at 8 to 33% and 57 to 95% of the width, three quarters of the
      height; text at 33% (40% down) and 52% (60% down). */

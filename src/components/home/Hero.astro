@@ -425,10 +425,10 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
 
   /* ---------- Desktop: A24 ---------- */
   .a24 { position: relative; height: 100svh; min-height: 640px; }
-  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 40px); }
-  /* Centred, with no down arrow beside it (Chime, 3 Dec 2026: "this arrow is a gimmick … center this whole text"). The
-     list ends above the floating search bar, so its last line is never under it. */
-  .a24__list { --a24-size: clamp(40px, 3.5vw, 72px); /* 3.5vw: every featured title (47 characters at most) fits between the 128px gutters */ --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; text-align: center; }
+  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 40px); }
+  /* Left-aligned on the gutter again (Chime, 4 Dec 2026: "left align it the way it was"), with no down arrow (3 Dec).
+     The list ends above the floating search bar, so its last line is never under it. */
+  .a24__list { --a24-size: clamp(40px, 3.5vw, 72px); /* 3.5vw: every featured title (47 characters at most) fits between the 128px gutters */ --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
   .a24__item {
     position: relative;
     display: inline-flex;
@@ -460,8 +460,7 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
     padding-inline-end: 0.05em;
     margin-inline-end: -0.05em;
   }
-  /* The label hangs off the title's right edge, so the title itself sits on the centre line. */
-  .a24__sup { position: absolute; left: calc(100% + 14px); top: 0.2em; white-space: nowrap; color: #ffffff; font-size: 13px; }
+  .a24__sup { margin-top: 0.2em; flex: none; color: #ffffff; font-size: 13px; }
   .a24__list:not([data-hot]) li:first-child .a24__item { opacity: 0.55; }
   /* While one line is hot (the peek frame beside it), the others step back. */
   .a24__list[data-hot] .a24__item { opacity: 0.45; transition-duration: var(--dur-colour); }

@@ -1,5 +1,5 @@
-// "Playing as" (Chime, 4 Dec 2026): Jason mode and Lucia mode. Picking a character on the homepage keeps only what that
-// character can get across the whole site, theirs first, and the choice is kept on this device. No choice (the
+// "Playing as" (Chime, 4 Dec 2026): Jason mode and Lucia mode. Picking a character ("Playing as" in the menu) keeps only
+// what that character can get across the whole site, theirs first, and the choice is kept on this device. No choice (the
 // default) shows both. Content only one of them can get carries only_as ('jason' or 'lucia'); everything else is shared
 // and always shows.
 //

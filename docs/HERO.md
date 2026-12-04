@@ -62,12 +62,6 @@ Output of 2026-11-24:
 | Key art at 1920, AVIF | 85 to 122 KB each |
 | `coast.json` (10 outlines, 610 points) | 8.6 KB, 2.7 KB compressed |
 
-## Jason and Lucia portraits
-
-The navbar shows the picked character's face while Jason mode or Lucia mode is on (`src/components/site/Header.astro`). The homepage had a "Playing as?" picker with the same portraits; Chime removed it on 4 Dec 2026 ("remove it all together and leave the text left-aligned the way it is"), so the featured titles are back at their full size. The mode itself stays: it is picked from "Playing as" in the menu (`src/components/AsControl.astro`).
-
-The portraits are Rockstar's official art: Rockstar's wallpapers have no solo picture of either, so each is a 3:4 crop of the Rooftop wallpaper (`Jason_Lucia_Rooftop_landscape.jpg`, in the wallpaper zip that `media:fetch` already checks), chosen by looking at the wallpaper (decision H3) and recorded in `content/as-portraits.json`. `pnpm media:as` (part of `media:build`) crops and scales them into the git-ignored `public/media/as/` (160, 320 and 480 px wide, AVIF and WebP, 3 to 40 KB each) and stops if the wallpaper's size changes. Nothing else is done to the art. Without it (CI, a fresh clone) each picture shows its initial.
-
 ## Credit
 
 The hero shows "Trailer: Rockstar Games" under the circles while the trailer shows (`trailer.credit` in `content/hero-media.json`), "Art: Rockstar Games" while the key art shows, and the line art's own credit while it shows ("Line art: The Vice Files", plus "Coastline from the official map, Rockstar Games" on a second line for the coastline). The caption keeps 24px clear of the island and its sub bar: it sits beside the circles from 1780px wide (with the 470px island, LR7), where its longest line fits, and right aligned under them below that, as on the phone. The coastline and sidearms drawings keep their lines below the island, the intro and the caption: `line-art.ts` moves (and if needed scales) them into the band the hero sets with `--line-top` and `--line-bottom` on the canvas.

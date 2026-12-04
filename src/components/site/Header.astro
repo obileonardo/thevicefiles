@@ -27,10 +27,8 @@ import { submitFindLink } from '../../lib/issues';
 import { finds } from '../../lib/content';
 import { fits } from '../../lib/fits';
 import { animals } from '../../lib/animals';
-import { asCounts, AS_NAMES, type PlayAs } from '../../lib/character';
+import { asCounts } from '../../lib/character';
 import { iconSvg } from '../../icons/render';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 /** openTab: on a find page, the tab the bar opens in place (the page's [data-open-tab] handler). Without JavaScript the find page shows every tab stacked (Tabs.astro), so the link lands on the first of them. */
 export interface SubBar { href: string; label: string; image?: string | null; openTab?: string }
 interface Props { sub?: SubBar }
@@ -47,13 +45,6 @@ const exploreTabs = [
   { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, countAs: asCounts(animals) },
 ];
 const path = Astro.url.pathname;
-// The faces for the island's Jason / Lucia mode button: the homepage picker's portraits (scripts/media/build-as-portraits.mjs,
-// git-ignored public/media/as/). Without them (CI, a fresh clone) the button shows the initial.
-const asDir = join(process.cwd(), 'public/media/as');
-const asArt: Partial<Record<PlayAs, number>> = existsSync(join(asDir, 'manifest.json'))
-  ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(join(asDir, 'manifest.json'), 'utf8')).portraits as Record<PlayAs, { widths: number[] }>).map(([id, p]) => [id, p.widths[0]]))
-  : {};
-const people: PlayAs[] = ['jason', 'lucia'];
 // Switcher order, then the games outside it: a move between hubs slides the way this list runs (site-motion.ts).
 const switcherIds = switcherGroups.flatMap((g) => g.games.map((x) => x.id));
 const gameOrder = [...switcherIds, ...allGames.map((g) => g.id).filter((id) => !switcherIds.includes(id))];
@@ -199,18 +190,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </button>
       <a class="island__mark" href="/" aria-label="The Vice Files, home"><Logo height={18} class="island__logo" /></a>
       <div class="island__actions">
-        {/* Jason or Lucia mode is on (src/lib/character.ts): the picked character's face, beside Explore, on every page;
-            one press goes back to both (Chime, 4 Dec 2026: the chip under the island "looks out of place"). Pure CSS
-            shows it, so it is there from the first paint. */}
-        <button class="island__btn island__as" type="button" data-as-set="" data-as-face>
-          {people.map((id) => (
-            <span class={`island__as-face island__as-face--${id}`} aria-hidden="true">
-              {asArt[id] ? <img src={`/media/as/${id}-${asArt[id]}.webp`} alt="" width="160" height="213" loading="lazy" decoding="async" /> : AS_NAMES[id][0]}
-            </span>
-          ))}
-          <span class="island__as-x" aria-hidden="true"><Icon name="close" size={14} /></span>
-          <span class="sr-only">{people.map((id) => <span class={`island__as-n island__as-n--${id}`}>Playing as {AS_NAMES[id]}. </span>)}Show both</span>
-        </button>
         <a class="island__explore" href="/explore" aria-current={isCurrent(path, '/explore') ? 'page' : undefined}><Icon name="grid" size={16} /><span>Explore</span></a>
         <a class="island__btn" href="/map" aria-label="Map" aria-current={isCurrent(path, '/map') ? 'page' : undefined}>
           <Icon name="map" size={20} solid={isCurrent(path, '/map')} />
@@ -241,15 +220,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </header>
 
 <script>
-  import { initAs, writeAs, readAs, onAsChange, AS_NAMES, type PlayAs } from '../../lib/character';
-  // Jason or Lucia mode: counts follow it on every page, and any [data-as-set] control (the island's face, the notes
-  // on lists with nothing for one character) sets it ("" for both).
+  import { initAs, writeAs } from '../../lib/character';
+  // Jason or Lucia mode: counts follow it on every page, and any [data-as-set] control (the notes on lists with
+  // nothing for one character) sets it ("" for both). The menu's "Playing as" setting is the place to pick it.
   initAs();
-  // The island's face: a hover hint for the mouse (screen readers have the button's own words).
-  const face = document.querySelector<HTMLElement>('[data-as-face]');
-  const hint = (m: PlayAs | null) => { if (face) face.title = m ? `Playing as ${AS_NAMES[m]}. Show both` : ''; };
-  hint(readAs());
-  onAsChange(hint);
   document.addEventListener('click', (e) => {
     const b = (e.target as Element | null)?.closest?.<HTMLElement>('[data-as-set]');
     if (!b) return;
@@ -644,64 +618,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .island__actions { margin-left: auto; display: flex; align-items: center; }
   @media (hover: hover) and (pointer: fine) {
     .island__btn:hover { background: var(--glass-hover); }
-  }
-
-  /* Jason or Lucia mode: the picked character's face in a pink ring, beside Explore, only while a mode is on. Hovering
-     or focusing it shows the cross that takes the mode off. To make room, the logo steps down a little while a mode
-     is on, where the island is short of it: 16px below 1280, 15px below 1024, 14px from 381 to 430. From 380 down,
-     where the logo is 15px already, Explore shows its icon only (as below 370 already); below 340 the logo is 13px
-     and the menu and map buttons narrow too. From 1280 the island has the room as it is. */
-  .island__actions .island__as { display: none; position: relative; width: 32px; margin-right: 4px; }
-  :global(html[data-as]) .island__actions .island__as { display: inline-grid; }
-  .island__as-face {
-    grid-area: 1 / 1;
-    display: none;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: var(--radius-full);
-    overflow: hidden;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: 0 0 0 2px var(--accent-ink);
-  }
-  .island__as-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; }
-  :global(html[data-as='jason']) .island__as-face--jason,
-  :global(html[data-as='lucia']) .island__as-face--lucia { display: grid; }
-  .island__as-n { display: none; }
-  :global(html[data-as='jason']) .island__as-n--jason,
-  :global(html[data-as='lucia']) .island__as-n--lucia { display: inline; }
-  .island__as-x {
-    grid-area: 1 / 1;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: var(--radius-full);
-    background: rgb(13 12 26 / 0.62);
-    color: #ffffff;
-    opacity: 0;
-    transition: opacity var(--dur-colour) var(--ease-colour);
-  }
-  .island__as:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-  .island__as:focus-visible .island__as-x { opacity: 1; }
-  @media (hover: hover) and (pointer: fine) {
-    .island__actions .island__as:hover { background: none; }
-    .island__as:hover .island__as-x { opacity: 1; }
-  }
-  @media (max-width: 1279px) { :global(html[data-as]) .island .island__mark :global(.island__logo) { height: 16px; } }
-  @media (max-width: 1023px) { :global(html[data-as]) .island .island__mark :global(.island__logo) { height: 15px; } }
-  @media (min-width: 381px) and (max-width: 430px) { :global(html[data-as]) .island .island__mark :global(.island__logo) { height: 14px; } }
-  @media (max-width: 380px) {
-    :global(html[data-as]) .island .island__mark :global(.island__logo) { height: 15px; }
-    :global(html[data-as]) .island__explore { padding: 0 9px; }
-    :global(html[data-as]) .island__explore span { display: none; }
-  }
-  @media (max-width: 340px) {
-    :global(html[data-as]) .island .island__mark :global(.island__logo) { height: 13px; }
-    :global(html[data-as]) .island__btn:not(.island__as) { width: 40px; }
   }
 
   .theme-icon { display: grid; place-items: center; grid-area: 1 / 1; }

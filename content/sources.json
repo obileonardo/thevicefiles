@@ -1508,5 +1508,45 @@
     "url": "https://www.youtube.com/@WhatTheViceGTA",
     "status": "active",
     "notes": "Added 2026-12-02 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "ig-bluethundergaming",
+    "name": "Blue Thunder",
+    "handle": "@blue_thundergaming",
+    "platform": "instagram",
+    "role": "creator",
+    "url": "https://www.instagram.com/blue_thundergaming/",
+    "status": "active",
+    "notes": "Added 2026-12-04 from a vehicle location video watched for the vehicles page."
+  },
+  {
+    "id": "gta6-japan",
+    "name": "GTA6 Japan",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gta6-japan.com/en/",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "gtavibes",
+    "name": "GTA Vibes",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.gtavibes.com",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "gamerhour",
+    "name": "GamerHour",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gamerhour.net",
+    "status": "active",
+    "notes": null
   }
 ]

@@ -659,6 +659,29 @@
     "creator": "Perfect Score",
     "url": "https://www.youtube.com/watch?v=HyYxvRFVct0"
    }
+  },
+  {
+   "find": "black-widow-emerus-port-vice-city",
+   "manufacturer": "Progen",
+   "model": "Black Widow Emerus",
+   "year": null,
+   "class": "Hypercar",
+   "real_life": "McLaren Senna",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Progen Black Widow Emerus",
+   "still": {
+    "src": "/vehicles/black-widow-emerus-port-vice-city.jpg",
+    "thumb": "/vehicles/black-widow-emerus-port-vice-city-640.jpg",
+    "creator": "Blue Thunder",
+    "video": "https://www.instagram.com/reel/Dgf9rxDP0br/",
+    "at": "0:49"
+   },
+   "stats": null,
+   "video": null
   }
  ]
 }

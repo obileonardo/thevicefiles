@@ -55,13 +55,14 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
 }).sort((a, b) => b.pieces.length - a.pieces.length || b.stores - a.stores || a.kind.localeCompare(b.kind));
 ---
 <Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
-  {fit.only_as && <AsNote mode={fit.only_as === 'jason' ? 'lucia' : 'jason'} title={`This fit is ${fit.only_as === 'jason' ? 'Jason' : 'Lucia'}'s.`} class="fd-asnote">Its pieces are tagged for {fit.only_as === 'jason' ? 'Jason' : 'Lucia'}, so {fit.only_as === 'jason' ? 'Lucia' : 'Jason'} can't wear all of it.</AsNote>}
+  {fit.only_as === 'both' && <AsNote mode="both" title="This fit is for Jason and Lucia together." class="fd-asnote">It has pieces for each of them, so it shows only when no character is picked.</AsNote>}
+  {(fit.only_as === 'jason' || fit.only_as === 'lucia') && <AsNote mode={fit.only_as === 'jason' ? 'lucia' : 'jason'} title={`This fit is ${fit.only_as === 'jason' ? 'Jason' : 'Lucia'}'s.`} class="fd-asnote">Its pieces are tagged for {fit.only_as === 'jason' ? 'Jason' : 'Lucia'}, so {fit.only_as === 'jason' ? 'Lucia' : 'Jason'} can't wear all of it.</AsNote>}
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
   <div class="fd">
     <div class="fd__photos"><SwipeDeck photos={fit.photos} name={fit.name} player={fit.player} /></div>
     <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
-      {fit.only_as && <p class="fd__as"><AsTag as={fit.only_as} /></p>}
+      {(fit.only_as === 'jason' || fit.only_as === 'lucia') && <p class="fd__as"><AsTag as={fit.only_as} /></p>}
       <h1 class="fd__name">{fit.name}</h1>
       <p class="fd__by">Made by <span class="fd__player">{fit.player}</span></p>
       {fit.styles.length > 0 && <ul class="fd__styles" role="list" aria-label="Styles">{fitStyles.filter((s) => fit.styles.includes(s.id)).map((s) => <li><a href={`/fits?style=${s.id}`}>{s.label}</a></li>)}</ul>}

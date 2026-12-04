@@ -8,6 +8,9 @@ export type Source = { source_id?: string; type: string; url: string; creator?: 
 export type Clip = { platform: string; url: string; creator?: string; source_id?: string } | null;
 /** Jason or Lucia, for content only one of them can get (absent: both). */
 export type OnlyAs = 'jason' | 'lucia';
+/** A fit can also be 'both': a look with pieces for each of them (mostly couple fits). It shows only when no character
+ *  is picked (src/lib/character.ts). */
+export type FitAs = OnlyAs | 'both';
 export type Find = {
   id: string; slug: string; title: string; status: string; category: string; verification: string;
   spoiler: boolean; mature: boolean; chapter_gate: string | null; area?: string; region_ids: string[];

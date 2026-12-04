@@ -17,11 +17,13 @@ export const AS_KEY = 'vf-as';
 export const AS_EVENT = 'vf:as';
 export const AS_NAMES: Record<PlayAs, string> = { jason: 'Jason', lucia: 'Lucia' };
 
-type Tagged = { only_as?: PlayAs | null };
+// A fit with pieces for both of them is 'both' (Chime, 4 Dec 2026: in Jason mode nothing of Lucia's shows): it shows
+// only when no character is picked.
+type Tagged = { only_as?: PlayAs | 'both' | null };
 /** Build time: the attributes for a count element, the number each mode shows. */
 export const asCounts = (items: readonly Tagged[]) => ({
-  'data-n-jason': String(items.filter((i) => i.only_as !== 'lucia').length),
-  'data-n-lucia': String(items.filter((i) => i.only_as !== 'jason').length),
+  'data-n-jason': String(items.filter((i) => !i.only_as || i.only_as === 'jason').length),
+  'data-n-lucia': String(items.filter((i) => !i.only_as || i.only_as === 'lucia').length),
 });
 /** Build time: data-as-none for a list, the modes in which none of its items would show. */
 export const asNone = (items: readonly Tagged[]): { 'data-as-none'?: string } => {

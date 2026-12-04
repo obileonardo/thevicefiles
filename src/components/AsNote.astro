@@ -1,0 +1,16 @@
+---
+// Stands in for a list that has nothing for one character (src/lib/character.ts): shown only in that mode, it says
+// why and offers the other character or both. The slot is the reason, e.g. "Lucia can't take Bret's hunting jobs."
+// On an item only the other character can get, title says so instead ("This one is Jason's.").
+import { AS_NAMES, type PlayAs } from '../lib/character';
+interface Props { mode: PlayAs; title?: string; class?: string }
+const { mode, title, class: className } = Astro.props;
+const other: PlayAs = mode === 'jason' ? 'lucia' : 'jason';
+---
+<div class:list={['as-note', className]} data-as-note={mode} role="note">
+  <p class="as-note__txt"><strong>{title ?? `Nothing here for ${AS_NAMES[mode]}.`}</strong> <slot /></p>
+  <div class="as-note__btns">
+    <button type="button" class="as-note__btn as-note__btn--on" data-as-set={other}>Switch to {AS_NAMES[other]}</button>
+    <button type="button" class="as-note__btn" data-as-set="">Show both</button>
+  </div>
+</div>

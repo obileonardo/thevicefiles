@@ -12,6 +12,8 @@ import Base from '../../layouts/Base.astro';
 import Clip from '../../components/Clip.astro';
 import Verification from '../../components/Verification.astro';
 import Badge from '../../components/ui/Badge.astro';
+import AsTag from '../../components/AsTag.astro';
+import AsNote from '../../components/AsNote.astro';
 import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -98,7 +100,9 @@ const nearLabel = (h: (typeof near)[number]) => h.reason === 'distance' ? `${reg
           <Verification level={find.verification} />
           {find.spoiler && <Badge variant="outline">Spoiler</Badge>}
           {find.mature && <Badge variant="outline">Mature</Badge>}
+          <AsTag as={find.only_as} />
         </div>
+        {find.only_as && <AsNote mode={find.only_as === 'jason' ? 'lucia' : 'jason'} title={`This one is ${find.only_as === 'jason' ? 'Jason' : 'Lucia'}'s.`} class="find__asnote">Only {find.only_as === 'jason' ? 'Jason' : 'Lucia'} can get it.</AsNote>}
         <p class="find__meta">
           {line && <span>{line}</span>}
           {line && updated && <span aria-hidden="true"> · </span>}
@@ -179,7 +183,7 @@ const nearLabel = (h: (typeof near)[number]) => h.reason === 'distance' ? `${reg
               {related.map((f) => {
                 const img = cardImage(f);
                 return (
-                  <li><Card href={`/finds/${f.slug}`} image={img?.src} srcset={img?.srcset} sizes="(max-width: 767px) 50vw, 20vw" kicker={categoryLabel(f)} title={publicTitle(f)} meta={`${regionLabel(f)} · ${verificationLabel[f.verification] ?? f.verification}${f.spoiler ? ' · Spoiler' : ''}`} /></li>
+                  <li data-only-as={f.only_as}><Card href={`/finds/${f.slug}`} image={img?.src} srcset={img?.srcset} sizes="(max-width: 767px) 50vw, 20vw" kicker={categoryLabel(f)} title={publicTitle(f)} meta={`${regionLabel(f)} · ${verificationLabel[f.verification] ?? f.verification}${f.spoiler ? ' · Spoiler' : ''}`} /></li>
                 );
               })}
             </ul>
@@ -192,7 +196,7 @@ const nearLabel = (h: (typeof near)[number]) => h.reason === 'distance' ? `${reg
                 {near.map((h) => {
                   const img = cardImage(h.find);
                   return (
-                    <li><Card href={`/finds/${h.find.slug}`} image={img?.src} srcset={img?.srcset} sizes="(max-width: 767px) 50vw, 20vw" kicker={categoryLabel(h.find)} title={publicTitle(h.find)} meta={`${nearLabel(h)}${h.find.spoiler ? ' · Spoiler' : ''}`} /></li>
+                    <li data-only-as={h.find.only_as}><Card href={`/finds/${h.find.slug}`} image={img?.src} srcset={img?.srcset} sizes="(max-width: 767px) 50vw, 20vw" kicker={categoryLabel(h.find)} title={publicTitle(h.find)} meta={`${nearLabel(h)}${h.find.spoiler ? ' · Spoiler' : ''}`} /></li>
                   );
                 })}
               </ul>
@@ -377,7 +381,8 @@ const nearLabel = (h: (typeof near)[number]) => h.reason === 'distance' ? `${reg
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .find__badges { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .find__badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+  .find__asnote { margin-top: var(--space-4); background: rgb(13 12 26 / 0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .find__meta { color: var(--text-2); font-size: var(--text-body-s); }
   .find__synopsis { color: var(--text-1); }
   .find__hero :global(.find__also) { margin-top: var(--space-6); }

@@ -1,0 +1,50 @@
+---
+// "Playing as": Jason mode, Lucia mode or both (src/lib/character.ts), a native select in the same pill as the chapter
+// setting beside it in the menu. Every copy, the navbar's mode chip and the homepage's pictures stay in sync.
+interface Props { class?: string; id?: string }
+const { class: className, id = 'as-setting' } = Astro.props;
+---
+<div class:list={['asctl', className]}>
+  <label class="asctl__label" for={id}>Playing as</label>
+  <span class="asctl__field">
+    <select class="asctl__select" id={id} data-as-select>
+      <option value="">Both, show everything</option>
+      <option value="jason">Jason</option>
+      <option value="lucia">Lucia</option>
+    </select>
+    <svg class="asctl__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+  </span>
+</div>
+
+<script>
+  import { readAs, writeAs, onAsChange, type PlayAs } from '../lib/character';
+  const selects = () => [...document.querySelectorAll<HTMLSelectElement>('[data-as-select]')];
+  const show = (m: PlayAs | null) => selects().forEach((el) => { el.value = m ?? ''; });
+  show(readAs());
+  selects().forEach((el) => el.addEventListener('change', () => writeAs(el.value === 'jason' || el.value === 'lucia' ? el.value : null)));
+  onAsChange(show);
+</script>
+
+<style>
+  .asctl { display: inline-flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+  .asctl__label { color: var(--text-2); font-size: var(--text-body-s); }
+  .asctl__field { position: relative; display: inline-flex; align-items: center; }
+  .asctl__select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: var(--btn-h-m);
+    padding: 0 40px 0 var(--space-4);
+    border-radius: var(--radius-full);
+    border: var(--border-w) solid var(--border-1);
+    background: var(--surface-2);
+    color: var(--text-1);
+    font: inherit;
+    font-size: var(--text-label);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--dur-colour) var(--ease-colour);
+  }
+  .asctl__chevron { position: absolute; right: 14px; pointer-events: none; color: var(--text-2); }
+  @media (hover: hover) and (pointer: fine) { .asctl__select:hover { background: var(--surface-3); } }
+  @media (max-width: 767px) { .asctl__select { height: 44px; font-size: 16px; } }
+</style>

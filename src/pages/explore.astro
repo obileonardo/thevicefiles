@@ -17,6 +17,8 @@ import { weapons as armory, kindOf } from '../lib/weapons';
 import RideCard from '../components/rides/RideCard.astro';
 import { fits } from '../lib/fits';
 import { animals, animalPhoto } from '../lib/animals';
+import AsNote from '../components/AsNote.astro';
+import { asCounts, asNone, emptyIn } from '../lib/character';
 const topFits = [...fits].sort((a, b) => b.likes - a.likes).slice(0, 16);
 // Vehicles and weapons show as the same card as /vehicles and /weapons (Chime, 1 Dec 2026): the picture, the maker
 // or kind in script and the name. No Watch button on any card: the video plays on the item's own page.
@@ -39,10 +41,10 @@ const vehicles = ofType('vehicle');
 const weapons = ofType('weapon');
 const findsOnly = safe.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon');
 
-type Tab = { id: string; label: string; icon: string; count?: number; shelves: Shelf[]; soon?: string };
+type Tab = { id: string; label: string; icon: string; count?: number; countAs?: Record<string, string>; shelves: Shelf[]; soon?: string };
 const tabs: Tab[] = [
   {
-    id: 'all', label: 'All', icon: 'grid', count: safe.length,
+    id: 'all', label: 'All', icon: 'grid', count: safe.length, countAs: asCounts(safe),
     shelves: [
       { title: 'Latest finds', note: 'Newest first', href: '/finds', items: stillsFirst(newest(findsOnly)).slice(0, 12) },
       { title: 'Rare vehicles', note: 'Where to take them', href: '/vehicles', items: vehicles },
@@ -51,14 +53,14 @@ const tabs: Tab[] = [
     ],
   },
   {
-    id: 'finds', label: 'Finds', icon: 'finds', count: findsOnly.length,
+    id: 'finds', label: 'Finds', icon: 'finds', count: findsOnly.length, countAs: asCounts(findsOnly),
     shelves: findTypes.map((t) => ({ title: t.label, href: `/categories/${t.id}`, items: t.items })),
   },
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: vehicles.length, shelves: [{ title: 'Rare vehicles', note: 'Rare, beautiful rides worth hunting, and where to take them', href: '/vehicles', items: vehicles }] },
   { id: 'weapons', label: 'Weapons', icon: 'weapon', count: weapons.length, shelves: [{ title: 'Unique weapons', note: 'One-off guns and where they are hidden', href: '/weapons', items: weapons }] },
-  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length, shelves: [] },
+  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length, countAs: asCounts(fits), shelves: [] },
   // The legendary animals (Chime, 2 Dec 2026: "an animal section"): their own shelf, on All too.
-  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, shelves: [] },
+  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, countAs: asCounts(animals), shelves: [] },
 ];
 const total = safe.length;
 ---
@@ -74,7 +76,7 @@ const total = safe.length;
       {tabs.map((t, i) => (
         <button class="ex__tab" type="button" role="tab" id={`ex-tab-${t.id}`} aria-controls={`ex-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
           <span class="ex__ticon" set:html={iconSvg(t.icon as never, { size: 24 })} />
-          <span class="ex__tlabel">{t.label}{t.count !== undefined && <sup class="ex__tcount">{t.count}</sup>}{t.soon && <span class="ex__soon">Soon</span>}</span>
+          <span class="ex__tlabel">{t.label}{t.count !== undefined && <sup class="ex__tcount" {...t.countAs}>{t.count}</sup>}{t.soon && <span class="ex__soon">Soon</span>}</span>
         </button>
       ))}
     </div>
@@ -85,7 +87,7 @@ const total = safe.length;
         {t.id === 'fits' && (
           <div class="ex__shelf" data-shelf>
             <div class="ex__shead">
-              <h3 class="ex__stitle">Top fits<span class="ex__scount">{fits.length}</span></h3>
+              <h3 class="ex__stitle">Top fits<span class="ex__scount" {...asCounts(fits)}>{fits.length}</span></h3>
               <p class="ex__snote">Each one credited to the player who made it</p>
               <div class="ex__sctl">
                 <a class="ex__all" href="/fits">See all</a>
@@ -94,15 +96,15 @@ const total = safe.length;
               </div>
             </div>
             <ul class="ex__row" role="list" data-row>
-              {topFits.map((f) => <li class="ex__item ex__item--fit"><a class="ex__fit" href={`/fits/${f.id}`}><img src={f.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{f.name}</span><span class="ex__fitby">by {f.player}</span></a></li>)}
+              {topFits.map((f) => <li class="ex__item ex__item--fit" data-only-as={f.only_as}><a class="ex__fit" href={`/fits/${f.id}`}><img src={f.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{f.name}</span><span class="ex__fitby">by {f.player}</span></a></li>)}
             </ul>
           </div>
         )}
         {t.soon && <div class="ex__empty"><span class="ex__eicon" set:html={iconSvg(t.icon as never, { size: 32 })} /><p>{t.soon}</p></div>}
         {t.shelves.filter((s) => s.items.length > 0).map((s) => (
-          <div class="ex__shelf" data-shelf>
+          <div class="ex__shelf" data-shelf {...asNone(s.items)}>
             <div class="ex__shead">
-              <h3 class="ex__stitle">{s.title}<span class="ex__scount">{s.items.length}</span></h3>
+              <h3 class="ex__stitle">{s.title}<span class="ex__scount" {...asCounts(s.items)}>{s.items.length}</span></h3>
               {s.note && <p class="ex__snote">{s.note}</p>}
               <div class="ex__sctl">
                 {s.href && <a class="ex__all" href={s.href}>See all</a>}
@@ -113,12 +115,12 @@ const total = safe.length;
             <ul class="ex__row" role="list" data-row>
               {s.items.map((f) => {
                 const car = carBy.get(f.slug), gun = gunBy.get(f.slug);
-                if (car) return <li class="ex__item"><RideCard href={`/vehicles/${car.slug}`} name={car.year ? `${car.model} ${car.year}` : car.model} maker={car.manufacturer} img={car.still ?? null} pill={classOf(car)} corner={car.edition} sizes="(max-width: 767px) 72vw, 320px" /></li>;
-                if (gun) { const gs = cardImage(gun.f); return <li class="ex__item"><RideCard href={`/weapons/${gun.slug}`} name={gun.name} img={gs ? { src: gs.src, thumb: gs.thumb } : null} pill={kindOf(gun)} note={gun.f.area} sizes="(max-width: 767px) 72vw, 320px" /></li>; }
+                if (car) return <li class="ex__item" data-only-as={f.only_as}><RideCard href={`/vehicles/${car.slug}`} name={car.year ? `${car.model} ${car.year}` : car.model} maker={car.manufacturer} img={car.still ?? null} pill={classOf(car)} corner={car.edition} sizes="(max-width: 767px) 72vw, 320px" /></li>;
+                if (gun) { const gs = cardImage(gun.f); return <li class="ex__item" data-only-as={f.only_as}><RideCard href={`/weapons/${gun.slug}`} name={gun.name} img={gs ? { src: gs.src, thumb: gs.thumb } : null} pill={kindOf(gun)} note={gun.f.area} sizes="(max-width: 767px) 72vw, 320px" /></li>; }
                 const still = cardImage(f);
                 const late = !still && f.spoiler && f.chapter_gate ? findStill(f) : null;
                 return (
-                  <li class="ex__item">
+                  <li class="ex__item" data-only-as={f.only_as}>
                     <a class="ex__card" href={`/finds/${f.slug}`}>
                       <span class="ex__img">
                         {still ? <img src={still.thumb} srcset={`${still.thumb} 320w, ${still.src} 1280w`} sizes="(max-width: 767px) 72vw, 320px" alt="" loading="lazy" decoding="async" /> : <span class="ex__glow"><span>{f.spoiler ? 'Spoiler' : categoryLabel(f)}</span><small>{f.spoiler ? (f.chapter_gate ?? 'Opens on Finished') : ''}</small></span>}
@@ -138,10 +140,11 @@ const total = safe.length;
             </ul>
           </div>
         ))}
+        {t.id === 'animals' && emptyIn(animals, 'lucia') && <AsNote mode="lucia" class="ex__asnote">The legendary animals are Jason's: Lucia can't take Bret's hunting jobs.</AsNote>}
         {(t.id === 'animals' || t.id === 'all') && (
-          <div class="ex__shelf" data-shelf>
+          <div class="ex__shelf" data-shelf {...asNone(animals)}>
             <div class="ex__shead">
-              <h3 class="ex__stitle">Legendary animals<span class="ex__scount">{animals.length}</span></h3>
+              <h3 class="ex__stitle">Legendary animals<span class="ex__scount" {...asCounts(animals)}>{animals.length}</span></h3>
               <p class="ex__snote">Where each one is and what it pays</p>
               <div class="ex__sctl">
                 <a class="ex__all" href="/animals">See all</a>
@@ -150,7 +153,7 @@ const total = safe.length;
               </div>
             </div>
             <ul class="ex__row" role="list" data-row>
-              {animals.map((a) => <li class="ex__item ex__item--fit"><a class="ex__fit" href={a.spot}><img src={animalPhoto(a, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{a.name}</span><span class="ex__fitby">{a.place}</span></a></li>)}
+              {animals.map((a) => <li class="ex__item ex__item--fit" data-only-as={a.only_as}><a class="ex__fit" href={a.spot}><img src={animalPhoto(a, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ex__fitname">{a.name}</span><span class="ex__fitby">{a.place}</span></a></li>)}
             </ul>
           </div>
         )}
@@ -223,6 +226,7 @@ const total = safe.length;
     .ex__card:hover .ex__img img { transform: scale(1.04); }
   }
 
+  .ex__asnote { margin-top: var(--space-2); }
   .ex__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); max-width: 520px; margin: var(--space-8) auto; padding: var(--space-10) var(--space-6); text-align: center; border: var(--border-w) dashed var(--border-1); border-radius: var(--radius-l); color: var(--text-2); }
   .ex__eicon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--accent-tint); color: var(--accent-text); }
 

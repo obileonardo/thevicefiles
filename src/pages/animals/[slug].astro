@@ -7,6 +7,8 @@ import Base from '../../layouts/Base.astro';
 import FitStoresMap from '../../components/fits/FitStoresMap';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
 import Icon from '../../components/ui/Icon.astro';
+import AsTag from '../../components/AsTag.astro';
+import AsNote from '../../components/AsNote.astro';
 import { animals, animalSource, animalGuides, animalUnlock, animalPhoto, animalPosted, type Animal } from '../../lib/animals';
 
 export function getStaticPaths() {
@@ -19,6 +21,7 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
 ---
 <Base title={`${a.name}, legendary animal`} description={desc} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Animals', href: '/animals' }, { name: a.name, href: a.href }]} ogType="article">
   <article class="ad">
+    {a.only_as && <AsNote mode={a.only_as === 'jason' ? 'lucia' : 'jason'} title={`The ${a.name} is ${a.only_as === 'jason' ? 'Jason' : 'Lucia'}'s.`} class="ad-asnote">{a.only_as === 'jason' ? "Lucia can't take Bret's hunting jobs." : "Jason can't take this one."}</AsNote>}
     <div class="ad-top">
       <button type="button" class="ad-pic" data-pv-open="0" aria-label={`The ${a.name} and its spot on the map: open full screen to zoom`}>
         <img src={animalPhoto(a, 'small')} srcset={`${animalPhoto(a, 'small')} 563w, ${animalPhoto(a, 'large')} 848w`} sizes="(min-width: 900px) 420px, 92vw" width="563" height="680" alt={`The ${a.name} in GTA VI, and its spot on the in-game map`} decoding="async" referrerpolicy="no-referrer" />
@@ -26,7 +29,7 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
       </button>
       <div class="ad-head">
         <nav class="ad-crumbs" aria-label="Breadcrumb"><a href="/animals">Animals</a><span aria-hidden="true">/</span><span>{a.name}</span></nav>
-        <p class="ad-badges"><span class="ad-badge">{a.kind}</span>{a.secret && <span class="ad-badge ad-badge--hot">No clue, find it yourself</span>}</p>
+        <p class="ad-badges"><AsTag as={a.only_as} /><span class="ad-badge">{a.kind}</span>{a.secret && <span class="ad-badge ad-badge--hot">No clue, find it yourself</span>}</p>
         <h1 class="ad-name">{a.name}</h1>
         <p class="ad-species">{a.species}</p>
         <p class="ad-place"><Icon name="pin" size={16} />{a.place}</p>
@@ -88,6 +91,7 @@ const desc = `The ${a.name} in GTA VI: ${a.place}. ${a.secret ? 'A secret animal
 </script>
 
 <style>
+  .ad-asnote { margin-bottom: var(--space-4); }
   .ad-top { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-8); align-items: start; margin-top: var(--space-4); }
   .ad-pic { position: relative; display: block; padding: 0; border: 0; border-radius: var(--radius-l); overflow: hidden; background: var(--surface-2); aspect-ratio: 848 / 1024; cursor: zoom-in; }
   .ad-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }

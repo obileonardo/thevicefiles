@@ -65,7 +65,7 @@ const blip = (f: Find) => blipSvg(categoryGlyphs[f.category as keyof typeof cate
     </div>
     </div>
 
-    <ol class="sf__index" role="list" data-sf-index data-reveal aria-label="Every safe find">
+    <ol class="sf__index" role="list" data-sf-index data-reveal aria-label="Every safe find" data-as-fixed>
       {entries.dates.map((d) => (
         <li class="sf__day" data-sf-day={d.date ?? 'none'} style={`--o-date:${dateOrder.get(`day:${d.date ?? 'none'}`)}`}>
           <h3 class="sf__dayname">{d.date ? `First reported ${formatDate(d.date)}` : 'Date not given'}</h3><sup class="sf__daycount"><span data-sf-daycount>{d.finds.length}</span><span class="sr-only"> finds</span></sup>
@@ -74,7 +74,7 @@ const blip = (f: Find) => blipSvg(categoryGlyphs[f.category as keyof typeof cate
       {entries.finds.map((f, i) => {
         const s = findStill(f);
         return (
-          <li class="sf__item" data-sf-item data-type={f.category} data-day={firstReported(f) ?? 'none'} data-capped={i >= CAP ? '' : undefined} style={`--o-grid:${i};--o-date:${dateOrder.get(f)}`}>
+          <li class="sf__item" data-sf-item data-type={f.category} data-day={firstReported(f) ?? 'none'} data-capped={i >= CAP ? '' : undefined} data-only-as={f.only_as} style={`--o-grid:${i};--o-date:${dateOrder.get(f)}`}>
             <a class="sf__tile" href={`/finds/${f.slug}`}>
               <span class="sf__media">
                 <span class="sf__blip" aria-hidden="true" set:html={blip(f)} />

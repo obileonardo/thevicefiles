@@ -79,6 +79,13 @@ const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', t === 'light' ? '#f9f5f0' : '#0d0c1a');
       })();
+      // Jason or Lucia mode before first paint (src/lib/character.ts): ?as= (for checks, not kept), then the choice
+      // kept on this device. No mode shows both.
+      (function () {
+        var a = null;
+        try { a = new URLSearchParams(location.search).get('as') || localStorage.getItem('vf-as'); } catch (e) {}
+        if (a === 'jason' || a === 'lucia') document.documentElement.dataset.as = a;
+      })();
       // Motion before first paint (docs/DESIGN-SYSTEM.md, "Motion"). Hidden start states apply only under html.js,
       // so without JavaScript, in print and in screenshots everything is visible.
       (function () {

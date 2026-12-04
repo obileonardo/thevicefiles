@@ -12,6 +12,7 @@ import FitStoresMap from './FitStoresMap';
 import PhotoViewer from './PhotoViewer.astro';
 import Icon from '../ui/Icon.astro';
 import { hairPeople, hairPerson, xPhoto } from '../../lib/hair';
+import AsNote from '../AsNote.astro';
 
 interface Props { slug: string }
 const person = hairPerson(Astro.props.slug);
@@ -29,6 +30,7 @@ const cards = salons.map((s) => ({ ...s, pics: s.photos.map((id) => ({ id, i: k+
   <PageHead title={`${who}'s hair`} count={salons.length} trail={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }]}>
     <p>Every hairstyle seen on {who} in GTA VI so far, salon by salon, and where each salon is on the map. Tap a picture to zoom in.</p>
   </PageHead>
+  {(person.slug === 'jason' || person.slug === 'lucia') && <AsNote mode={person.slug === 'jason' ? 'lucia' : 'jason'} title={`This is ${who}'s hair.`} class="lh-asnote">You're in {person.slug === 'jason' ? 'Lucia' : 'Jason'} mode.</AsNote>}
   <nav class="tabs__list lh-who" aria-label="Whose hair">
     {hairPeople.map((p) => <a class="tabs__tab" href={p.href} aria-current={p.slug === person.slug ? 'page' : undefined}>{p.character}</a>)}
   </nav>
@@ -85,6 +87,7 @@ const cards = salons.map((s) => ({ ...s, pics: s.photos.map((id) => ({ id, i: k+
 </script>
 
 <style>
+  .lh-asnote { margin-top: var(--space-6); }
   /* The switch between the characters' pages: the site's tab style (styles/components.css), as links. */
   .lh-who { margin-top: var(--space-6); }
   .lh-who .tabs__tab { text-decoration: none; }

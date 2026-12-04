@@ -7,6 +7,9 @@ import FitStoresMap from '../../components/fits/FitStoresMap';
 import PhotoViewer from '../../components/fits/PhotoViewer.astro';
 import SwipeDeck from '../../components/fits/SwipeDeck.astro';
 import Icon from '../../components/ui/Icon.astro';
+import AsTag from '../../components/AsTag.astro';
+import AsNote from '../../components/AsNote.astro';
+import { asNone } from '../../lib/character';
 import { fits, fitStores, fitStyles, storesOfFit, type Fit } from '../../lib/fits';
 
 export function getStaticPaths() {
@@ -52,11 +55,13 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
 }).sort((a, b) => b.pieces.length - a.pieces.length || b.stores - a.stores || a.kind.localeCompare(b.kind));
 ---
 <Base title={fit.name} description={`${fit.name}, a GTA VI outfit by ${fit.player}${fit.items.length ? `: ${fit.items.length} pieces and where to buy them` : ''}.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Fits', href: '/fits' }, { name: fit.name, href: `/fits/${fit.id}` }]}>
+  {fit.only_as && <AsNote mode={fit.only_as === 'jason' ? 'lucia' : 'jason'} title={`This fit is ${fit.only_as === 'jason' ? 'Jason' : 'Lucia'}'s.`} class="fd-asnote">Its pieces are tagged for {fit.only_as === 'jason' ? 'Jason' : 'Lucia'}, so {fit.only_as === 'jason' ? 'Lucia' : 'Jason'} can't wear all of it.</AsNote>}
   <nav class="fd-crumbs" aria-label="Breadcrumb"><a href="/fits">Fits</a><span aria-hidden="true">/</span><span>{fit.name}</span></nav>
   <div class="fd">
     <div class="fd__photos"><SwipeDeck photos={fit.photos} name={fit.name} player={fit.player} /></div>
     <PhotoViewer photos={fit.photos} name={fit.name} player={fit.player} />
     <div class="fd__side">
+      {fit.only_as && <p class="fd__as"><AsTag as={fit.only_as} /></p>}
       <h1 class="fd__name">{fit.name}</h1>
       <p class="fd__by">Made by <span class="fd__player">{fit.player}</span></p>
       {fit.styles.length > 0 && <ul class="fd__styles" role="list" aria-label="Styles">{fitStyles.filter((s) => fit.styles.includes(s.id)).map((s) => <li><a href={`/fits?style=${s.id}`}>{s.label}</a></li>)}</ul>}
@@ -112,9 +117,9 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
   </div>
 
   {more.length > 0 && (
-    <section class="fd-more" aria-labelledby="more-h">
+    <section class="fd-more" aria-labelledby="more-h" {...asNone(more)}>
       <h2 class="fd__h" id="more-h">More fits by {fit.player}</h2>
-      <ul class="fd-more__grid" role="list">{more.map((m) => <li><a href={`/fits/${m.id}`}><img src={m.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>{m.name}</span></a></li>)}</ul>
+      <ul class="fd-more__grid" role="list">{more.map((m) => <li data-only-as={m.only_as}><a href={`/fits/${m.id}`}><img src={m.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>{m.name}</span></a></li>)}</ul>
     </section>
   )}
 </Base>
@@ -144,6 +149,8 @@ const groups = [...groupMap.entries()].map(([kind, brands]) => {
   .fd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-10); margin-top: var(--space-6); align-items: start; }
   /* The photos are one swipe deck (SwipeDeck.astro), held in view while the side column scrolls. */
   .fd__photos { position: sticky; top: 96px; display: grid; justify-items: center; }
+  .fd__as { margin: 0 0 var(--space-3); }
+  .fd-asnote { margin-bottom: var(--space-6); }
   .fd__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; }
   .fd__by { margin-top: var(--space-3); color: var(--text-2); }
   .fd__player { color: var(--text-1); font-weight: 600; }

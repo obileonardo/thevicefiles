@@ -19,7 +19,7 @@ import { Blip } from './blip';
 import { RollNumber, listFlip, usePresence } from './motion';
 import { activeFilterCount, defaultFilters, findUrl, hasSavedFilters, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
 import { onChapterChange, readChapter, type ChapterSetting } from '../../lib/chapter';
-import { onAsChange, readAs, writeAs, AS_NAMES, type PlayAs } from '../../lib/character';
+import { onAsChange, readAs, type PlayAs } from '../../lib/character';
 import { groupLayers, layerColour, useFoundCollectibles } from './groups';
 import { writeFound } from '../../lib/found-store';
 import { correctionLink, submitFindLink } from '../../lib/issues';
@@ -927,7 +927,6 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                 <span className="mswitch__track" aria-hidden="true" />
                 Hide found
               </label>
-              {playingAs && <button type="button" className="lgb__act asmode-map" onClick={() => writeAs(null)} aria-label={`${AS_NAMES[playingAs]} mode is on: only what ${AS_NAMES[playingAs]} can get. Show both`}><span className="asmode-map__i" aria-hidden="true">{AS_NAMES[playingAs][0]}</span>{AS_NAMES[playingAs]} mode<Icon name="close" size={14} /></button>}
             </div>
             {legendTab}
             <div className="gbs-reset">
@@ -1117,7 +1116,6 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               <Icon name="check" size={16} stroke={2} />Found <span className="tabular">{foundTotal}/{finds.length}</span>
             </button>
             {segView}
-            {playingAs && <button type="button" className="mpill asmode-map" onClick={() => writeAs(null)} aria-label={`${AS_NAMES[playingAs]} mode is on: only what ${AS_NAMES[playingAs]} can get. Show both`}><span className="asmode-map__i" aria-hidden="true">{AS_NAMES[playingAs][0]}</span>{AS_NAMES[playingAs]}<Icon name="close" size={14} /></button>}
             <span className="mpills__fit">{fitBtn}</span>
           </div>
           <div className="mrail" role="group" aria-label="Find types">

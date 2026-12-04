@@ -28,6 +28,9 @@ const config = JSON.parse(readFileSync(join(root, 'content/hero-media.json'), 'u
 const cacheDir = join(root, '.cache/media');
 const outDir = join(root, 'public/media/hero');
 const tmpDir = join(cacheDir, 'tmp');
+// Retired 4 Dec 2026: Jason's and Lucia's portraits (public/media/as/) for the homepage picker and the navbar face,
+// both removed. The deploy's media cache can still hold them, so they are deleted here and never published again.
+rmSync(join(root, 'public/media/as'), { recursive: true, force: true });
 const require = createRequire(import.meta.url);
 
 const fail = (msg) => {

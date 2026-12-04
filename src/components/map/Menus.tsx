@@ -62,8 +62,8 @@ function Row({ type, name, checked, onChange, icon, blip, label, count, disabled
   );
 }
 
-export function FilterMenu({ open, onClose, at, finds, filters, setFilters, regions, search, onReset, categories, found, onImport, chapter }: { open: boolean; onClose: (restore: boolean) => void; at: MenuAt | null; finds: MapFind[]; filters: Filters; setFilters: (f: Filters) => void; regions: MapRegion[]; search: string; onReset: () => void; categories: MapCategory[]; found: Set<string>; onImport: (slugs: string[]) => void; chapter: ChapterSetting }) {
-  const count = (skip: keyof Filters, test: (f: MapFind) => boolean) => finds.filter((f) => passes(f, filters, search, skip, found, chapter) && test(f)).length;
+export function FilterMenu({ open, onClose, at, finds, filters, setFilters, regions, search, onReset, categories, found, onImport, chapter, playingAs = null }: { open: boolean; onClose: (restore: boolean) => void; at: MenuAt | null; finds: MapFind[]; filters: Filters; setFilters: (f: Filters) => void; regions: MapRegion[]; search: string; onReset: () => void; categories: MapCategory[]; found: Set<string>; onImport: (slugs: string[]) => void; chapter: ChapterSetting; playingAs?: 'jason' | 'lucia' | null }) {
+  const count = (skip: keyof Filters, test: (f: MapFind) => boolean) => finds.filter((f) => passes(f, filters, search, skip, found, chapter, playingAs) && test(f)).length;
   const levels = [...new Set(finds.map((f) => f.verification))];
   const regionRows = regions
     .map((r) => ({ ...r, n: count('region', (f) => f.regionIds.includes(r.id)) }))

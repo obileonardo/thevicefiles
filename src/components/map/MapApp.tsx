@@ -19,6 +19,7 @@ import { Blip } from './blip';
 import { RollNumber, listFlip, usePresence } from './motion';
 import { activeFilterCount, defaultFilters, findUrl, hasSavedFilters, loadFilters, passes, saveFilters, showArt, warmDates, type Filters, type MapCategory, type MapCollectible, type MapFind, type MapLayer, type MapMeta, type MapRegion } from './types';
 import { onChapterChange, readChapter, type ChapterSetting } from '../../lib/chapter';
+import { onAsChange, readAs, writeAs, AS_NAMES, type PlayAs } from '../../lib/character';
 import { groupLayers, layerColour, useFoundCollectibles } from './groups';
 import { writeFound } from '../../lib/found-store';
 import { correctionLink, submitFindLink } from '../../lib/issues';
@@ -149,6 +150,9 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const [start3d, setStart3d] = useState<{ x: number; y: number; zoom: number } | null>(null);
   const [open3dInstant, setOpen3dInstant] = useState(false); // opened from the keyboard: no tilt-in animation
   const [chapter, setChapter] = useState<ChapterSetting>('none');
+  // Jason mode or Lucia mode (src/lib/character.ts): pins, the list and the counts leave out the other one's finds.
+  // A link straight to one of them still opens it.
+  const [playingAs, setPlayingAs] = useState<PlayAs | null>(null);
   const [onlyInView, setOnlyInView] = useState(false);
   const [inView, setInView] = useState<Set<string> | null>(null);
   const { found, toggle: toggleFound, merge: mergeFound } = useFound();
@@ -202,6 +206,8 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
     }
     setChapter(readChapter());
     onChapterChange(setChapter);
+    setPlayingAs(readAs());
+    onAsChange(setPlayingAs);
     const kd = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') keyboard.current = true;
       // "/" focuses the search (no animation: a keyboard action).
@@ -309,14 +315,14 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   const toggleFoundFlip = (slug: string) => { if (filters.hideFound) flip.capture(listRef.current); toggleFound(slug); };
 
   const visible = useMemo(() => {
-    const list = finds.filter((f) => passes(f, filters, search, null, found, chapter));
+    const list = finds.filter((f) => passes(f, filters, search, null, found, chapter, playingAs));
     const rank = search.trim() ? new Map(list.map((f) => [f.slug, searchRank(f, search)])) : null;
     const byNew = (a: MapFind, b: MapFind) => (b.added ?? '').localeCompare(a.added ?? '');
     const sorted = [...list].sort((x, y) =>
       (rank ? rank.get(y.slug)! - rank.get(x.slug)! : 0) // best matches first (search.ts)
       || (sort === 'az' ? x.title.localeCompare(y.title) : byNew(x, y)));
     return sorted;
-  }, [finds, filters, search, found, chapter, sort]);
+  }, [finds, filters, search, found, chapter, playingAs, sort]);
   const pinned = useMemo(() => visible.filter((f) => f.pin), [visible]);
   const listed = useMemo(() => (onlyInView && inView ? visible.filter((f) => f.pin && inView.has(f.slug)) : visible), [visible, onlyInView, inView]);
   const current = selected ? finds.find((f) => f.slug === selected) ?? null : null;
@@ -678,7 +684,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
   );
   const toggleRow = (key: string) => setOpenRows((old) => { const x = new Set(old); if (x.has(key)) x.delete(key); else x.add(key); return x; });
   // A type's finds for its row's list: every find of that type the visitor may see, whatever the type filter.
-  const findsOf = (id: string) => finds.filter((f) => f.category === id && passes(f, { ...filters, categories: [] }, '', null, found, chapter));
+  const findsOf = (id: string) => finds.filter((f) => f.category === id && passes(f, { ...filters, categories: [] }, '', null, found, chapter, playingAs));
   const fold = (id: string) => setClosedGroups((old) => { const n = new Set(old); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const jump = (id: string) => {
     setClosedGroups((old) => { const n = new Set(old); n.delete(id); return n; });
@@ -921,6 +927,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
                 <span className="mswitch__track" aria-hidden="true" />
                 Hide found
               </label>
+              {playingAs && <button type="button" className="lgb__act asmode-map" onClick={() => writeAs(null)} aria-label={`${AS_NAMES[playingAs]} mode is on: only what ${AS_NAMES[playingAs]} can get. Show both`}><span className="asmode-map__i" aria-hidden="true">{AS_NAMES[playingAs][0]}</span>{AS_NAMES[playingAs]} mode<Icon name="close" size={14} /></button>}
             </div>
             {legendTab}
             <div className="gbs-reset">
@@ -1042,7 +1049,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
         </>
       )}
 
-      <FilterMenu open={menu === 'filters'} onClose={closeMenu} at={menuPos} finds={finds} filters={filters} setFilters={setFilters} regions={regions} search={search} onReset={resetFilters} categories={categories} found={found} onImport={mergeFound} chapter={chapter} />
+      <FilterMenu open={menu === 'filters'} onClose={closeMenu} at={menuPos} finds={finds} filters={filters} setFilters={setFilters} regions={regions} search={search} onReset={resetFilters} categories={categories} found={found} onImport={mergeFound} chapter={chapter} playingAs={playingAs} />
       <BasemapMenu open={menu === 'basemap'} onClose={closeMenu} at={menuPos} basemap={view.basemap} setBasemap={(b) => setViewSaved({ ...view, basemap: b })} grid={view.grid} setGrid={(g) => setViewSaved({ ...view, grid: g })} layers={layers} layersOn={view.layers} setLayersOn={setLayersOn} />
       {menu === 'sort' && <SortMenu at={menuPos} sort={sort} onPick={(s) => { setSort(s); closeMenu(true); }} onClose={closeMenu} />}
 
@@ -1110,6 +1117,7 @@ export default function MapApp({ finds, categories, regions, meta, layers, colle
               <Icon name="check" size={16} stroke={2} />Found <span className="tabular">{foundTotal}/{finds.length}</span>
             </button>
             {segView}
+            {playingAs && <button type="button" className="mpill asmode-map" onClick={() => writeAs(null)} aria-label={`${AS_NAMES[playingAs]} mode is on: only what ${AS_NAMES[playingAs]} can get. Show both`}><span className="asmode-map__i" aria-hidden="true">{AS_NAMES[playingAs][0]}</span>{AS_NAMES[playingAs]}<Icon name="close" size={14} /></button>}
             <span className="mpills__fit">{fitBtn}</span>
           </div>
           <div className="mrail" role="group" aria-label="Find types">

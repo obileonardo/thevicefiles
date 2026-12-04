@@ -8,7 +8,8 @@ import { games } from '../lib/games';
 import { hairPeople } from '../lib/hair';
 import { animals } from '../lib/animals';
 
-type Page = { title: string; kind: string; href: string; text: string };
+// onlyAs: a page about what only one character can get (src/lib/character.ts); the bar leaves it out in the other one's mode.
+type Page = { title: string; kind: string; href: string; text: string; onlyAs?: 'jason' | 'lucia' | null };
 
 const sections: Page[] = [
   { title: 'The map', kind: 'Section', href: '/map', text: 'map of leonida pins locations where finds collectibles shops stores' },
@@ -31,10 +32,11 @@ export function GET() {
   const pages: Page[] = [
     ...sections,
     // Each character's hair page, Lucia's first (it was first, and a plain "haircut" search keeps leading with it).
-    ...hairPeople.map((h) => ({ title: `${h.character}'s hair`, kind: 'Fits', href: h.href, text: [h.slug, 'hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop', h.slug === 'lucia' ? 'braids curls ponytail bob' : 'fade buzzcut undercut mullet slicked back', ...h.salons.map((s) => s.name)].join(' ') })),
+    ...hairPeople.map((h) => ({ title: `${h.character}'s hair`, kind: 'Fits', href: h.href, text: [h.slug, 'hair hairstyles hairstyle haircut haircuts hairdresser salon salons barber barbershop', h.slug === 'lucia' ? 'braids curls ponytail bob' : 'fade buzzcut undercut mullet slicked back', ...h.salons.map((s) => s.name)].join(' '), onlyAs: h.slug === 'jason' || h.slug === 'lucia' ? h.slug : null })),
     // The legendary animals: the list, then each animal with its kind, species, place and what people call the hunt.
-    { title: 'Legendary animals', kind: 'Section', href: '/animals', text: 'animals animal legendary hunting hunt hunter snapmatic bret wildlife pelt' },
-    ...animals.map((a) => ({ title: a.name, kind: 'Animal', href: a.spot, text: [a.species, a.place, a.kind, 'legendary animal hunt', a.secret ? 'secret' : 'snapmatic bret'].join(' ') })),
+    // The list counts as one character's when every animal is (all 11 are Jason's: Bret's hunting jobs).
+    { title: 'Legendary animals', kind: 'Section', href: '/animals', text: 'animals animal legendary hunting hunt hunter snapmatic bret wildlife pelt', onlyAs: animals.length && animals.every((a) => a.only_as === animals[0].only_as) ? animals[0].only_as ?? null : null },
+    ...animals.map((a) => ({ title: a.name, kind: 'Animal', href: a.spot, text: [a.species, a.place, a.kind, 'legendary animal hunt', a.secret ? 'secret' : 'snapmatic bret'].join(' '), onlyAs: a.only_as ?? null })),
     ...explainers.map((e) => {
       const fm = e.frontmatter as { title: string; slug: string; spoiler?: boolean };
       const heads = fm.spoiler ? [] : (e as unknown as { getHeadings: () => { text: string }[] }).getHeadings().map((h) => h.text);

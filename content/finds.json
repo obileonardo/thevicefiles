@@ -1874,6 +1874,7 @@
     "spoiler": false,
     "mature": true,
     "chapter_gate": null,
+    "only_as": "jason",
     "area": "Vice City (Decor District)",
     "region_ids": [
       "decor-district"
@@ -2617,6 +2618,7 @@
     "spoiler": false,
     "mature": false,
     "chapter_gate": null,
+    "only_as": "jason",
     "area": "Leonida Keys (bar visited in an early Donnie mission)",
     "region_ids": [
       "leonida-keys"

@@ -37,6 +37,10 @@
             }
           ]
         },
+        "only_as": {
+          "enum": ["jason", "lucia"],
+          "description": "Only this character can get or see it (the site's Jason / Lucia switch hides it in the other mode). Leave it out when both can."
+        },
         "pin_accuracy": {
           "enum": [null, "exact", "landmark", "area"],
           "description": "How precise the pin is. exact: placed from a clip or first-hand at the spot itself. landmark: on a specific labelled place on the map. area: centroid of a district or region. Required when pin is set, null when pin is null."

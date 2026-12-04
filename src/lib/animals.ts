@@ -8,7 +8,7 @@ import { xPhoto } from './hair';
 
 type Source = { creator: string; handle: string; url: string; posted: string; title: string };
 type Guide = { name: string; url: string; published: string };
-type RawAnimal = { slug: string; name: string; species: string; secret: boolean; photo: string; place: string; region: string; where: string; note: string; reward: string; pin: { x: number; y: number } | null; pin_basis: string };
+type RawAnimal = { slug: string; name: string; species: string; secret: boolean; photo: string; place: string; region: string; where: string; note: string; reward: string; pin: { x: number; y: number } | null; pin_basis: string; only_as?: 'jason' | 'lucia' };
 const data = raw as { about: string; source: Source; guides: Guide[]; unlock: string; unlock_steps: string[]; unlock_note: string; animals: RawAnimal[] };
 
 export type Animal = RawAnimal & { n: number; href: string; spot: string; kind: string };

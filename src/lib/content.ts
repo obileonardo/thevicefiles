@@ -6,12 +6,16 @@ import categoriesRaw from '../../content/categories.json';
 
 export type Source = { source_id?: string; type: string; url: string; creator?: string; published?: string | null; embeddable?: boolean };
 export type Clip = { platform: string; url: string; creator?: string; source_id?: string } | null;
+/** Jason or Lucia, for content only one of them can get (absent: both). */
+export type OnlyAs = 'jason' | 'lucia';
 export type Find = {
   id: string; slug: string; title: string; status: string; category: string; verification: string;
   spoiler: boolean; mature: boolean; chapter_gate: string | null; area?: string; region_ids: string[];
   location_description?: string; pin: { x: number; y: number } | null; summary: string;
   crossover_games?: string[]; related_connections?: string[];
   first_finder: { handle: string; platform: string; url: string } | null; clip: Clip; sources: Source[]; added_at?: string; updated_at?: string;
+  /** Only this character can get it (the Jason / Lucia switch, 4 Dec 2026). Absent: both can. */
+  only_as?: OnlyAs;
 };
 export type Connection = { id: string; slug: string; title: string; type: string; confidence: string; games: string[]; summary: string; related_finds?: string[]; sources: { url: string; title?: string }[] };
 export type Region = { id: string; name: string; type: string; parent: string | null; real_world_analogue?: string | null; vibe_note?: string | null; sources?: { url: string; title?: string }[]; updated_at?: string };

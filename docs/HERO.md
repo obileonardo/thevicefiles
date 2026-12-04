@@ -62,6 +62,12 @@ Output of 2026-11-24:
 | Key art at 1920, AVIF | 85 to 122 KB each |
 | `coast.json` (10 outlines, 610 points) | 8.6 KB, 2.7 KB compressed |
 
+## Playing as? (Jason and Lucia)
+
+Pictures of Jason and Lucia pick Jason mode or Lucia mode for the whole site (Chime, 4 Dec 2026; `src/lib/character.ts`): only what that character can get, theirs first, kept on this device. The other picture dims; picking the same one again goes back to both, as does the mode chip under the navbar. Desktop: top right of the hero, under the circles and their caption, across from the intro (the featured titles run almost the full width, so the pair sits above them); it hides on windows shorter than 660px. Phone: two round portraits under the slider. Code: `src/components/home/AsPick.astro`.
+
+The portraits are Rockstar's official art: Rockstar's wallpapers have no solo picture of either, so each is a 3:4 crop of the Rooftop wallpaper (`Jason_Lucia_Rooftop_landscape.jpg`, in the wallpaper zip that `media:fetch` already checks), chosen by looking at the wallpaper (decision H3) and recorded in `content/as-portraits.json`. `pnpm media:as` (part of `media:build`) crops and scales them into the git-ignored `public/media/as/` (160, 320 and 480 px wide, AVIF and WebP, 3 to 40 KB each) and stops if the wallpaper's size changes. Nothing else is done to the art. Without it (CI, a fresh clone) each picture shows its initial. Credit under the pair: "Art: Rockstar Games".
+
 ## Credit
 
 The hero shows "Trailer: Rockstar Games" under the circles while the trailer shows (`trailer.credit` in `content/hero-media.json`), "Art: Rockstar Games" while the key art shows, and the line art's own credit while it shows ("Line art: The Vice Files", plus "Coastline from the official map, Rockstar Games" on a second line for the coastline). The caption keeps 24px clear of the island and its sub bar: it sits beside the circles from 1780px wide (with the 470px island, LR7), where its longest line fits, and right aligned under them below that, as on the phone. The coastline and sidearms drawings keep their lines below the island, the intro and the caption: `line-art.ts` moves (and if needed scales) them into the band the hero sets with `--line-top` and `--line-bottom` on the canvas.

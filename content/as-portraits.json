@@ -1,0 +1,16 @@
+{
+  "why": "Chime, 4 Dec 2026: pictures of Jason and Lucia on the homepage switch the site to Jason mode or Lucia mode (src/lib/character.ts), using Rockstar's official art. Rockstar's wallpapers have no solo art of either, so each portrait is a crop of one wallpaper. The Rooftop wallpaper shows both standing apart at the same size, so each crops cleanly to head and shoulders and the pair match. The crops were chosen by looking at the wallpaper (decision H3); nothing else is done to it.",
+  "source": "wallpapers",
+  "file": "Jason_Lucia_Rooftop_landscape.jpg",
+  "zip_entry": "Jason_and_Lucia_Rooftop/Jason_Lucia_Rooftop_landscape.jpg",
+  "page": "https://www.rockstargames.com/VI/downloads",
+  "width": 3840,
+  "height": 2160,
+  "credit": "Art: Rockstar Games",
+  "ratio": [3, 4],
+  "widths": [160, 320, 480],
+  "portraits": {
+    "jason": { "crop": { "x": 0.467, "y": 0, "w": 0.21 } },
+    "lucia": { "crop": { "x": 0.692, "y": 0.118, "w": 0.21 } }
+  }
+}

@@ -30,7 +30,8 @@
     "media:fetch": "node scripts/media/fetch-media.mjs",
     "media:coast": "node scripts/media/build-coast.mjs",
     "brand:icons": "node scripts/brand/build-favicons.mjs",
-    "media:build":"node scripts/media/build-media.mjs && node scripts/media/build-coast.mjs"
+    "media:build":"node scripts/media/build-media.mjs && node scripts/media/build-coast.mjs && node scripts/media/build-as-portraits.mjs",
+    "media:as": "node scripts/media/build-as-portraits.mjs"
   },
   "devDependencies": {
     "@types/leaflet": "1.9.22",

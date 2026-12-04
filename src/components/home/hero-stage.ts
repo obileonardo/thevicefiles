@@ -1,8 +1,8 @@
 // The hero stage: three background modes (trailer, key art, line art) that rotate on their own, with the active
 // circle's ring as the timer. Choosing a circle jumps to that mode and stops the rotation (choosing it again resumes).
 // Loading rules: the trailer video loads only after the page has loaded and while the hero is on screen; reduced
-// motion, Save-Data and slow connections keep the poster; everything pauses when the tab is hidden or the hero has
-// scrolled away. The line art module and the key art images load just before they are needed.
+// motion, Save-Data and 2G keep the poster until the visitor chooses the trailer circle, which always plays it;
+// everything pauses when the tab is hidden or the hero has scrolled away. The line art module and the key art images load just before they are needed.
 import type { LineArt } from './line-art';
 
 type Mode = 'trailer' | 'keyart' | 'line';
@@ -63,8 +63,11 @@ export function initStage(hero: HTMLElement) {
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const net = (navigator as Navigator & { connection?: NetInfo }).connection;
-  const lite = Boolean(net?.saveData) || /(^|-)2g$|^3g$/.test(net?.effectiveType ?? '');
-  const videoAllowed = Boolean(video) && !reduce && !lite;
+  // Only Save-Data and 2G skip the reel on their own (Chime, 4 Dec 2026: the trailer sat still in Dia). Browsers call a
+  // connection "3g" from its delay alone, so a fast but distant one (about 200 ms away) lost the trailer though the
+  // reel is 1-2 MB.
+  const lite = Boolean(net?.saveData) || /(^|-)2g$/.test(net?.effectiveType ?? '');
+  let videoAllowed = Boolean(video) && !reduce && !lite;
 
   const seconds: Record<Mode, number> = {
     trailer: Number(stage.dataset.trailerSeconds) || 9,
@@ -283,6 +286,9 @@ export function initStage(hero: HTMLElement) {
   buttons.forEach((b) =>
     b.addEventListener('click', (e) => {
       const to = b.dataset.modeBtn as Mode;
+      // Choosing the trailer is asking for it: it loads and plays even with reduced motion, Save-Data or a slow line,
+      // and the click lets it play where the browser blocks videos that start on their own (Low Power Mode).
+      if (to === 'trailer' && video) videoAllowed = true;
       // Keyboard activation (detail 0) switches without animation.
       const instant = (e as MouseEvent).detail === 0;
       if (to === mode && pinned && !reduce) {

@@ -26,6 +26,18 @@ try {
   const lists = JSON.parse(readFileSync(join(dir, 'styles.json'), 'utf8'));
   for (const [slug, ids] of Object.entries(lists)) if (slug in STYLES) for (const id of ids) { const k = String(id); if (!stylesOf.has(k)) stylesOf.set(k, []); stylesOf.get(k).push(slug); }
 } catch { /* no styles in this dump */ }
+// Who a fit is for (Chime, 4 Dec 2026: the Jason / Lucia switch): GTA 6 Fits tags pieces with a Character (Jason,
+// Lucia), and its jason and lucia lists (in styles.json) hold the fits with such a piece. A fit only on one list is
+// that character's (only_as); on both or neither, it stays shared.
+const onlyAsOf = new Map();
+try {
+  const lists = JSON.parse(readFileSync(join(dir, 'styles.json'), 'utf8'));
+  if (lists.jason && lists.lucia) {
+    const j = new Set(lists.jason.map(String)), l = new Set(lists.lucia.map(String));
+    for (const id of j) if (!l.has(id)) onlyAsOf.set(id, 'jason');
+    for (const id of l) if (!j.has(id)) onlyAsOf.set(id, 'lucia');
+  }
+} catch { /* no character lists in this dump */ }
 
 const CDN = 'https://cdn.gtafits.com/';
 const comps = read('comps.json');
@@ -57,6 +69,7 @@ const outfits = comps
       likes: (c.upvotes ?? 0) - (c.downvotes ?? 0),
       posted: (c.created_at ?? '').slice(0, 10) || null,
       styles: (stylesOf.get(String(c.id)) ?? []).sort(),
+      ...(onlyAsOf.has(String(c.id)) ? { only_as: onlyAsOf.get(String(c.id)) } : {}),
       items,
     };
   })

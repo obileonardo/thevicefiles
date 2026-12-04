@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import raw from '../../content/fits.json';
 
 export type FitItem = { name: string; img: string | null; stores: string[] };
-export type Fit = { id: string; name: string; player: string; photos: string[]; description: string | null; likes: number; posted: string | null; styles: string[]; items: FitItem[] };
+import type { OnlyAs } from './content';
+export type Fit = { id: string; name: string; player: string; photos: string[]; description: string | null; likes: number; posted: string | null; styles: string[]; only_as?: OnlyAs; items: FitItem[] };
 export type FitStore = { id: string; name: string; kind: string | null; x: number; y: number };
 
 const data = raw as { styles: { id: string; label: string }[]; outfits: Fit[]; stores: FitStore[] };

@@ -201,3 +201,28 @@ img[data-failed] { visibility: hidden; }
   [data-rv='in'] { animation: rv-fade var(--dur-fade-reduced) var(--ease-colour) both; }
 }
 @keyframes rv-fade { from { opacity: 0; } }
+
+/* Jason mode and Lucia mode (src/lib/character.ts; Chime, 4 Dec 2026). html[data-as] is set before first paint. What
+   only the other character can get leaves the page; what only this one can get comes first in its list (CSS order,
+   so it works in any grid or flex row; a list marked data-as-fixed keeps its own order, e.g. one grouped by day);
+   shared content always shows. A list that would go empty says why instead. */
+html[data-as='lucia'] [data-only-as='jason'],
+html[data-as='jason'] [data-only-as='lucia'],
+html[data-as='lucia'] [data-as-none~='lucia'],
+html[data-as='jason'] [data-as-none~='jason'] { display: none !important; }
+html[data-as='lucia'] :not([data-as-fixed]) > [data-only-as='lucia'],
+html[data-as='jason'] :not([data-as-fixed]) > [data-only-as='jason'] { order: -1; }
+[data-as-note] { display: none !important; }
+html[data-as='lucia'] [data-as-note~='lucia'],
+html[data-as='jason'] [data-as-note~='jason'] { display: flex !important; }
+/* Who can get it: the "Jason only" / "Lucia only" tag on an item's own page and on cards. */
+.as-tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 4px; border-radius: var(--radius-full); background: var(--accent-tint); color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.as-tag__i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; }
+/* The note that stands in for a list that has nothing for this character. */
+.as-note { align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-5) var(--space-6); border: var(--border-w) dashed var(--border-1); border-radius: var(--radius-l); color: var(--text-2); }
+.as-note__txt { flex: 1 1 280px; margin: 0; }
+.as-note__txt strong { color: var(--text-1); }
+.as-note__btns { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.as-note__btn { height: 40px; padding: 0 16px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font-weight: 600; font-size: var(--text-body-s); cursor: pointer; }
+.as-note__btn--on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+@media (hover: hover) and (pointer: fine) { .as-note__btn:hover { border-color: var(--accent); } }

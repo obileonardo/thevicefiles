@@ -65,7 +65,7 @@ const glyph = (f: Find) => categoryGlyphs[f.category as keyof typeof categoryGly
     {/* One list for every width. Phone: Apple's date headings sit in it as full-width rows. From 768, with more than one
         date, the headings step aside and each card carries its date as a badge (Sunlitt), so a row is never one card
         and two empty columns (LR59). */}
-    <ul class="nw__grid" role="list" data-reveal data-days={multi ? 'many' : 'one'}>
+    <ul class="nw__grid" role="list" data-reveal data-days={multi ? 'many' : 'one'} data-as-fixed>
       {rows.map((r) => r.kind === 'day' ? (
         <li class="nw__dayrow" data-wide-only={r.wideOnly ? '' : undefined}>
           <h3 class="nw__day">Added <time datetime={r.day}>{dayLabel(r.day)}</time></h3>
@@ -78,7 +78,7 @@ const glyph = (f: Find) => categoryGlyphs[f.category as keyof typeof categoryGly
         const type = categoryLabel(f);
         const title = publicTitle(f);
         return (
-          <li class="nw__item" data-wide={i >= WIDE_FROM ? '' : undefined}>
+          <li class="nw__item" data-wide={i >= WIDE_FROM ? '' : undefined} data-only-as={f.only_as}>
             <article class="nw__card">
               <div class="nw__media">
                 {img ? (

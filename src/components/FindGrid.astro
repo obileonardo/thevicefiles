@@ -15,7 +15,7 @@ const { finds, eager = 0, label } = Astro.props;
   {finds.map((f, i) => {
     const img = cardImage(f);
     return (
-      <li>
+      <li data-only-as={f.only_as}>
         <Card
           href={`/finds/${f.slug}`}
           image={img?.src}

@@ -17,6 +17,7 @@ import Logo from '../ui/Logo.astro';
 import GamePlate from '../games/GamePlate.astro';
 import ChapterControl from '../ChapterControl.astro';
 import CursorControl from '../CursorControl.astro';
+import AsControl from '../AsControl.astro';
 import { nav, isCurrent } from '../../lib/nav';
 import { switcherGroups, connectionCount, games as allGames, TRADEMARK_LINE } from '../../lib/games';
 import { gameArt, linkArt, type MenuArt } from '../../lib/menu';
@@ -26,6 +27,7 @@ import { submitFindLink } from '../../lib/issues';
 import { finds } from '../../lib/content';
 import { fits } from '../../lib/fits';
 import { animals } from '../../lib/animals';
+import { asCounts } from '../../lib/character';
 import { iconSvg } from '../../icons/render';
 /** openTab: on a find page, the tab the bar opens in place (the page's [data-open-tab] handler). Without JavaScript the find page shows every tab stacked (Tabs.astro), so the link lands on the first of them. */
 export interface SubBar { href: string; label: string; image?: string | null; openTab?: string }
@@ -35,12 +37,12 @@ const { sub } = Astro.props;
 // navbar kind of expand a little that shows the six things"). Same ids, icons and counts as the tabs on /explore.
 const safeFinds = finds.filter((f) => !f.mature);
 const exploreTabs = [
-  { id: 'all', label: 'All', icon: 'grid', count: safeFinds.length },
-  { id: 'finds', label: 'Finds', icon: 'finds', count: safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon').length },
+  { id: 'all', label: 'All', icon: 'grid', count: safeFinds.length, countAs: asCounts(safeFinds) },
+  { id: 'finds', label: 'Finds', icon: 'finds', count: safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon').length, countAs: asCounts(safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon')) },
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: safeFinds.filter((f) => f.category === 'vehicle').length },
   { id: 'weapons', label: 'Weapons', icon: 'weapon', count: safeFinds.filter((f) => f.category === 'weapon').length },
-  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length },
-  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length },
+  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length, countAs: asCounts(fits) },
+  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, countAs: asCounts(animals) },
 ];
 const path = Astro.url.pathname;
 // Switcher order, then the games outside it: a move between hubs slides the way this list runs (site-motion.ts).
@@ -174,6 +176,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             ))}
           </ul>
           <ChapterControl class="menu__chapter" />
+          <AsControl class="menu__chapter" />
         </div>
       </div>
     </div>
@@ -199,7 +202,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="navx" aria-label="Explore sections" inert data-navx>
         <ul class="navx__list" role="list">
           {exploreTabs.map((t) => (
-            <li><a class="navx__item" href={t.id === 'all' ? '/explore' : `/explore?tab=${t.id}`}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n">{t.count}</sup></span></a></li>
+            <li><a class="navx__item" href={t.id === 'all' ? '/explore' : `/explore?tab=${t.id}`}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n" {...t.countAs}>{t.count}</sup></span></a></li>
           ))}
         </ul>
       </div>
@@ -212,8 +215,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <Icon name="arrow-right" size={16} class="subbar__arrow" />
       </a>
     )}
+
+    {/* Jason or Lucia mode is on (src/lib/character.ts): a chip under the island says so on every page, and one
+        press goes back to both. Pure CSS shows it, so it is there from the first paint. The map has its own. */}
+    {!isCurrent(path, '/map') && (
+      <button class="asmode" type="button" data-as-set="">
+        <span class="asmode__i" aria-hidden="true"><span class="asmode__j">J</span><span class="asmode__l">L</span></span>
+        <span class="asmode__label"><span class="asmode__j">Jason mode</span><span class="asmode__l">Lucia mode</span></span>
+        <span class="sr-only">: show both</span>
+        <Icon name="close" size={14} />
+      </button>
+    )}
   </div>
 </header>
+
+<script>
+  import { initAs, writeAs } from '../../lib/character';
+  // Jason or Lucia mode: counts follow it on every page, and any [data-as-set] control (the mode chip, the notes on
+  // lists with nothing for one character, the homepage's pictures) sets it ("" for both).
+  initAs();
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element | null)?.closest?.<HTMLElement>('[data-as-set]');
+    if (!b) return;
+    const v = b.dataset.asSet;
+    writeAs(v === 'jason' || v === 'lucia' ? v : null);
+  });
+</script>
 
 <script>
   import { travellingPill } from '../../scripts/motion/pill';
@@ -621,6 +648,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--accent-text);
     transition: opacity var(--dur-colour) var(--ease-colour), transform var(--dur-colour) var(--ease-out);
   }
+  /* The mode chip: under the island, at its right end, only while a mode is on. */
+  .asmode { display: none; align-self: flex-end; align-items: center; gap: 8px; height: 32px; margin-top: 4px; padding: 0 10px 0 4px; border-radius: var(--radius-full); background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--text-1); font-size: 13px; font-weight: 700; cursor: pointer; transition: transform var(--dur-press) var(--ease-out); }
+  :global(html[data-as]) .asmode { display: inline-flex; }
+  .asmode:active { transform: scale(0.96); }
+  .asmode:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .asmode__i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 800; }
+  .asmode__j, .asmode__l { display: none; }
+  :global(html[data-as='jason']) .asmode__j, :global(html[data-as='lucia']) .asmode__l { display: inline; }
+  .asmode :global(.icon) { color: var(--text-2); }
+  @media (hover: hover) and (pointer: fine) { .asmode:hover :global(.icon) { color: var(--text-1); } }
+  .island-wrap[data-explore-open] .asmode { opacity: 0; visibility: hidden; }
   .subbar__thumb {
     width: 48px;
     height: 28px;

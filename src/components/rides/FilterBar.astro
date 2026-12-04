@@ -8,6 +8,8 @@
 // `pills`: one filter shown as a row of pills over the bar instead of a dropdown, as a style row (Chime,
 // 1 Dec 2026). Its choice is kept in the address (?style=heist), so a link opens on it. An item may carry several
 // values in one attribute, separated by spaces (data-style="heist all-black").
+// Jason or Lucia mode (src/lib/character.ts): an item with data-only-as for the other character is left out, counts
+// included, and the mode's own items come first in any order.
 interface Option { value: string; label: string; count: number }
 interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number; pills?: { key: string; label: string; options: Option[] } }
 const { search, filters, sorts, noun, total, pills } = Astro.props;
@@ -56,6 +58,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 </div>
 
 <script>
+  import { readAs, asShows, onAsChange } from '../../lib/character';
   document.querySelectorAll<HTMLElement>('[data-fb]').forEach((bar) => {
     const root = bar.closest<HTMLElement>('[data-rides]') ?? document.body;
     bar.hidden = false;
@@ -75,16 +78,31 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       state[pillKey] = pills.some((p) => p.dataset.value === asked) ? asked : '';
     }
     const has = (it: HTMLElement, k: string, v: string) => { const d = it.dataset[k] ?? ''; return d === v || d.split(' ').includes(v); };
+    // The option counts: the build's numbers, or with a mode on, the items that character can get.
+    const counted = [...bar.querySelectorAll<HTMLElement>('.fb__opt, .fb__pill')].filter((o) => o.querySelector('.fb__n'));
+    const recount = (mode: ReturnType<typeof readAs>) => {
+      const mine = items.filter((it) => asShows(it.dataset.onlyAs, mode));
+      for (const o of counted) {
+        const n = o.querySelector<HTMLElement>('.fb__n')!;
+        n.dataset.all ??= n.textContent ?? '';
+        const k = o.closest<HTMLElement>('[data-fb-dd]')?.dataset.fbDd ?? o.closest<HTMLElement>('[data-fb-pills]')?.dataset.fbPills ?? '';
+        const v = o.dataset.value ?? '';
+        n.textContent = mode ? String(mine.filter((it) => !v || has(it, k, v)).length) : n.dataset.all;
+      }
+    };
     const apply = () => {
       const text = q.value.trim().toLowerCase();
+      const mode = readAs();
       let n = 0;
       for (const it of items) {
-        const ok = (!text || (it.dataset.name ?? '').includes(text)) && Object.entries(state).every(([k, v]) => k === 'sort' || !v || has(it, k, v));
+        const ok = asShows(it.dataset.onlyAs, mode) && (!text || (it.dataset.name ?? '').includes(text)) && Object.entries(state).every(([k, v]) => k === 'sort' || !v || has(it, k, v));
         it.hidden = !ok; if (ok) n++;
       }
       const sort = state.sort;
       const key = (it: HTMLElement) => (sort === 'maker' ? `${it.dataset.maker || '~'} ${it.dataset.sortname}` : it.dataset.sortname ?? '');
-      if (grid) grid.append(...[...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b)))));
+      const sorted = [...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b))));
+      if (grid) grid.append(...(mode ? [...sorted.filter((it) => it.dataset.onlyAs === mode), ...sorted.filter((it) => it.dataset.onlyAs !== mode)] : sorted));
+      recount(mode);
       bar.querySelector('[data-fb-count]')!.textContent = String(n);
       root.querySelector<HTMLElement>('[data-none]')?.toggleAttribute('hidden', n > 0);
       // Chips in use, and each dropdown's own value.
@@ -152,6 +170,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     }));
     document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('[data-fb-dd]')) close(); });
     q.addEventListener('input', apply);
+    onAsChange(apply);
     root.querySelectorAll<HTMLElement>('[data-clear]').forEach((c) => c.addEventListener('click', () => { q.value = ''; Object.keys(state).forEach((k) => { if (k !== 'sort') state[k] = ''; }); apply(); }));
     apply();
   });

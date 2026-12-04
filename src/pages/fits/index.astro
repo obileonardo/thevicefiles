@@ -7,6 +7,7 @@ import FilterBar from '../../components/rides/FilterBar.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { fits, fitStyles } from '../../lib/fits';
 import { hairPeople, xPhoto } from '../../lib/hair';
+import { asCounts } from '../../lib/character';
 
 const withShops = (f: (typeof fits)[number]) => (f.items.some((i) => i.stores.length) ? 'yes' : 'no');
 const filters = [
@@ -17,13 +18,13 @@ const sorts = [{ value: 'new', label: 'Newest' }, { value: 'name', label: 'Name,
 const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ value: s.id, label: s.label, count: fits.filter((f) => f.styles.includes(s.id)).length })).filter((o) => o.count > 0).sort((a, b) => b.count - a.count) };
 ---
 <Base title="Fits" description={`${fits.length} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Fits', href: '/fits' }]}>
-  <PageHead title="Fits" count={fits.length}>
+  <PageHead title="Fits" count={fits.length} countAs={asCounts(fits)}>
     <p>Outfits players put together in GTA VI, every piece tagged and every store on the map. Each one credited to the player who made it.</p>
   </PageHead>
   {/* Lucia's and Jason's hair (Chime, 2 Dec 2026): each one's hairstyles salon by salon, on their own page. */}
   <div class="ft-hairs">
     {hairPeople.map((h) => (
-      <a class="ft-hair vf-panel" href={h.href}>
+      <a class="ft-hair vf-panel" href={h.href} data-only-as={h.slug}>
         <span class="ft-hair__pics" aria-hidden="true">{h.photos.slice(0, 3).map((p) => <img src={xPhoto(p.id, 'small')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="680" height="680" />)}</span>
         <span class="ft-hair__txt"><span class="ft-hair__kicker">New</span><span class="ft-hair__name">{h.character}'s hair</span><span class="ft-hair__sub">Every hairstyle seen on {h.character} so far, at {h.salons.length} salons, each on the map.</span></span>
         <span class="ft-hair__go" aria-hidden="true"><Icon name="arrow-right" /></span>
@@ -34,7 +35,7 @@ const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ 
     <FilterBar search="Search fits and players" filters={filters} sorts={sorts} noun="fits" total={fits.length} pills={styles} />
     <ul class="ft-grid" role="list" data-grid>
       {fits.map((f) => (
-        <li data-item data-name={`${f.name} ${f.player}`.toLowerCase()} data-shops={withShops(f)} data-style={f.styles.join(' ')} data-added={f.posted ?? ''} data-sortname={f.name}>
+        <li data-item data-name={`${f.name} ${f.player}`.toLowerCase()} data-shops={withShops(f)} data-style={f.styles.join(' ')} data-added={f.posted ?? ''} data-sortname={f.name} data-only-as={f.only_as}>
           <a class="ft-card" href={`/fits/${f.id}`}>
             <span class="ft-card__img"><img src={f.photos[0]} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />{f.photos.length > 1 && <span class="ft-card__n">{f.photos.length} photos</span>}</span>
             <span class="ft-card__name">{f.name}</span>

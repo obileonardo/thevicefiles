@@ -1,0 +1,7 @@
+---
+// "Jason only" / "Lucia only": who can get an item (src/lib/character.ts). Nothing for shared items.
+import { AS_NAMES, type PlayAs } from '../lib/character';
+interface Props { as?: PlayAs | null; class?: string }
+const { as, class: className } = Astro.props;
+---
+{as && <span class:list={['as-tag', className]} title={`Only ${AS_NAMES[as]} can get this`}><span class="as-tag__i" aria-hidden="true">{AS_NAMES[as][0]}</span>{AS_NAMES[as]} only</span>}

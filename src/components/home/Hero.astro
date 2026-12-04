@@ -13,7 +13,6 @@ import { join } from 'node:path';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Verification from '../Verification.astro';
-import AsPick from './AsPick.astro';
 import type { Find } from '../../lib/content';
 import { categoryLabel, regionLabel, findStill, findClipLabels } from '../../lib/media';
 
@@ -50,10 +49,6 @@ const credits = { trailer: trailer?.credit ?? 'Trailer: Rockstar Games', keyart:
 // The peek frame shows the find's own clip still (YouTube, X or Reddit), loaded from the platform (findStill). Never
 // for spoiler or mature finds, never for Shorts (portrait thumbnails); those show the sunrise glow instead.
 const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.peek);
-// The longest featured title in em of the title type (0.42em a character, measured on Inter at 500 with the
-// list's tracking; the widest current title is 0.414). The type sizes itself so that line, its label and the Playing
-// as? box beside it fit the row (.a24__list below).
-const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(2);
 ---
 <section class="hero" data-scheme="dark" data-hero aria-labelledby="home-title" data-mode={modes[0].id}>
   <div class="container hero__label">
@@ -147,7 +142,7 @@ const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(
   <!-- Desktop: A24 -->
   <div class="a24" data-a24>
     <div class="container a24__inner" data-peek-root>
-      <ol class="a24__list" aria-label="Featured finds" data-a24-list style={`--a24-em: ${a24Em}`}>
+      <ol class="a24__list" aria-label="Featured finds" data-a24-list>
         {featured.map((f, i) => (
           <li style={`--i: ${i}`}>
             <a class="a24__item" href={`/finds/${f.slug}`} data-index={i} data-slug={f.slug} data-peek-thumb={thumb(f)}>
@@ -161,8 +156,6 @@ const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(
         <img class="peek__img" data-peek-img="0" alt="" decoding="async" />
         <img class="peek__img" data-peek-img="1" alt="" decoding="async" />
       </div>
-      <!-- Playing as? Jason or Lucia (Chime, 4 Dec 2026): a small box at the bottom right, level with the last title. -->
-      <AsPick place="desktop" />
     </div>
   </div>
 
@@ -198,9 +191,6 @@ const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(
       ))}
     </div>
   </div>
-
-  <!-- Phone: the same Playing as? box, under the slider. -->
-  <AsPick place="phone" />
 </section>
 
 <script>
@@ -438,24 +428,10 @@ const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(
 
   /* ---------- Desktop: A24 ---------- */
   .a24 { position: relative; height: 100svh; min-height: 640px; }
-  /* The Playing as? box (AsPick.astro) sits in the same row as the list, at the right edge: its width and the gap
-     before it are set here so the titles can leave exactly that much room. */
-  .hero { --aspick-w: 146px; --aspick-gap: 32px; --a24-beside: calc(var(--aspick-w) + var(--aspick-gap)); }
-  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; gap: var(--aspick-gap); padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 40px); container-type: inline-size; }
+  .a24__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: calc(var(--btn-h-xl) + var(--island-top) + 40px); }
   /* Left-aligned on the gutter again (Chime, 4 Dec 2026: "left align it the way it was"), with no down arrow (3 Dec).
      The list ends above the floating search bar, so its last line is never under it. */
-  /* The type (Chime, 4 Dec 2026: "reduce the size of this a little bit so there will be more space here"): 3.5vw as
-     before, or smaller when the longest title (--a24-em, from the frontmatter), its label (134px at most with its
-     gap) and the Playing as? box would not fit the row. 100cqi is the row's width inside the gutters. Below 30px a
-     title too long for the row ends in an ellipsis, as before. */
-  .a24__list { --a24-size: clamp(30px, min(3.5vw, (100cqi - var(--a24-beside) - 134px) / var(--a24-em, 20)), 72px); --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
-  /* Narrow windows (tablets upright): beside the titles the box would cut most of them short, so it sits on top of
-     the list's right end instead, still at the bottom of the hero, and the titles keep the whole row. */
-  @media (max-width: 1023px) {
-    .hero { --a24-beside: 0px; }
-    .a24__inner { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 24px; }
-    .a24__inner > :global(.aspick) { order: -1; align-self: flex-end; }
-  }
+  .a24__list { --a24-size: clamp(40px, 3.5vw, 72px); /* 3.5vw: every featured title (47 characters at most) fits between the 128px gutters */ --a24-room: calc(var(--a24-size) * 0.2); position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
   .a24__item {
     position: relative;
     display: inline-flex;
@@ -548,8 +524,7 @@ const a24Em = (Math.max(...featured.map((f) => f.title.length)) * 0.42).toFixed(
 
   @media (max-width: 767px) {
     /* The phone's stage already ends in the navy (its scrim below), so it needs no fade past the hero. */
-    /* flow-root: the Playing as? box's bottom margin stays inside the navy hero instead of opening a cream gap. */
-    .hero { --hero-fade: 0px; display: flow-root; }
+    .hero { --hero-fade: 0px; }
     .stage { height: 80svh; min-height: 0; }
     .stage__art img { object-position: var(--focus-portrait); }
     .stage__scrim {

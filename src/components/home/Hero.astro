@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Verification from '../Verification.astro';
+import AsPick from './AsPick.astro';
 import type { Find } from '../../lib/content';
 import { categoryLabel, regionLabel, findStill, findClipLabels } from '../../lib/media';
 
@@ -188,6 +189,9 @@ const thumb = (f: Find) => (f.spoiler || f.mature ? undefined : findStill(f)?.pe
       ))}
     </div>
   </div>
+
+  <!-- Playing as? Jason or Lucia (Chime, 4 Dec 2026): top right on desktop, under the slider on the phone. -->
+  <AsPick />
 </section>
 
 <script>

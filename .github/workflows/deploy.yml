@@ -54,7 +54,7 @@ jobs:
           path: |
             .cache/
             public/media/
-          key: media-${{ runner.os }}-${{ hashFiles('content/hero-media.json', 'content/games.json', 'content/map.json', 'content/fits.json', 'scripts/media/**', 'scripts/map/**') }}
+          key: media-${{ runner.os }}-${{ hashFiles('content/hero-media.json', 'content/as-portraits.json', 'content/games.json', 'content/map.json', 'content/fits.json', 'scripts/media/**', 'scripts/map/**') }}
           restore-keys: |
             media-${{ runner.os }}-
 

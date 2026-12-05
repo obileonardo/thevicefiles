@@ -8035,5 +8035,52 @@
     "notes": "XboxPlay adds cocaine flamingos (one drug stash is in the flamingo statue on top of the lighthouse), more drugs in a red truck's boot, a burnt body by a crashed buggy, a hallucination near burning containers on the western beach and a purple meteorite under the dock by a Santa statue. LibertyCity.net's map gives the safe code and places the island in Mariana County. Darkwingp's post calls it a murder mystery gang; no source explains what happened.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "swim-out-of-bounds-vice-city-river",
+    "slug": "swim-out-of-bounds-vice-city-river",
+    "title": "Swimming out of bounds from under a downtown Vice City bridge",
+    "status": "published",
+    "category": "glitch",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Downtown Vice City (the Vice City River under a bridge by Catalan Boulevard and SE 3rd Street)",
+    "region_ids": [
+      "downtown",
+      "vice-city"
+    ],
+    "location_description": "Set a marker on the Vice City River where it passes under a bridge by Catalan Boulevard and SE 3rd Street, downtown. Go down to the water beside the bridge pillar, jump in and dive, then keep swimming underwater; Zephryss comes out in Catalan Bay.",
+    "pin": {
+      "x": 4051,
+      "y": 4445
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Catalan Boulevard Bridge, from Open GTA 6 Map's label; the marker in Zephryss's video sits on the Vice City River by Catalan Blvd and SE 3rd St (0:00 to 0:02)",
+    "summary": "Zephryss posts a spot where you can, the post says, swim completely outside the map. In the video Zephryss dives in under the bridge and swims a long way underwater through dark, murky water into Catalan Bay. The post adds that the developers did not expect players to find it so soon.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/TheRealZephryss/status/2127964928225231150",
+      "creator": "Zephryss (@TheRealZephryss)",
+      "source_id": "x-therealzephryss"
+    },
+    "sources": [
+      {
+        "source_id": "x-therealzephryss",
+        "type": "x",
+        "url": "https://x.com/TheRealZephryss/status/2127964928225231150",
+        "creator": "Zephryss (@TheRealZephryss)",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "One source only: no guide or second video was found, and the video does not make clear how far outside the map the swim goes. A patch may close it.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

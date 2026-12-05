@@ -8195,5 +8195,50 @@
     "notes": "One source only: no guide or second video was found. The zorb ball comes at about 0:32 to 0:40 of Millzaa's video.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "breakfast-run-failure-scenes",
+    "slug": "breakfast-run-failure-scenes",
+    "title": "Breakfast Run's failure scenes, what plays when the stickups go wrong",
+    "status": "published",
+    "category": "easter-egg",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 2",
+    "area": "Story mission 'Breakfast Run' (Chapter 2)",
+    "region_ids": [],
+    "location_description": "Play the Chapter 2 story mission Breakfast Run and botch the robberies on purpose: let the timer run out, dawdle, wander off for beers or leave without threatening anyone. GamePro let the timer run out at the first robbery and still had to flee the police before the scene played.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "You can fail the stickups in Breakfast Run without failing the mission, and the story bends around it. Take too long at a robbery and Lucia gets angry with herself in the car while Jason tells her to stay on point; come away empty-handed again and he gives her a pep talk. Fail badly enough and the robbery montage stops after the thrift store, ending with a glum scene in their room instead of the pair celebrating with the cash.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": null,
+    "sources": [
+      {
+        "source_id": "x-ign",
+        "type": "x",
+        "url": "https://x.com/IGN/status/2127572939516023098",
+        "creator": "IGN (@IGN)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gamepro",
+        "type": "article",
+        "url": "https://www.gamepro.de/artikel/gta-6-kapitel-2-breakfast-mission,3464173.html",
+        "creator": "GamePro",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

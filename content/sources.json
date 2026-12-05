@@ -1758,5 +1758,25 @@
     "url": "https://www.altchar.com",
     "status": "active",
     "notes": null
+  },
+  {
+    "id": "x-ign",
+    "name": "IGN",
+    "handle": "@IGN",
+    "platform": "x",
+    "role": "press",
+    "url": "https://x.com/IGN",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "gamepro",
+    "name": "GamePro",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.gamepro.de",
+    "status": "active",
+    "notes": "German games magazine."
   }
 ]

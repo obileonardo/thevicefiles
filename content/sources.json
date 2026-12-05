@@ -1688,5 +1688,35 @@
     "url": "https://shazoo.ru",
     "status": "active",
     "notes": "Russian-language games news site."
+  },
+  {
+    "id": "x-akawingaz",
+    "name": "Darkwingp",
+    "handle": "@akawingaz",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/akawingaz",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a video watched for the finds; the post credits the clip to monolithicyt on TikTok."
+  },
+  {
+    "id": "xboxplay-games",
+    "name": "XboxPlay",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://xboxplay.games",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "libertycity-net",
+    "name": "LibertyCity.net",
+    "handle": null,
+    "platform": "web",
+    "role": "map",
+    "url": "https://libertycity.net",
+    "status": "active",
+    "notes": "Fan map of GTA 6, not affiliated with Rockstar."
   }
 ]

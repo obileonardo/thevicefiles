@@ -268,6 +268,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:29"
    }
+  },
+  {
+   "find": "soldiers-combat-knife-bobcat-tank",
+   "name": "Soldier's Combat Knife",
+   "kind": "Knife",
+   "in_game_name": "Soldier's Combat Knife",
+   "maker": null,
+   "still": {
+    "src": "/weapons/soldiers-combat-knife-bobcat-tank.jpg",
+    "thumb": "/weapons/soldiers-combat-knife-bobcat-tank-640.jpg",
+    "creator": "Schlayer",
+    "video": "https://x.com/Schlayerr/status/2127796780251381945",
+    "at": "0:39"
+   }
   }
  ]
 }

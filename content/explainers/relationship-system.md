@@ -3,12 +3,14 @@ title: The relationship system
 slug: relationship-system
 status: draft
 spoiler: false
-updated_at: 2026-11-23
+updated_at: 2026-12-05
 sources:
   - url: https://gta6info.com/wiki/Relationship_System
     title: Relationship System (GTA6Info wiki)
   - url: https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI
     title: Grand Theft Auto VI (Wikipedia)
+  - url: https://x.com/CBreez2005/status/2128444304267821398
+    title: Hidden secrets on GTA 6, part 3 (C-breez2005, X video)
 ---
 
 # The relationship system
@@ -28,6 +30,10 @@ Jason and Lucia's relationship moves through four unnumbered levels: Running on 
 There are <mark data-draw>no breakups and no cheating</mark> [1].
 
 Rockstar North's Rob Nelson said being lovers gives no "particular gameplay benefit", as reported by GameSpot and cited by GTA6Info [1].
+
+## Small reactions
+
+Switch off the TV while your partner is watching it: as Lucia, Jason lets it go, but as Jason, Lucia gets annoyed, as C-breez2005's clip shows [3].
 
 ## Endings
 

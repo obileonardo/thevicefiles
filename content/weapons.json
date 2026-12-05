@@ -240,6 +240,20 @@
     "video": "https://www.youtube.com/watch?v=kAg2NUZ8aiU",
     "at": "1:28"
    }
+  },
+  {
+   "find": "low-point-nipper-little-cuba-rooftop",
+   "name": "Low Point Nipper .38",
+   "kind": "Compact pistol",
+   "in_game_name": "Low Point Nipper .38 Pistol",
+   "maker": null,
+   "still": {
+    "src": "/weapons/low-point-nipper-little-cuba-rooftop.jpg",
+    "thumb": "/weapons/low-point-nipper-little-cuba-rooftop-640.jpg",
+    "creator": "Schlayer",
+    "video": "https://x.com/Schlayerr/status/2127796780251381945",
+    "at": "0:15"
+   }
   }
  ]
 }

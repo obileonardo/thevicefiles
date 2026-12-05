@@ -1548,5 +1548,55 @@
     "url": "https://gamerhour.net",
     "status": "active",
     "notes": null
+  },
+  {
+    "id": "x-schlayerr",
+    "name": "Schlayer",
+    "handle": "@Schlayerr",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Schlayerr",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a weapon location video watched for the weapons page."
+  },
+  {
+    "id": "x-millzaatv",
+    "name": "Millzaa",
+    "handle": "@Millzaatv_",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Millzaatv_",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a tips video watched for the weapons page."
+  },
+  {
+    "id": "gtaboom",
+    "name": "GTA Boom",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.gtaboom.com",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "gamesfuze",
+    "name": "GamesFuze",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gamesfuze.com",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "vidaextra",
+    "name": "VidaExtra",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.vidaextra.com",
+    "status": "active",
+    "notes": null
   }
 ]

@@ -3,7 +3,7 @@ title: NPCs, random encounters and the living world
 slug: npc-behavior
 status: draft
 spoiler: false
-updated_at: 2026-11-23
+updated_at: 2026-12-05
 sources:
   - url: https://gta6info.com/wiki/Random_Events_and_Encounters
     title: Random Events and Encounters (GTA6Info wiki)
@@ -17,6 +17,14 @@ sources:
     title: Creepy encounter in free roam (u/seepa-man, r/GTA6unmoderated)
   - url: https://gamerant.com/gta-6-strange-demonic-npc-encounter/
     title: Strange demonic NPC encounter (GameRant, Drew Swanson)
+  - url: https://x.com/milkykouu/status/2128880163815567835
+    title: Never refuse this guy's challenge in GTA 6 (mikouu, X video)
+  - url: https://www.gtabase.com/gta-6/characters/rita
+    title: Rita, character guide (GTABase)
+  - url: https://x.com/Millzaatv_/status/2127867371138457625
+    title: 8 GTA 6 tips and secrets most players miss (Millzaa, X video)
+  - url: https://x.com/CBreez2005/status/2128444304267821398
+    title: Hidden secrets on GTA 6, part 3 (C-breez2005, X video)
 ---
 
 # NPCs, random encounters and the living world
@@ -35,10 +43,20 @@ Leonida's roads and streets throw up scripted encounters that you can join, igno
 - Jimmy the Drunk Sailor tries to mug you with a speargun; play along and you earn it [[find:jimmy-the-drunk-sailor]] [1].
 - A cat in a stolen car attacks the driver [[find:cat-in-stolen-car]] [3].
 - Two men invite you to shoot objects off a third man's head [[find:william-tell-target-practice]] [3].
+- A streamer named Camilo rides in the open trunk of a car you steal in Ocean Beach while his chat calls the police, and what you do decides how his stream ends [[find:camilo-trunk-challenge-ocean-beach]] [7].
+- Rita, a psychic in Grayson, reads your palm for $50 at night and comments on your story, your side jobs and how the couple are getting on [[find:rita-grayson-psychic]] [8].
 
 ## Animals that talk back
 
 Parrots behind Three Sheets Liquor in Key Lento heckle you during a fight with the guards, and once the area is clear one tells you where cash is hidden [[find:three-sheets-talking-parrots]] [4].
+
+## Feeding animals
+
+Gas stations and convenience stores sell pet snacks; C-breez2005's clip shows a pack of ten for $6 [10].
+
+Feed them to a hostile dog to calm it or win it over instead of fighting it, as Millzaa does [9].
+
+C-breez2005 says feeding animals also improves your Criminal Profile; no other source confirms that yet [10].
 
 ## The encounter nobody can explain
 

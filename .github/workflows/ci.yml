@@ -118,7 +118,9 @@ jobs:
           public/weapons/marabunta-grande-type9-m7-weed-grow.jpg
           public/weapons/marabunta-grande-type9-m7-weed-grow-640.jpg
           public/weapons/little-friend-w10-sunlite-motel.jpg
-          public/weapons/little-friend-w10-sunlite-motel-640.jpg'
+          public/weapons/little-friend-w10-sunlite-motel-640.jpg
+          public/weapons/low-point-nipper-little-cuba-rooftop.jpg
+          public/weapons/low-point-nipper-little-cuba-rooftop-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

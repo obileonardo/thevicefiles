@@ -7526,5 +7526,88 @@
     "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders (GTA6 Japan, GTA Vibes). GTA6 Japan gives the sell value as $30,000 and says one account listed advanced (Key Cloner) security; Blue Thunder's in-game card and GTA Vibes say no tracker. GTA6 Japan says another yellow SCOOP container in the same yard holds a Mercenary LMG.",
     "added_at": "2026-12-04",
     "updated_at": "2026-12-04"
+  },
+  {
+    "id": "low-point-nipper-little-cuba-rooftop",
+    "slug": "low-point-nipper-little-cuba-rooftop",
+    "title": "Low Point Nipper .38, the pistol Lucia leaves on a Little Cuba rooftop",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Little Cuba, Vice City (a rooftop by the payday loans store)",
+    "region_ids": [
+      "little-cuba",
+      "vice-city"
+    ],
+    "location_description": "On a rooftop at the top of Little Cuba, by the payday loans store, close to Rosita's Cuban Cafe, the highway interchange and a canal. Go round the back of the building by the parking area and climb up. The pistol lies on top of a big round metal vent among the air-conditioning units; switch on Focus if you cannot see the prompt. GTA Boom and GamesFuze say it is there once Chapter 3 lets you roam Vice City.",
+    "pin": {
+      "x": 3788,
+      "y": 4193
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Little Cuba, from Open GTA 6 Map's place label; the sources name a rooftop by the payday loans store in Little Cuba, not an exact spot",
+    "summary": "The pistol Lucia stashes on this roof in the prologue is still lying there later, and picking it up adds it to your weapons for good. The pickup reads Low Point Nipper .38 Pistol: a one-off, battered take on the Nipper .38 compact pistol. Schlayer and Millzaa both show it on the vent.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/Schlayerr/status/2127796780251381945",
+      "creator": "Schlayer (@Schlayerr)",
+      "source_id": "x-schlayerr"
+    },
+    "sources": [
+      {
+        "source_id": "x-schlayerr",
+        "type": "x",
+        "url": "https://x.com/Schlayerr/status/2127796780251381945",
+        "creator": "Schlayer (@Schlayerr)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "x-millzaatv",
+        "type": "x",
+        "url": "https://x.com/Millzaatv_/status/2127867371138457625",
+        "creator": "Millzaa (@Millzaatv_)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gtaboom",
+        "type": "article",
+        "url": "https://www.gtaboom.com/how-to-get-lucias-prologue-gun-in-gta-6-the-low-point-nipper-38-afe5",
+        "creator": "Ray Ampoloquio (GTA Boom)",
+        "published": "2026-11-25",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gamesfuze",
+        "type": "article",
+        "url": "https://gamesfuze.com/guides/gta-6-how-to-get-lucias-hidden-prologue-pistol/",
+        "creator": "Argie Maputi (GamesFuze)",
+        "published": "2026-12-04",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "vidaextra",
+        "type": "article",
+        "url": "https://www.vidaextra.com/guias-y-trucos/como-recuperar-pistola-que-tiro-lucia-prologo-gta-6",
+        "creator": "Juan Sanmartín (VidaExtra)",
+        "published": "2026-11-28",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Millzaa says it only shows up when you play as Lucia. GTA Boom says the unlock counts for both characters but cannot say whether Jason can pick it up himself, so the site does not mark it as Lucia only. GTA Boom calls it a .380 Scorpio compact pistol with an 8-round magazine. VidaExtra calls the shop next door a pawn shop and says there is no requirement; GTA Boom and GamesFuze say Chapter 3.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

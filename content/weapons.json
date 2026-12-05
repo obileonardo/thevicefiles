@@ -254,6 +254,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:15"
    }
+  },
+  {
+   "find": "unpacked-comshot-12-key-lento",
+   "name": "Unpacked Comshot 12",
+   "kind": "Combat shotgun",
+   "in_game_name": "Unpacked Comshot 12 Shotgun",
+   "maker": null,
+   "still": {
+    "src": "/weapons/unpacked-comshot-12-key-lento.jpg",
+    "thumb": "/weapons/unpacked-comshot-12-key-lento-640.jpg",
+    "creator": "Schlayer",
+    "video": "https://x.com/Schlayerr/status/2127796780251381945",
+    "at": "0:29"
+   }
   }
  ]
 }

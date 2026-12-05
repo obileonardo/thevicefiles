@@ -7609,5 +7609,69 @@
     "notes": "Millzaa says it only shows up when you play as Lucia. GTA Boom says the unlock counts for both characters but cannot say whether Jason can pick it up himself, so the site does not mark it as Lucia only. GTA Boom calls it a .380 Scorpio compact pistol with an 8-round magazine. VidaExtra calls the shop next door a pawn shop and says there is no requirement; GTA Boom and GamesFuze say Chapter 3.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "unpacked-comshot-12-key-lento",
+    "slug": "unpacked-comshot-12-key-lento",
+    "title": "Unpacked Comshot 12, a shotgun behind a bathroom door in a Key Lento house",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Key Lento, Leonida Keys (an upstairs bathroom in a house on the north-west shore)",
+    "region_ids": [
+      "key-lento"
+    ],
+    "location_description": "In a house on the north-west shore of Key Lento. Climb the outside staircase to the upper floor and break the door open, then head into the back bedroom on the left. The shotgun leans against the wall behind the door of its en-suite bathroom. Dexerto says a note on the kitchen counter hints at it.",
+    "pin": {
+      "x": 3336,
+      "y": 6451
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Key Lento, from Open GTA 6 Map's place label; the sources name a house on the north-west shore of Key Lento, not an exact spot",
+    "summary": "A one-off version of Goodwin's Comshot 12 combat shotgun, labelled Unpacked Comshot 12 Shotgun when you pick it up. It holds seven shells. Schlayer shows the climb, the break-in and the pickup.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/Schlayerr/status/2127796780251381945",
+      "creator": "Schlayer (@Schlayerr)",
+      "source_id": "x-schlayerr"
+    },
+    "sources": [
+      {
+        "source_id": "x-schlayerr",
+        "type": "x",
+        "url": "https://x.com/Schlayerr/status/2127796780251381945",
+        "creator": "Schlayer (@Schlayerr)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "dexerto",
+        "type": "wiki",
+        "url": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/unpacked-comshot-12/",
+        "creator": "Dexerto",
+        "published": "2026-11-22",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gtaboss",
+        "type": "wiki",
+        "url": "https://www.gtaboss.gg/gta-6/weapons/unpacked-comshot-12",
+        "creator": "GTA Boss",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Schlayer's video is the second of three spots in the clip, after the Little Cuba rooftop pistol.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

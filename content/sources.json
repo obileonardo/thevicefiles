@@ -1598,5 +1598,15 @@
     "url": "https://www.vidaextra.com",
     "status": "active",
     "notes": null
+  },
+  {
+    "id": "gtaboss",
+    "name": "GTA Boss",
+    "handle": null,
+    "platform": "web",
+    "role": "wiki",
+    "url": "https://www.gtaboss.gg",
+    "status": "active",
+    "notes": null
   }
 ]

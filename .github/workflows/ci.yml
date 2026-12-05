@@ -124,7 +124,9 @@ jobs:
           public/weapons/unpacked-comshot-12-key-lento.jpg
           public/weapons/unpacked-comshot-12-key-lento-640.jpg
           public/weapons/soldiers-combat-knife-bobcat-tank.jpg
-          public/weapons/soldiers-combat-knife-bobcat-tank-640.jpg'
+          public/weapons/soldiers-combat-knife-bobcat-tank-640.jpg
+          public/vehicles/spiderweb-coquette-key-lento-party-house.jpg
+          public/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

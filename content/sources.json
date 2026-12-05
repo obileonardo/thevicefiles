@@ -1668,5 +1668,25 @@
     "url": "https://www.notebookcheck.net",
     "status": "active",
     "notes": null
+  },
+  {
+    "id": "x-kiminino72",
+    "name": "Kimi Nino",
+    "handle": "@Kiminino72",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Kiminino72",
+    "status": "active",
+    "notes": "Added 2026-12-05 from an encounter video watched for the finds."
+  },
+  {
+    "id": "shazoo",
+    "name": "Shazoo",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://shazoo.ru",
+    "status": "active",
+    "notes": "Russian-language games news site."
   }
 ]

@@ -7929,5 +7929,52 @@
     "notes": "Rockstar showed the stunt before launch. Notebookcheck, writing about the extended look, describes Lucia finding Camilo in the boot of a stolen car with his chat on screen; All Things How describes a trunk-challenge stream in Vice Beach with a View livestream prompt that opens his broadcast while you drive.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bathrobe-wife-kelly-county-farmhouse",
+    "slug": "bathrobe-wife-kelly-county-farmhouse",
+    "title": "The woman in the bathrobe at a north Kelly County crossroads",
+    "status": "published",
+    "category": "npc",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": true,
+    "chapter_gate": null,
+    "area": "North Kelly County, near Manifest Canyon and Port Gellhorn (a roadside crossroads and a farmhouse)",
+    "region_ids": [
+      "kelly-county"
+    ],
+    "location_description": "At a quiet country crossroads in north Kelly County, by a stop sign, a woman in a white bathrobe waves you down. Kimi Nino's map shows the spot near Manifest Canyon; Shazoo's writer met her near a Port Gellhorn motel, under a huge billboard. Follow her to her farmhouse: she runs oddly fast and always gets there first. Kimi Nino finds a rare collectible card in the garage and a wallet on the floor inside.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "She says her husband has had an accident. In the back room he hangs tied up in a sex swing among fetish gear, apparently dead, and she begs you to get rid of the body before anyone finds out. Kimi Nino drops him in a swimming pool, collects $4,500 from her, then finds him breathing underwater. In Shazoo's run he wakes up as Jason is about to tip him into the river, says he used the safe word and walks back to the swing; that version pays $3,000 through BuckMe.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": null,
+    "sources": [
+      {
+        "source_id": "x-kiminino72",
+        "type": "x",
+        "url": "https://x.com/Kiminino72/status/2127720706871791618",
+        "creator": "Kimi Nino (@Kiminino72)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "shazoo",
+        "type": "article",
+        "url": "https://shazoo.ru/2026/11/30/194835/v-gta-6-nasli-slucainoe-sobytie-s-poziloi-bdsm-paroi-mnimoi-smertiu-i-stop-slovom",
+        "creator": "Shazoo",
+        "published": "2026-11-30",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "No clip on the site: the find is age-gated like the other mature finds. Shazoo's article is in Russian and does not name a county or road. The rewards differ between the two accounts ($4,500 and $3,000).",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

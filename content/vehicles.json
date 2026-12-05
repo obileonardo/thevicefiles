@@ -682,6 +682,29 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "spiderweb-coquette-key-lento-party-house",
+   "manufacturer": "Invetero",
+   "model": "Spiderweb Coquette",
+   "year": null,
+   "class": "Muscle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": "Name from the guides (GamesFuze, GTA Boss, GameBoost); Void's video does not show it and calls the car a Ferrari.",
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/spiderweb-coquette-key-lento-party-house.jpg",
+    "thumb": "/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg",
+    "creator": "Void",
+    "video": "https://x.com/Void_Forc/status/2127928785886388684",
+    "at": "0:57"
+   },
+   "stats": null,
+   "video": null
   }
  ]
 }

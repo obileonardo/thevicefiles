@@ -7739,5 +7739,78 @@
     "notes": "Millzaa's tank is the last tip in a video of eight; Schlayer's is the third spot in his. Both videos show it on the in-game map in Mariana County.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "spiderweb-coquette-key-lento-party-house",
+    "slug": "spiderweb-coquette-key-lento-party-house",
+    "title": "Spiderweb Coquette, behind a coded garage door at a Key Lento party house",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Key Lento, Leonida Keys (an empty party house in the north-east of the island)",
+    "region_ids": [
+      "key-lento"
+    ],
+    "location_description": "An empty party house in the north-east corner of Key Lento: GamesFuze and GameBoost put it on Dolphin Drive, GTA Boss in Marbles, just north of Manatee's Rest. Run up the side steps and walk in. Inside are framed pictures of the red car, and one carries a date, 9/23/19. Go downstairs to the garage keypad and enter 092319 (the first zero counts) to open the garage. Void's video also picks up bags of product around the house, a watch in the bedroom and a Lionel Taber collectible card in the bathroom.",
+    "pin": {
+      "x": 3483,
+      "y": 6193
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Marbles, from Open GTA 6 Map's label, where GTA Boss puts the house (just north of Manatee's Rest); GamesFuze and GameBoost say Dolphin Drive in north-east Key Lento",
+    "summary": "An Invetero Coquette in red with a spiderweb pattern across its panels, locked in the garage of a house nobody is home at. The garage code is the date on the car's own photos inside. Void's clip calls it a Ferrari; the guides name it the Spiderweb Coquette.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/Void_Forc/status/2127928785886388684",
+      "creator": "Void (@Void_Forc)",
+      "source_id": "x-void-forc"
+    },
+    "sources": [
+      {
+        "source_id": "x-void-forc",
+        "type": "x",
+        "url": "https://x.com/Void_Forc/status/2127928785886388684",
+        "creator": "Void (@Void_Forc)",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gamesfuze",
+        "type": "article",
+        "url": "https://gamesfuze.com/locations/gta-6-spiderweb-coquette-car-location-and-garage-code/",
+        "creator": "Haider (GamesFuze)",
+        "published": "2026-12-04",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gtaboss",
+        "type": "wiki",
+        "url": "https://www.gtaboss.gg/gta-6/map/standout-vehicles-invetero-spiderweb-coquette",
+        "creator": "GTA Boss",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gameboost",
+        "type": "article",
+        "url": "https://gameboost.com/blog/gta-6-garage-codes",
+        "creator": "Kristina Horvat (GameBoost)",
+        "published": "2026-11-27",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Where the date is shown differs: a painting near the kitchen (GamesFuze), a framed photo of the car upstairs (GTA Boss), a picture inside the house (GameBoost). The keypad is on the garage door (GamesFuze) or its back door (GTA Boss). Void's post puts the product at about $20,000 and the watch at $100,000. Void reposted the clip from another player (\"This guy just shared it\") who is not named.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

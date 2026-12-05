@@ -1608,5 +1608,25 @@
     "url": "https://www.gtaboss.gg",
     "status": "active",
     "notes": null
+  },
+  {
+    "id": "x-void-forc",
+    "name": "Void",
+    "handle": "@Void_Forc",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Void_Forc",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a vehicle location video watched for the vehicles page."
+  },
+  {
+    "id": "gameboost",
+    "name": "GameBoost",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gameboost.com",
+    "status": "active",
+    "notes": "Blog of an account and item marketplace."
   }
 ]

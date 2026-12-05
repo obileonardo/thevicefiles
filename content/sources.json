@@ -1718,5 +1718,15 @@
     "url": "https://libertycity.net",
     "status": "active",
     "notes": "Fan map of GTA 6, not affiliated with Rockstar."
+  },
+  {
+    "id": "x-therealzephryss",
+    "name": "Zephryss",
+    "handle": "@TheRealZephryss",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/TheRealZephryss",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a video watched for the finds."
   }
 ]

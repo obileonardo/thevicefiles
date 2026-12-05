@@ -3,12 +3,16 @@ title: Wanted level and heat
 slug: wanted-level-and-heat
 status: draft
 spoiler: false
-updated_at: 2026-11-23
+updated_at: 2026-12-05
 sources:
   - url: https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide
     title: GTA 6 wanted level explained, police system guide (GTABase, updated 21 Nov 2026)
   - url: https://gta6info.com/wiki/Criminal_Profile
     title: Criminal Profile (GTA6Info wiki)
+  - url: https://x.com/Millzaatv_/status/2127867371138457625
+    title: 8 GTA 6 tips and secrets most players miss (Millzaa, X video)
+  - url: https://x.com/DanielNoroozi39/status/2127326760811536562
+    title: A player's getaway plan after a store robbery (Daniel Noroozi, X video)
 ---
 
 # Wanted level and heat
@@ -43,6 +47,15 @@ Bloodstains and exploded dye packs also make you recognisable [1].
 - K9 units can track you [1].
 - Clear heat icons by changing outfit, hair or accessories, switching vehicles, holstering long guns and splitting from your partner. You can keep spare outfits in vehicles [1].
 - Police are not shown on the minimap. Use Focus to spot them; the player arrow shows whether you are hidden [1].
+- At one star you can talk to the officers instead of running, and they may let you walk away, as Millzaa shows [3].
+
+## Tricks players have shown
+
+Police car trunks can hold a usable taser, with four shots in Millzaa's clip [3].
+
+One player robbed the Quick Buck store in La Perle as Lucia, rode a bicycle into the back of a box truck parked under an overpass in Stockyard, then switched to Jason and drove the truck to Bayside, where Lucia handed over the bag [4].
+
+In the same clip the game marks the store as closed after a robbery or nearby disturbance [4].
 
 ## Wasted or busted
 

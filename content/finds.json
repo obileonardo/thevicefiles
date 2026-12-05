@@ -7865,5 +7865,69 @@
     "notes": "affmal's post calls her a fortune teller who helps you find the game's secrets. GTABase lists her as a Strangers and Freaks character and describes the readings as comments on the story, side missions, encounters, the relationship and criminal profiles; it does not mention hints.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "camilo-trunk-challenge-ocean-beach",
+    "slug": "camilo-trunk-challenge-ocean-beach",
+    "title": "Camilo's trunk challenge, the Ocean Beach streamer who rides in your boot",
+    "status": "published",
+    "category": "npc",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ocean Beach, Vice City (a parked car)",
+    "region_ids": [
+      "ocean-beach"
+    ],
+    "location_description": "In Ocean Beach, steal the parked car that belongs to a streamer's friend. As you pull away, a streamer named Camilo pops the boot from inside and rides along in the open trunk, filming himself for his live chat.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; mikouu's clip names Ocean Beach, not an exact spot",
+    "summary": "Camilo turns your car theft into content. His chat calls the police, so taking on the challenge means losing a real chase while he streams, and his viewers then accuse him of faking it. Open the boot yourself instead and he panics on stream; refuse and he stays to film you getting arrested. Drive his car into the sea and his stream ends early and he runs, so you can chase him down.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/milkykouu/status/2128880163815567835",
+      "creator": "mikouu (@milkykouu)",
+      "source_id": "x-milkykouu"
+    },
+    "sources": [
+      {
+        "source_id": "x-milkykouu",
+        "type": "x",
+        "url": "https://x.com/milkykouu/status/2128880163815567835",
+        "creator": "mikouu (@milkykouu)",
+        "published": "2026-12-04",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "allthings-how",
+        "type": "article",
+        "url": "https://allthings.how/gta-6-livestreams-explained-how-the-in-world-streamer-overlay-works/",
+        "creator": "All Things How",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "notebookcheck",
+        "type": "article",
+        "url": "https://www.notebookcheck.net/GTA-6-takes-aim-at-streamers-fans-are-loving-Rockstar-s-satire.1403381.0.html",
+        "creator": "Marius Müller (Notebookcheck)",
+        "published": "2026-09-19",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "Rockstar showed the stunt before launch. Notebookcheck, writing about the extended look, describes Lucia finding Camilo in the boot of a stolen car with his chat on screen; All Things How describes a trunk-challenge stream in Vice Beach with a View livestream prompt that opens his broadcast while you drive.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

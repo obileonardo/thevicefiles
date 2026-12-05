@@ -1638,5 +1638,35 @@
     "url": "https://x.com/affmalyt",
     "status": "active",
     "notes": "Added 2026-12-05 from an encounter video watched for the finds."
+  },
+  {
+    "id": "x-milkykouu",
+    "name": "mikouu",
+    "handle": "@milkykouu",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/milkykouu",
+    "status": "active",
+    "notes": "Added 2026-12-05 from an encounter video watched for the finds."
+  },
+  {
+    "id": "allthings-how",
+    "name": "All Things How",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://allthings.how",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "notebookcheck",
+    "name": "Notebookcheck",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.notebookcheck.net",
+    "status": "active",
+    "notes": null
   }
 ]

@@ -8152,5 +8152,48 @@
     "notes": "FinalBoss puts the villa on the west half of the island; Beebom and Altchar say the north side. How you get in differs: Break Open on the pool door (FinalBoss), the Snap Gun or the garage (Altchar). Beebom counts it toward 34 luxury watches. Other loot differs by guide: a gold Laki Maivia card in the home gym (FinalBoss), or Anabolics, a trading card and a protein bar in the bedroom across the hall (Beebom). The clip is a repost of a video watermarked @AMARONLY (Hidden secrets on GTA 6, part 3).",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "giant-zorb-ball-lummox-woods",
+    "slug": "giant-zorb-ball-lummox-woods",
+    "title": "A giant zorb ball in the Lummox County woods west of Millport",
+    "status": "published",
+    "category": "activity",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Lummox County, west of Millport (woods by a stream, near Kalaga Reservoir on the in-game map)",
+    "region_ids": [
+      "lummox-county"
+    ],
+    "location_description": "In the woods of Lummox County just west of Millport; the marker on the in-game map in Millzaa's video sits near the Kalaga Reservoir label. The ball rests among the trees by a rocky stream.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A huge clear inflatable ball sits in the forest for no obvious reason. Run into it or shoot it and it rolls away, so you can push it along the stream bed. Millzaa shows it as one of eight tips.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/Millzaatv_/status/2127867371138457625",
+      "creator": "Millzaa (@Millzaatv_)",
+      "source_id": "x-millzaatv"
+    },
+    "sources": [
+      {
+        "source_id": "x-millzaatv",
+        "type": "x",
+        "url": "https://x.com/Millzaatv_/status/2127867371138457625",
+        "creator": "Millzaa (@Millzaatv_)",
+        "published": "2026-12-01",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "One source only: no guide or second video was found. The zorb ball comes at about 0:32 to 0:40 of Millzaa's video.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

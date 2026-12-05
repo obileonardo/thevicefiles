@@ -7812,5 +7812,58 @@
     "notes": "Where the date is shown differs: a painting near the kitchen (GamesFuze), a framed photo of the car upstairs (GTA Boss), a picture inside the house (GameBoost). The keypad is on the garage door (GamesFuze) or its back door (GTA Boss). Void's post puts the product at about $20,000 and the watch at $100,000. Void reposted the clip from another player (\"This guy just shared it\") who is not named.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "rita-grayson-psychic",
+    "slug": "rita-grayson-psychic",
+    "title": "Rita, the Grayson psychic whose palm readings drop hints",
+    "status": "published",
+    "category": "npc",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Grayson, south-west Lummox County (the 3rd Eye Psychic house)",
+    "region_ids": [
+      "grayson",
+      "lummox-county"
+    ],
+    "location_description": "Rita works from her house in Grayson, a porch lit up in purple with an Open sign glowing in the window; the game labels it 3rd Eye Psychic. GTABase says she only shows up at night, so come back after dark if nobody is in. affmal visits at 3 AM.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "Sit down at Rita's crystal ball and she reads your palm, as Jason or Lucia, for $50. She comments on where you are in the story, what you have been up to and how the couple are doing, and some lines sound like tips: in affmal's readings she talks about old ships and the voices of the drowned, and tells Jason not to go to the pool.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/affmalyt/status/2128191435774271924",
+      "creator": "affmal (@affmalyt)",
+      "source_id": "x-affmalyt"
+    },
+    "sources": [
+      {
+        "source_id": "x-affmalyt",
+        "type": "x",
+        "url": "https://x.com/affmalyt/status/2128191435774271924",
+        "creator": "affmal (@affmalyt)",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gtabase",
+        "type": "wiki",
+        "url": "https://www.gtabase.com/gta-6/characters/rita",
+        "creator": "GTABase",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "affmal's post calls her a fortune teller who helps you find the game's secrets. GTABase lists her as a Strangers and Freaks character and describes the readings as comments on the story, side missions, encounters, the relationship and criminal profiles; it does not mention hints.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

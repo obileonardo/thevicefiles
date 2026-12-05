@@ -1628,5 +1628,15 @@
     "url": "https://gameboost.com",
     "status": "active",
     "notes": "Blog of an account and item marketplace."
+  },
+  {
+    "id": "x-affmalyt",
+    "name": "affmal",
+    "handle": "@affmalyt",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/affmalyt",
+    "status": "active",
+    "notes": "Added 2026-12-05 from an encounter video watched for the finds."
   }
 ]

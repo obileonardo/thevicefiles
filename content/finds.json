@@ -7976,5 +7976,64 @@
     "notes": "No clip on the site: the find is age-gated like the other mature finds. Shazoo's article is in Russian and does not name a county or road. The rewards differ between the two accounts ($4,500 and $3,000).",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "belpoint-island-dead-party",
+    "slug": "belpoint-island-dead-party",
+    "title": "Belpoint Island, the party island where every guest is dead",
+    "status": "published",
+    "category": "secret-location",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Belpoint Island, a small island off the west coast, directly west of Capri",
+    "region_ids": [],
+    "location_description": "A small island off Leonida's west coast, directly west of Capri; at night its party lights give it away. Start at the stage on the beach, find the kayak with the phone beside it, then walk to the capsized yacht and on to the cabin at the far end of the island.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A party on Belpoint Island ended badly. A green screen splashed with red stands on a stage with bodies in front of it, one without a head, there is a bonfire, and more guests lie on the beach. A phone by a kayak plays the guests' last video, filmed after their yacht went down. Inside the capsized yacht a safe opens with the code written on the wall beside it (731997 in Darkwingp's clip) and holds cash and an expensive watch. In the cabin a man named Max Manhours peers at you through the window and blames the cocaine that came with the yacht.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/akawingaz/status/2127433276620984696",
+      "creator": "Darkwingp (@akawingaz), clip credited to monolithicyt on TikTok",
+      "source_id": "x-akawingaz"
+    },
+    "sources": [
+      {
+        "source_id": "x-akawingaz",
+        "type": "x",
+        "url": "https://x.com/akawingaz/status/2127433276620984696",
+        "creator": "Darkwingp (@akawingaz)",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "xboxplay-games",
+        "type": "article",
+        "url": "https://xboxplay.games/gta-6/gta-6-how-to-find-max-manhours-location-guide-77506",
+        "creator": "Ambar Jimenez (XboxPlay)",
+        "published": "2026-11-22",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "libertycity-net",
+        "type": "wiki",
+        "url": "https://libertycity.net/map/gta6/3872-safe-belpoint.html",
+        "creator": "LibertyCity.net",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "XboxPlay adds cocaine flamingos (one drug stash is in the flamingo statue on top of the lighthouse), more drugs in a red truck's boot, a burnt body by a crashed buggy, a hallucination near burning containers on the western beach and a purple meteorite under the dock by a Santa statue. LibertyCity.net's map gives the safe code and places the island in Mariana County. Darkwingp's post calls it a murder mystery gang; no source explains what happened.",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

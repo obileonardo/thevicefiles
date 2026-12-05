@@ -34,15 +34,18 @@ export interface SubBar { href: string; label: string; image?: string | null; op
 interface Props { sub?: SubBar }
 const { sub } = Astro.props;
 // Explore's six tabs, shown when the island's Explore button is hovered (Chime, 3 Dec 2026: "when you hover it, the
-// navbar kind of expand a little that shows the six things"). Same ids, icons and counts as the tabs on /explore.
+// navbar kind of expand a little that shows the six things"). Same ids and icons as the tabs on /explore. Each one
+// opens its full list, the page Explore's "See all" opens, not a tab of Explore (Chime, 6 Dec 2026: "if I click
+// Finds, instead of taking me to the Explore page, it should take me to the actual See All page"); All stays the
+// Explore hub. Each count is the number on the page it opens.
 const safeFinds = finds.filter((f) => !f.mature);
 const exploreTabs = [
-  { id: 'all', label: 'All', icon: 'grid', count: safeFinds.length, countAs: asCounts(safeFinds) },
-  { id: 'finds', label: 'Finds', icon: 'finds', count: safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon').length, countAs: asCounts(safeFinds.filter((f) => f.category !== 'vehicle' && f.category !== 'weapon')) },
-  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', count: safeFinds.filter((f) => f.category === 'vehicle').length },
-  { id: 'weapons', label: 'Weapons', icon: 'weapon', count: safeFinds.filter((f) => f.category === 'weapon').length },
-  { id: 'fits', label: 'Fits', icon: 'shop', count: fits.length, countAs: asCounts(fits) },
-  { id: 'animals', label: 'Animals', icon: 'paw', count: animals.length, countAs: asCounts(animals) },
+  { id: 'all', label: 'All', icon: 'grid', href: '/explore', count: safeFinds.length, countAs: asCounts(safeFinds) },
+  { id: 'finds', label: 'Finds', icon: 'finds', href: '/finds', count: finds.length, countAs: asCounts(finds) },
+  { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', href: '/vehicles', count: safeFinds.filter((f) => f.category === 'vehicle').length },
+  { id: 'weapons', label: 'Weapons', icon: 'weapon', href: '/weapons', count: safeFinds.filter((f) => f.category === 'weapon').length },
+  { id: 'fits', label: 'Fits', icon: 'shop', href: '/fits', count: fits.length, countAs: asCounts(fits) },
+  { id: 'animals', label: 'Animals', icon: 'paw', href: '/animals', count: animals.length, countAs: asCounts(animals) },
 ];
 const path = Astro.url.pathname;
 // Switcher order, then the games outside it: a move between hubs slides the way this list runs (site-motion.ts).
@@ -202,7 +205,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="navx" aria-label="Explore sections" inert data-navx>
         <ul class="navx__list" role="list">
           {exploreTabs.map((t) => (
-            <li><a class="navx__item" href={t.id === 'all' ? '/explore' : `/explore?tab=${t.id}`}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n" {...t.countAs}>{t.count}</sup></span></a></li>
+            <li><a class="navx__item" href={t.href}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n" {...t.countAs}>{t.count}</sup></span></a></li>
           ))}
         </ul>
       </div>

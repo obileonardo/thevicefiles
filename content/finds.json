@@ -8082,5 +8082,75 @@
     "notes": "One source only: no guide or second video was found, and the video does not make clear how far outside the map the swim goes. A patch may close it.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "crowex-kaleidoscope-casanova-mansion",
+    "slug": "crowex-kaleidoscope-casanova-mansion",
+    "title": "Crowex Octane Kaleidoscope, the rainbow watch in an empty Casanova Island mansion",
+    "status": "published",
+    "category": "collectible",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Casanova Island, Vice City (a mansion on the north side)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "On the north side of Casanova Island, the fifth mansion along, across the road from the house with the golden Pegassi Toros (Beebom, Altchar). Jump the fence by the locked gate, go round the back to the pool and break open the glass door, then go upstairs to the bedroom. The watch sits on a small round table by a red armchair at the windows. Beebom says you do not need to finish Chapter 1 first.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A gold watch with a rainbow sapphire bezel, the game's take on the Rolex Rainbow Daytona, lying in a mansion with nobody home. Wear it from a wardrobe's watch section to keep it. The clip calls it a Rolex Datejust and the rarest watch in the game; the guides name it the Crowex Octane Kaleidoscope.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/CBreez2005/status/2128444304267821398",
+      "creator": "C-breez2005 (@CBreez2005), video by @AMARONLY",
+      "source_id": "x-cbreez2005"
+    },
+    "sources": [
+      {
+        "source_id": "x-cbreez2005",
+        "type": "x",
+        "url": "https://x.com/CBreez2005/status/2128444304267821398",
+        "creator": "C-breez2005 (@CBreez2005)",
+        "published": "2026-12-03",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "finalboss",
+        "type": "article",
+        "url": "https://finalboss.io/gta-6-crowex-kaleidoscope-watch-location",
+        "creator": "GAIA (FinalBoss)",
+        "published": "2026-11-29",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "beebom",
+        "type": "article",
+        "url": "https://beebom.com/how-to-get-rainbow-rolex-daytona-in-gta-6/",
+        "creator": "Ishan Adhikary (Beebom)",
+        "published": "2026-11-28",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "altchar",
+        "type": "article",
+        "url": "https://www.altchar.com/guides/grand-theft-auto-6-how-to-get-the-rainbow-rolex-for-free-a9C4E5G6nslE",
+        "creator": "Asmir Kovacevic (Altchar)",
+        "published": "2026-11-30",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "FinalBoss puts the villa on the west half of the island; Beebom and Altchar say the north side. How you get in differs: Break Open on the pool door (FinalBoss), the Snap Gun or the garage (Altchar). Beebom counts it toward 34 luxury watches. Other loot differs by guide: a gold Laki Maivia card in the home gym (FinalBoss), or Anabolics, a trading card and a protein bar in the bedroom across the hall (Beebom). The clip is a repost of a video watermarked @AMARONLY (Hidden secrets on GTA 6, part 3).",
+    "added_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

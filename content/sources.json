@@ -1728,5 +1728,35 @@
     "url": "https://x.com/TheRealZephryss",
     "status": "active",
     "notes": "Added 2026-12-05 from a video watched for the finds."
+  },
+  {
+    "id": "x-cbreez2005",
+    "name": "C-breez2005",
+    "handle": "@CBreez2005",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/CBreez2005",
+    "status": "active",
+    "notes": "Added 2026-12-05 from a video watched for the finds; the video is a repost watermarked @AMARONLY."
+  },
+  {
+    "id": "finalboss",
+    "name": "FinalBoss",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://finalboss.io",
+    "status": "active",
+    "notes": null
+  },
+  {
+    "id": "altchar",
+    "name": "Altchar",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://www.altchar.com",
+    "status": "active",
+    "notes": null
   }
 ]

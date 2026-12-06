@@ -42,7 +42,9 @@ try {
 } catch { /* no character lists in this dump */ }
 
 const CDN = 'https://cdn.gtafits.com/';
-const comps = read('comps.json');
+// The dump pages through their list while new fits are posted, so a fit can land on two pages and come twice
+// (6 Dec 2026: one fit showed twice on the site). Keep each fit once.
+const comps = [...new Map(read('comps.json').map((c) => [String(c.id), c])).values()];
 
 // Fits on both lists (Chime, 4 Dec 2026: "I'm on Jason mode, why am I seeing Lucia?"). The pieces decide: a piece seen
 // only in Jason's fits is his, only in Lucia's is hers (a piece both can wear puts a fit on both lists). Lucia's pieces

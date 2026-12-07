@@ -1788,5 +1788,45 @@
     "url": "https://x.com/Stracts",
     "status": "active",
     "notes": "Added 2026-12-07 from a vehicle video Chime shared for the vehicles page."
+  },
+  {
+    "id": "gtalab",
+    "name": "GTA Lab",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gtalab.site",
+    "status": "active",
+    "notes": "GTA 6 guide site."
+  },
+  {
+    "id": "gameshorizon",
+    "name": "GamesHorizon",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gameshorizon.com",
+    "status": "active",
+    "notes": "Games guide site."
+  },
+  {
+    "id": "pro-gamer",
+    "name": "Pro-Gamer",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://pro-gamer.gg",
+    "status": "active",
+    "notes": "Games guide site."
+  },
+  {
+    "id": "gtaplaybook",
+    "name": "GTA Playbook",
+    "handle": null,
+    "platform": "web",
+    "role": "press",
+    "url": "https://gtaplaybook.com",
+    "status": "active",
+    "notes": "GTA 6 answers and guides site."
   }
 ]

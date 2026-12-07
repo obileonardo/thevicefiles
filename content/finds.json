@@ -8487,5 +8487,60 @@
     "notes": "Zancudo adds that sticky bombs lie beside the case and the gang on this floor drop KZ-59 rifles and Duke pistols; Arekkz Gaming also finds a grenade launcher on the top floor.",
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "revenant-gauntlet-ambrosia-barn",
+    "slug": "revenant-gauntlet-ambrosia-barn",
+    "title": "Bravado Revenant Gauntlet, the half-restored muscle car in a barn outside Ambrosia",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ambrosia, Kelly County (an old barn on the farmland west of town)",
+    "region_ids": [
+      "ambrosia"
+    ],
+    "location_description": "An old barn on the farmland just west of Ambrosia's streets, south of the race track on the map. The car sits at the back of the dark barn: Slim Jim the door (or smash the window) and drive it out through the barn doors.",
+    "pin": {
+      "x": 3208,
+      "y": 2823
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ambrosia, the same area pin as Ambrosia's other finds; both videos' maps put the barn just west of the town",
+    "summary": "A Bravado Gauntlet that someone started restoring and never finished: part bare metal, part rusty orange paint, with a huge rear wing and a supercharger through the bonnet. The game lists it as a standout vehicle in the Ripped & Shredded set, and registering it at the Ambrosia Pay 'n' Spray costs $23,750.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+      "creator": "Zancudo",
+      "source_id": "yt-zancudo"
+    },
+    "sources": [
+      {
+        "source_id": "yt-zancudo",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+        "creator": "Zancudo",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-rclamador",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=L2P0W026ogk",
+        "creator": "Rclamador",
+        "published": "2026-12-06",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Zancudo calls it a '69 Gauntlet custom. Rclamador uses it as the car for a John Wick look.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

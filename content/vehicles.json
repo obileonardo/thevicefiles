@@ -705,6 +705,32 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "revenant-gauntlet-ambrosia-barn",
+   "manufacturer": "Bravado",
+   "model": "Revenant Gauntlet",
+   "year": null,
+   "class": "Muscle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Bravado Revenant Gauntlet",
+   "still": {
+    "src": "/vehicles/revenant-gauntlet-ambrosia-barn.jpg",
+    "thumb": "/vehicles/revenant-gauntlet-ambrosia-barn-640.jpg",
+    "creator": "Zancudo",
+    "video": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+    "at": "2:46"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Zancudo",
+    "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I"
+   }
   }
  ]
 }

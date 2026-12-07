@@ -387,7 +387,8 @@
     "notes": "Conflict: GTABase (fetched 2026-11-23) gives Final Chapter MC territory as \"Ambrosia County, Leonida\" and one fan site lists Ambrosia as a county, but Wikipedia, GTA6Info and the official map show only five counties without Ambrosia. A Lake Okeechobee sugar-country analogue is a research inference, not sourced, so real_world_analogue is null.",
     "evidence_finds": [
       "gauntlet-hellfire-hamlet",
-      "gold-rope-infernus-ambrosia"
+      "gold-rope-infernus-ambrosia",
+      "revenant-gauntlet-ambrosia-barn"
     ],
     "updated_at": "2026-11-23"
   },

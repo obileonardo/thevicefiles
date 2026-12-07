@@ -8542,5 +8542,60 @@
     "notes": "Zancudo calls it a '69 Gauntlet custom. Rclamador uses it as the car for a John Wick look.",
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "pixel-elegy-capri-scoop-container",
+    "slug": "pixel-elegy-capri-scoop-container",
+    "title": "Annis Pixel Elegy, the Skyline locked in a SCOOP container at a Capri construction yard",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Capri, southwest edge (a waterfront construction yard by the long pier)",
+    "region_ids": [
+      "capri"
+    ],
+    "location_description": "A construction yard on the waterfront at the southwest edge of Capri, beside the long pier. At the back of the lot is a yellow shipping container marked SCOOP, with a portable toilet and a pallet pushed against its doors. Shove them clear with the yard's dump truck or your own car, then cut the padlock with the cut-off tool; the car is inside.",
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; AlibiGator puts the yard at the southwest edge of Capri and LunarGaming's in-game map shows the same corner",
+    "summary": "A one-of-a-kind Annis Elegy in a white and blue race livery, the game's take on a Nissan Skyline GT-R. Its scan shows no tracker, and registering it costs only $4,250. Opening the container also unlocks its livery for purchase at Vice Vinyl.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+      "creator": "AlibiGator",
+      "source_id": "yt-alibigator"
+    },
+    "sources": [
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lunargaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=0XJyw-1TFLw",
+        "creator": "LunarGaming",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "AlibiGator says the cut-off tool is yours for good after Chapter 3's Meet the Heaters mission; LunarGaming's video does not say when it unlocks.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

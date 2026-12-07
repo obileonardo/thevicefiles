@@ -731,6 +731,32 @@
     "creator": "Zancudo",
     "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I"
    }
+  },
+  {
+   "find": "pixel-elegy-capri-scoop-container",
+   "manufacturer": "Annis",
+   "model": "Pixel Elegy",
+   "year": null,
+   "class": null,
+   "real_life": "Nissan Skyline GT-R",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Annis Pixel Elegy",
+   "still": {
+    "src": "/vehicles/pixel-elegy-capri-scoop-container.jpg",
+    "thumb": "/vehicles/pixel-elegy-capri-scoop-container-640.jpg",
+    "creator": "AlibiGator",
+    "video": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+    "at": "2:19"
+   },
+   "stats": null,
+   "video": {
+    "creator": "AlibiGator",
+    "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA"
+   }
   }
  ]
 }

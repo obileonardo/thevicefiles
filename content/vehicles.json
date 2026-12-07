@@ -757,6 +757,32 @@
     "creator": "AlibiGator",
     "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA"
    }
+  },
+  {
+   "find": "hornet-growler-ocean-beach-garage",
+   "manufacturer": "Pfister",
+   "model": "Hornet Growler",
+   "year": null,
+   "class": null,
+   "real_life": "Porsche",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pfister Hornet Growler",
+   "still": {
+    "src": "/vehicles/hornet-growler-ocean-beach-garage.jpg",
+    "thumb": "/vehicles/hornet-growler-ocean-beach-garage-640.jpg",
+    "creator": "Caspahz",
+    "video": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+    "at": "6:25"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Caspahz",
+    "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8"
+   }
   }
  ]
 }

@@ -8597,5 +8597,60 @@
     "notes": "AlibiGator says the cut-off tool is yours for good after Chapter 3's Meet the Heaters mission; LunarGaming's video does not say when it unlocks.",
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "hornet-growler-ocean-beach-garage",
+    "slug": "hornet-growler-ocean-beach-garage",
+    "title": "Hornet Growler, the gold and black Pfister in an Ocean Beach parking garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ocean Beach, Vice City (second floor of a parking garage at the south end)",
+    "region_ids": [
+      "ocean-beach"
+    ],
+    "location_description": "A parking garage at the very south end of Ocean Beach. Drive up to the second floor; the car is parked towards the back middle. It is locked and alarmed, so you need the Key Cloner to take it.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; both videos put the garage at the south end of Ocean Beach",
+    "summary": "A heavily modified Pfister Growler in gold with a black stripe, the sport edition that BRO YOU WACK calls one of the fastest Growlers in the game. It has a standard tracker rather than an advanced one, and registering it costs $29,450.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+      "creator": "Caspahz",
+      "source_id": "yt-caspahz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-broyouwack",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=L000A4DWCUI",
+        "creator": "BRO YOU WACK",
+        "published": "2026-12-04",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

@@ -1858,5 +1858,15 @@
     "url": "https://www.youtube.com/@broyouwack",
     "status": "active",
     "notes": "Added 2026-12-07 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-breezegta",
+    "name": "BreeZe GTA",
+    "handle": "@BreeZeGTA",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@BreeZeGTA",
+    "status": "active",
+    "notes": "Added 2026-12-07 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

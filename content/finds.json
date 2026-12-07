@@ -8652,5 +8652,60 @@
     "notes": null,
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "vice-vinyl-coquette-vespucci-garage",
+    "slug": "vice-vinyl-coquette-vespucci-garage",
+    "title": "Vice Vinyl Coquette, the teal and pink Invetero in a Vespucci Island mansion garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Vespucci Island, Vice City (a mansion garage on the south side)",
+    "region_ids": [
+      "vespucci-island"
+    ],
+    "location_description": "A modern mansion on the south side of Vespucci Island. Climb over the white gate, go round the left side of the house to the garage with cars parked outside, and lift the garage door: the Coquette is inside.",
+    "pin": {
+      "x": 4428,
+      "y": 3850
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vespucci Island, the same area pin as the island's other finds; both videos put the mansion on the south side of Vespucci Island",
+    "summary": "An Invetero Coquette, the game's Corvette, in a teal, pink and purple Vice Vinyl wrap. Scanning it unlocks the livery for purchase at Vice Vinyl. It is alarmed with an advanced tracker, and registering it costs $28,150.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+      "creator": "BreeZe GTA",
+      "source_id": "yt-breezegta"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-breezegta",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+        "creator": "BreeZe GTA",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "BreeZe GTA's game counts it as one of 17 Street Racer standout vehicles.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

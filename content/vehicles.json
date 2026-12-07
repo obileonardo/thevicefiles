@@ -783,6 +783,32 @@
     "creator": "Caspahz",
     "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8"
    }
+  },
+  {
+   "find": "vice-vinyl-coquette-vespucci-garage",
+   "manufacturer": "Invetero",
+   "model": "Vice Vinyl Coquette",
+   "year": null,
+   "class": null,
+   "real_life": "Chevrolet Corvette",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Invetero Vice Vinyl Coquette",
+   "still": {
+    "src": "/vehicles/vice-vinyl-coquette-vespucci-garage.jpg",
+    "thumb": "/vehicles/vice-vinyl-coquette-vespucci-garage-640.jpg",
+    "creator": "BreeZe GTA",
+    "video": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+    "at": "5:50"
+   },
+   "stats": null,
+   "video": {
+    "creator": "BreeZe GTA",
+    "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q"
+   }
   }
  ]
 }

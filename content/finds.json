@@ -4854,25 +4854,25 @@
   {
     "id": "gauntlet-hellfire-hamlet",
     "slug": "gauntlet-hellfire-hamlet",
-    "title": "Bravado Gauntlet (Devil's Rope) in an Ambrosia biker garage",
+    "title": "Bravado Gauntlet (Devil's Rope) in an Ambrosia biker garage, said to be bulletproof",
     "status": "published",
     "category": "vehicle",
-    "verification": "single-source",
+    "verification": "multi-source",
     "spoiler": true,
     "mature": false,
     "chapter_gate": "Chapter 3",
-    "area": "Ambrosia (a biker gang's garage)",
+    "area": "Ambrosia (Hog Stars Garage, a Final Chapter biker garage)",
     "region_ids": [
       "ambrosia"
     ],
-    "location_description": "A guaranteed spawn inside a biker gang's garage in Ambrosia (the 'Live and ride another day' clubhouse): climb to the roof, drop in through the hatch and fight your way to the car. Shown in HarryNinetyFour's video, where the game labels it the Bravado Devil's Rope Gauntlet. HotCars placed a Gauntlet Hellfire in an M7 junkyard in Hamlet instead.",
+    "location_description": "A guaranteed spawn inside Hog Stars Garage, a biker gang's garage in Ambrosia (the 'Live and ride another day' clubhouse), just north-west of the Pay 'n' Spray. Climb the dumpster at the back to the roof, drop in through the open window and fight your way to the car; Stracts clears the guards from the back of the compound to the front, and GTA Boom met a dog. Loot the place before you drive off: Stracts picks up cash he puts at $10,000, a gold shotgun and product to sell, and GTA Boom found crystal, the Final Chapter Shortstraw shotgun and about $5,000 in the safe beside the Sprunk fridge. The car has no tracker, so take it to the nearest Pay 'n' Spray to register it (GTA Boom's scan: $8,500). Stracts says you can take it in any chapter once the hideout has spawned. HarryNinetyFour's video shows the game labelling it the Bravado Devil's Rope Gauntlet. HotCars placed a Gauntlet Hellfire in an M7 junkyard in Hamlet instead.",
     "pin": {
       "x": 3208,
       "y": 2823
     },
     "pin_accuracy": "area",
     "pin_basis": "area: Ambrosia, matched to the in-game map in https://www.youtube.com/watch?v=1h_-MtbLE2o at 0:03",
-    "summary": "A rare muscle car on Randy's wish list, guarded by the M7 gang.",
+    "summary": "A rare muscle car on Randy's wish list, kept by the Final Chapter bikers. Stracts calls it the only bulletproof car found so far: in his video he sits in it while a crowd of police shoot at him, and he says he takes no damage, thanks to its \"super armor and bulletproof windows\". That test is his alone so far; no written guide mentions it.",
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
@@ -4900,11 +4900,38 @@
         "published": null,
         "embeddable": true,
         "fetched": false
+      },
+      {
+        "source_id": "x-stracts",
+        "type": "x",
+        "url": "https://x.com/Stracts/status/2129706495579128262",
+        "creator": "Stracts (@Stracts)",
+        "published": "2026-12-06",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gtaboom",
+        "type": "article",
+        "url": "https://www.gtaboom.com/gta-6-hog-stars-garage-robbery-1f9d",
+        "creator": "Matt Gibbs (GTA Boom)",
+        "published": "2026-12-03",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gta6info",
+        "type": "wiki",
+        "url": "https://gta6info.com/wiki/Devil's_Rope_Gauntlet",
+        "creator": "GTA6Info wiki",
+        "published": null,
+        "embeddable": false,
+        "fetched": true
       }
     ],
-    "notes": "chapter_gate is derived: the find sits on Randy's wish list, which research/gta6-mechanics.md section 5 (HotCars) places in Chapter 3.",
+    "notes": "chapter_gate is derived: the find sits on Randy's wish list, which research/gta6-mechanics.md section 5 (HotCars) places in Chapter 3. Bulletproof: only Stracts' video (6 Dec 2026) claims it, by driving through police gunfire; GTA Boom and GTA6Info do not mention it. Tracker and lock: GTA Boom's scan shows no tracker and Stracts says it has no tracker or security; GTA6Info cites Sweat School that it is unlocked, so key_cloner is false. Loot differs: Stracts' $10,000 and gold shotgun against GTA Boom's ~$5,000 safe and the Shortstraw. Stracts' claim that any chapter works conflicts with the Chapter 3 wish-list gate, which is kept.",
     "added_at": "2026-11-23",
-    "updated_at": "2026-12-01"
+    "updated_at": "2026-12-07"
   },
   {
     "id": "boat-stuck-on-bridge-glitch",

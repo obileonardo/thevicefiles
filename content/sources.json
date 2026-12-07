@@ -1778,5 +1778,15 @@
     "url": "https://www.gamepro.de",
     "status": "active",
     "notes": "German games magazine."
+  },
+  {
+    "id": "x-stracts",
+    "name": "Stracts",
+    "handle": "@Stracts",
+    "platform": "x",
+    "role": "creator",
+    "url": "https://x.com/Stracts",
+    "status": "active",
+    "notes": "Added 2026-12-07 from a vehicle video Chime shared for the vehicles page."
   }
 ]

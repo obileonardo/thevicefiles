@@ -282,6 +282,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "internal-affairs-ffsr-washington-beach",
+   "name": "Internal Affairs FF-SR",
+   "kind": "Combat sniper rifle",
+   "in_game_name": "Internal Affairs FF-SR",
+   "maker": null,
+   "still": {
+    "src": "/weapons/internal-affairs-ffsr-washington-beach.jpg",
+    "thumb": "/weapons/internal-affairs-ffsr-washington-beach-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=jUkemUjH-08",
+    "at": "11:32"
+   }
   }
  ]
 }

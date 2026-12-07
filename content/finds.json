@@ -8321,5 +8321,60 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "internal-affairs-ffsr-washington-beach",
+    "slug": "internal-affairs-ffsr-washington-beach",
+    "title": "Internal Affairs FF-SR, the silenced sniper left on a Washington Beach rooftop after a UFO hit",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Washington Beach, Vice City (roof of the Crimson Palms Condominiums, beside a parking structure)",
+    "region_ids": [
+      "washington-beach"
+    ],
+    "location_description": "Go at night to the parking structure in Washington Beach, just north of Washington Island, and drive to the top floor. A man by his car is on the phone saying he is being watched; a sniper shot kills him and a UFO shows for a moment above the tall red building next door. That building is the Crimson Palms Condominiums: walk round the outside ramp to reception, take the lift to the roof and climb the last stairs. The rifle lies at the edge that faces the parking structure, with a photo of the victim and a phone that plays a video of the shooter being abducted.",
+    "pin": {
+      "x": 4940,
+      "y": 3509
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Washington Beach, from Open GTA 6 Map's place label; SubscribeForTacos places the parking structure and the Crimson Palms in Washington Beach",
+    "summary": "A suppressed combat sniper rifle with a scope, left behind by the shooter in a small UFO mystery. The weapon locker rates it 8.0 damage, 8.5 accuracy and 7.8 range. Both videos say two more unique sniper rifles wait on neighbouring rooftops as part of the same mystery.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=7tGuVHmXxXY",
+      "creator": "SubscribeForTacos",
+      "source_id": "yt-subscribefortacos"
+    },
+    "sources": [
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=7tGuVHmXxXY",
+        "creator": "SubscribeForTacos",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-gosunoob",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=hb-itfumh50",
+        "creator": "GosuNoob",
+        "published": "2026-12-04",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "SubscribeForTacos went at about 9:30 p.m.; GosuNoob says to go after midnight, so it needs night but the exact hour is not settled. The picture is the rifle in Arekkz Gaming's weapon locker.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

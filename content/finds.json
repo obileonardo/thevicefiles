@@ -6428,26 +6428,35 @@
   {
     "id": "karin-contender-south-island-garage",
     "slug": "karin-contender-south-island-garage",
-    "title": "Karin Contender in the guarded South Island Garage",
+    "title": "Karin Contender in a guarded garage at the Gloriana Key water treatment plant",
     "status": "published",
     "category": "vehicle",
-    "verification": "single-source",
+    "verification": "multi-source",
     "spoiler": true,
     "mature": false,
     "chapter_gate": "Chapter 3",
-    "area": "Vice-Dale County (South Island Garage)",
+    "area": "Gloriana Key, Vice-Dale County (a garage at the water treatment plant)",
     "region_ids": [
+      "gloriana-key",
       "vice-dale-county"
     ],
-    "location_description": "Inside a guarded garage on a small island off the south end of Vice-Dale County; Play With Muteeb's map card names it South Island Garage. You need the Key Cloner to take it. Plenty of other Contenders sit around the mud racing track if you just want any one.",
-    "pin": null,
-    "pin_accuracy": null,
-    "pin_basis": null,
-    "summary": "A Karin Contender pickup, a little slower than a Toros but, says Play With Muteeb, more than twice as strong, which shows when the police start ramming you. It takes a winch and a snorkel, and repairs are cheap.",
+    "location_description": "Behind a red roller door at the back of the water treatment plant on Gloriana Key, the island south-east of Vice City by Catalan Bay; the garage is on the west side of the plant, behind the fenced treatment building. It is a restricted area: Schlayer knocks out or shoots the workers so they don't call the cops. GTA Lab found the garage guarded, while GamesHorizon says that part of the plant is unguarded. Open the door by hand, then use the Key Cloner from Randy's Chapter 3 job to take the truck. It has a standard tracker, so register it at a Pay 'n' Spray (Schlayer uses the one in Salton); every guide says registering it costs $29,150. Play With Muteeb's map card calls the spot South Island Garage. Plenty of other Contenders sit around the mud racing track if you just want any one.",
+    "pin": {
+      "x": 4390,
+      "y": 4690
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the west side of Gloriana Key's northern island, where the treatment plant is, matched to the in-game map in https://x.com/Schlayerr/status/2128292252779004401 at 0:27 and Open GTA 6 Map's Gloriana Key outline",
+    "summary": "A Karin Contender pickup that Schlayer calls the best bank heist truck in the game. This one comes with a snorkel, so it can drive under water, and a tow hook for pulling ATMs already fitted, in a wrap that changes from spawn to spawn. It holds six bags, and crashing into cars barely slows it down; Play With Muteeb found it a little slower than a Toros but more than twice as strong. Schlayer's build at Wasteland Off-Road in Port Gellhorn skips the Elite package, priced $18,805, and fits Engine Upgrade Stage 4, the turbo, Transmission Upgrade Level 3, Nitrous Boost and the All-Terrain Lift Kit, which helps off-road without hurting it on the street. Leaving out the turbo, whose price his video doesn't show, those parts cost $17,900. With the Ultimate Edition, the Aggressive Off-Road Bumper at One-Eyed Willie's, at the top of Lake Leonida, adds a little more strength; it costs $905.",
     "crossover_games": [],
     "related_connections": [],
     "first_finder": null,
-    "clip": null,
+    "clip": {
+      "platform": "x",
+      "url": "https://x.com/Schlayerr/status/2128292252779004401",
+      "creator": "Schlayer (@Schlayerr)",
+      "source_id": "x-schlayerr"
+    },
     "sources": [
       {
         "source_id": "ig-playwithmuteeb",
@@ -6457,11 +6466,56 @@
         "published": "2026-12-02",
         "embeddable": false,
         "fetched": true
+      },
+      {
+        "source_id": "x-schlayerr",
+        "type": "x",
+        "url": "https://x.com/Schlayerr/status/2128292252779004401",
+        "creator": "Schlayer (@Schlayerr)",
+        "published": "2026-12-03",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "gtalab",
+        "type": "article",
+        "url": "https://gtalab.site/articles/gta-6-karin-contender-gloriana-key/",
+        "creator": "GTA Lab",
+        "published": "2026-12-04",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gameshorizon",
+        "type": "article",
+        "url": "https://gameshorizon.com/guides/how-to-find-a-karin-contender-with-winch-in-gta-6/",
+        "creator": "Kirthana K (GamesHorizon)",
+        "published": "2026-12-01",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "pro-gamer",
+        "type": "article",
+        "url": "https://pro-gamer.gg/gta-6-karin-contender-location-price-stats-winch-guide/",
+        "creator": "Maëlle \"Kaelen\" (Pro-Gamer)",
+        "published": "2026-11-30",
+        "embeddable": false,
+        "fetched": true
+      },
+      {
+        "source_id": "gtaplaybook",
+        "type": "article",
+        "url": "https://gtaplaybook.com/gta6/answers/contender/",
+        "creator": "Jarno Clark (GTA Playbook)",
+        "published": "2026-11-30",
+        "embeddable": false,
+        "fetched": true
       }
     ],
-    "notes": "Only Play With Muteeb's reel shows this garage so far. It says the Contender has a standard tracker.",
+    "notes": "Muteeb's South Island Garage is taken to be the same garage: an island garage off Vice-Dale County holding a Contender, behind a guard, needing the Key Cloner. Schlayer's map shows Gloriana Key inside the Vice-Dale County border, though regions.json files the island under the Leonida Keys, so both region ids are kept. Conflicts: GTA Lab says guarded, GamesHorizon unguarded; GamesHorizon and GTA Lab say the winch or tow hook comes fitted, Pro-Gamer and GTA Playbook say to buy one ($1,795 at a mod shop, GTA Playbook). GTA Playbook says the truck is alarmed. Stock stats (GamesHorizon, Pro-Gamer): speed 4.5, acceleration 5.5, asphalt handling 3.4, off-road 6.7, strength 3; not shown on the page because no video we watched shows the game's bars. Upgrade prices read from Schlayer's video; the turbo's price is not shown.",
     "added_at": "2026-12-02",
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-07"
   },
   {
     "id": "truth-justice-caracara-june-warehouse",

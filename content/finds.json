@@ -8432,5 +8432,60 @@
     "notes": "The National Lampoon link is MrBossFTW's own guess. He also found two meteorites by the reservoir while he waited and is not sure they are linked to the draining.",
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "scrapper-vf5c-port-gellhorn-motel",
+    "slug": "scrapper-vf5c-port-gellhorn-motel",
+    "title": "Scrapper VF5C, a compact SMG on the top floor of a ruined Port Gellhorn beach motel",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (a crumbling motel on the beach, marked as a robbery opportunity)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "The old, crumbling motel on the Port Gellhorn beach shows on the map as a robbery opportunity, and Kolt & Associates gang members guard it. Take the stairs up the side of the building; Arekkz Gaming blows the gated door on the way with a sticky bomb. Clear the top floor: the SMG is in a gun case in the room behind the barred windows, next to the safe.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's district label; both videos put the motel on the Port Gellhorn beach",
+    "summary": "A unique compact military SMG with a suppressor and a graffiti-style finish. The weapon locker rates it 4.2 damage, 4.5 accuracy, 7.2 handling and 3.7 range, so it swings round quickly in tight rooms. Arekkz Gaming says it is yours for good once picked up.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=jUkemUjH-08",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=jUkemUjH-08",
+        "creator": "Arekkz Gaming",
+        "published": "2026-12-05",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-zancudo",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=dg4oX6bRUWk",
+        "creator": "Zancudo",
+        "published": "2026-12-03",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Zancudo adds that sticky bombs lie beside the case and the gang on this floor drop KZ-59 rifles and Duke pistols; Arekkz Gaming also finds a grenade launcher on the top floor.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

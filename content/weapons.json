@@ -310,6 +310,20 @@
     "video": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
     "at": "1:30"
    }
+  },
+  {
+   "find": "scrapper-vf5c-port-gellhorn-motel",
+   "name": "Scrapper VF5C",
+   "kind": "Compact military SMG",
+   "in_game_name": "Scrapper VF5C",
+   "maker": null,
+   "still": {
+    "src": "/weapons/scrapper-vf5c-port-gellhorn-motel.jpg",
+    "thumb": "/weapons/scrapper-vf5c-port-gellhorn-motel-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=jUkemUjH-08",
+    "at": "9:38"
+   }
   }
  ]
 }

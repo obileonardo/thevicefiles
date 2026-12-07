@@ -130,7 +130,9 @@ jobs:
           public/weapons/internal-affairs-ffsr-washington-beach.jpg
           public/weapons/internal-affairs-ffsr-washington-beach-640.jpg
           public/weapons/patriarch-drx-kalaga-reservoir.jpg
-          public/weapons/patriarch-drx-kalaga-reservoir-640.jpg'
+          public/weapons/patriarch-drx-kalaga-reservoir-640.jpg
+          public/weapons/scrapper-vf5c-port-gellhorn-motel.jpg
+          public/weapons/scrapper-vf5c-port-gellhorn-motel-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

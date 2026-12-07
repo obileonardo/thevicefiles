@@ -296,6 +296,20 @@
     "video": "https://www.youtube.com/watch?v=jUkemUjH-08",
     "at": "11:32"
    }
+  },
+  {
+   "find": "patriarch-drx-kalaga-reservoir",
+   "name": "The Patriarch DRX",
+   "kind": "Pistol",
+   "in_game_name": "The Patriarch DRX Pistol",
+   "maker": null,
+   "still": {
+    "src": "/weapons/patriarch-drx-kalaga-reservoir.jpg",
+    "thumb": "/weapons/patriarch-drx-kalaga-reservoir-640.jpg",
+    "creator": "xGarbett",
+    "video": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+    "at": "1:30"
+   }
   }
  ]
 }

@@ -8376,5 +8376,61 @@
     "notes": "SubscribeForTacos went at about 9:30 p.m.; GosuNoob says to go after midnight, so it needs night but the exact hour is not settled. The picture is the rifle in Arekkz Gaming's weapon locker.",
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07"
+  },
+  {
+    "id": "patriarch-drx-kalaga-reservoir",
+    "slug": "patriarch-drx-kalaga-reservoir",
+    "title": "The Patriarch DRX, a pistol on the bed of the drained Kalaga Reservoir",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Kalaga Reservoir, Mount Kalaga National Park, Lummox County (the lake bed, once drained)",
+    "region_ids": [
+      "mount-kalaga",
+      "lummox-county"
+    ],
+    "location_description": "At the reservoir in Mount Kalaga National Park, climb onto the roof of the dam's water control building and drop through the hatch. Set the control panel to low and pull the lever; a short scene shows water rushing out below the dam. Come back a few in-game days later (MrBossFTW says about six or seven; sleeping passes the time) and the lake is mostly empty. On the far side of the lake bed sits an old station wagon with suitcases and a cooler strewn around it, and the pistol lies on the ground beside it.",
+    "pin": {
+      "x": 3145,
+      "y": 1667
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Kalaga Reservoir, from Open GTA 6 Map's place label; both videos are at the reservoir in Mount Kalaga National Park",
+    "summary": "A unique pistol that only turns up once you drain the reservoir. It lies by a sunken station wagon with its luggage spilled around it, which MrBossFTW reads as a nod to the family car in National Lampoon's Vacation.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+      "creator": "xGarbett",
+      "source_id": "yt-xgarbett"
+    },
+    "sources": [
+      {
+        "source_id": "yt-xgarbett",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+        "creator": "xGarbett",
+        "published": "2026-12-06",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mrbossftw",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NlreIQJ4_3s",
+        "creator": "MrBossFTW",
+        "published": "2026-12-05",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "The National Lampoon link is MrBossFTW's own guess. He also found two meteorites by the reservoir while he waited and is not sure they are linked to the draining.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

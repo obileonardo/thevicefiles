@@ -10,6 +10,7 @@
 // values in one attribute, separated by spaces (data-style="heist all-black").
 // Jason or Lucia mode (src/lib/character.ts): an item with data-only-as for the other character is left out, counts
 // included, and the mode's own items come first in any order.
+import { formatCount } from '../../lib/format';
 interface Option { value: string; label: string; count: number }
 interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number; pills?: { key: string; label: string; options: Option[] } }
 const { search, filters, sorts, noun, total, pills } = Astro.props;
@@ -18,8 +19,8 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 <div class="fb" data-fb hidden>
   {pills && (
     <div class="fb__pills" role="group" aria-label={pills.label} data-fb-pills={pills.key}>
-      <button type="button" class="fb__pill" aria-pressed="true" data-value="">All<span class="fb__n tabular">{total}</span></button>
-      {pills.options.map((o) => <button type="button" class="fb__pill" aria-pressed="false" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+      <button type="button" class="fb__pill" aria-pressed="true" data-value="">All<span class="fb__n tabular">{formatCount(total)}</span></button>
+      {pills.options.map((o) => <button type="button" class="fb__pill" aria-pressed="false" data-value={o.value}>{o.label}<span class="fb__n tabular">{formatCount(o.count)}</span></button>)}
     </div>
   )}
   <div class="fb__row">
@@ -35,8 +36,8 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             <span class="fb__chiplabel">{f.label}</span><span class="fb__chipval" data-fb-val></span><span class="fb__chev" set:html={chev} />
           </button>
           <div class="fb__pop" role="menu" aria-label={f.label} hidden>
-            <button type="button" role="menuitemradio" aria-checked="true" class="fb__opt" data-value="">All<span class="fb__n tabular">{total}</span></button>
-            {f.options.map((o) => <button type="button" role="menuitemradio" aria-checked="false" class="fb__opt" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+            <button type="button" role="menuitemradio" aria-checked="true" class="fb__opt" data-value="">All<span class="fb__n tabular">{formatCount(total)}</span></button>
+            {f.options.map((o) => <button type="button" role="menuitemradio" aria-checked="false" class="fb__opt" data-value={o.value}>{o.label}<span class="fb__n tabular">{formatCount(o.count)}</span></button>)}
           </div>
         </div>
       ))}
@@ -51,7 +52,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     </div>
   </div>
   <div class="fb__applied">
-    <p class="fb__count" aria-live="polite"><span data-fb-count>{total}</span> {noun}</p>
+    <p class="fb__count" aria-live="polite"><span data-fb-count>{formatCount(total)}</span> {noun}</p>
     <ul class="fb__tags" role="list" data-fb-tags></ul>
     <button type="button" class="fb__clear" data-clear hidden>Clear all</button>
   </div>
@@ -59,6 +60,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 
 <script>
   import { readAs, asShows, onAsChange } from '../../lib/character';
+  import { formatCount } from '../../lib/format';
   document.querySelectorAll<HTMLElement>('[data-fb]').forEach((bar) => {
     const root = bar.closest<HTMLElement>('[data-rides]') ?? document.body;
     bar.hidden = false;
@@ -87,7 +89,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         n.dataset.all ??= n.textContent ?? '';
         const k = o.closest<HTMLElement>('[data-fb-dd]')?.dataset.fbDd ?? o.closest<HTMLElement>('[data-fb-pills]')?.dataset.fbPills ?? '';
         const v = o.dataset.value ?? '';
-        n.textContent = mode ? String(mine.filter((it) => !v || has(it, k, v)).length) : n.dataset.all;
+        n.textContent = mode ? formatCount(mine.filter((it) => !v || has(it, k, v)).length) : n.dataset.all;
       }
     };
     const apply = () => {
@@ -103,7 +105,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       const sorted = [...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b))));
       if (grid) grid.append(...(mode ? [...sorted.filter((it) => it.dataset.onlyAs === mode), ...sorted.filter((it) => it.dataset.onlyAs !== mode)] : sorted));
       recount(mode);
-      bar.querySelector('[data-fb-count]')!.textContent = String(n);
+      bar.querySelector('[data-fb-count]')!.textContent = formatCount(n);
       root.querySelector<HTMLElement>('[data-none]')?.toggleAttribute('hidden', n > 0);
       // Chips in use, and each dropdown's own value.
       const tags = bar.querySelector<HTMLElement>('[data-fb-tags]')!;

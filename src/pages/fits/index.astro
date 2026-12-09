@@ -8,6 +8,7 @@ import Icon from '../../components/ui/Icon.astro';
 import { fits, fitStyles } from '../../lib/fits';
 import { hairPeople, xPhoto } from '../../lib/hair';
 import { asCounts } from '../../lib/character';
+import { formatCount } from '../../lib/format';
 
 const withShops = (f: (typeof fits)[number]) => (f.items.some((i) => i.stores.length) ? 'yes' : 'no');
 const filters = [
@@ -17,7 +18,7 @@ const sorts = [{ value: 'new', label: 'Newest' }, { value: 'name', label: 'Name,
 // Styles as a row of pills (Chime, 1 Dec 2026), most used first; a fit can have several.
 const styles = { key: 'style', label: 'Style', options: fitStyles.map((s) => ({ value: s.id, label: s.label, count: fits.filter((f) => f.styles.includes(s.id)).length })).filter((o) => o.count > 0).sort((a, b) => b.count - a.count) };
 ---
-<Base title="Fits" description={`${fits.length} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Fits', href: '/fits' }]}>
+<Base title="Fits" description={`${formatCount(fits.length)} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.`} breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Explore', href: '/explore' }, { name: 'Fits', href: '/fits' }]}>
   <PageHead title="Fits" count={fits.length} countAs={asCounts(fits)}>
     <p>Outfits players put together in GTA VI, every piece tagged and every store on the map. Each one credited to the player who made it.</p>
   </PageHead>

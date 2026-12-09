@@ -14,6 +14,7 @@ import { categoryGlyphs } from '../../icons/family';
 import { fits } from '../../lib/fits';
 import { animals, animalPhoto } from '../../lib/animals';
 import { asCounts, asNone, type PlayAs } from '../../lib/character';
+import { formatCount } from '../../lib/format';
 
 interface Props { types: TypeEntry[]; index: number }
 const { types, index } = Astro.props;
@@ -52,7 +53,7 @@ const tiles: Tile[] = [
             {t.imgAs && Object.entries(t.imgAs).map(([m, src]) => src && <img class="bt__art" data-as-img={m} src={src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />)}
             <span class="bt__shade" aria-hidden="true"></span>
             <span class="bt__blip" set:html={blipSvg(t.glyph as Parameters<typeof blipSvg>[0], { size: 36 })} />
-            <span class="bt__count tabular" {...t.countAs}>{t.count}</span>
+            <span class="bt__count tabular" {...t.countAs}>{formatCount(t.count)}</span>
             <span class="bt__text">
               <span class="bt__name">{t.name}</span>
               <span class="bt__desc">{t.desc}</span>
@@ -103,7 +104,9 @@ const tiles: Tile[] = [
   .bt__count { position: absolute; right: var(--space-4); top: var(--space-4); min-width: 32px; padding: 4px 10px; border-radius: var(--radius-full); background: rgb(13 12 26 / 0.6); border: var(--border-w) solid rgb(255 255 255 / 0.16); font-family: var(--font-mono); font-size: 12px; text-align: center; }
   .bt__text { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); display: grid; gap: 4px; }
   .bt__name { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
-  .bt__desc { font-size: 13px; line-height: 1.35; color: rgb(255 255 255 / 0.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Always two lines tall (Chime, 8 Dec 2026), so every title in a row sits on the same line whether its description
+     wraps or not. */
+  .bt__desc { min-height: calc(2em * 1.35); font-size: 13px; line-height: 1.35; color: rgb(255 255 255 / 0.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .bt__tile:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) {
     .bt__tile:hover { border-color: var(--accent); translate: 0 -2px; }
@@ -114,6 +117,11 @@ const tiles: Tile[] = [
   .bt__ctatitle { font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: 24px; text-transform: uppercase; color: var(--text-1); }
   .bt__ctatext { margin-top: 4px; color: var(--text-2); font-size: var(--text-body-s); max-width: 60ch; }
 
+  /* Tablets: a tile is only about 117px tall at 768, so the description keeps to one line (still reserved, so the
+     titles stay level) and the title clears the blip and the count. */
+  @media (max-width: 1023px) {
+    .bt__desc { min-height: 1.35em; -webkit-line-clamp: 1; }
+  }
   @media (max-width: 767px) {
     .bt__intro { grid-template-columns: 1fr; gap: var(--space-2); margin-top: var(--space-6); }
     .bt__lede { justify-self: start; }
@@ -121,8 +129,10 @@ const tiles: Tile[] = [
     .bt__grid { gap: var(--space-2); margin-top: var(--space-5); }
     .bt__tile { aspect-ratio: 4 / 5; border-radius: var(--radius-m, 12px); }
     .bt__blip { left: 6px; top: 6px; }
-    .bt__blip :global(svg) { width: 26px; height: 26px; }
-    .bt__count { right: 6px; top: 8px; min-width: 0; padding: 1px 6px; font-size: 10px; }
+    /* The count sits under the blip, not beside it: a tile is about 76px wide on a 360px phone, too narrow for the
+       blip and a four-digit count ("1,000") side by side. */
+    .bt__blip :global(svg) { width: 22px; height: 22px; }
+    .bt__count { left: 6px; right: auto; top: 30px; min-width: 0; padding: 0 5px; font-size: 10px; line-height: 12px; }
     .bt__text { left: 6px; right: 6px; bottom: 7px; }
     .bt__name { font-size: 13px; line-height: 1; overflow-wrap: anywhere; }
     .bt__desc { display: none; }

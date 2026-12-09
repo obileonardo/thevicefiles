@@ -42,7 +42,7 @@ const facts: [string, string][] = [
       <h1 class="wd-name">{w.name}</h1>
       {w.also && <p class="wd-also">Comes with the <strong>{w.also}</strong></p>}
       {w.in_game_name && <p class="wd-also">In game: <strong>{w.in_game_name}</strong></p>}
-      <p class="wd-where">{f.area ?? 'Leonida'}</p>
+      <p class="wd-where"><span>Where it is</span>{f.area ?? 'Leonida'}</p>
       <div class="wd-actions">
         {f.clip && <a class="wd-btn wd-btn--fill" href="#video">Watch the video</a>}
         <a class="wd-btn" href="#location">Where to get it</a>
@@ -126,7 +126,8 @@ const facts: [string, string][] = [
   .wd-name { margin-top: var(--space-4); font-family: var(--font-display); font-variation-settings: var(--font-display-axes); font-weight: 900; font-size: clamp(44px, 6vw, 84px); line-height: 0.92; text-transform: uppercase; }
   .wd-also { margin-top: var(--space-3); font-size: 14px; color: rgb(255 255 255 / 0.72); }
   .wd-also strong { color: #fff; }
-  .wd-where { margin-top: var(--space-3); padding-left: 12px; border-left: 3px solid var(--accent); font-weight: 600; }
+  .wd-where { display: flex; flex-direction: column; gap: 2px; margin-top: var(--space-3); font-weight: 600; }
+  .wd-where span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
   .wd-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
   .wd-btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid rgb(255 255 255 / 0.85); font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-decoration: none; }
   .wd-btn--share { background: none; cursor: pointer; }

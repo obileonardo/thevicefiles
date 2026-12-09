@@ -12,6 +12,7 @@ import type { RideStill } from './vehicles';
 import { fits } from './fits';
 import { hairPeople } from './hair';
 import { animals } from './animals';
+import { formatCount } from './format';
 
 export type RouteKind = 'home' | 'section' | 'page' | 'find' | 'explainer' | 'connection' | 'region' | 'category' | 'game' | 'vehicle' | 'weapon';
 export type Route = {
@@ -33,7 +34,7 @@ export type Route = {
 const stillImage = (s: RideStill | null | undefined) => (s ? { file: s.src, credit: `Still: ${s.creator}'s video` } : undefined);
 const stillByFind = new Map<string, RideStill>([...vehicles, ...weapons].flatMap((x) => (x.still ? [[x.slug, x.still] as [string, RideStill]] : [])));
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const plural = (n: number, one: string, many = `${one}s`) => `${formatCount(n)} ${n === 1 ? one : many}`;
 const newest = (dates: (string | undefined)[]) => dates.filter(Boolean).sort().at(-1);
 
 /** Fixed pages. Titles match the pages' own <title>. */
@@ -47,7 +48,7 @@ export const staticRoutes: Route[] = [
   { path: '/explore', kind: 'section', kicker: 'Explore', title: 'Explore', description: 'Everything in the guide in one place: finds, rare vehicles, unique weapons and fits.' },
   { path: '/vehicles', kind: 'section', kicker: 'Rare vehicles', title: 'Rare vehicles', meta: plural(vehicles.length, 'vehicle'), description: `Rare, beautiful rides in Leonida worth hunting for: ${vehicles.length} vehicles, where to find them and what it takes to drive away.` },
   { path: '/weapons', kind: 'section', kicker: 'Unique weapons', title: 'Unique weapons', meta: plural(weapons.length, 'weapon'), description: `One-off guns in Leonida and where they are hidden: ${weapons.length} unique weapons, each with its place on the map and the video that shows it.` },
-  { path: '/fits', kind: 'section', kicker: 'Fits', title: 'Fits', meta: plural(fits.length, 'outfit'), description: `${fits.length} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.` },
+  { path: '/fits', kind: 'section', kicker: 'Fits', title: 'Fits', meta: plural(fits.length, 'outfit'), description: `${formatCount(fits.length)} GTA VI outfits, each credited to the player who made it, with every piece and where to buy it.` },
   ...hairPeople.map((h): Route => ({ path: h.href, kind: 'page', kicker: 'Fits · Hair', title: `${h.character}'s hair`, meta: plural(h.salons.length, 'salon'), description: `Every hairstyle seen on ${h.character} in GTA VI so far, at ${h.salons.length} salons, and where each salon is on the map.` })),
   { path: '/animals', kind: 'section', kicker: 'Animals', title: 'Legendary animals', meta: plural(animals.length, 'animal'), description: `All ${animals.length} legendary animals in GTA VI: where each one is, how the hunts unlock and what each pays.` },
   ...animals.map((a): Route => ({ path: a.href, kind: 'page', kicker: `Legendary animal${a.secret ? " · Secret" : ""}`, title: a.name, meta: a.place, description: `The ${a.name} in GTA VI: ${a.place}. Pays ${a.reward}.` })),

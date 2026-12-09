@@ -4,6 +4,7 @@
 // The trail is drawn; the same crumbs go to Base as `breadcrumbs` for the BreadcrumbList JSON-LD.
 import Icon from '../ui/Icon.astro';
 import type { Crumb } from '../../lib/seo';
+import { formatCount } from '../../lib/format';
 // countAs: the count's number in Jason mode and Lucia mode (asCounts in src/lib/character.ts), when the list has some.
 interface Props { title: string; count?: number; trail?: Crumb[]; countAs?: Record<string, string> }
 const { title, count, trail, countAs } = Astro.props;
@@ -18,7 +19,7 @@ const { title, count, trail, countAs } = Astro.props;
       </ol>
     </nav>
   )}
-  <h1 class="phead__title">{title}{count !== undefined && <sup class="phead__count mono" {...countAs}>{count}</sup>}</h1>
+  <h1 class="phead__title">{title}{count !== undefined && <sup class="phead__count mono" {...countAs}>{formatCount(count)}</sup>}</h1>
   {Astro.slots.has('default') && <div class="phead__lede"><slot /></div>}
 </header>
 

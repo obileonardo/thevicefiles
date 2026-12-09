@@ -224,6 +224,13 @@
   --spring-deck-depth: 260 22;  /* the cards behind rising a level */
   --spring-deck-throw: 70 17;   /* a thrown card flying off: damped enough that it keeps going */
   --deck-threshold: 110;        /* px of drag that counts as a throw */
+  /* Filter dropdowns (src/components/rides/FilterBar.astro): Design Bookmark's Spring dropdown, as on Sinima */
+  --spring-dd-height: 300 23;   /* the menu dropping open, with a little overshoot */
+  --spring-dd-fade: 400 34;     /* the menu's opacity */
+  --spring-dd-row: 300 24;      /* each row falling into place */
+  --spring-dd-lead: 620 36;     /* the hover highlight's edge facing the move */
+  --spring-dd-trail: 200 20;    /* its far edge, which lags: the stretch between rows */
+  --spring-dd-tick: 260 26;     /* the tick drawing itself on a pick */
 
   /* ---------- Z layers ---------- */
   --z-header: 50;

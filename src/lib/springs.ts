@@ -6,7 +6,7 @@
 
 export type Spring = { x: number; v: number; t: number; k: number; c: number };
 
-const reduce = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reduce = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const S = (x: number, k = 400, c = 30): Spring => ({ x, v: 0, t: x, k, c });
 export const tune = (s: Spring, k: number, c: number) => { s.k = k; s.c = reduce() ? 2 * Math.sqrt(k) : c; };

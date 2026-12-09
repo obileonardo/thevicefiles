@@ -12,6 +12,7 @@
 // The first paint already knows the mode (an inline script in layouts/Base.astro sets html[data-as]), so nothing
 // flashes in and out. ?as=jason or ?as=lucia shows a page in that mode without keeping it (for checks).
 
+import { formatCount } from './format';
 export type PlayAs = 'jason' | 'lucia';
 export const AS_KEY = 'vf-as';
 export const AS_EVENT = 'vf:as';
@@ -55,7 +56,7 @@ export const applyAsCounts = (mode: PlayAs | null = readAs()) => {
     const all = el.dataset.nAll;
     if (!mode) { if (el.textContent !== all) el.textContent = all; return; }
     const n = Number(mode === 'jason' ? el.dataset.nJason : el.dataset.nLucia);
-    const text = all.replace(/\d[\d,]*/, (m) => (m.includes(',') ? n.toLocaleString('en-GB') : String(n)));
+    const text = all.replace(/\d[\d,]*/, formatCount(n));
     if (el.textContent !== text) el.textContent = text;
   });
 };

@@ -10,16 +10,18 @@
 // values in one attribute, separated by spaces (data-style="heist all-black").
 // Jason or Lucia mode (src/lib/character.ts): an item with data-only-as for the other character is left out, counts
 // included, and the mode's own items come first in any order.
+import { formatCount } from '../../lib/format';
 interface Option { value: string; label: string; count: number }
 interface Props { search: string; filters: { key: string; label: string; options: Option[] }[]; sorts: { value: string; label: string }[]; noun: string; total: number; pills?: { key: string; label: string; options: Option[] } }
 const { search, filters, sorts, noun, total, pills } = Astro.props;
+const tick = '<svg class="fb__tick" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
 ---
 <div class="fb" data-fb hidden>
   {pills && (
     <div class="fb__pills" role="group" aria-label={pills.label} data-fb-pills={pills.key}>
-      <button type="button" class="fb__pill" aria-pressed="true" data-value="">All<span class="fb__n tabular">{total}</span></button>
-      {pills.options.map((o) => <button type="button" class="fb__pill" aria-pressed="false" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+      <button type="button" class="fb__pill" aria-pressed="true" data-value="">All<span class="fb__n tabular">{formatCount(total)}</span></button>
+      {pills.options.map((o) => <button type="button" class="fb__pill" aria-pressed="false" data-value={o.value}>{o.label}<span class="fb__n tabular">{formatCount(o.count)}</span></button>)}
     </div>
   )}
   <div class="fb__row">
@@ -35,8 +37,9 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             <span class="fb__chiplabel">{f.label}</span><span class="fb__chipval" data-fb-val></span><span class="fb__chev" set:html={chev} />
           </button>
           <div class="fb__pop" role="menu" aria-label={f.label} hidden>
-            <button type="button" role="menuitemradio" aria-checked="true" class="fb__opt" data-value="">All<span class="fb__n tabular">{total}</span></button>
-            {f.options.map((o) => <button type="button" role="menuitemradio" aria-checked="false" class="fb__opt" data-value={o.value}>{o.label}<span class="fb__n tabular">{o.count}</span></button>)}
+            <i class="fb__hl" aria-hidden="true"></i>
+            <button type="button" role="menuitemradio" aria-checked="true" class="fb__opt" data-value="">All<span class="fb__n tabular">{formatCount(total)}</span><Fragment set:html={tick} /></button>
+            {f.options.map((o) => <button type="button" role="menuitemradio" aria-checked="false" class="fb__opt" data-value={o.value}>{o.label}<span class="fb__n tabular">{formatCount(o.count)}</span><Fragment set:html={tick} /></button>)}
           </div>
         </div>
       ))}
@@ -46,12 +49,13 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <span class="fb__chiplabel">Sort</span><span class="fb__chipval" data-fb-val>{sorts[0].label}</span><span class="fb__chev" set:html={chev} />
       </button>
       <div class="fb__pop fb__pop--right" role="menu" aria-label="Sort" hidden>
-        {sorts.map((s, i) => <button type="button" role="menuitemradio" aria-checked={i === 0 ? 'true' : 'false'} class="fb__opt" data-value={s.value}>{s.label}</button>)}
+        <i class="fb__hl" aria-hidden="true"></i>
+        {sorts.map((s, i) => <button type="button" role="menuitemradio" aria-checked={i === 0 ? 'true' : 'false'} class="fb__opt" data-value={s.value}>{s.label}<Fragment set:html={tick} /></button>)}
       </div>
     </div>
   </div>
   <div class="fb__applied">
-    <p class="fb__count" aria-live="polite"><span data-fb-count>{total}</span> {noun}</p>
+    <p class="fb__count" aria-live="polite"><span data-fb-count>{formatCount(total)}</span> {noun}</p>
     <ul class="fb__tags" role="list" data-fb-tags></ul>
     <button type="button" class="fb__clear" data-clear hidden>Clear all</button>
   </div>
@@ -59,6 +63,9 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 
 <script>
   import { readAs, asShows, onAsChange } from '../../lib/character';
+  import { formatCount } from '../../lib/format';
+  import { after } from '../../lib/springs';
+  import { menuMotion } from './menu-motion';
   document.querySelectorAll<HTMLElement>('[data-fb]').forEach((bar) => {
     const root = bar.closest<HTMLElement>('[data-rides]') ?? document.body;
     bar.hidden = false;
@@ -68,7 +75,9 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     const dds = [...bar.querySelectorAll<HTMLElement>('[data-fb-dd]')];
     const state: Record<string, string> = { sort: dds.find((d) => d.dataset.fbDd === 'sort')?.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.value ?? '' };
     const label = (dd: HTMLElement, v: string) => [...dd.querySelectorAll<HTMLElement>('.fb__opt')].find((o) => o.dataset.value === v)?.firstChild?.textContent ?? v;
-    const close = (except?: HTMLElement) => dds.forEach((d) => { if (d === except) return; d.querySelector('.fb__pop')!.toggleAttribute('hidden', true); d.querySelector('[data-fb-open]')!.setAttribute('aria-expanded', 'false'); });
+    // Each menu opens and closes on springs (menu-motion.ts); a key press opens or closes it at once.
+    const motion = new Map(dds.map((d) => [d, menuMotion(d.querySelector<HTMLElement>('.fb__pop')!)]));
+    const close = (except?: HTMLElement, byKey = false) => dds.forEach((d) => { if (d === except) return; const m = motion.get(d)!; if (m.isOpen()) m.close(byKey); d.querySelector('[data-fb-open]')!.setAttribute('aria-expanded', 'false'); });
     const pillRow = bar.querySelector<HTMLElement>('[data-fb-pills]');
     const pillKey = pillRow?.dataset.fbPills ?? '';
     const pills = pillRow ? [...pillRow.querySelectorAll<HTMLElement>('.fb__pill')] : [];
@@ -87,7 +96,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         n.dataset.all ??= n.textContent ?? '';
         const k = o.closest<HTMLElement>('[data-fb-dd]')?.dataset.fbDd ?? o.closest<HTMLElement>('[data-fb-pills]')?.dataset.fbPills ?? '';
         const v = o.dataset.value ?? '';
-        n.textContent = mode ? String(mine.filter((it) => !v || has(it, k, v)).length) : n.dataset.all;
+        n.textContent = mode ? formatCount(mine.filter((it) => !v || has(it, k, v)).length) : n.dataset.all;
       }
     };
     const apply = () => {
@@ -103,7 +112,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       const sorted = [...items].sort((a, b) => (sort === 'new' ? (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') : key(a).localeCompare(key(b))));
       if (grid) grid.append(...(mode ? [...sorted.filter((it) => it.dataset.onlyAs === mode), ...sorted.filter((it) => it.dataset.onlyAs !== mode)] : sorted));
       recount(mode);
-      bar.querySelector('[data-fb-count]')!.textContent = String(n);
+      bar.querySelector('[data-fb-count]')!.textContent = formatCount(n);
       root.querySelector<HTMLElement>('[data-none]')?.toggleAttribute('hidden', n > 0);
       // Chips in use, and each dropdown's own value.
       const tags = bar.querySelector<HTMLElement>('[data-fb-tags]')!;
@@ -148,19 +157,39 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     dds.forEach((dd) => {
       const btn = dd.querySelector<HTMLButtonElement>('[data-fb-open]')!;
       const pop = dd.querySelector<HTMLElement>('.fb__pop')!;
-      btn.addEventListener('click', () => { const open = pop.hidden; close(dd); pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) pop.querySelector<HTMLElement>('[aria-checked="true"]')?.focus(); });
+      const m = motion.get(dd)!;
+      const opts = [...pop.querySelectorAll<HTMLElement>('.fb__opt')];
+      let folding = false, opens = 0; // opens: a pick's fold is dropped if the menu was opened again meanwhile
+      // A click with detail 0 came from Enter or Space: the menu opens at once.
+      btn.addEventListener('click', (e) => {
+        const byKey = e.detail === 0;
+        const open = !m.isOpen();
+        opens++; folding = false;
+        close(dd, byKey);
+        if (open) { m.open(byKey); pop.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true }); } else m.close(byKey);
+        btn.setAttribute('aria-expanded', String(open));
+      });
       pop.addEventListener('click', (e) => {
         const o = (e.target as HTMLElement).closest<HTMLElement>('.fb__opt');
-        if (!o) return;
+        if (!o || folding || !m.isOpen()) return;
         state[dd.dataset.fbDd!] = o.dataset.value ?? '';
-        close(); btn.focus(); apply();
+        apply();
+        m.picked(o.dataset.value ?? '');
+        // The tick draws, then the menu folds away 0.24 s later (from a key: at once).
+        if (e.detail === 0) { close(undefined, true); btn.focus(); return; }
+        folding = true;
+        const at = opens;
+        after(0.24, () => { if (at !== opens) return; folding = false; if (m.isOpen()) { close(); btn.focus({ preventScroll: true }); } });
+      });
+      opts.forEach((o, i) => {
+        o.addEventListener('pointermove', () => m.hover(i, false));
+        o.addEventListener('focus', () => m.hover(i, true)); // the arrow keys: the highlight jumps with the focus
       });
       pop.addEventListener('keydown', (e) => {
-        const opts = [...pop.querySelectorAll<HTMLElement>('.fb__opt')];
         const i = opts.indexOf(document.activeElement as HTMLElement);
         if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)]?.focus(); }
         if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)]?.focus(); }
-        if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
+        if (e.key === 'Escape') { e.preventDefault(); close(undefined, true); btn.focus(); }
       });
     });
     pills.forEach((p) => p.addEventListener('click', () => {
@@ -193,7 +222,7 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
   .fb__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .fb__dd { position: relative; }
   .fb__dd--sort { margin-left: auto; }
-  .fb__chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 18px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .fb__chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 18px; border-radius: var(--radius-full); border: var(--border-w) solid var(--border-2); background: var(--surface-1); color: var(--text-1); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color var(--dur-colour) var(--ease-colour), border-color var(--dur-colour) var(--ease-colour), color var(--dur-colour) var(--ease-colour); }
   .fb__chip.is-on { background: var(--text-1); border-color: var(--text-1); color: var(--bg); }
   .fb__chip--quiet { border-color: transparent; background: none; }
   .fb__chip--quiet .fb__chiplabel { color: var(--text-3); font-weight: 400; }
@@ -201,15 +230,20 @@ const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
   .fb__chev { display: grid; margin-left: 2px; transition: rotate var(--dur-colour) var(--ease-out); }
   .fb__chip[aria-expanded='true'] .fb__chev { rotate: 180deg; }
   @media (hover: hover) and (pointer: fine) { .fb__chip:not(.is-on):hover { background: var(--surface-2); } }
-  .fb__pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; display: grid; min-width: 240px; padding: 6px; border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+  /* The menu's height, width (scaleX from 90%), opacity and the rows' entrance are written by its springs each frame
+     (menu-motion.ts). The chosen row is told by its weight and its tick; the one fill is the hover highlight. */
+  .fb__pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; display: grid; align-content: start; min-width: 240px; padding: 6px; overflow: hidden; border-radius: var(--radius-m); background: var(--surface-1); border: var(--border-w) solid var(--border-2); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); transform-origin: 50% 0; }
+  .fb__pop:not([data-state='closed']) { will-change: transform, opacity; }
   .fb__pop[hidden], .fb[hidden] { display: none; }
   .fb__pop--right { left: auto; right: 0; }
-  .fb__opt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 40px; padding: 0 12px; border-radius: var(--radius-s); color: var(--text-1); font: inherit; font-size: 14px; text-align: left; }
-  .fb__opt[aria-checked='true'] { background: var(--surface-2); font-weight: 600; }
-  .fb__opt[aria-checked='true']::after { content: '✓'; margin-left: auto; color: var(--accent-text); }
-  .fb__opt[aria-checked='true'] .fb__n { margin-left: 0; }
-  @media (hover: hover) and (pointer: fine) { .fb__opt:hover { background: var(--surface-2); } }
+  .fb__hl { position: absolute; top: 0; left: 0; border-radius: var(--radius-s); background: var(--surface-2); opacity: 0; pointer-events: none; }
+  .fb__opt { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: var(--radius-s); color: var(--text-1); font: inherit; font-size: 14px; text-align: left; }
+  .fb__opt[aria-checked='true'] { font-weight: 600; }
   .fb__opt:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+  /* The tick is set as HTML, so it carries no scope: style it globally inside the option. */
+  .fb__opt :global(.fb__tick) { flex: none; margin-left: auto; fill: none; stroke: var(--accent-text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .fb__opt :global(.fb__tick path) { stroke-dasharray: 22; stroke-dashoffset: 22; }
+  .fb__opt .fb__n + :global(.fb__tick) { margin-left: 0; }
   .fb__n { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
   .fb__applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 44px; margin-top: var(--space-3); }
   .fb__count { font-family: var(--font-mono); font-size: var(--text-mono-caps); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }

@@ -11,6 +11,7 @@ import { finds } from '../../lib/content';
 import { findStill } from '../../lib/media';
 import { finders, outletCredits, creditTotals } from '../../lib/credits';
 import { verificationLabel, platformName } from '../../lib/finds';
+import { formatCount as fmt } from '../../lib/format';
 
 interface Props { index?: string }
 const { index = '011' } = Astro.props;
@@ -24,7 +25,6 @@ const others = example ? [...new Set(example.sources.map((s) => s.creator ?? s.s
 const shortName = (s: string) => s.replace(/\s*\(.*\)\s*$/, '');
 const sentence = (t: string) => { const s = t.split(/(?<=\.)\s/)[0] ?? t; return s.length > 180 ? `${s.slice(0, 178).trimEnd()}…` : s; };
 
-const fmt = (n: number) => n.toLocaleString('en-GB');
 const levels = (['multi-source', 'single-source', 'rumor'] as const).map((v) => ({ v, n: finds.filter((f) => f.verification === v).length }));
 const topFinders = finders.filter((p) => p.firstFinds > 0).slice(0, 5);
 const topOutlets = outletCredits.filter((o) => o.url).slice(0, 5);

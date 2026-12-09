@@ -29,6 +29,7 @@ import { fits } from '../../lib/fits';
 import { animals } from '../../lib/animals';
 import { asCounts } from '../../lib/character';
 import { iconSvg } from '../../icons/render';
+import { formatCount } from '../../lib/format';
 /** openTab: on a find page, the tab the bar opens in place (the page's [data-open-tab] handler). Without JavaScript the find page shows every tab stacked (Tabs.astro), so the link lands on the first of them. */
 export interface SubBar { href: string; label: string; image?: string | null; openTab?: string }
 interface Props { sub?: SubBar }
@@ -37,10 +38,12 @@ const { sub } = Astro.props;
 // navbar kind of expand a little that shows the six things"). Same ids and icons as the tabs on /explore. Each one
 // opens its full list, the page Explore's "See all" opens, not a tab of Explore (Chime, 6 Dec 2026: "if I click
 // Finds, instead of taking me to the Explore page, it should take me to the actual See All page"); All stays the
-// Explore hub. Each count is the number on the page it opens.
+// Explore hub. Each count is the number on the page it opens; All is everything Explore holds (finds without the
+// mature ones, fits and animals), so it is never smaller than one of its parts.
 const safeFinds = finds.filter((f) => !f.mature);
+const everything = [...safeFinds, ...fits, ...animals];
 const exploreTabs = [
-  { id: 'all', label: 'All', icon: 'grid', href: '/explore', count: safeFinds.length, countAs: asCounts(safeFinds) },
+  { id: 'all', label: 'All', icon: 'grid', href: '/explore', count: everything.length, countAs: asCounts(everything) },
   { id: 'finds', label: 'Finds', icon: 'finds', href: '/finds', count: finds.length, countAs: asCounts(finds) },
   { id: 'vehicles', label: 'Vehicles', icon: 'vehicle', href: '/vehicles', count: safeFinds.filter((f) => f.category === 'vehicle').length },
   { id: 'weapons', label: 'Weapons', icon: 'weapon', href: '/weapons', count: safeFinds.filter((f) => f.category === 'weapon').length },
@@ -111,7 +114,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <a class:list={['menu__link', { 'is-current': current }]} href={item.href} aria-current={current ? 'page' : undefined} data-art-key={item.href}>
                   <span class="menu__num tabular" aria-hidden="true">{pad(i + 1)}</span>
                   <Icon name={item.icon} size={24} solid={current} class="menu__icon" />
-                  <span class="menu__label">{item.label}{item.count !== undefined && <sup class="menu__count tabular">({item.count})</sup>}</span>
+                  <span class="menu__label">{item.label}{item.count !== undefined && <sup class="menu__count tabular">({formatCount(item.count)})</sup>}</span>
                   <Icon name="arrow-right" size={20} class="menu__arrow" />
                 </a>
               </li>
@@ -205,7 +208,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="navx" aria-label="Explore sections" inert data-navx>
         <ul class="navx__list" role="list">
           {exploreTabs.map((t) => (
-            <li><a class="navx__item" href={t.href}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n" {...t.countAs}>{t.count}</sup></span></a></li>
+            <li><a class="navx__item" href={t.href}><span class="navx__icon" set:html={iconSvg(t.icon as never, { size: 20 })} /><span class="navx__label">{t.label}<sup class="navx__n" {...t.countAs}>{formatCount(t.count)}</sup></span></a></li>
           ))}
         </ul>
       </div>

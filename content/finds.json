@@ -8321,5 +8321,391 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "internal-affairs-ffsr-washington-beach",
+    "slug": "internal-affairs-ffsr-washington-beach",
+    "title": "Internal Affairs FF-SR, the silenced sniper left on a Washington Beach rooftop after a UFO hit",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Washington Beach, Vice City (roof of the Crimson Palms Condominiums, beside a parking structure)",
+    "region_ids": [
+      "washington-beach"
+    ],
+    "location_description": "Go at night to the parking structure in Washington Beach, just north of Washington Island, and drive to the top floor. A man by his car is on the phone saying he is being watched; a sniper shot kills him and a UFO shows for a moment above the tall red building next door. That building is the Crimson Palms Condominiums: walk round the outside ramp to reception, take the lift to the roof and climb the last stairs. The rifle lies at the edge that faces the parking structure, with a photo of the victim and a phone that plays a video of the shooter being abducted.",
+    "pin": {
+      "x": 4940,
+      "y": 3509
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Washington Beach, from Open GTA 6 Map's place label; SubscribeForTacos places the parking structure and the Crimson Palms in Washington Beach",
+    "summary": "A suppressed combat sniper rifle with a scope, left behind by the shooter in a small UFO mystery. The weapon locker rates it 8.0 damage, 8.5 accuracy and 7.8 range. Both videos say two more unique sniper rifles wait on neighbouring rooftops as part of the same mystery.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=7tGuVHmXxXY",
+      "creator": "SubscribeForTacos",
+      "source_id": "yt-subscribefortacos"
+    },
+    "sources": [
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=7tGuVHmXxXY",
+        "creator": "SubscribeForTacos",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-gosunoob",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=hb-itfumh50",
+        "creator": "GosuNoob",
+        "published": "2026-12-04",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "SubscribeForTacos went at about 9:30 p.m.; GosuNoob says to go after midnight, so it needs night but the exact hour is not settled. The picture is the rifle in Arekkz Gaming's weapon locker.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "patriarch-drx-kalaga-reservoir",
+    "slug": "patriarch-drx-kalaga-reservoir",
+    "title": "The Patriarch DRX, a pistol on the bed of the drained Kalaga Reservoir",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Kalaga Reservoir, Mount Kalaga National Park, Lummox County (the lake bed, once drained)",
+    "region_ids": [
+      "mount-kalaga",
+      "lummox-county"
+    ],
+    "location_description": "At the reservoir in Mount Kalaga National Park, climb onto the roof of the dam's water control building and drop through the hatch. Set the control panel to low and pull the lever; a short scene shows water rushing out below the dam. Come back a few in-game days later (MrBossFTW says about six or seven; sleeping passes the time) and the lake is mostly empty. On the far side of the lake bed sits an old station wagon with suitcases and a cooler strewn around it, and the pistol lies on the ground beside it.",
+    "pin": {
+      "x": 3145,
+      "y": 1667
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Kalaga Reservoir, from Open GTA 6 Map's place label; both videos are at the reservoir in Mount Kalaga National Park",
+    "summary": "A unique pistol that only turns up once you drain the reservoir. It lies by a sunken station wagon with its luggage spilled around it, which MrBossFTW reads as a nod to the family car in National Lampoon's Vacation.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+      "creator": "xGarbett",
+      "source_id": "yt-xgarbett"
+    },
+    "sources": [
+      {
+        "source_id": "yt-xgarbett",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+        "creator": "xGarbett",
+        "published": "2026-12-06",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mrbossftw",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=NlreIQJ4_3s",
+        "creator": "MrBossFTW",
+        "published": "2026-12-05",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "The National Lampoon link is MrBossFTW's own guess. He also found two meteorites by the reservoir while he waited and is not sure they are linked to the draining.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "scrapper-vf5c-port-gellhorn-motel",
+    "slug": "scrapper-vf5c-port-gellhorn-motel",
+    "title": "Scrapper VF5C, a compact SMG on the top floor of a ruined Port Gellhorn beach motel",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (a crumbling motel on the beach, marked as a robbery opportunity)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "The old, crumbling motel on the Port Gellhorn beach shows on the map as a robbery opportunity, and Kolt & Associates gang members guard it. Take the stairs up the side of the building; Arekkz Gaming blows the gated door on the way with a sticky bomb. Clear the top floor: the SMG is in a gun case in the room behind the barred windows, next to the safe.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's district label; both videos put the motel on the Port Gellhorn beach",
+    "summary": "A unique compact military SMG with a suppressor and a graffiti-style finish. The weapon locker rates it 4.2 damage, 4.5 accuracy, 7.2 handling and 3.7 range, so it swings round quickly in tight rooms. Arekkz Gaming says it is yours for good once picked up.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=jUkemUjH-08",
+      "creator": "Arekkz Gaming",
+      "source_id": "yt-arekkz-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-arekkz-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=jUkemUjH-08",
+        "creator": "Arekkz Gaming",
+        "published": "2026-12-05",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-zancudo",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=dg4oX6bRUWk",
+        "creator": "Zancudo",
+        "published": "2026-12-03",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Zancudo adds that sticky bombs lie beside the case and the gang on this floor drop KZ-59 rifles and Duke pistols; Arekkz Gaming also finds a grenade launcher on the top floor.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "revenant-gauntlet-ambrosia-barn",
+    "slug": "revenant-gauntlet-ambrosia-barn",
+    "title": "Bravado Revenant Gauntlet, the half-restored muscle car in a barn outside Ambrosia",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ambrosia, Kelly County (an old barn on the farmland west of town)",
+    "region_ids": [
+      "ambrosia"
+    ],
+    "location_description": "An old barn on the farmland just west of Ambrosia's streets, south of the race track on the map. The car sits at the back of the dark barn: Slim Jim the door (or smash the window) and drive it out through the barn doors.",
+    "pin": {
+      "x": 3208,
+      "y": 2823
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ambrosia, the same area pin as Ambrosia's other finds; both videos' maps put the barn just west of the town",
+    "summary": "A Bravado Gauntlet that someone started restoring and never finished: part bare metal, part rusty orange paint, with a huge rear wing and a supercharger through the bonnet. The game lists it as a standout vehicle in the Ripped & Shredded set, and registering it at the Ambrosia Pay 'n' Spray costs $23,750.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+      "creator": "Zancudo",
+      "source_id": "yt-zancudo"
+    },
+    "sources": [
+      {
+        "source_id": "yt-zancudo",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+        "creator": "Zancudo",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-rclamador",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=L2P0W026ogk",
+        "creator": "Rclamador",
+        "published": "2026-12-06",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Zancudo calls it a '69 Gauntlet custom. Rclamador uses it as the car for a John Wick look.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "pixel-elegy-capri-scoop-container",
+    "slug": "pixel-elegy-capri-scoop-container",
+    "title": "Annis Pixel Elegy, the Skyline locked in a SCOOP container at a Capri construction yard",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Capri, southwest edge (a waterfront construction yard by the long pier)",
+    "region_ids": [
+      "capri"
+    ],
+    "location_description": "A construction yard on the waterfront at the southwest edge of Capri, beside the long pier. At the back of the lot is a yellow shipping container marked SCOOP, with a portable toilet and a pallet pushed against its doors. Shove them clear with the yard's dump truck or your own car, then cut the padlock with the cut-off tool; the car is inside.",
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; AlibiGator puts the yard at the southwest edge of Capri and LunarGaming's in-game map shows the same corner",
+    "summary": "A one-of-a-kind Annis Elegy in a white and blue race livery, the game's take on a Nissan Skyline GT-R. Its scan shows no tracker, and registering it costs only $4,250. Opening the container also unlocks its livery for purchase at Vice Vinyl.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+      "creator": "AlibiGator",
+      "source_id": "yt-alibigator"
+    },
+    "sources": [
+      {
+        "source_id": "yt-alibigator",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+        "creator": "AlibiGator",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-lunargaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=0XJyw-1TFLw",
+        "creator": "LunarGaming",
+        "published": "2026-12-02",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "AlibiGator says the cut-off tool is yours for good after Chapter 3's Meet the Heaters mission; LunarGaming's video does not say when it unlocks.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "hornet-growler-ocean-beach-garage",
+    "slug": "hornet-growler-ocean-beach-garage",
+    "title": "Hornet Growler, the gold and black Pfister in an Ocean Beach parking garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ocean Beach, Vice City (second floor of a parking garage at the south end)",
+    "region_ids": [
+      "ocean-beach"
+    ],
+    "location_description": "A parking garage at the very south end of Ocean Beach. Drive up to the second floor; the car is parked towards the back middle. It is locked and alarmed, so you need the Key Cloner to take it.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; both videos put the garage at the south end of Ocean Beach",
+    "summary": "A heavily modified Pfister Growler in gold with a black stripe, the sport edition that BRO YOU WACK calls one of the fastest Growlers in the game. It has a standard tracker rather than an advanced one, and registering it costs $29,450.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+      "creator": "Caspahz",
+      "source_id": "yt-caspahz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-broyouwack",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=L000A4DWCUI",
+        "creator": "BRO YOU WACK",
+        "published": "2026-12-04",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
+  },
+  {
+    "id": "vice-vinyl-coquette-vespucci-garage",
+    "slug": "vice-vinyl-coquette-vespucci-garage",
+    "title": "Vice Vinyl Coquette, the teal and pink Invetero in a Vespucci Island mansion garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Vespucci Island, Vice City (a mansion garage on the south side)",
+    "region_ids": [
+      "vespucci-island"
+    ],
+    "location_description": "A modern mansion on the south side of Vespucci Island. Climb over the white gate, go round the left side of the house to the garage with cars parked outside, and lift the garage door: the Coquette is inside.",
+    "pin": {
+      "x": 4428,
+      "y": 3850
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Vespucci Island, the same area pin as the island's other finds; both videos put the mansion on the south side of Vespucci Island",
+    "summary": "An Invetero Coquette, the game's Corvette, in a teal, pink and purple Vice Vinyl wrap. Scanning it unlocks the livery for purchase at Vice Vinyl. It is alarmed with an advanced tracker, and registering it costs $28,150.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+      "creator": "BreeZe GTA",
+      "source_id": "yt-breezegta"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-breezegta",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+        "creator": "BreeZe GTA",
+        "published": "2026-11-30",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "BreeZe GTA's game counts it as one of 17 Street Racer standout vehicles.",
+    "added_at": "2026-12-07",
+    "updated_at": "2026-12-07"
   }
 ]

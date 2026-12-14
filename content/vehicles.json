@@ -705,6 +705,32 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "emancipator-stallion-ambrosia",
+   "manufacturer": "Classique",
+   "model": "Emancipator Stallion",
+   "year": 1968,
+   "class": "Muscle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": false,
+   "edition": null,
+   "naming_note": "The scan panel reads Classique Emancipator Stallion; once registered, the game names it Lucia's '68 Stallion.",
+   "in_game_name": "Classique Emancipator Stallion",
+   "still": {
+    "src": "/vehicles/emancipator-stallion-ambrosia.jpg",
+    "thumb": "/vehicles/emancipator-stallion-ambrosia-640.jpg",
+    "creator": "CovertMF",
+    "video": "https://www.youtube.com/watch?v=1tUA4iX4ObM",
+    "at": "2:54"
+   },
+   "stats": null,
+   "video": {
+    "creator": "CovertMF",
+    "url": "https://www.youtube.com/watch?v=1tUA4iX4ObM"
+   }
   }
  ]
 }

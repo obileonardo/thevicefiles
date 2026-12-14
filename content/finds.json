@@ -8597,5 +8597,69 @@
     "notes": "Flipe Grand registered it at the Grassrivers Pay 'n' Spray.",
     "added_at": "2026-12-14",
     "updated_at": "2026-12-14"
+  },
+  {
+    "id": "status-rsx-port-gellhorn",
+    "slug": "status-rsx-port-gellhorn",
+    "title": "Grotti Status RSX on a tow truck's flatbed near Port Gellhorn",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (on the back of a flatbed tow truck, near the airport)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "Loaded on the back of a flatbed tow truck in Port Gellhorn; SubscribeForTacos puts it next to the airport and says it is always parked there. It is alarmed with an advanced tracker, so you need the key cloner. Caspahz gets in and the game offers to unhook it so you can drive it off the truck.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; all three videos place it in Port Gellhorn, not at an exact spot",
+    "summary": "A Grotti Status RSX, the game's Ferrari SF90 Stradale, in a red ReVolt racing livery with the number 27. It is a two-seater; it sells for $8,455 and costs $40,650 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+      "creator": "Caspahz",
+      "source_id": "yt-caspahz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2KPEy6LA8Qc",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-12",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-hazard",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=J_omYKQAd6E",
+        "creator": "Hazard",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Caspahz says a roll cage raises its strength to 3.8.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

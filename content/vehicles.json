@@ -809,6 +809,32 @@
     "creator": "Flipe Grand",
     "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE"
    }
+  },
+  {
+   "find": "status-rsx-port-gellhorn",
+   "manufacturer": "Grotti",
+   "model": "Status RSX",
+   "year": null,
+   "class": "Super",
+   "real_life": "Ferrari SF90 Stradale",
+   "seats": 2,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Grotti Status RSX",
+   "still": {
+    "src": "/vehicles/status-rsx-port-gellhorn.jpg",
+    "thumb": "/vehicles/status-rsx-port-gellhorn-640.jpg",
+    "creator": "Caspahz",
+    "video": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+    "at": "10:38"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Caspahz",
+    "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8"
+   }
   }
  ]
 }

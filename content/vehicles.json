@@ -783,6 +783,32 @@
     "creator": "Flipe Grand",
     "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE"
    }
+  },
+  {
+   "find": "seaspray-emerus-capri",
+   "manufacturer": "Progen",
+   "model": "Seaspray Emerus",
+   "year": null,
+   "class": "Hypercar",
+   "real_life": "McLaren Senna",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Progen Seaspray Emerus",
+   "still": {
+    "src": "/vehicles/seaspray-emerus-capri.jpg",
+    "thumb": "/vehicles/seaspray-emerus-capri-640.jpg",
+    "creator": "Flipe Grand",
+    "video": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+    "at": "9:32"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Flipe Grand",
+    "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE"
+   }
   }
  ]
 }

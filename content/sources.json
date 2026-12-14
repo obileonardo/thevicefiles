@@ -1858,5 +1858,15 @@
     "url": "https://www.youtube.com/@Khrazegaming",
     "status": "active",
     "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-hazard",
+    "name": "Hazard",
+    "handle": "@HazardousHDTV",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@HazardousHDTV",
+    "status": "active",
+    "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

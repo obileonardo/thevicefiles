@@ -8533,5 +8533,69 @@
     "notes": "The two videos disagree on the direction: Flipe Grand says north of Hamlet, past Boone Speedway onto Boundary Road; KhrazeGaming says the airstrip just south of Hamlet. Flipe Grand jams the shop gate half open with tyres to get it in; KhrazeGaming says towing it also removes the key cloner and tracker requirements.",
     "added_at": "2026-12-14",
     "updated_at": "2026-12-14"
+  },
+  {
+    "id": "seaspray-emerus-capri",
+    "slug": "seaspray-emerus-capri",
+    "title": "Progen Seaspray Emerus race car in a Capri canal-side garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Capri (a waterside house on the north-west tip, facing the Gulf of Leonida)",
+    "region_ids": [
+      "capri"
+    ],
+    "location_description": "In the garage of one of the canal-side houses on the north-west tip of Capri, facing the Gulf of Leonida. Break into the garage and clone the key: it is alarmed and has an advanced tracker, so you need the key cloner, and SubscribeForTacos says Randy's side missions must be done before you can register it.",
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; all three videos place the house in Capri, not at an exact spot",
+    "summary": "A Progen Emerus, the game's McLaren Senna, in a light blue and orange race livery with the number 6. Hazard calls it the fastest Emerus in the game, quicker than the Royal Ruby. It sells for $19,900 and costs $59,900 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2KPEy6LA8Qc",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-12",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-hazard",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=J_omYKQAd6E",
+        "creator": "Hazard",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Flipe Grand registered it at the Grassrivers Pay 'n' Spray.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

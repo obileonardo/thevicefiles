@@ -8426,5 +8426,57 @@
     "notes": "CovertMF says you must arrive as one character, not Jason and Lucia together. Not pinned: our map has two prison labels and neither video lets us tell which one this is.",
     "added_at": "2026-12-14",
     "updated_at": "2026-12-14"
+  },
+  {
+    "id": "gilded-dubsta-starfish",
+    "slug": "gilded-dubsta-starfish",
+    "title": "Gold Benefactor Gilded Dubsta in a Starfish Island garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Starfish Island, Vice City (a mansion garage on Sabal Circle)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "At a mansion on Sabal Circle, on the north-west side of Starfish Island. Get over the gate and open the garage on the side of the house: the Dubsta is parked next to two gold jet skis. It cannot be hotwired, so you need the key cloner.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A Benefactor Dubsta, the game's Mercedes G-Class, plated in gold from the body to the wheels, with no spare wheel on the back. It has a standard tracker and costs $20,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Flipe Grand registered it at the Waxman Island Pay 'n' Spray and reminds you that a regular Dubsta is on Randy's wish list, so keep this one. Caspahz also shows a second custom one, the Red Queen Dubsta, south of Leaf Links (one video so far). Not pinned: our map has no Starfish Island label yet.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

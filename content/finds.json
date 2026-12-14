@@ -8376,5 +8376,55 @@
     "notes": "CovertMF says the shed only lets in one character, so split Jason and Lucia first. It still has a soft top, so you can be shot through the roof, and he advises against full body kits, window tint and induction upgrades in case they remove the armour. The tunnel also holds the Convict Kalinga .50 pistol.",
     "added_at": "2026-12-14",
     "updated_at": "2026-12-14"
+  },
+  {
+    "id": "convict-kalinga-prison-tunnel",
+    "slug": "convict-kalinga-prison-tunnel",
+    "title": "Convict Kalinga .50 at the end of a prison escape tunnel",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Near Leonida State Prison, south-east of Port Gellhorn (an old shed over an escape tunnel)",
+    "region_ids": [],
+    "location_description": "Find the old shed near Leonida State Prison and break in through the door on its side; a planning board inside shows the prison plans. Climb down the ladder and follow the tunnel to its far end, crouching through a flooded stretch on the way. The pistol lies beside an inmate killed by a cave-in. On the way back the entrance has been boarded up: shoot the boards to climb out.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A legendary variant of the Kalinga .50 heavy pistol, left behind by a prisoner whose escape went wrong. SubscribeForTacos says its accuracy and handling are good. The card next to it opens the garage with the Emancipator Stallion.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+      "creator": "SubscribeForTacos",
+      "source_id": "yt-subscribefortacos"
+    },
+    "sources": [
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-covertmf",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1tUA4iX4ObM",
+        "creator": "CovertMF",
+        "published": "2026-12-11",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "CovertMF says you must arrive as one character, not Jason and Lucia together. Not pinned: our map has two prison labels and neither video lets us tell which one this is.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

@@ -282,6 +282,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "convict-kalinga-prison-tunnel",
+   "name": "Convict Kalinga .50",
+   "kind": ".50 cal pistol",
+   "in_game_name": "Convict Kalinga .50",
+   "maker": null,
+   "still": {
+    "src": "/weapons/convict-kalinga-prison-tunnel.jpg",
+    "thumb": "/weapons/convict-kalinga-prison-tunnel-640.jpg",
+    "creator": "SubscribeForTacos",
+    "video": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+    "at": "1:46"
+   }
   }
  ]
 }

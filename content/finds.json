@@ -8478,5 +8478,60 @@
     "notes": "Flipe Grand registered it at the Waxman Island Pay 'n' Spray and reminds you that a regular Dubsta is on Randy's wish list, so keep this one. Caspahz also shows a second custom one, the Red Queen Dubsta, south of Leaf Links (one video so far). Not pinned: our map has no Starfish Island label yet.",
     "added_at": "2026-12-14",
     "updated_at": "2026-12-14"
+  },
+  {
+    "id": "mammoth-patriot-hamlet-hangar",
+    "slug": "mammoth-patriot-hamlet-hangar",
+    "title": "Armoured Mammoth '92 Patriot in an abandoned hangar near Hamlet",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 2",
+    "area": "Near Hamlet (an abandoned hangar on an old airstrip in the woods)",
+    "region_ids": [
+      "hamlet"
+    ],
+    "location_description": "Inside an abandoned hangar on an old airstrip in the woods near Hamlet; Flipe Grand's map marks it on Boundary Road. Clone the key to drive it away. No Pay 'n' Spray will take it, but both videos show the same trick: in Chapter 2, when Moses at Watkins Auto Parts in Port Gellhorn offers your free registration, turn it down, tow the Patriot with a tow truck so it can be driven, then squeeze it into his shop and use the free registration on it.",
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's place label; both videos put the hangar near Hamlet, not at an exact spot",
+    "summary": "A sand-coloured military Mammoth '92 Patriot, the game's Hummer H1. When Flipe Grand shoots at the windows, the glass only cracks. It carries a military tracker, so it can only be kept with the Moses trick, and the chance is gone once that free registration is used.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-khrazegaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=SJkkKLmLY-c",
+        "creator": "KhrazeGaming",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "The two videos disagree on the direction: Flipe Grand says north of Hamlet, past Boone Speedway onto Boundary Road; KhrazeGaming says the airstrip just south of Hamlet. Flipe Grand jams the shop gate half open with tyres to get it in; KhrazeGaming says towing it also removes the key cloner and tracker requirements.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

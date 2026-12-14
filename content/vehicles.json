@@ -757,6 +757,32 @@
     "creator": "Flipe Grand",
     "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE"
    }
+  },
+  {
+   "find": "mammoth-patriot-hamlet-hangar",
+   "manufacturer": "Mammoth",
+   "model": "'92 Patriot",
+   "year": 1992,
+   "class": null,
+   "real_life": "Hummer H1",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Mammoth '92 Patriot",
+   "still": {
+    "src": "/vehicles/mammoth-patriot-hamlet-hangar.jpg",
+    "thumb": "/vehicles/mammoth-patriot-hamlet-hangar-640.jpg",
+    "creator": "KhrazeGaming",
+    "video": "https://www.youtube.com/watch?v=SJkkKLmLY-c",
+    "at": "0:14"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Flipe Grand",
+    "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE"
+   }
   }
  ]
 }

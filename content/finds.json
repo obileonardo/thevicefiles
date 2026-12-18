@@ -8321,5 +8321,345 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "emancipator-stallion-ambrosia",
+    "slug": "emancipator-stallion-ambrosia",
+    "title": "Emancipator Stallion behind a keypad garage near Ambrosia, from the prison tunnel code",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Just west of Ambrosia (a house with a keypad garage; CovertMF calls the spot Frogswater)",
+    "region_ids": [
+      "ambrosia"
+    ],
+    "location_description": "First get the code: near Leonida State Prison, break into the old shed through its side door, climb down the ladder into the escape tunnel and follow it to the end, where a dead inmate lies under a collapse. The card on the floor has 120113 on the back. Then drive to the garage just west of Ambrosia that the planning board in the shed points to. Deal with the people outside, who attack you, and type 120113 into the keypad on the garage's side door.",
+    "pin": {
+      "x": 3080,
+      "y": 2613
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ambrosia, from Open GTA 6 Map's district label; both videos put the garage just west of Ambrosia",
+    "summary": "A dark blue Classique Stallion with a red lower stripe and a thin gold line, hidden away by a would-be prison escapee. CovertMF shows its bulletproof windows and tyres, and it comes with a stage 3 engine and nitrous already fitted. It has no tracker: it sells for $3,190 or registers for $10,650, after which the game calls it Lucia's '68 Stallion.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=1tUA4iX4ObM",
+      "creator": "CovertMF",
+      "source_id": "yt-covertmf"
+    },
+    "sources": [
+      {
+        "source_id": "yt-covertmf",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1tUA4iX4ObM",
+        "creator": "CovertMF",
+        "published": "2026-12-11",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "CovertMF says the shed only lets in one character, so split Jason and Lucia first. It still has a soft top, so you can be shot through the roof, and he advises against full body kits, window tint and induction upgrades in case they remove the armour. The tunnel also holds the Convict Kalinga .50 pistol.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
+  },
+  {
+    "id": "convict-kalinga-prison-tunnel",
+    "slug": "convict-kalinga-prison-tunnel",
+    "title": "Convict Kalinga .50 at the end of a prison escape tunnel",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Near Leonida State Prison, south-east of Port Gellhorn (an old shed over an escape tunnel)",
+    "region_ids": [],
+    "location_description": "Find the old shed near Leonida State Prison and break in through the door on its side; a planning board inside shows the prison plans. Climb down the ladder and follow the tunnel to its far end, crouching through a flooded stretch on the way. The pistol lies beside an inmate killed by a cave-in. On the way back the entrance has been boarded up: shoot the boards to climb out.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A legendary variant of the Kalinga .50 heavy pistol, left behind by a prisoner whose escape went wrong. SubscribeForTacos says its accuracy and handling are good. The card next to it opens the garage with the Emancipator Stallion.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+      "creator": "SubscribeForTacos",
+      "source_id": "yt-subscribefortacos"
+    },
+    "sources": [
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=AwDUVxx0k48",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-covertmf",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=1tUA4iX4ObM",
+        "creator": "CovertMF",
+        "published": "2026-12-11",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "CovertMF says you must arrive as one character, not Jason and Lucia together. Not pinned: our map has two prison labels and neither video lets us tell which one this is.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
+  },
+  {
+    "id": "gilded-dubsta-starfish",
+    "slug": "gilded-dubsta-starfish",
+    "title": "Gold Benefactor Gilded Dubsta in a Starfish Island garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Starfish Island, Vice City (a mansion garage on Sabal Circle)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "At a mansion on Sabal Circle, on the north-west side of Starfish Island. Get over the gate and open the garage on the side of the house: the Dubsta is parked next to two gold jet skis. It cannot be hotwired, so you need the key cloner.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A Benefactor Dubsta, the game's Mercedes G-Class, plated in gold from the body to the wheels, with no spare wheel on the back. It has a standard tracker and costs $20,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Flipe Grand registered it at the Waxman Island Pay 'n' Spray and reminds you that a regular Dubsta is on Randy's wish list, so keep this one. Caspahz also shows a second custom one, the Red Queen Dubsta, south of Leaf Links (one video so far). Not pinned: our map has no Starfish Island label yet.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
+  },
+  {
+    "id": "mammoth-patriot-hamlet-hangar",
+    "slug": "mammoth-patriot-hamlet-hangar",
+    "title": "Armoured Mammoth '92 Patriot in an abandoned hangar near Hamlet",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 2",
+    "area": "Near Hamlet (an abandoned hangar on an old airstrip in the woods)",
+    "region_ids": [
+      "hamlet"
+    ],
+    "location_description": "Inside an abandoned hangar on an old airstrip in the woods near Hamlet; Flipe Grand's map marks it on Boundary Road. Clone the key to drive it away. No Pay 'n' Spray will take it, but both videos show the same trick: in Chapter 2, when Moses at Watkins Auto Parts in Port Gellhorn offers your free registration, turn it down, tow the Patriot with a tow truck so it can be driven, then squeeze it into his shop and use the free registration on it.",
+    "pin": {
+      "x": 3148,
+      "y": 5373
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Hamlet, from Open GTA 6 Map's place label; both videos put the hangar near Hamlet, not at an exact spot",
+    "summary": "A sand-coloured military Mammoth '92 Patriot, the game's Hummer H1. When Flipe Grand shoots at the windows, the glass only cracks. It carries a military tracker, so it can only be kept with the Moses trick, and the chance is gone once that free registration is used.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-khrazegaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=SJkkKLmLY-c",
+        "creator": "KhrazeGaming",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "The two videos disagree on the direction: Flipe Grand says north of Hamlet, past Boone Speedway onto Boundary Road; KhrazeGaming says the airstrip just south of Hamlet. Flipe Grand jams the shop gate half open with tyres to get it in; KhrazeGaming says towing it also removes the key cloner and tracker requirements.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
+  },
+  {
+    "id": "seaspray-emerus-capri",
+    "slug": "seaspray-emerus-capri",
+    "title": "Progen Seaspray Emerus race car in a Capri canal-side garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Capri (a waterside house on the north-west tip, facing the Gulf of Leonida)",
+    "region_ids": [
+      "capri"
+    ],
+    "location_description": "In the garage of one of the canal-side houses on the north-west tip of Capri, facing the Gulf of Leonida. Break into the garage and clone the key: it is alarmed and has an advanced tracker, so you need the key cloner, and SubscribeForTacos says Randy's side missions must be done before you can register it.",
+    "pin": {
+      "x": 1557,
+      "y": 4126
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Capri, from Open GTA 6 Map's place label; all three videos place the house in Capri, not at an exact spot",
+    "summary": "A Progen Emerus, the game's McLaren Senna, in a light blue and orange race livery with the number 6. Hazard calls it the fastest Emerus in the game, quicker than the Royal Ruby. It sells for $19,900 and costs $59,900 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+      "creator": "Flipe Grand",
+      "source_id": "yt-flipe-grand"
+    },
+    "sources": [
+      {
+        "source_id": "yt-flipe-grand",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=pAnvYbv1NVE",
+        "creator": "Flipe Grand",
+        "published": "2026-12-09",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2KPEy6LA8Qc",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-12",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-hazard",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=J_omYKQAd6E",
+        "creator": "Hazard",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Flipe Grand registered it at the Grassrivers Pay 'n' Spray.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
+  },
+  {
+    "id": "status-rsx-port-gellhorn",
+    "slug": "status-rsx-port-gellhorn",
+    "title": "Grotti Status RSX on a tow truck's flatbed near Port Gellhorn",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Port Gellhorn (on the back of a flatbed tow truck, near the airport)",
+    "region_ids": [
+      "port-gellhorn"
+    ],
+    "location_description": "Loaded on the back of a flatbed tow truck in Port Gellhorn; SubscribeForTacos puts it next to the airport and says it is always parked there. It is alarmed with an advanced tracker, so you need the key cloner. Caspahz gets in and the game offers to unhook it so you can drive it off the truck.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; all three videos place it in Port Gellhorn, not at an exact spot",
+    "summary": "A Grotti Status RSX, the game's Ferrari SF90 Stradale, in a red ReVolt racing livery with the number 27. It is a two-seater; it sells for $8,455 and costs $40,650 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+      "creator": "Caspahz",
+      "source_id": "yt-caspahz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-subscribefortacos",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2KPEy6LA8Qc",
+        "creator": "SubscribeForTacos",
+        "published": "2026-12-12",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-hazard",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=J_omYKQAd6E",
+        "creator": "Hazard",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Caspahz says a roll cage raises its strength to 3.8.",
+    "added_at": "2026-12-14",
+    "updated_at": "2026-12-14"
   }
 ]

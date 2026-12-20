@@ -187,7 +187,8 @@
       "verdant-buccaneer-m7-weed-grow",
       "marabunta-grande-type9-m7-weed-grow",
       "rita-grayson-psychic",
-      "giant-zorb-ball-lummox-woods"
+      "giant-zorb-ball-lummox-woods",
+      "patriarch-drx-kalaga-reservoir"
     ],
     "updated_at": "2026-11-23"
   },
@@ -347,7 +348,8 @@
       "clunker-556-boat-works",
       "couch-potato-mustang-357",
       "truth-justice-caracara-june-warehouse",
-      "skyliner-gtr-drifter-kelly-county"
+      "skyliner-gtr-drifter-kelly-county",
+      "scrapper-vf5c-port-gellhorn-motel"
     ],
     "updated_at": "2026-11-23"
   },
@@ -385,7 +387,8 @@
     "notes": "Conflict: GTABase (fetched 2026-11-23) gives Final Chapter MC territory as \"Ambrosia County, Leonida\" and one fan site lists Ambrosia as a county, but Wikipedia, GTA6Info and the official map show only five counties without Ambrosia. A Lake Okeechobee sugar-country analogue is a research inference, not sourced, so real_world_analogue is null.",
     "evidence_finds": [
       "gauntlet-hellfire-hamlet",
-      "gold-rope-infernus-ambrosia"
+      "gold-rope-infernus-ambrosia",
+      "revenant-gauntlet-ambrosia-barn"
     ],
     "updated_at": "2026-11-23"
   },
@@ -414,7 +417,8 @@
     "notes": "Florida has no mountains, so this is invented terrain (research inference). Dawson Dam, Hillside Campsite and a fire tower are here.",
     "evidence_finds": [
       "mount-kalaga-meteorite",
-      "mount-kalaga-tower-shed"
+      "mount-kalaga-tower-shed",
+      "patriarch-drx-kalaga-reservoir"
     ],
     "updated_at": "2026-11-23"
   },
@@ -478,7 +482,8 @@
     "evidence_finds": [
       "ocean-view-hotel-vintage-pack",
       "little-friend-w10-sunlite-motel",
-      "camilo-trunk-challenge-ocean-beach"
+      "camilo-trunk-challenge-ocean-beach",
+      "hornet-growler-ocean-beach-garage"
     ],
     "updated_at": "2026-11-23"
   },
@@ -543,7 +548,8 @@
     "research_ref": "research/gta6-world.md section 4",
     "notes": null,
     "evidence_finds": [
-      "valiant-tempesta-washington-beach"
+      "valiant-tempesta-washington-beach",
+      "internal-affairs-ffsr-washington-beach"
     ],
     "updated_at": "2026-11-23"
   },
@@ -650,7 +656,8 @@
       "paul-walker-eclipse",
       "snake-in-the-boot",
       "royal-ruby-emerus-vespucci",
-      "kingpin-heathen-vespucci-mansion"
+      "kingpin-heathen-vespucci-mansion",
+      "vice-vinyl-coquette-vespucci-garage"
     ],
     "updated_at": "2026-11-23"
   },
@@ -1116,7 +1123,8 @@
     "evidence_finds": [
       "capri-pentagram-ritual",
       "pegassi-infernus-96",
-      "splattered-vitello-capri"
+      "splattered-vitello-capri",
+      "pixel-elegy-capri-scoop-container"
     ],
     "updated_at": "2026-11-23"
   },

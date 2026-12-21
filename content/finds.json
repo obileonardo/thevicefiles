@@ -8532,5 +8532,57 @@
     "notes": "HarryNinetyFour says the hunt only works early in Chapter 3, while Incredilags starts it after Chapter 3. HarryNinetyFour's mural names: Compliance Theater, Extraction Service, Loophole Architecture, You Signed the Terms & Conditions, and Privatized Pains Socialised Gains.",
     "added_at": "2026-12-21",
     "updated_at": "2026-12-21"
+  },
+  {
+    "id": "ride-free-38-thirsty-wolf",
+    "slug": "ride-free-38-thirsty-wolf",
+    "title": "Ride Free H&L .38 revolver at The Thirsty Wolf biker bar",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Belville, Leonard County (The Thirsty Wolf, the Final Chapter biker hideout on SR-27)",
+    "region_ids": [
+      "belville"
+    ],
+    "location_description": "The Thirsty Wolf is the Final Chapter biker gang's bar on SR-27 in Belville, east of Ambrosia; the in-game map marks it as a Biker Hideout. Go through the bar past the pool table into the back room. The revolver sits in an open weapon case on the desk there. Horizon Gaming's video shows armed bikers inside.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Ride Free H&L .38 revolver, taken from the Final Chapter's own hideout. Once picked up it goes into your weapon locker. The same back room has a safe; Mic Fury gives its code as 1982.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=i_KNGfuZtoQ",
+      "creator": "Mic Fury",
+      "source_id": "yt-mic-fury"
+    },
+    "sources": [
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=i_KNGfuZtoQ",
+        "creator": "Mic Fury",
+        "published": "2026-12-20",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-horizon-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=akvZNptWx-8",
+        "creator": "Horizon Gaming",
+        "published": "2026-12-15",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Belville label yet. Mic Fury also rides off on an LCC Monarch Avarus motorcycle from the covered workshop out back; only his video shows it so far.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
   }
 ]

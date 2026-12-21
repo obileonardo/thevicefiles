@@ -324,6 +324,20 @@
     "video": "https://www.youtube.com/watch?v=2JJorSWxlQQ",
     "at": "1:27"
    }
+  },
+  {
+   "find": "ride-free-38-thirsty-wolf",
+   "name": "Ride Free H&L .38",
+   "kind": "Revolver",
+   "in_game_name": "Ride Free H&L .38",
+   "maker": null,
+   "still": {
+    "src": "/weapons/ride-free-38-thirsty-wolf.jpg",
+    "thumb": "/weapons/ride-free-38-thirsty-wolf-640.jpg",
+    "creator": "Horizon Gaming",
+    "video": "https://www.youtube.com/watch?v=akvZNptWx-8",
+    "at": "44:14"
+   }
   }
  ]
 }

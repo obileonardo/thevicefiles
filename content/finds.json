@@ -8477,5 +8477,60 @@
     "notes": "Not pinned: our map has no label for Moreau town or the wreck. Karpo Gaming also gets a collectible card from a boarded-up container on the same site, after blasting the boards with a propane tank.",
     "added_at": "2026-12-21",
     "updated_at": "2026-12-21"
+  },
+  {
+    "id": "grotti-cheetah-1010-garage",
+    "slug": "grotti-cheetah-1010-garage",
+    "title": "1010's Grotti '95 Cheetah and free garage, the mural hunt reward",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Vice City, west of Tequesta (a roller-door garage between the highways)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "From Chapter 3, keep checking Snapmatic for a post from 1010. It starts a hunt for five 1010 murals around the map. Once you have found all five, go to a roller-door garage a few blocks west of Tequesta, between the two highways east of VCIA, and enter 1010 on the keypad by the door. The car is waiting inside.",
+    "pin": {
+      "x": 3924,
+      "y": 4642
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Tequesta, from Open GTA 6 Map's district label; the in-game map in HarryNinetyFour's video puts the garage a few blocks west of the Tequesta label",
+    "summary": "A one-off pink and purple Grotti '95 Cheetah with a striped livery, parked in a garage painted like the 1010 murals. You get to keep the garage too, and HarryNinetyFour says you can use it to store cars.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=QoHOUilMbfU",
+      "creator": "HarryNinetyFour",
+      "source_id": "yt-harryninetyfour"
+    },
+    "sources": [
+      {
+        "source_id": "yt-harryninetyfour",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=QoHOUilMbfU",
+        "creator": "HarryNinetyFour",
+        "published": "2026-12-17",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-incredilags",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=107d7rvBO_Q",
+        "creator": "Incredilags",
+        "published": "2026-12-14",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "HarryNinetyFour says the hunt only works early in Chapter 3, while Incredilags starts it after Chapter 3. HarryNinetyFour's mural names: Compliance Theater, Extraction Service, Loophole Architecture, You Signed the Terms & Conditions, and Privatized Pains Socialised Gains.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
   }
 ]

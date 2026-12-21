@@ -296,6 +296,20 @@
     "video": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
     "at": "0:49"
    }
+  },
+  {
+   "find": "copperheads-w14-millport-container",
+   "name": "Copperheads W-14",
+   "kind": "Combat rifle",
+   "in_game_name": "Copperheads W-14",
+   "maker": null,
+   "still": {
+    "src": "/weapons/copperheads-w14-millport-container.jpg",
+    "thumb": "/weapons/copperheads-w14-millport-container-640.jpg",
+    "creator": "Karpo Gaming",
+    "video": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+    "at": "2:22"
+   }
   }
  ]
 }

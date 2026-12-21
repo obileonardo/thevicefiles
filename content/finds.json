@@ -8373,5 +8373,57 @@
     "notes": "Not pinned: our map has no Bonanza label yet. Mic Fury's description names the maker as Shrewsbury and says it holds two shells and can't be customized; we could not confirm that on screen.",
     "added_at": "2026-12-21",
     "updated_at": "2026-12-21"
+  },
+  {
+    "id": "copperheads-w14-millport-container",
+    "slug": "copperheads-w14-millport-container",
+    "title": "Copperheads W-14 rifle in a locked container at the Millport docks",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Millport, East Lummox County (a shipping container yard on Millport Basin)",
+    "region_ids": [
+      "millport"
+    ],
+    "location_description": "The container yard by the docks on Millport Basin, on the east coast of Lummox County. Climb onto the container stacks and make your way to an orange container with a locked door. Force the lock open; the rifle lies inside among boxes and golf bags.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Copperheads W-14 combat rifle in blue and gold, with a suppressor built in, so it suits quiet jobs. The weapon wheel lists it as a combat rifle.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+      "creator": "Karpo Gaming",
+      "source_id": "yt-karpo-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-karpo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+        "creator": "Karpo Gaming",
+        "published": "2026-12-16",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-jay-dunna",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=LYL_3PxJU3M",
+        "creator": "Jay Dunna",
+        "published": "2026-12-17",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has a Millport Basin label on the water but none for the town or the docks.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
   }
 ]

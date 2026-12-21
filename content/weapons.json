@@ -282,6 +282,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "dirty-drifter-bonanza-mudslide",
+   "name": "Dirty Drifter",
+   "kind": "Double barrel shotgun",
+   "in_game_name": "Dirty Drifter",
+   "maker": null,
+   "still": {
+    "src": "/weapons/dirty-drifter-bonanza-mudslide.jpg",
+    "thumb": "/weapons/dirty-drifter-bonanza-mudslide-640.jpg",
+    "creator": "DogManX",
+    "video": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+    "at": "0:49"
+   }
   }
  ]
 }

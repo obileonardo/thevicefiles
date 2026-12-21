@@ -947,7 +947,9 @@
     ],
     "research_ref": "research/gta6-world.md section 3",
     "notes": "Research lists Bonanza (a shed with a secret) under Mount Kalaga.",
-    "evidence_finds": [],
+    "evidence_finds": [
+      "dirty-drifter-bonanza-mudslide"
+    ],
     "updated_at": "2026-11-23"
   },
   {

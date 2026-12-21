@@ -8321,5 +8321,57 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "dirty-drifter-bonanza-mudslide",
+    "slug": "dirty-drifter-bonanza-mudslide",
+    "title": "Dirty Drifter shotgun in a car stuck in a Bonanza mudslide",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Bonanza, Lummox County (a car stuck in a mudslide off the coast road)",
+    "region_ids": [
+      "bonanza"
+    ],
+    "location_description": "Just off the coast road at Bonanza, on Leonida's north coast, a blue car has slid down a muddy hillside and is stuck there. Climb up the mud to the car and open its trunk; the shotgun is inside. DogManX's in-game map shows Bonanza near Hyde Island and the Saint Attaway Islands.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Dirty Drifter, a break-action double-barrel shotgun. After you take it from the trunk it shows up in your weapon locker under variants. Mic Fury goes at night and DogManX by day, and both find it in the same blue car.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+      "creator": "DogManX",
+      "source_id": "yt-dogmanx"
+    },
+    "sources": [
+      {
+        "source_id": "yt-dogmanx",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+        "creator": "DogManX",
+        "published": "2026-12-15",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=H6MHlcG384U",
+        "creator": "Mic Fury",
+        "published": "2026-12-16",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Bonanza label yet. Mic Fury's description names the maker as Shrewsbury and says it holds two shells and can't be customized; we could not confirm that on screen.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
   }
 ]

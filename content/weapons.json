@@ -310,6 +310,20 @@
     "video": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
     "at": "2:22"
    }
+  },
+  {
+   "find": "redneck-w22-trainwreck-moreau",
+   "name": "Redneck W-22",
+   "kind": "Small game rifle",
+   "in_game_name": "Redneck W-22",
+   "maker": null,
+   "still": {
+    "src": "/weapons/redneck-w22-trainwreck-moreau.jpg",
+    "thumb": "/weapons/redneck-w22-trainwreck-moreau-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=2JJorSWxlQQ",
+    "at": "1:27"
+   }
   }
  ]
 }

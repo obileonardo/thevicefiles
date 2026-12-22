@@ -282,6 +282,62 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "dirty-drifter-bonanza-mudslide",
+   "name": "Dirty Drifter",
+   "kind": "Double barrel shotgun",
+   "in_game_name": "Dirty Drifter",
+   "maker": null,
+   "still": {
+    "src": "/weapons/dirty-drifter-bonanza-mudslide.jpg",
+    "thumb": "/weapons/dirty-drifter-bonanza-mudslide-640.jpg",
+    "creator": "DogManX",
+    "video": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+    "at": "0:49"
+   }
+  },
+  {
+   "find": "copperheads-w14-millport-container",
+   "name": "Copperheads W-14",
+   "kind": "Combat rifle",
+   "in_game_name": "Copperheads W-14",
+   "maker": null,
+   "still": {
+    "src": "/weapons/copperheads-w14-millport-container.jpg",
+    "thumb": "/weapons/copperheads-w14-millport-container-640.jpg",
+    "creator": "Karpo Gaming",
+    "video": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+    "at": "2:22"
+   }
+  },
+  {
+   "find": "redneck-w22-trainwreck-moreau",
+   "name": "Redneck W-22",
+   "kind": "Small game rifle",
+   "in_game_name": "Redneck W-22",
+   "maker": null,
+   "still": {
+    "src": "/weapons/redneck-w22-trainwreck-moreau.jpg",
+    "thumb": "/weapons/redneck-w22-trainwreck-moreau-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=2JJorSWxlQQ",
+    "at": "1:27"
+   }
+  },
+  {
+   "find": "ride-free-38-thirsty-wolf",
+   "name": "Ride Free H&L .38",
+   "kind": "Revolver",
+   "in_game_name": "Ride Free H&L .38",
+   "maker": null,
+   "still": {
+    "src": "/weapons/ride-free-38-thirsty-wolf.jpg",
+    "thumb": "/weapons/ride-free-38-thirsty-wolf-640.jpg",
+    "creator": "Horizon Gaming",
+    "video": "https://www.youtube.com/watch?v=akvZNptWx-8",
+    "at": "44:14"
+   }
   }
  ]
 }

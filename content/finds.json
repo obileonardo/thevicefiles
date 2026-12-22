@@ -8321,5 +8321,268 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "dirty-drifter-bonanza-mudslide",
+    "slug": "dirty-drifter-bonanza-mudslide",
+    "title": "Dirty Drifter shotgun in a car stuck in a Bonanza mudslide",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Bonanza, Lummox County (a car stuck in a mudslide off the coast road)",
+    "region_ids": [
+      "bonanza"
+    ],
+    "location_description": "Just off the coast road at Bonanza, on Leonida's north coast, a blue car has slid down a muddy hillside and is stuck there. Climb up the mud to the car and open its trunk; the shotgun is inside. DogManX's in-game map shows Bonanza near Hyde Island and the Saint Attaway Islands.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Dirty Drifter, a break-action double-barrel shotgun. After you take it from the trunk it shows up in your weapon locker under variants. Mic Fury goes at night and DogManX by day, and both find it in the same blue car.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+      "creator": "DogManX",
+      "source_id": "yt-dogmanx"
+    },
+    "sources": [
+      {
+        "source_id": "yt-dogmanx",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=kvL1_z3QJBg",
+        "creator": "DogManX",
+        "published": "2026-12-15",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=H6MHlcG384U",
+        "creator": "Mic Fury",
+        "published": "2026-12-16",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Bonanza label yet. Mic Fury's description names the maker as Shrewsbury and says it holds two shells and can't be customized; we could not confirm that on screen.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
+  },
+  {
+    "id": "copperheads-w14-millport-container",
+    "slug": "copperheads-w14-millport-container",
+    "title": "Copperheads W-14 rifle in a locked container at the Millport docks",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Millport, East Lummox County (a shipping container yard on Millport Basin)",
+    "region_ids": [
+      "millport"
+    ],
+    "location_description": "The container yard by the docks on Millport Basin, on the east coast of Lummox County. Climb onto the container stacks and make your way to an orange container with a locked door. Force the lock open; the rifle lies inside among boxes and golf bags.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Copperheads W-14 combat rifle in blue and gold, with a suppressor built in, so it suits quiet jobs. The weapon wheel lists it as a combat rifle.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+      "creator": "Karpo Gaming",
+      "source_id": "yt-karpo-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-karpo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Cm7EHDTVKIs",
+        "creator": "Karpo Gaming",
+        "published": "2026-12-16",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-jay-dunna",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=LYL_3PxJU3M",
+        "creator": "Jay Dunna",
+        "published": "2026-12-17",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has a Millport Basin label on the water but none for the town or the docks.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
+  },
+  {
+    "id": "redneck-w22-trainwreck-moreau",
+    "slug": "redneck-w22-trainwreck-moreau",
+    "title": "Redneck W-22 rifle in a derailed train south of Moreau",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Lummox County, south of Moreau (a derailed train by a creek)",
+    "region_ids": [
+      "lummox-county"
+    ],
+    "location_description": "A derailed train lies by a creek next to the railway line, south of Moreau and east of the MacAlister Gold Mine, close to the highway. The map does not mark it. Head down the hill to the wreck and step into the yellow, graffiti-covered train car; the rifle is inside.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Redneck W-22, a scoped small game rifle that Karpo Gaming suggests for hunting. Skura's video calls it a sniper rifle. The wreck looks like a party spot, with graffiti and loot lying around.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=BNuGeDc1ql0",
+      "creator": "Karpo Gaming",
+      "source_id": "yt-karpo-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-karpo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BNuGeDc1ql0",
+        "creator": "Karpo Gaming",
+        "published": "2026-12-20",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=2JJorSWxlQQ",
+        "creator": "Skura",
+        "published": "2026-12-16",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no label for Moreau town or the wreck. Karpo Gaming also gets a collectible card from a boarded-up container on the same site, after blasting the boards with a propane tank.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
+  },
+  {
+    "id": "grotti-cheetah-1010-garage",
+    "slug": "grotti-cheetah-1010-garage",
+    "title": "1010's Grotti '95 Cheetah and free garage, the mural hunt reward",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Vice City, west of Tequesta (a roller-door garage between the highways)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "From Chapter 3, keep checking Snapmatic for a post from 1010. It starts a hunt for five 1010 murals around the map. Once you have found all five, go to a roller-door garage a few blocks west of Tequesta, between the two highways east of VCIA, and enter 1010 on the keypad by the door. The car is waiting inside.",
+    "pin": {
+      "x": 3924,
+      "y": 4642
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Tequesta, from Open GTA 6 Map's district label; the in-game map in HarryNinetyFour's video puts the garage a few blocks west of the Tequesta label",
+    "summary": "A one-off pink and purple Grotti '95 Cheetah with a striped livery, parked in a garage painted like the 1010 murals. You get to keep the garage too, and HarryNinetyFour says you can use it to store cars.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=QoHOUilMbfU",
+      "creator": "HarryNinetyFour",
+      "source_id": "yt-harryninetyfour"
+    },
+    "sources": [
+      {
+        "source_id": "yt-harryninetyfour",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=QoHOUilMbfU",
+        "creator": "HarryNinetyFour",
+        "published": "2026-12-17",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-incredilags",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=107d7rvBO_Q",
+        "creator": "Incredilags",
+        "published": "2026-12-14",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "HarryNinetyFour says the hunt only works early in Chapter 3, while Incredilags starts it after Chapter 3. HarryNinetyFour's mural names: Compliance Theater, Extraction Service, Loophole Architecture, You Signed the Terms & Conditions, and Privatized Pains Socialised Gains.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
+  },
+  {
+    "id": "ride-free-38-thirsty-wolf",
+    "slug": "ride-free-38-thirsty-wolf",
+    "title": "Ride Free H&L .38 revolver at The Thirsty Wolf biker bar",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Belville, Leonard County (The Thirsty Wolf, the Final Chapter biker hideout on SR-27)",
+    "region_ids": [
+      "belville"
+    ],
+    "location_description": "The Thirsty Wolf is the Final Chapter biker gang's bar on SR-27 in Belville, east of Ambrosia; the in-game map marks it as a Biker Hideout. Go through the bar past the pool table into the back room. The revolver sits in an open weapon case on the desk there. Horizon Gaming's video shows armed bikers inside.",
+    "pin": null,
+    "pin_accuracy": null,
+    "pin_basis": null,
+    "summary": "A one-off Ride Free H&L .38 revolver, taken from the Final Chapter's own hideout. Once picked up it goes into your weapon locker. The same back room has a safe; Mic Fury gives its code as 1982.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=i_KNGfuZtoQ",
+      "creator": "Mic Fury",
+      "source_id": "yt-mic-fury"
+    },
+    "sources": [
+      {
+        "source_id": "yt-mic-fury",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=i_KNGfuZtoQ",
+        "creator": "Mic Fury",
+        "published": "2026-12-20",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-horizon-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=akvZNptWx-8",
+        "creator": "Horizon Gaming",
+        "published": "2026-12-15",
+        "embeddable": true,
+        "fetched": true
+      }
+    ],
+    "notes": "Not pinned: our map has no Belville label yet. Mic Fury also rides off on an LCC Monarch Avarus motorcycle from the covered workshop out back; only his video shows it so far.",
+    "added_at": "2026-12-21",
+    "updated_at": "2026-12-21"
   }
 ]

@@ -1828,5 +1828,55 @@
     "url": "https://gtaplaybook.com",
     "status": "active",
     "notes": "GTA 6 answers and guides site."
+  },
+  {
+    "id": "yt-dogmanx",
+    "name": "DogManX",
+    "handle": "@DogManX",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@DogManX",
+    "status": "active",
+    "notes": "Added 2026-12-21 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-karpo-gaming",
+    "name": "Karpo Gaming",
+    "handle": "@karpogaming",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@karpogaming",
+    "status": "active",
+    "notes": "Added 2026-12-21 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-jay-dunna",
+    "name": "Jay Dunna",
+    "handle": "@JasonDunna",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@JasonDunna",
+    "status": "active",
+    "notes": "Added 2026-12-21 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-incredilags",
+    "name": "Incredilags",
+    "handle": "@Incredilags",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Incredilags",
+    "status": "active",
+    "notes": "Added 2026-12-21 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-horizon-gaming",
+    "name": "Horizon Gaming",
+    "handle": "@HorizonGaming888",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@HorizonGaming888",
+    "status": "active",
+    "notes": "Added 2026-12-21 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

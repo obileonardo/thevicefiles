@@ -1828,5 +1828,45 @@
     "url": "https://gtaplaybook.com",
     "status": "active",
     "notes": "GTA 6 answers and guides site."
+  },
+  {
+    "id": "yt-covertmf",
+    "name": "CovertMF",
+    "handle": "@CovertMF",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@CovertMF",
+    "status": "active",
+    "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-flipe-grand",
+    "name": "Flipe Grand",
+    "handle": "@FlipeGrandyt",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@FlipeGrandyt",
+    "status": "active",
+    "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-khrazegaming",
+    "name": "KhrazeGaming",
+    "handle": "@Khrazegaming",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Khrazegaming",
+    "status": "active",
+    "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-hazard",
+    "name": "Hazard",
+    "handle": "@HazardousHDTV",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@HazardousHDTV",
+    "status": "active",
+    "notes": "Added 2026-12-14 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

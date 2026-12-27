@@ -187,7 +187,8 @@
       "verdant-buccaneer-m7-weed-grow",
       "marabunta-grande-type9-m7-weed-grow",
       "rita-grayson-psychic",
-      "giant-zorb-ball-lummox-woods"
+      "giant-zorb-ball-lummox-woods",
+      "redneck-w22-trainwreck-moreau"
     ],
     "updated_at": "2026-11-23"
   },
@@ -242,7 +243,8 @@
       "black-widow-emerus-port-vice-city",
       "low-point-nipper-little-cuba-rooftop",
       "swim-out-of-bounds-vice-city-river",
-      "crowex-kaleidoscope-casanova-mansion"
+      "crowex-kaleidoscope-casanova-mansion",
+      "grotti-cheetah-1010-garage"
     ],
     "updated_at": "2026-11-23"
   },
@@ -947,7 +949,9 @@
     ],
     "research_ref": "research/gta6-world.md section 3",
     "notes": "Research lists Bonanza (a shed with a secret) under Mount Kalaga.",
-    "evidence_finds": [],
+    "evidence_finds": [
+      "dirty-drifter-bonanza-mudslide"
+    ],
     "updated_at": "2026-11-23"
   },
   {
@@ -1010,7 +1014,8 @@
     "evidence_finds": [
       "backrooms-excavation-trip",
       "new-austin-western-novel",
-      "driveshaft-youga-north-leonard"
+      "driveshaft-youga-north-leonard",
+      "copperheads-w14-millport-container"
     ],
     "updated_at": "2026-11-23"
   },
@@ -1054,7 +1059,8 @@
     "notes": null,
     "evidence_finds": [
       "belville-simulation-house",
-      "bloodless-jugular-belleville"
+      "bloodless-jugular-belleville",
+      "ride-free-38-thirsty-wolf"
     ],
     "updated_at": "2026-11-23"
   },

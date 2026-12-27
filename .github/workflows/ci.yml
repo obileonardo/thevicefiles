@@ -126,7 +126,17 @@ jobs:
           public/weapons/soldiers-combat-knife-bobcat-tank.jpg
           public/weapons/soldiers-combat-knife-bobcat-tank-640.jpg
           public/vehicles/spiderweb-coquette-key-lento-party-house.jpg
-          public/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg'
+          public/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg
+          public/weapons/dirty-drifter-bonanza-mudslide.jpg
+          public/weapons/dirty-drifter-bonanza-mudslide-640.jpg
+          public/weapons/copperheads-w14-millport-container.jpg
+          public/weapons/copperheads-w14-millport-container-640.jpg
+          public/weapons/redneck-w22-trainwreck-moreau.jpg
+          public/weapons/redneck-w22-trainwreck-moreau-640.jpg
+          public/vehicles/grotti-cheetah-1010-garage.jpg
+          public/vehicles/grotti-cheetah-1010-garage-640.jpg
+          public/weapons/ride-free-38-thirsty-wolf.jpg
+          public/weapons/ride-free-38-thirsty-wolf-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

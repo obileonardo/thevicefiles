@@ -705,6 +705,32 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "grotti-cheetah-1010-garage",
+   "manufacturer": "Grotti",
+   "model": "Cheetah",
+   "year": "'95",
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": "1010",
+   "naming_note": "Not the same car as the Ultimate Edition Preziosa Cheetah already on the site; this one is the 1010 mural reward.",
+   "in_game_name": null,
+   "still": {
+    "src": "/vehicles/grotti-cheetah-1010-garage.jpg",
+    "thumb": "/vehicles/grotti-cheetah-1010-garage-640.jpg",
+    "creator": "Incredilags",
+    "video": "https://www.youtube.com/watch?v=107d7rvBO_Q",
+    "at": "5:30"
+   },
+   "stats": null,
+   "video": {
+    "creator": "HarryNinetyFour",
+    "url": "https://www.youtube.com/watch?v=QoHOUilMbfU"
+   }
   }
  ]
 }

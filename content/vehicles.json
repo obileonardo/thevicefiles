@@ -731,6 +731,32 @@
     "creator": "infected gamerz",
     "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE"
    }
+  },
+  {
+   "find": "lagoon-schafter-ocean-beach",
+   "manufacturer": "Benefactor",
+   "model": "Lagoon Schafter",
+   "year": null,
+   "class": null,
+   "real_life": "Mercedes-AMG C 63 S",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": "The card in Dungg The Crew's video calls it Benefactor Schafter S, with the same prices.",
+   "in_game_name": "Benefactor Lagoon Schafter",
+   "still": {
+    "src": "/vehicles/lagoon-schafter-ocean-beach.jpg",
+    "thumb": "/vehicles/lagoon-schafter-ocean-beach-640.jpg",
+    "creator": "mapheist",
+    "video": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+    "at": "1:24"
+   },
+   "stats": null,
+   "video": {
+    "creator": "mapheist",
+    "url": "https://www.youtube.com/watch?v=FJtleFVkLGs"
+   }
   }
  ]
 }

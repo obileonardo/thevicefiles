@@ -8395,5 +8395,70 @@
     "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. The car has a second spot: parked by the small garages at Ambrosia Raceway next to the Murica Dominator (James M Biondi Quality Assurance, PowerPyx), where it is locked and alarmed.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "lagoon-schafter-ocean-beach",
+    "slug": "lagoon-schafter-ocean-beach",
+    "title": "Lagoon Schafter, the teal Schafter in an Ocean Beach container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Ocean Beach, Vice Beach (a shipping container in the park)",
+    "region_ids": [
+      "ocean-beach",
+      "vice-beach"
+    ],
+    "location_description": "In a yellow SCOOP shipping container on the north side of the big park in Ocean Beach, not far from the Lombank branch. There are no fences and no guards. Cut the red lock with the Cut-off Tool and drive it out.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; both videos put the container in the Ocean Beach park",
+    "summary": "A one-off Benefactor Schafter, the game's Mercedes-AMG C 63 S, in teal with a black roof. It is unlocked with its security off, has a standard tracker, sells for $3,300 and costs $12,150 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+      "creator": "mapheist",
+      "source_id": "yt-mapheist"
+    },
+    "sources": [
+      {
+        "source_id": "yt-mapheist",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+        "creator": "mapheist",
+        "published": "2026-12-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dungg-the-crew",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=OYNQuWN8ij4",
+        "creator": "Dungg The Crew",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

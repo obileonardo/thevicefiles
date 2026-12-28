@@ -835,6 +835,32 @@
     "creator": "AJ4Games",
     "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ"
    }
+  },
+  {
+   "find": "pop-art-cypher-panos-plaza",
+   "manufacturer": "Übermacht",
+   "model": "Pop Art Cypher",
+   "year": null,
+   "class": null,
+   "real_life": "BMW",
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Übermacht Pop Art Cypher",
+   "still": {
+    "src": "/vehicles/pop-art-cypher-panos-plaza.jpg",
+    "thumb": "/vehicles/pop-art-cypher-panos-plaza-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+    "at": "1:24"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Skura",
+    "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk"
+   }
   }
  ]
 }

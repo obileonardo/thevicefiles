@@ -8653,5 +8653,60 @@
     "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. No video shows its sale or registration price yet.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "pop-art-cypher-panos-plaza",
+    "slug": "pop-art-cypher-panos-plaza",
+    "title": "Pop Art Cypher, the painted Cypher in the garage under Panos Plaza",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Panos Plaza, Bayside, Vice City (the parking garage under the plaza)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "In the parking garage under Panos Plaza in Bayside. PowerPyx puts it in the middle of the garage, between the stairs that go up on either side. It is not always there: save, reload and look again.",
+    "pin": {
+      "x": 4147,
+      "y": 3931
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Panos Plaza, from Open GTA 6 Map's label; Skura's video and PowerPyx's guide both put the car in the garage under the plaza",
+    "summary": "A one-off Übermacht Cypher, one of the game's BMWs, painted like a piece of pop art in white, pink, yellow and blue. Skura's video shows it selling for $6,250 and costing $23,000 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+      "creator": "Skura",
+      "source_id": "yt-skura"
+    },
+    "sources": [
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+        "creator": "Skura",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-13",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same garage.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

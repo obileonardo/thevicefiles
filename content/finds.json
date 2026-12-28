@@ -8588,5 +8588,70 @@
     "notes": null,
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "burning-cypher-port-gellhorn",
+    "slug": "burning-cypher-port-gellhorn",
+    "title": "Burning Cypher, the number 19 race car in a Port Gellhorn container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Port Gellhorn, Kelly County (a yard at the south end of town)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In a yellow SCOOP shipping container in a yard at the south end of Port Gellhorn, just north of Gellhorn Raceway. There are people in the yard, and AJ4Games shoots their way in. Cut the lock with the Cut-off Tool.",
+    "pin": {
+      "x": 1807,
+      "y": 3121
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the south end of Port Gellhorn, matched to the in-game map in https://www.youtube.com/watch?v=r-gO9I-csjQ at 0:19",
+    "summary": "A one-off Übermacht Cypher, one of the game's BMWs, in an orange and white camo race livery with the number 19, gold wheels and a TERADA TIRES banner.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+      "creator": "AJ4Games",
+      "source_id": "yt-aj4games"
+    },
+    "sources": [
+      {
+        "source_id": "yt-aj4games",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+        "creator": "AJ4Games",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-kratos-and-clutches",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=0OpO9TxZAsw",
+        "creator": "Kratos & Clutches",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. No video shows its sale or registration price yet.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

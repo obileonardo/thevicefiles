@@ -809,6 +809,32 @@
     "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
     "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A"
    }
+  },
+  {
+   "find": "burning-cypher-port-gellhorn",
+   "manufacturer": "Übermacht",
+   "model": "Burning Cypher",
+   "year": null,
+   "class": null,
+   "real_life": "BMW",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Übermacht Burning Cypher",
+   "still": {
+    "src": "/vehicles/burning-cypher-port-gellhorn.jpg",
+    "thumb": "/vehicles/burning-cypher-port-gellhorn-640.jpg",
+    "creator": "AJ4Games",
+    "video": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+    "at": "3:34"
+   },
+   "stats": null,
+   "video": {
+    "creator": "AJ4Games",
+    "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ"
+   }
   }
  ]
 }

@@ -296,6 +296,21 @@
     "video": "https://www.youtube.com/watch?v=cHEefYVLRZA",
     "at": "8:18"
    }
+  },
+  {
+   "find": "deadringer-1922-east-lummox-trailer",
+   "name": "Deadringer 1922",
+   "kind": "Heavy pistol",
+   "in_game_name": "Deadringer 1922 Pistol",
+   "maker": null,
+   "also": "Money Bag 1922",
+   "still": {
+    "src": "/weapons/deadringer-1922-east-lummox-trailer.jpg",
+    "thumb": "/weapons/deadringer-1922-east-lummox-trailer-640.jpg",
+    "creator": "Karpo Gaming",
+    "video": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+    "at": "2:44"
+   }
   }
  ]
 }

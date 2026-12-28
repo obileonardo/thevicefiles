@@ -8894,5 +8894,60 @@
     "notes": null,
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "deadringer-1922-east-lummox-trailer",
+    "slug": "deadringer-1922-east-lummox-trailer",
+    "title": "Deadringer 1922 and Money Bag 1922, two pistols in an East Lummox trailer",
+    "status": "published",
+    "category": "weapon",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "East Lummox County, Lummox County (a trailer west of The Steel Drop bar)",
+    "region_ids": [
+      "lummox-county"
+    ],
+    "location_description": "In an unmarked cream and red trailer on a campsite in East Lummox County, west of The Steel Drop bar. The door simply opens. Two dead men are inside, and both pistols lie on the floor beside them.",
+    "pin": {
+      "x": 3402,
+      "y": 1203
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: East Lummox County, matched to the in-game map in https://www.youtube.com/watch?v=lgyE7nrVkJE at 0:34",
+    "summary": "Two unique 1922 heavy pistols in one place, with no fight to get them. Both cards read the same: 5.5 damage, 4.8 accuracy, 8.0 handling and 4.6 range. The trailer also holds loose cash and a small safe with $478 and a collectible card.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+      "creator": "Karpo Gaming",
+      "source_id": "yt-karpo-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-karpo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+        "creator": "Karpo Gaming",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same trailer. The picture shows both characters outside the trailer, each with one of the pistols.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

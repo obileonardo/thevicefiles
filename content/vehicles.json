@@ -705,6 +705,32 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "blue-drake-penumbra-gellhorn-raceway",
+   "manufacturer": "Maibatsu",
+   "model": "Blue Drake Penumbra",
+   "year": null,
+   "class": "Tuner",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Maibatsu Blue Drake Penumbra",
+   "still": {
+    "src": "/vehicles/blue-drake-penumbra-gellhorn-raceway.jpg",
+    "thumb": "/vehicles/blue-drake-penumbra-gellhorn-raceway-640.jpg",
+    "creator": "infected gamerz",
+    "video": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+    "at": "0:58"
+   },
+   "stats": null,
+   "video": {
+    "creator": "infected gamerz",
+    "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE"
+   }
   }
  ]
 }

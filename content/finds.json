@@ -8321,5 +8321,79 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "blue-drake-penumbra-gellhorn-raceway",
+    "slug": "blue-drake-penumbra-gellhorn-raceway",
+    "title": "Blue Drake Penumbra, the number 83 race car in a Gellhorn Raceway container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Gellhorn International Raceway, Port Gellhorn, Kelly County (a shipping container at the north end)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In a yellow SCOOP shipping container at the north end of Gellhorn Raceway, behind the grandstand and the service buildings. Nobody guards it. Cut the lock with the Cut-off Tool and swing the doors open: the car inside is unlocked and its security is off.",
+    "pin": {
+      "x": 1705,
+      "y": 3315
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Gellhorn International Raceway, from Open GTA 6 Map's label; both videos put the container at the north end of the raceway",
+    "summary": "A one-off Maibatsu Penumbra in full race dress: deep pinkish red paint, ZENSHIN decals, the number 83 and a big rear wing. It has a standard tracker, sells for $1,850 and costs $6,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+      "creator": "infected gamerz",
+      "source_id": "yt-infected-gamerz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-infected-gamerz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+        "creator": "infected gamerz",
+        "published": "2026-12-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mapheist",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mAp7ThmBjXE",
+        "creator": "mapheist",
+        "published": "2026-12-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-james-m-biondi",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+        "creator": "James M Biondi Quality Assurance",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. The car has a second spot: parked by the small garages at Ambrosia Raceway next to the Murica Dominator (James M Biondi Quality Assurance, PowerPyx), where it is locked and alarmed.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

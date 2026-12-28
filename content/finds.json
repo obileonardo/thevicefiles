@@ -8708,5 +8708,70 @@
     "notes": "One video so far; PowerPyx's written guide gives the same garage.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "murica-dominator-ambrosia-raceway",
+    "slug": "murica-dominator-ambrosia-raceway",
+    "title": "Murica Dominator, the stars and stripes race car at Ambrosia Raceway",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ambrosia Raceway, Ambrosia, Kelly County (by the small garages south of the oval)",
+    "region_ids": [
+      "ambrosia",
+      "kelly-county"
+    ],
+    "location_description": "Parked by the small garages with red-framed roll-up doors, just south of the oval at Ambrosia Raceway. It is locked and alarmed; a Slim Jim opens it, and being seen brings a wanted star. If it is not there, reload the game and look again.",
+    "pin": {
+      "x": 3117,
+      "y": 2446
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Ambrosia Raceway Park, from Open GTA 6 Map's label; both videos put the car by the garages just south of the oval",
+    "summary": "A one-off Vapid Dominator, the game's Ford Mustang, painted in stars and stripes with the number 55. It has two seats and a standard tracker, sells for $3,050 and costs $11,250 to register. The Blue Drake Penumbra stands next to it in both videos.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+      "creator": "James M Biondi Quality Assurance",
+      "source_id": "yt-james-m-biondi"
+    },
+    "sources": [
+      {
+        "source_id": "yt-james-m-biondi",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+        "creator": "James M Biondi Quality Assurance",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-gta6mandarin",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=PjaeslUknD8",
+        "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+        "published": "2026-12-26",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "PowerPyx gives a different spot: a yellow SCOOP container in Port Vice City, opened with the Cut-off Tool.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

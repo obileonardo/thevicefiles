@@ -861,6 +861,32 @@
     "creator": "Skura",
     "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk"
    }
+  },
+  {
+   "find": "murica-dominator-ambrosia-raceway",
+   "manufacturer": "Vapid",
+   "model": "Murica Dominator",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Ford Mustang",
+   "seats": 2,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Murica Dominator",
+   "still": {
+    "src": "/vehicles/murica-dominator-ambrosia-raceway.jpg",
+    "thumb": "/vehicles/murica-dominator-ambrosia-raceway-640.jpg",
+    "creator": "James M Biondi Quality Assurance",
+    "video": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+    "at": "0:22"
+   },
+   "stats": null,
+   "video": {
+    "creator": "James M Biondi Quality Assurance",
+    "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg"
+   }
   }
  ]
 }

@@ -282,6 +282,48 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "internal-affairs-ffsr-washington-beach",
+   "name": "Internal Affairs FF-SR",
+   "kind": "Combat sniper rifle",
+   "in_game_name": "Internal Affairs FF-SR",
+   "maker": null,
+   "still": {
+    "src": "/weapons/internal-affairs-ffsr-washington-beach.jpg",
+    "thumb": "/weapons/internal-affairs-ffsr-washington-beach-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=jUkemUjH-08",
+    "at": "11:32"
+   }
+  },
+  {
+   "find": "patriarch-drx-kalaga-reservoir",
+   "name": "The Patriarch DRX",
+   "kind": "Pistol",
+   "in_game_name": "The Patriarch DRX Pistol",
+   "maker": null,
+   "still": {
+    "src": "/weapons/patriarch-drx-kalaga-reservoir.jpg",
+    "thumb": "/weapons/patriarch-drx-kalaga-reservoir-640.jpg",
+    "creator": "xGarbett",
+    "video": "https://www.youtube.com/watch?v=y5YfxVE0Bwk",
+    "at": "1:30"
+   }
+  },
+  {
+   "find": "scrapper-vf5c-port-gellhorn-motel",
+   "name": "Scrapper VF5C",
+   "kind": "Compact military SMG",
+   "in_game_name": "Scrapper VF5C",
+   "maker": null,
+   "still": {
+    "src": "/weapons/scrapper-vf5c-port-gellhorn-motel.jpg",
+    "thumb": "/weapons/scrapper-vf5c-port-gellhorn-motel-640.jpg",
+    "creator": "Arekkz Gaming",
+    "video": "https://www.youtube.com/watch?v=jUkemUjH-08",
+    "at": "9:38"
+   }
   }
  ]
 }

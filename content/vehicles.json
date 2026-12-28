@@ -705,6 +705,110 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "revenant-gauntlet-ambrosia-barn",
+   "manufacturer": "Bravado",
+   "model": "Revenant Gauntlet",
+   "year": null,
+   "class": "Muscle",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Bravado Revenant Gauntlet",
+   "still": {
+    "src": "/vehicles/revenant-gauntlet-ambrosia-barn.jpg",
+    "thumb": "/vehicles/revenant-gauntlet-ambrosia-barn-640.jpg",
+    "creator": "Zancudo",
+    "video": "https://www.youtube.com/watch?v=QrGaOxkUk4I",
+    "at": "2:46"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Zancudo",
+    "url": "https://www.youtube.com/watch?v=QrGaOxkUk4I"
+   }
+  },
+  {
+   "find": "pixel-elegy-capri-scoop-container",
+   "manufacturer": "Annis",
+   "model": "Pixel Elegy",
+   "year": null,
+   "class": null,
+   "real_life": "Nissan Skyline GT-R",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Annis Pixel Elegy",
+   "still": {
+    "src": "/vehicles/pixel-elegy-capri-scoop-container.jpg",
+    "thumb": "/vehicles/pixel-elegy-capri-scoop-container-640.jpg",
+    "creator": "AlibiGator",
+    "video": "https://www.youtube.com/watch?v=1yL-x37Z1kA",
+    "at": "2:19"
+   },
+   "stats": null,
+   "video": {
+    "creator": "AlibiGator",
+    "url": "https://www.youtube.com/watch?v=1yL-x37Z1kA"
+   }
+  },
+  {
+   "find": "hornet-growler-ocean-beach-garage",
+   "manufacturer": "Pfister",
+   "model": "Hornet Growler",
+   "year": null,
+   "class": null,
+   "real_life": "Porsche",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Pfister Hornet Growler",
+   "still": {
+    "src": "/vehicles/hornet-growler-ocean-beach-garage.jpg",
+    "thumb": "/vehicles/hornet-growler-ocean-beach-garage-640.jpg",
+    "creator": "Caspahz",
+    "video": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+    "at": "6:25"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Caspahz",
+    "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8"
+   }
+  },
+  {
+   "find": "vice-vinyl-coquette-vespucci-garage",
+   "manufacturer": "Invetero",
+   "model": "Vice Vinyl Coquette",
+   "year": null,
+   "class": null,
+   "real_life": "Chevrolet Corvette",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Invetero Vice Vinyl Coquette",
+   "still": {
+    "src": "/vehicles/vice-vinyl-coquette-vespucci-garage.jpg",
+    "thumb": "/vehicles/vice-vinyl-coquette-vespucci-garage-640.jpg",
+    "creator": "BreeZe GTA",
+    "video": "https://www.youtube.com/watch?v=d8OdY-z8y_Q",
+    "at": "5:50"
+   },
+   "stats": null,
+   "video": {
+    "creator": "BreeZe GTA",
+    "url": "https://www.youtube.com/watch?v=d8OdY-z8y_Q"
+   }
   }
  ]
 }

@@ -8949,5 +8949,61 @@
     "notes": "One video so far; PowerPyx's written guide gives the same trailer. The picture shows both characters outside the trailer, each with one of the pistols.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "gutterball-moreland-850-kingpin-bowling",
+    "slug": "gutterball-moreland-850-kingpin-bowling",
+    "title": "Gutterball Moreland 850, the shotgun on a pool table at Kingpin Bowling",
+    "status": "published",
+    "category": "weapon",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Kingpin Bowling, Port Gellhorn, Kelly County",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "Kingpin Bowling in Port Gellhorn is a robbery opportunity held by armed people from the Kolt & Associates gang. The shotgun lies in an open case on a pool table in the north-east part of the building.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the video and PowerPyx's guide both put Kingpin Bowling in Port Gellhorn",
+    "summary": "A unique Moreland 850 shotgun, left in its case among the pool balls. A safe behind a keypad and a luxury watch are in the building too.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+      "creator": "KingAlexHD",
+      "source_id": "yt-kingalexhd"
+    },
+    "sources": [
+      {
+        "source_id": "yt-kingalexhd",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+        "creator": "KingAlexHD",
+        "published": "2026-12-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same pool table.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

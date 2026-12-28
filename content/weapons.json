@@ -311,6 +311,20 @@
     "video": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
     "at": "2:44"
    }
+  },
+  {
+   "find": "gutterball-moreland-850-kingpin-bowling",
+   "name": "Gutterball Moreland 850",
+   "kind": "Shotgun",
+   "in_game_name": "Gutterball Moreland 850 Shotgun",
+   "maker": null,
+   "still": {
+    "src": "/weapons/gutterball-moreland-850-kingpin-bowling.jpg",
+    "thumb": "/weapons/gutterball-moreland-850-kingpin-bowling-640.jpg",
+    "creator": "KingAlexHD",
+    "video": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+    "at": "7:02"
+   }
   }
  ]
 }

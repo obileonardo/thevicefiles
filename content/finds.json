@@ -8773,5 +8773,61 @@
     "notes": "PowerPyx gives a different spot: a yellow SCOOP container in Port Vice City, opened with the Cut-off Tool.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "darkling-dominator-gellhorn-raceway",
+    "slug": "darkling-dominator-gellhorn-raceway",
+    "title": "Darkling Dominator, the purple race car in the Gellhorn Raceway garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Gellhorn International Raceway, Port Gellhorn, Kelly County (the garage in the middle of the raceway)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In the open garage in the middle of Gellhorn Raceway, which the game labels Raceway Garage. The mechanic inside calls the police when they see you take it, and the car is locked and alarmed.",
+    "pin": {
+      "x": 1705,
+      "y": 3315
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Gellhorn International Raceway, from Open GTA 6 Map's label; Dungg The Crew's video and PowerPyx's guide both put the garage in the middle of the raceway",
+    "summary": "A one-off Vapid Dominator, the game's Ford Mustang, in purple with white stripes, chequered sides and a TERADA TIRES banner. It has a standard tracker, sells for $2,925 and costs $11,250 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+      "creator": "Dungg The Crew",
+      "source_id": "yt-dungg-the-crew"
+    },
+    "sources": [
+      {
+        "source_id": "yt-dungg-the-crew",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+        "creator": "Dungg The Crew",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same garage. A '77 Phoenix stands in the same garage in the video.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

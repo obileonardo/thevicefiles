@@ -887,6 +887,32 @@
     "creator": "James M Biondi Quality Assurance",
     "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg"
    }
+  },
+  {
+   "find": "darkling-dominator-gellhorn-raceway",
+   "manufacturer": "Vapid",
+   "model": "Darkling Dominator",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Ford Mustang",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Darkling Dominator",
+   "still": {
+    "src": "/vehicles/darkling-dominator-gellhorn-raceway.jpg",
+    "thumb": "/vehicles/darkling-dominator-gellhorn-raceway-640.jpg",
+    "creator": "Dungg The Crew",
+    "video": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+    "at": "1:49"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Dungg The Crew",
+    "url": "https://www.youtube.com/watch?v=MMiK3edOrPM"
+   }
   }
  ]
 }

@@ -783,6 +783,32 @@
     "creator": "Skura",
     "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg"
    }
+  },
+  {
+   "find": "red-queen-dubsta-leaf-links",
+   "manufacturer": "Benefactor",
+   "model": "Red Queen Dubsta",
+   "year": null,
+   "class": "SUV",
+   "real_life": "Mercedes-Benz G-Class",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Benefactor Red Queen Dubsta",
+   "still": {
+    "src": "/vehicles/red-queen-dubsta-leaf-links.jpg",
+    "thumb": "/vehicles/red-queen-dubsta-leaf-links-640.jpg",
+    "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+    "video": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+    "at": "0:25"
+   },
+   "stats": null,
+   "video": {
+    "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+    "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A"
+   }
   }
  ]
 }

@@ -8524,5 +8524,69 @@
     "notes": null,
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "red-queen-dubsta-leaf-links",
+    "slug": "red-queen-dubsta-leaf-links",
+    "title": "Red Queen Dubsta, the red and gold Dubsta in a Leaf Links garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Leaf Links, Vice City (a mansion's garage on the south shore)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "In the garage on the west side of a mansion on the south shore of Leaf Links. A security guard stands in front of the house. The car is alarmed and needs the Key Cloner from Chapter 3.",
+    "pin": {
+      "x": 4506,
+      "y": 3328
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Leaf Links, from Open GTA 6 Map's place label; both videos put the mansion at the south end of Leaf Links",
+    "summary": "A one-off Benefactor Dubsta, the game's Mercedes G-Class, dark red on top and gold on the lower half. It has a standard tracker, sells for $2,650 and costs $20,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+      "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+      "source_id": "yt-gta6mandarin"
+    },
+    "sources": [
+      {
+        "source_id": "yt-gta6mandarin",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+        "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

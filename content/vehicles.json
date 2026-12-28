@@ -757,6 +757,32 @@
     "creator": "mapheist",
     "url": "https://www.youtube.com/watch?v=FJtleFVkLGs"
    }
+  },
+  {
+   "find": "blue-silk-walton-rockridge",
+   "manufacturer": "Declasse",
+   "model": "Blue Silk Walton",
+   "year": 1981,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Declasse Blue Silk Walton",
+   "still": {
+    "src": "/vehicles/blue-silk-walton-rockridge.jpg",
+    "thumb": "/vehicles/blue-silk-walton-rockridge-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+    "at": "2:52"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Skura",
+    "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg"
+   }
   }
  ]
 }

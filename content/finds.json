@@ -8460,5 +8460,69 @@
     "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "blue-silk-walton-rockridge",
+    "slug": "blue-silk-walton-rockridge",
+    "title": "Blue Silk Walton, the blue and gold donk pickup in a Rockridge car park",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Rockridge, Vice City (the car park by Fleeca Field Metro Station)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "Parked in the open car park beside Fleeca Field Metro Station, just north of the domed stadium in north-west Vice City and close to the river. Nobody guards it. If it is not there, save, reload and look again.",
+    "pin": {
+      "x": 3661,
+      "y": 3728
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the car park north of Fleeca Field in Rockridge, matched to the in-game map in https://www.youtube.com/watch?v=iGCbU4qeVCg at 1:16, lined up with Open GTA 6 Map's Fleeca Field and Fleeca Field Metro Station labels",
+    "summary": "An '81 Declasse Walton pickup turned into a donk: pearlescent blue paint, gold trim and big gold wheels. Caspahz says it has no tracker, comes already modified with its own interior and is very cheap to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+      "creator": "Skura",
+      "source_id": "yt-skura"
+    },
+    "sources": [
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+        "creator": "Skura",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=aW-R8d2mpTk",
+        "creator": "Caspahz",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

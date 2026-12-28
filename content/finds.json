@@ -8829,5 +8829,70 @@
     "notes": "One video so far; PowerPyx's written guide gives the same garage. A '77 Phoenix stands in the same garage in the video.",
     "added_at": "2026-12-28",
     "updated_at": "2026-12-28"
+  },
+  {
+    "id": "hostile-super400-radar-base",
+    "slug": "hostile-super400-radar-base",
+    "title": "Hostile Super400, the scoped shotgun in the Mill Station radar base",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Mill Station Radar Base, Grassrivers, Mariana County (just over the bridge north of Watson Bay)",
+    "region_ids": [
+      "grassrivers",
+      "mariana-county"
+    ],
+    "location_description": "Inside the old radar base just across the bridge north of Watson Bay, which the in-game map marks as a robbery opportunity. Armed guards protect a drug lab in there; purewoodz slips in through the roof hatch. The shotgun lies in an open case on a wire shelf in the store room, beside the medicine cabinets.",
+    "pin": {
+      "x": 2368,
+      "y": 5155
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the north side of the Watson Bay bridge, matched to the in-game map in https://www.youtube.com/watch?v=cHEefYVLRZA at 10:10",
+    "summary": "A unique Super400 heavy shotgun with a blue-grey pattern and a scope. The same base also holds a safe with cash.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+      "creator": "KingAlexHD",
+      "source_id": "yt-kingalexhd"
+    },
+    "sources": [
+      {
+        "source_id": "yt-kingalexhd",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+        "creator": "KingAlexHD",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-purewoodz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Uhg_7PN0LQA",
+        "creator": "purewoodz",
+        "published": "2026-12-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

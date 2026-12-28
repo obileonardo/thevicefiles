@@ -282,6 +282,20 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "hostile-super400-radar-base",
+   "name": "Hostile Super400",
+   "kind": "Heavy shotgun",
+   "in_game_name": "Hostile Super400 Shotgun",
+   "maker": null,
+   "still": {
+    "src": "/weapons/hostile-super400-radar-base.jpg",
+    "thumb": "/weapons/hostile-super400-radar-base-640.jpg",
+    "creator": "KingAlexHD",
+    "video": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+    "at": "8:18"
+   }
   }
  ]
 }

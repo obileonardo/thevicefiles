@@ -705,6 +705,214 @@
    },
    "stats": null,
    "video": null
+  },
+  {
+   "find": "blue-drake-penumbra-gellhorn-raceway",
+   "manufacturer": "Maibatsu",
+   "model": "Blue Drake Penumbra",
+   "year": null,
+   "class": "Tuner",
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Maibatsu Blue Drake Penumbra",
+   "still": {
+    "src": "/vehicles/blue-drake-penumbra-gellhorn-raceway.jpg",
+    "thumb": "/vehicles/blue-drake-penumbra-gellhorn-raceway-640.jpg",
+    "creator": "infected gamerz",
+    "video": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+    "at": "0:58"
+   },
+   "stats": null,
+   "video": {
+    "creator": "infected gamerz",
+    "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE"
+   }
+  },
+  {
+   "find": "lagoon-schafter-ocean-beach",
+   "manufacturer": "Benefactor",
+   "model": "Lagoon Schafter",
+   "year": null,
+   "class": null,
+   "real_life": "Mercedes-AMG C 63 S",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": "The card in Dungg The Crew's video calls it Benefactor Schafter S, with the same prices.",
+   "in_game_name": "Benefactor Lagoon Schafter",
+   "still": {
+    "src": "/vehicles/lagoon-schafter-ocean-beach.jpg",
+    "thumb": "/vehicles/lagoon-schafter-ocean-beach-640.jpg",
+    "creator": "mapheist",
+    "video": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+    "at": "1:24"
+   },
+   "stats": null,
+   "video": {
+    "creator": "mapheist",
+    "url": "https://www.youtube.com/watch?v=FJtleFVkLGs"
+   }
+  },
+  {
+   "find": "blue-silk-walton-rockridge",
+   "manufacturer": "Declasse",
+   "model": "Blue Silk Walton",
+   "year": 1981,
+   "class": null,
+   "real_life": null,
+   "seats": null,
+   "key_cloner": false,
+   "tracker": false,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Declasse Blue Silk Walton",
+   "still": {
+    "src": "/vehicles/blue-silk-walton-rockridge.jpg",
+    "thumb": "/vehicles/blue-silk-walton-rockridge-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+    "at": "2:52"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Skura",
+    "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg"
+   }
+  },
+  {
+   "find": "red-queen-dubsta-leaf-links",
+   "manufacturer": "Benefactor",
+   "model": "Red Queen Dubsta",
+   "year": null,
+   "class": "SUV",
+   "real_life": "Mercedes-Benz G-Class",
+   "seats": null,
+   "key_cloner": true,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Benefactor Red Queen Dubsta",
+   "still": {
+    "src": "/vehicles/red-queen-dubsta-leaf-links.jpg",
+    "thumb": "/vehicles/red-queen-dubsta-leaf-links-640.jpg",
+    "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+    "video": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+    "at": "0:25"
+   },
+   "stats": null,
+   "video": {
+    "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+    "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A"
+   }
+  },
+  {
+   "find": "burning-cypher-port-gellhorn",
+   "manufacturer": "Übermacht",
+   "model": "Burning Cypher",
+   "year": null,
+   "class": null,
+   "real_life": "BMW",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Übermacht Burning Cypher",
+   "still": {
+    "src": "/vehicles/burning-cypher-port-gellhorn.jpg",
+    "thumb": "/vehicles/burning-cypher-port-gellhorn-640.jpg",
+    "creator": "AJ4Games",
+    "video": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+    "at": "3:34"
+   },
+   "stats": null,
+   "video": {
+    "creator": "AJ4Games",
+    "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ"
+   }
+  },
+  {
+   "find": "pop-art-cypher-panos-plaza",
+   "manufacturer": "Übermacht",
+   "model": "Pop Art Cypher",
+   "year": null,
+   "class": null,
+   "real_life": "BMW",
+   "seats": null,
+   "key_cloner": null,
+   "tracker": null,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Übermacht Pop Art Cypher",
+   "still": {
+    "src": "/vehicles/pop-art-cypher-panos-plaza.jpg",
+    "thumb": "/vehicles/pop-art-cypher-panos-plaza-640.jpg",
+    "creator": "Skura",
+    "video": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+    "at": "1:24"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Skura",
+    "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk"
+   }
+  },
+  {
+   "find": "murica-dominator-ambrosia-raceway",
+   "manufacturer": "Vapid",
+   "model": "Murica Dominator",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Ford Mustang",
+   "seats": 2,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Murica Dominator",
+   "still": {
+    "src": "/vehicles/murica-dominator-ambrosia-raceway.jpg",
+    "thumb": "/vehicles/murica-dominator-ambrosia-raceway-640.jpg",
+    "creator": "James M Biondi Quality Assurance",
+    "video": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+    "at": "0:22"
+   },
+   "stats": null,
+   "video": {
+    "creator": "James M Biondi Quality Assurance",
+    "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg"
+   }
+  },
+  {
+   "find": "darkling-dominator-gellhorn-raceway",
+   "manufacturer": "Vapid",
+   "model": "Darkling Dominator",
+   "year": null,
+   "class": "Muscle",
+   "real_life": "Ford Mustang",
+   "seats": null,
+   "key_cloner": false,
+   "tracker": true,
+   "edition": null,
+   "naming_note": null,
+   "in_game_name": "Vapid Darkling Dominator",
+   "still": {
+    "src": "/vehicles/darkling-dominator-gellhorn-raceway.jpg",
+    "thumb": "/vehicles/darkling-dominator-gellhorn-raceway-640.jpg",
+    "creator": "Dungg The Crew",
+    "video": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+    "at": "1:49"
+   },
+   "stats": null,
+   "video": {
+    "creator": "Dungg The Crew",
+    "url": "https://www.youtube.com/watch?v=MMiK3edOrPM"
+   }
   }
  ]
 }

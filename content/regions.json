@@ -84,7 +84,8 @@
       "golden-ak-palmer-fishing",
       "marabunta-grande-kz59-nova-junkyard",
       "chronic-vatra-industrial-weed-grow",
-      "soldiers-combat-knife-bobcat-tank"
+      "soldiers-combat-knife-bobcat-tank",
+      "hostile-super400-radar-base"
     ],
     "updated_at": "2026-11-23"
   },
@@ -117,7 +118,12 @@
       "truth-justice-caracara-june-warehouse",
       "gold-rope-infernus-ambrosia",
       "skyliner-gtr-drifter-kelly-county",
-      "bathrobe-wife-kelly-county-farmhouse"
+      "bathrobe-wife-kelly-county-farmhouse",
+      "blue-drake-penumbra-gellhorn-raceway",
+      "burning-cypher-port-gellhorn",
+      "murica-dominator-ambrosia-raceway",
+      "darkling-dominator-gellhorn-raceway",
+      "gutterball-moreland-850-kingpin-bowling"
     ],
     "updated_at": "2026-11-23"
   },
@@ -187,7 +193,8 @@
       "verdant-buccaneer-m7-weed-grow",
       "marabunta-grande-type9-m7-weed-grow",
       "rita-grayson-psychic",
-      "giant-zorb-ball-lummox-woods"
+      "giant-zorb-ball-lummox-woods",
+      "deadringer-1922-east-lummox-trailer"
     ],
     "updated_at": "2026-11-23"
   },
@@ -242,7 +249,10 @@
       "black-widow-emerus-port-vice-city",
       "low-point-nipper-little-cuba-rooftop",
       "swim-out-of-bounds-vice-city-river",
-      "crowex-kaleidoscope-casanova-mansion"
+      "crowex-kaleidoscope-casanova-mansion",
+      "blue-silk-walton-rockridge",
+      "red-queen-dubsta-leaf-links",
+      "pop-art-cypher-panos-plaza"
     ],
     "updated_at": "2026-11-23"
   },
@@ -307,7 +317,8 @@
     "notes": null,
     "evidence_finds": [
       "skunk-ape-bigfoot",
-      "kingfishers-shack-w22"
+      "kingfishers-shack-w22",
+      "hostile-super400-radar-base"
     ],
     "updated_at": "2026-11-23"
   },
@@ -347,7 +358,11 @@
       "clunker-556-boat-works",
       "couch-potato-mustang-357",
       "truth-justice-caracara-june-warehouse",
-      "skyliner-gtr-drifter-kelly-county"
+      "skyliner-gtr-drifter-kelly-county",
+      "blue-drake-penumbra-gellhorn-raceway",
+      "burning-cypher-port-gellhorn",
+      "darkling-dominator-gellhorn-raceway",
+      "gutterball-moreland-850-kingpin-bowling"
     ],
     "updated_at": "2026-11-23"
   },
@@ -385,7 +400,8 @@
     "notes": "Conflict: GTABase (fetched 2026-11-23) gives Final Chapter MC territory as \"Ambrosia County, Leonida\" and one fan site lists Ambrosia as a county, but Wikipedia, GTA6Info and the official map show only five counties without Ambrosia. A Lake Okeechobee sugar-country analogue is a research inference, not sourced, so real_world_analogue is null.",
     "evidence_finds": [
       "gauntlet-hellfire-hamlet",
-      "gold-rope-infernus-ambrosia"
+      "gold-rope-infernus-ambrosia",
+      "murica-dominator-ambrosia-raceway"
     ],
     "updated_at": "2026-11-23"
   },
@@ -455,7 +471,8 @@
       "dexter-trinity-apartments",
       "collateral-hitman",
       "valiant-tempesta-washington-beach",
-      "little-friend-w10-sunlite-motel"
+      "little-friend-w10-sunlite-motel",
+      "lagoon-schafter-ocean-beach"
     ],
     "updated_at": "2026-11-23"
   },
@@ -478,7 +495,8 @@
     "evidence_finds": [
       "ocean-view-hotel-vintage-pack",
       "little-friend-w10-sunlite-motel",
-      "camilo-trunk-challenge-ocean-beach"
+      "camilo-trunk-challenge-ocean-beach",
+      "lagoon-schafter-ocean-beach"
     ],
     "updated_at": "2026-11-23"
   },

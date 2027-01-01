@@ -8321,5 +8321,689 @@
     "notes": "No clip on the site: the find is made of story cutscenes. GamePro credits IGN for the discovery, then replayed the mission and got the room scene: Lucia drops onto the bed and Jason goes into the bathroom without a word and shuts the door. GamePro calls the room an apartment; IGN says a motel.",
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05"
+  },
+  {
+    "id": "blue-drake-penumbra-gellhorn-raceway",
+    "slug": "blue-drake-penumbra-gellhorn-raceway",
+    "title": "Blue Drake Penumbra, the number 83 race car in a Gellhorn Raceway container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Gellhorn International Raceway, Port Gellhorn, Kelly County (a shipping container at the north end)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In a yellow SCOOP shipping container at the north end of Gellhorn Raceway, behind the grandstand and the service buildings. Nobody guards it. Cut the lock with the Cut-off Tool and swing the doors open: the car inside is unlocked and its security is off.",
+    "pin": {
+      "x": 1705,
+      "y": 3315
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Gellhorn International Raceway, from Open GTA 6 Map's label; both videos put the container at the north end of the raceway",
+    "summary": "A one-off Maibatsu Penumbra in full race dress: deep pinkish red paint, ZENSHIN decals, the number 83 and a big rear wing. It has a standard tracker, sells for $1,850 and costs $6,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+      "creator": "infected gamerz",
+      "source_id": "yt-infected-gamerz"
+    },
+    "sources": [
+      {
+        "source_id": "yt-infected-gamerz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=eoQ31WN0aLE",
+        "creator": "infected gamerz",
+        "published": "2026-12-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-mapheist",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mAp7ThmBjXE",
+        "creator": "mapheist",
+        "published": "2026-12-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-james-m-biondi",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+        "creator": "James M Biondi Quality Assurance",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. The car has a second spot: parked by the small garages at Ambrosia Raceway next to the Murica Dominator (James M Biondi Quality Assurance, PowerPyx), where it is locked and alarmed.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "lagoon-schafter-ocean-beach",
+    "slug": "lagoon-schafter-ocean-beach",
+    "title": "Lagoon Schafter, the teal Schafter in an Ocean Beach container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Ocean Beach, Vice Beach (a shipping container in the park)",
+    "region_ids": [
+      "ocean-beach",
+      "vice-beach"
+    ],
+    "location_description": "In a yellow SCOOP shipping container on the north side of the big park in Ocean Beach, not far from the Lombank branch. There are no fences and no guards. Cut the red lock with the Cut-off Tool and drive it out.",
+    "pin": {
+      "x": 4910,
+      "y": 3859
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Ocean Beach, from Open GTA 6 Map's place label; both videos put the container in the Ocean Beach park",
+    "summary": "A one-off Benefactor Schafter, the game's Mercedes-AMG C 63 S, in teal with a black roof. It is unlocked with its security off, has a standard tracker, sells for $3,300 and costs $12,150 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+      "creator": "mapheist",
+      "source_id": "yt-mapheist"
+    },
+    "sources": [
+      {
+        "source_id": "yt-mapheist",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=FJtleFVkLGs",
+        "creator": "mapheist",
+        "published": "2026-12-21",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-dungg-the-crew",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=OYNQuWN8ij4",
+        "creator": "Dungg The Crew",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "blue-silk-walton-rockridge",
+    "slug": "blue-silk-walton-rockridge",
+    "title": "Blue Silk Walton, the blue and gold donk pickup in a Rockridge car park",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Rockridge, Vice City (the car park by Fleeca Field Metro Station)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "Parked in the open car park beside Fleeca Field Metro Station, just north of the domed stadium in north-west Vice City and close to the river. Nobody guards it. If it is not there, save, reload and look again.",
+    "pin": {
+      "x": 3661,
+      "y": 3728
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the car park north of Fleeca Field in Rockridge, matched to the in-game map in https://www.youtube.com/watch?v=iGCbU4qeVCg at 1:16, lined up with Open GTA 6 Map's Fleeca Field and Fleeca Field Metro Station labels",
+    "summary": "An '81 Declasse Walton pickup turned into a donk: pearlescent blue paint, gold trim and big gold wheels. Caspahz says it has no tracker, comes already modified with its own interior and is very cheap to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+      "creator": "Skura",
+      "source_id": "yt-skura"
+    },
+    "sources": [
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=iGCbU4qeVCg",
+        "creator": "Skura",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=aW-R8d2mpTk",
+        "creator": "Caspahz",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-donks-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "red-queen-dubsta-leaf-links",
+    "slug": "red-queen-dubsta-leaf-links",
+    "title": "Red Queen Dubsta, the red and gold Dubsta in a Leaf Links garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Leaf Links, Vice City (a mansion's garage on the south shore)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "In the garage on the west side of a mansion on the south shore of Leaf Links. A security guard stands in front of the house. The car is alarmed and needs the Key Cloner from Chapter 3.",
+    "pin": {
+      "x": 4506,
+      "y": 3328
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Leaf Links, from Open GTA 6 Map's place label; both videos put the mansion at the south end of Leaf Links",
+    "summary": "A one-off Benefactor Dubsta, the game's Mercedes G-Class, dark red on top and gold on the lower half. It has a standard tracker, sells for $2,650 and costs $20,750 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+      "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+      "source_id": "yt-gta6mandarin"
+    },
+    "sources": [
+      {
+        "source_id": "yt-gta6mandarin",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=rnX8TXGvi0A",
+        "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-caspahz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=BFi48UNo5Q8",
+        "creator": "Caspahz",
+        "published": "2026-12-07",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-blinged-up-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "burning-cypher-port-gellhorn",
+    "slug": "burning-cypher-port-gellhorn",
+    "title": "Burning Cypher, the number 19 race car in a Port Gellhorn container",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": true,
+    "mature": false,
+    "chapter_gate": "Chapter 3",
+    "area": "Port Gellhorn, Kelly County (a yard at the south end of town)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In a yellow SCOOP shipping container in a yard at the south end of Port Gellhorn, just north of Gellhorn Raceway. There are people in the yard, and AJ4Games shoots their way in. Cut the lock with the Cut-off Tool.",
+    "pin": {
+      "x": 1807,
+      "y": 3121
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the south end of Port Gellhorn, matched to the in-game map in https://www.youtube.com/watch?v=r-gO9I-csjQ at 0:19",
+    "summary": "A one-off Übermacht Cypher, one of the game's BMWs, in an orange and white camo race livery with the number 19, gold wheels and a TERADA TIRES banner.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+      "creator": "AJ4Games",
+      "source_id": "yt-aj4games"
+    },
+    "sources": [
+      {
+        "source_id": "yt-aj4games",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=r-gO9I-csjQ",
+        "creator": "AJ4Games",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-kratos-and-clutches",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=0OpO9TxZAsw",
+        "creator": "Kratos & Clutches",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "The Cut-off Tool comes from the Chapter 3 mission Meet the Heders. No video shows its sale or registration price yet.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "pop-art-cypher-panos-plaza",
+    "slug": "pop-art-cypher-panos-plaza",
+    "title": "Pop Art Cypher, the painted Cypher in the garage under Panos Plaza",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Panos Plaza, Bayside, Vice City (the parking garage under the plaza)",
+    "region_ids": [
+      "vice-city"
+    ],
+    "location_description": "In the parking garage under Panos Plaza in Bayside. PowerPyx puts it in the middle of the garage, between the stairs that go up on either side. It is not always there: save, reload and look again.",
+    "pin": {
+      "x": 4147,
+      "y": 3931
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Panos Plaza, from Open GTA 6 Map's label; Skura's video and PowerPyx's guide both put the car in the garage under the plaza",
+    "summary": "A one-off Übermacht Cypher, one of the game's BMWs, painted like a piece of pop art in white, pink, yellow and blue. Skura's video shows it selling for $6,250 and costing $23,000 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+      "creator": "Skura",
+      "source_id": "yt-skura"
+    },
+    "sources": [
+      {
+        "source_id": "yt-skura",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=hlcpY3-Dxxk",
+        "creator": "Skura",
+        "published": "2026-12-27",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-13",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same garage.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "murica-dominator-ambrosia-raceway",
+    "slug": "murica-dominator-ambrosia-raceway",
+    "title": "Murica Dominator, the stars and stripes race car at Ambrosia Raceway",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Ambrosia Raceway, Ambrosia, Kelly County (by the small garages south of the oval)",
+    "region_ids": [
+      "ambrosia",
+      "kelly-county"
+    ],
+    "location_description": "Parked by the small garages with red-framed roll-up doors, just south of the oval at Ambrosia Raceway. It is locked and alarmed; a Slim Jim opens it, and being seen brings a wanted star. If it is not there, reload the game and look again.",
+    "pin": {
+      "x": 3117,
+      "y": 2446
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Ambrosia Raceway Park, from Open GTA 6 Map's label; both videos put the car by the garages just south of the oval",
+    "summary": "A one-off Vapid Dominator, the game's Ford Mustang, painted in stars and stripes with the number 55. It has two seats and a standard tracker, sells for $3,050 and costs $11,250 to register. The Blue Drake Penumbra stands next to it in both videos.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+      "creator": "James M Biondi Quality Assurance",
+      "source_id": "yt-james-m-biondi"
+    },
+    "sources": [
+      {
+        "source_id": "yt-james-m-biondi",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=mBlZTn8ICVg",
+        "creator": "James M Biondi Quality Assurance",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-gta6mandarin",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=PjaeslUknD8",
+        "creator": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+        "published": "2026-12-26",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "PowerPyx gives a different spot: a yellow SCOOP container in Port Vice City, opened with the Cut-off Tool.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "darkling-dominator-gellhorn-raceway",
+    "slug": "darkling-dominator-gellhorn-raceway",
+    "title": "Darkling Dominator, the purple race car in the Gellhorn Raceway garage",
+    "status": "published",
+    "category": "vehicle",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Gellhorn International Raceway, Port Gellhorn, Kelly County (the garage in the middle of the raceway)",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "In the open garage in the middle of Gellhorn Raceway, which the game labels Raceway Garage. The mechanic inside calls the police when they see you take it, and the car is locked and alarmed.",
+    "pin": {
+      "x": 1705,
+      "y": 3315
+    },
+    "pin_accuracy": "landmark",
+    "pin_basis": "landmark: Gellhorn International Raceway, from Open GTA 6 Map's label; Dungg The Crew's video and PowerPyx's guide both put the garage in the middle of the raceway",
+    "summary": "A one-off Vapid Dominator, the game's Ford Mustang, in purple with white stripes, chequered sides and a TERADA TIRES banner. It has a standard tracker, sells for $2,925 and costs $11,250 to register.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+      "creator": "Dungg The Crew",
+      "source_id": "yt-dungg-the-crew"
+    },
+    "sources": [
+      {
+        "source_id": "yt-dungg-the-crew",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=MMiK3edOrPM",
+        "creator": "Dungg The Crew",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-stock-car-standout-vehicle-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-12",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same garage. A '77 Phoenix stands in the same garage in the video.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "hostile-super400-radar-base",
+    "slug": "hostile-super400-radar-base",
+    "title": "Hostile Super400, the scoped shotgun in the Mill Station radar base",
+    "status": "published",
+    "category": "weapon",
+    "verification": "multi-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Mill Station Radar Base, Grassrivers, Mariana County (just over the bridge north of Watson Bay)",
+    "region_ids": [
+      "grassrivers",
+      "mariana-county"
+    ],
+    "location_description": "Inside the old radar base just across the bridge north of Watson Bay, which the in-game map marks as a robbery opportunity. Armed guards protect a drug lab in there; purewoodz slips in through the roof hatch. The shotgun lies in an open case on a wire shelf in the store room, beside the medicine cabinets.",
+    "pin": {
+      "x": 2368,
+      "y": 5155
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: the north side of the Watson Bay bridge, matched to the in-game map in https://www.youtube.com/watch?v=cHEefYVLRZA at 10:10",
+    "summary": "A unique Super400 heavy shotgun with a blue-grey pattern and a scope. The same base also holds a safe with cash.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+      "creator": "KingAlexHD",
+      "source_id": "yt-kingalexhd"
+    },
+    "sources": [
+      {
+        "source_id": "yt-kingalexhd",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+        "creator": "KingAlexHD",
+        "published": "2026-12-25",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "yt-purewoodz",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=Uhg_7PN0LQA",
+        "creator": "purewoodz",
+        "published": "2026-12-23",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": null,
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "deadringer-1922-east-lummox-trailer",
+    "slug": "deadringer-1922-east-lummox-trailer",
+    "title": "Deadringer 1922 and Money Bag 1922, two pistols in an East Lummox trailer",
+    "status": "published",
+    "category": "weapon",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "East Lummox County, Lummox County (a trailer west of The Steel Drop bar)",
+    "region_ids": [
+      "lummox-county"
+    ],
+    "location_description": "In an unmarked cream and red trailer on a campsite in East Lummox County, west of The Steel Drop bar. The door simply opens. Two dead men are inside, and both pistols lie on the floor beside them.",
+    "pin": {
+      "x": 3402,
+      "y": 1203
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: East Lummox County, matched to the in-game map in https://www.youtube.com/watch?v=lgyE7nrVkJE at 0:34",
+    "summary": "Two unique 1922 heavy pistols in one place, with no fight to get them. Both cards read the same: 5.5 damage, 4.8 accuracy, 8.0 handling and 4.6 range. The trailer also holds loose cash and a small safe with $478 and a collectible card.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+      "creator": "Karpo Gaming",
+      "source_id": "yt-karpo-gaming"
+    },
+    "sources": [
+      {
+        "source_id": "yt-karpo-gaming",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+        "creator": "Karpo Gaming",
+        "published": "2026-12-22",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same trailer. The picture shows both characters outside the trailer, each with one of the pistols.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
+  },
+  {
+    "id": "gutterball-moreland-850-kingpin-bowling",
+    "slug": "gutterball-moreland-850-kingpin-bowling",
+    "title": "Gutterball Moreland 850, the shotgun on a pool table at Kingpin Bowling",
+    "status": "published",
+    "category": "weapon",
+    "verification": "single-source",
+    "spoiler": false,
+    "mature": false,
+    "chapter_gate": null,
+    "area": "Kingpin Bowling, Port Gellhorn, Kelly County",
+    "region_ids": [
+      "port-gellhorn",
+      "kelly-county"
+    ],
+    "location_description": "Kingpin Bowling in Port Gellhorn is a robbery opportunity held by armed people from the Kolt & Associates gang. The shotgun lies in an open case on a pool table in the north-east part of the building.",
+    "pin": {
+      "x": 1755,
+      "y": 2601
+    },
+    "pin_accuracy": "area",
+    "pin_basis": "area: Port Gellhorn, from Open GTA 6 Map's place label; the video and PowerPyx's guide both put Kingpin Bowling in Port Gellhorn",
+    "summary": "A unique Moreland 850 shotgun, left in its case among the pool balls. A safe behind a keypad and a luxury watch are in the building too.",
+    "crossover_games": [],
+    "related_connections": [],
+    "first_finder": null,
+    "clip": {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+      "creator": "KingAlexHD",
+      "source_id": "yt-kingalexhd"
+    },
+    "sources": [
+      {
+        "source_id": "yt-kingalexhd",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+        "creator": "KingAlexHD",
+        "published": "2026-12-24",
+        "embeddable": true,
+        "fetched": true
+      },
+      {
+        "source_id": "powerpyx",
+        "type": "article",
+        "url": "https://www.powerpyx.com/gta-6-all-weapon-variants-locations",
+        "creator": "PowerPyx",
+        "published": "2026-12-15",
+        "embeddable": false,
+        "fetched": true
+      }
+    ],
+    "notes": "One video so far; PowerPyx's written guide gives the same pool table.",
+    "added_at": "2026-12-28",
+    "updated_at": "2026-12-28"
   }
 ]

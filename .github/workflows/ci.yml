@@ -126,7 +126,29 @@ jobs:
           public/weapons/soldiers-combat-knife-bobcat-tank.jpg
           public/weapons/soldiers-combat-knife-bobcat-tank-640.jpg
           public/vehicles/spiderweb-coquette-key-lento-party-house.jpg
-          public/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg'
+          public/vehicles/spiderweb-coquette-key-lento-party-house-640.jpg
+          public/vehicles/blue-drake-penumbra-gellhorn-raceway.jpg
+          public/vehicles/blue-drake-penumbra-gellhorn-raceway-640.jpg
+          public/vehicles/lagoon-schafter-ocean-beach.jpg
+          public/vehicles/lagoon-schafter-ocean-beach-640.jpg
+          public/vehicles/blue-silk-walton-rockridge.jpg
+          public/vehicles/blue-silk-walton-rockridge-640.jpg
+          public/vehicles/red-queen-dubsta-leaf-links.jpg
+          public/vehicles/red-queen-dubsta-leaf-links-640.jpg
+          public/vehicles/burning-cypher-port-gellhorn.jpg
+          public/vehicles/burning-cypher-port-gellhorn-640.jpg
+          public/vehicles/pop-art-cypher-panos-plaza.jpg
+          public/vehicles/pop-art-cypher-panos-plaza-640.jpg
+          public/vehicles/murica-dominator-ambrosia-raceway.jpg
+          public/vehicles/murica-dominator-ambrosia-raceway-640.jpg
+          public/vehicles/darkling-dominator-gellhorn-raceway.jpg
+          public/vehicles/darkling-dominator-gellhorn-raceway-640.jpg
+          public/weapons/hostile-super400-radar-base.jpg
+          public/weapons/hostile-super400-radar-base-640.jpg
+          public/weapons/deadringer-1922-east-lummox-trailer.jpg
+          public/weapons/deadringer-1922-east-lummox-trailer-640.jpg
+          public/weapons/gutterball-moreland-850-kingpin-bowling.jpg
+          public/weapons/gutterball-moreland-850-kingpin-bowling-640.jpg'
 
           blocked_ext='\.(png|jpe?g|gif|webp|avif|bmp|tiff?|ico|svg|heic|heif|psd|ai|eps|woff2?|ttf|otf|eot|mp4|m4v|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|aac|zip|tar|gz|tgz|bz2|xz|7z|rar|pdf)$'
           blocked_dir='^(public/map/|public/media/|\.cache/)'

@@ -1828,5 +1828,105 @@
     "url": "https://gtaplaybook.com",
     "status": "active",
     "notes": "GTA 6 answers and guides site."
+  },
+  {
+    "id": "yt-infected-gamerz",
+    "name": "infected gamerz",
+    "handle": "@Infectedgamerz-z6k",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Infectedgamerz-z6k",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-mapheist",
+    "name": "mapheist",
+    "handle": "@mapheist",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@mapheist",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-james-m-biondi",
+    "name": "James M Biondi Quality Assurance",
+    "handle": "@JamesMBiondiQualityAssurance",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@JamesMBiondiQualityAssurance",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-dungg-the-crew",
+    "name": "Dungg The Crew",
+    "handle": "@DunggTheCrew",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@DunggTheCrew",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-gta6mandarin",
+    "name": "GTA 6 繁中任務全劇情Full Game WalkThrough",
+    "handle": "@Gta6Mandarin",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@Gta6Mandarin",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-aj4games",
+    "name": "AJ4Games",
+    "handle": "@AJ4Games",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@AJ4Games",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-kratos-and-clutches",
+    "name": "Kratos & Clutches",
+    "handle": "@KratosandClutches",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@KratosandClutches",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-kingalexhd",
+    "name": "KingAlexHD",
+    "handle": "@KingAlexHD",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@KingAlexHD",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-purewoodz",
+    "name": "purewoodz",
+    "handle": "@purewoodz",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@purewoodz",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
+  },
+  {
+    "id": "yt-karpo-gaming",
+    "name": "Karpo Gaming",
+    "handle": "@karpogaming",
+    "platform": "youtube",
+    "role": "creator",
+    "url": "https://www.youtube.com/@karpogaming",
+    "status": "active",
+    "notes": "Added 2026-12-28 from a vehicle or weapon location video watched for the vehicles and weapons pages."
   }
 ]

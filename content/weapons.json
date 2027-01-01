@@ -282,6 +282,49 @@
     "video": "https://x.com/Schlayerr/status/2127796780251381945",
     "at": "0:39"
    }
+  },
+  {
+   "find": "hostile-super400-radar-base",
+   "name": "Hostile Super400",
+   "kind": "Heavy shotgun",
+   "in_game_name": "Hostile Super400 Shotgun",
+   "maker": null,
+   "still": {
+    "src": "/weapons/hostile-super400-radar-base.jpg",
+    "thumb": "/weapons/hostile-super400-radar-base-640.jpg",
+    "creator": "KingAlexHD",
+    "video": "https://www.youtube.com/watch?v=cHEefYVLRZA",
+    "at": "8:18"
+   }
+  },
+  {
+   "find": "deadringer-1922-east-lummox-trailer",
+   "name": "Deadringer 1922",
+   "kind": "Heavy pistol",
+   "in_game_name": "Deadringer 1922 Pistol",
+   "maker": null,
+   "also": "Money Bag 1922",
+   "still": {
+    "src": "/weapons/deadringer-1922-east-lummox-trailer.jpg",
+    "thumb": "/weapons/deadringer-1922-east-lummox-trailer-640.jpg",
+    "creator": "Karpo Gaming",
+    "video": "https://www.youtube.com/watch?v=lgyE7nrVkJE",
+    "at": "2:44"
+   }
+  },
+  {
+   "find": "gutterball-moreland-850-kingpin-bowling",
+   "name": "Gutterball Moreland 850",
+   "kind": "Shotgun",
+   "in_game_name": "Gutterball Moreland 850 Shotgun",
+   "maker": null,
+   "still": {
+    "src": "/weapons/gutterball-moreland-850-kingpin-bowling.jpg",
+    "thumb": "/weapons/gutterball-moreland-850-kingpin-bowling-640.jpg",
+    "creator": "KingAlexHD",
+    "video": "https://www.youtube.com/watch?v=gbOFSf_8Rnw",
+    "at": "7:02"
+   }
   }
  ]
 }
